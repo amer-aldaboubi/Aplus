@@ -2,7 +2,10 @@
 
 const PACK = (typeof window !== 'undefined' && window.PACK) || { blobs: [], subjects: {} };
 
-export const SUBJECT_IDS = ['m', 'f', 's', 'p', 'mm', 's2', 'ph', 'cm', 'bi', 'bs', 'hi'];
+import { OFFLINE_SUBJECTS } from './offline';
+
+export const ALL_SUBJECT_IDS = ['m', 'f', 's', 'p', 'mm', 's2', 'ph', 'cm', 'bi', 'bs', 'hi'];
+export const SUBJECT_IDS = ALL_SUBJECT_IDS.filter((s) => !OFFLINE_SUBJECTS.includes(s));
 
 export const SUBJECTS = {
   m: { id: 'm', title: 'Maths A (4MA1)', short: 'Maths A', sub: 'Year 10 • Higher tier', blurb: 'Past-paper questions by topic, with mark schemes', accent: '#D4A62A', soft: '#FDF3D6', dark: '#8A6D12', ink: '#1B2A4A', hasPapers: true, board: 'Pearson Edexcel International GCSE', emoji: '∑' },

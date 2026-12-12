@@ -90,9 +90,11 @@ function WelcomeCard() {
 
 const PATHS = [
   { id: 'igcse', label: 'IGCSE Maths & FPM', sids: ['m', 'f'] },
-  { id: 'ial', label: 'A Level (S1, P1, M1, S2)', sids: ['s', 'p', 'mm', 's2'] },
+  { id: 'ial', label: 'A Level Stats 1', sids: ['s'] },
   { id: 'sci', label: 'Sciences', sids: ['ph', 'cm', 'bi', 'bs', 'hi'] },
-];
+]
+  .map((p) => ({ ...p, sids: p.sids.filter((s) => SUBJECT_IDS.includes(s)) }))
+  .filter((p) => p.sids.length);
 function useFocus() {
   const hub = useHub();
   const cls = String((hub.profile || {}).cls || '');
