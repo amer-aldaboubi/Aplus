@@ -32,6 +32,7 @@ select,input[type=text]{padding:7px 9px;border-radius:8px;border:0;font:inherit}
 <main id="app">Loading…</main>
 <script src="config.js"></script>
 <script src="ws-data.js"></script>
+<script src="years-data.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -66,13 +67,14 @@ function render(){
 }
 function home(){
  var h='<div class="tabs">'+Object.keys(WS_CH).map(function(k){return '<button data-k="'+k+'" class="'+(S.sub===k?'on':'')+'">'+WS_CH[k].name+'</button>'}).join('')+'</div>';
- h+='<p class="mut">Practice worksheets in exam style — three levels per chapter. Print them or save as PDF. Answers are released by your teacher.</p>';
+ h+=(S.sub==='m'?yearChips(getYear()):'')+'<p class="mut">Practice worksheets in exam style — three levels per chapter. Print them or save as PDF. Answers are released by your teacher.</p>';
  if(S.teacher)h+='<div class="box noprint"><b>Teacher tools</b><div class="row"><button id="imp">Import answers file (ws-answers.json)</button><span class="mut" id="impst"></span></div></div>';
- h+='<div class="grid">'+WS_CH[S.sub].ch.map(function(c){var n=sheets(c[0]).length;
+ h+='<div class="grid">'+WS_CH[S.sub].ch.filter(function(c){return !(getYear()==='10'&&Y11_WS[c[0]])}).map(function(c){var n=sheets(c[0]).length;
   return '<div class="card '+(n?'click':'')+'" data-c="'+c[0]+'"><b>'+esc(c[1])+'</b><div class="mut">'+(n?n+' worksheets':'Coming soon')+'</div></div>'}).join('')+'</div>';
  app.innerHTML=h;
  app.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){S.sub=b.dataset.k;render()}});
  app.querySelectorAll('.card.click').forEach(function(c){c.onclick=function(){S.ch=c.dataset.c;render();scrollTo(0,0)}});
+ app.querySelectorAll('.yb').forEach(function(b){b.onclick=function(){setYear(b.dataset.y);render()}});
  var imp=document.getElementById('imp');if(imp)imp.onclick=importAnswers;
 }
 function chapterView(){

@@ -37,6 +37,7 @@ button.on,.btn.pri{background:var(--navy);color:#fff}
 <header><h1>A+ Printable Worksheets</h1><a href="index.html">← Back to Hub</a></header>
 <main id="app"><p class="load">Loading…</p></main>
 <script src="pack-index.js?v=2"></script>
+<script src="years-data.js"></script>
 <script>
 (function(){
 var P=window.PACK,app=document.getElementById('app');
@@ -56,7 +57,7 @@ async function slice(bi,off,len){
 function url(u8){return URL.createObjectURL(new Blob([u8],{type:'image/webp'}))}
 function sheetsOf(sub,ti){
  var t=P.subjects[sub].topics[ti];
- var qs=t.q.slice().sort(function(a,b){return a[8]-b[8]||a[7]-b[7]});
+ var qs=t.q.filter(function(q){return !(sub==='m'&&getYear()==='10'&&Y11_SET[sub+t.c+'-'+q[4].replace(/\s/g,'')+'-'+q[5].replace(/\s/g,'')+'-'+q[6]])}).sort(function(a,b){return a[8]-b[8]||a[7]-b[7]});
  var out=[];for(var i=0;i<qs.length;i+=PER)out.push(qs.slice(i,i+PER));
  // balance last short sheet into previous
  if(out.length>1&&out[out.length-1].length<4){var l=out.pop();out[out.length-1]=out[out.length-1].concat(l)}
@@ -68,14 +69,15 @@ function marks(qs){return qs.reduce(function(x,q){return x+q[7]},0)}
 function home(sub){
  sub=sub||ORDER[0];
  var h='<div class="tabs">'+ORDER.map(function(k){return '<button data-k="'+k+'" class="'+(k===sub?'on':'')+'">'+NAMES[k]+'</button>'}).join('')+'</div>';
- h+='<p class="mut">Pick a topic and a sheet. Sheets run from easier to harder questions. Open one, then press <b>Print / Save as PDF</b>. The mark scheme prints on separate pages.</p>';
+ h+=(sub==='m'?yearChips(getYear()):'')+'<p class="mut">Pick a topic and a sheet. Sheets run from easier to harder questions. Open one, then press <b>Print / Save as PDF</b>. The mark scheme prints on separate pages.</p>';
  P.subjects[sub].topics.forEach(function(t,ti){
-  var ss=sheetsOf(sub,ti);
-  h+='<div class="topic"><h3>'+esc(t.n)+'</h3><div class="mut">'+t.q.length+' questions • '+ss.length+' sheet'+(ss.length>1?'s':'')+'</div><div class="sheets">'+
+  var ss=sheetsOf(sub,ti);if(!ss.length)return;
+  h+='<div class="topic"><h3>'+esc(t.n)+'</h3><div class="mut">'+ss.reduce(function(a,s){return a+s.length},0)+' questions • '+ss.length+' sheet'+(ss.length>1?'s':'')+'</div><div class="sheets">'+
    ss.map(function(s,i){return '<a href="#'+sub+'/'+ti+'/'+i+'"><b>Sheet '+(i+1)+'</b>'+lvl(s)+' • '+s.length+' Qs • '+marks(s)+' marks</a>'}).join('')+'</div></div>';
  });
  app.innerHTML=h;
  app.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){home(b.dataset.k)}});
+ app.querySelectorAll('.yb').forEach(function(b){b.onclick=function(){setYear(b.dataset.y);home(sub)}});
  window.scrollTo(0,0);
 }
 async function sheet(sub,ti,si){
