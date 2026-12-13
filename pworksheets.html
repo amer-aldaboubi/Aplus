@@ -26,6 +26,8 @@ button.on,.btn.pri{background:var(--navy);color:#fff}
 .q .t{display:flex;justify-content:space-between;font-weight:700;font-size:13px;margin-bottom:4px}
 .q img{max-width:100%;display:block}
 @media print{.q img{max-height:205mm;width:auto;max-width:100%}}
+.wm{display:none}
+@media print{.wm{display:block;position:fixed;left:0;right:0;top:42%;text-align:center;transform:rotate(-45deg);font:700 70px Arial,sans-serif;color:rgba(110,125,150,.14);z-index:0;pointer-events:none;line-height:1}.wm small{display:block;font-size:26px}}
 .ms .q img{border:1px solid #cfe3d6;background:#f3fbf6}
 .load{padding:30px;text-align:center;color:var(--mut)}
 @media print{
@@ -35,6 +37,7 @@ button.on,.btn.pri{background:var(--navy);color:#fff}
 }
 </style></head><body>
 <header><h1>A+ Printable Worksheets</h1><a href="index.html">← Back to Hub</a></header>
+<div class="wm">A+ MATHS HUB<small>ICS BRANCH 9306</small></div>
 <main id="app"><p class="load">Loading…</p></main>
 <script src="pack-index.js?v=2"></script>
 <script src="years-data.js"></script>
