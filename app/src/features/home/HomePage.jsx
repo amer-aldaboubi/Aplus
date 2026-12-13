@@ -348,45 +348,222 @@ export function BreakingNewsCard() {
   );
 }
 
+/* ---------- New home: pick a subject first, then a colourful chapter path ---------- */
+const NH = {
+  m: { col: '#2F6BFF', grad: 'linear-gradient(145deg,#2f6bff,#5b9bff)', title: 'Maths A', d: 'Edexcel IGCSE · Year 10 and Year 11', glyph: 'π' },
+  f: { col: '#8B4DFF', grad: 'linear-gradient(145deg,#8b4dff,#d05bff)', title: 'Further Pure Maths', d: 'Edexcel 4PM1', glyph: '∫' },
+  s: { col: '#00A884', grad: 'linear-gradient(145deg,#00a884,#4bd6a6)', title: 'Statistics 1', d: 'Edexcel IAL WST01', glyph: 'σ' },
+};
+const NH_IDS = ['m', 'f', 's'].filter((x) => SUBJECT_IDS.includes(x));
+const TILE_COLS = ['#2F6BFF', '#8B4DFF', '#00A884', '#FF7A2F', '#FF4F7B', '#E6A800'];
+const NH_CSS = `
+.nh-up{animation:nhup .55s both}
+.nh-pop{animation:nhpop .55s both}
+.nh-subj{position:relative;overflow:hidden;color:#fff;border:0;border-radius:24px;padding:24px;min-height:200px;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left;transition:transform .25s,box-shadow .25s}
+.nh-subj:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 22px 34px -16px rgba(30,40,120,.55)}
+.nh-subj:active{transform:scale(.97)}
+.nh-glyph{position:absolute;right:6px;top:-18px;font:700 130px/1 Georgia,serif;opacity:.25;animation:nhfloat 5s ease-in-out infinite;pointer-events:none}
+.nh-go{margin-top:auto;align-self:flex-start;background:rgba(255,255,255,.25);padding:8px 16px;border-radius:999px;font-weight:800;font-size:14px}
+.nh-hero{position:relative;overflow:hidden;color:#fff;border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:12px;background-size:240% 240%;animation:nhshift 9s ease infinite,nhup .6s both}
+.nh-lab{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;background:rgba(255,255,255,.22);padding:5px 14px;border-radius:999px;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.nh-lab::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;animation:nhpulse 1.6s infinite}
+.nh-b{font-weight:800;font-size:16px;padding:12px 22px;border-radius:14px;border:0;cursor:pointer;transition:transform .2s}
+.nh-b:hover{transform:translateY(-3px)}
+.nh-b.p{background:#fff;color:#1c2340;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+.nh-b.s{background:rgba(255,255,255,.2);color:#fff}
+.nh-tile{--c:#2F6BFF;text-align:left;border:2px solid var(--color-line,#dfe4f7);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.nh-tile:hover{transform:translateY(-6px) scale(1.02);border-color:var(--c);box-shadow:0 16px 26px -14px var(--c)}
+.nh-num{width:38px;height:38px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}
+.nh-bar{height:10px;border-radius:99px;background:rgba(120,130,170,.25);overflow:hidden}
+.nh-bar i{display:block;height:100%;border-radius:99px;background:var(--c);transform-origin:left;animation:nhgrow 1.1s .3s cubic-bezier(.2,.8,.2,1) both}
+.nh-tile.done{border-color:#00A884;background:rgba(0,168,132,.1)}
+.nh-tile.done .nh-num{background:#00A884;animation:nhtick .6s .4s both}
+.nh-tile.done .nh-bar i{background:#00A884}
+.nh-tool{color:#fff;padding:11px 16px;border-radius:14px;font-weight:800;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s}
+.nh-tool:hover{transform:translateY(-4px) rotate(-2deg)}
+@keyframes nhup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes nhpop{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes nhgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes nhshift{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes nhpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+@keyframes nhfloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(10px) rotate(6deg)}}
+@keyframes nhtick{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.nh-up,.nh-pop,.nh-hero,.nh-glyph,.nh-bar i,.nh-tile,.nh-lab::before{animation:none!important}.nh-subj,.nh-tile,.nh-b,.nh-tool{transition:none}}
+`;
+
+function SubjectPicker({ onPick }) {
+  const { go } = useRouter();
+  const last = lsJson('aplus-last', null);
+  const lastTopic = last && SUBJECTS[last.sid] ? chapters(last.sid).find((t) => t.c === last.tc) : null;
+  return (
+    <div>
+      <h2 className="m-0 font-extrabold nh-up" style={{ fontSize: 30, lineHeight: 1.1 }}>What are you studying?</h2>
+      <p className="muted mt-1 mb-4 nh-up" style={{ animationDelay: '.08s', fontWeight: 700 }}>Tap your subject to start.</p>
+      <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px,100%), 1fr))' }}>
+        {NH_IDS.map((id, i) => (
+          <button key={id} className="nh-subj nh-pop" style={{ background: NH[id].grad, animationDelay: 0.1 + i * 0.12 + 's' }} onClick={() => onPick(id)}>
+            <span className="nh-glyph" aria-hidden="true">{NH[id].glyph}</span>
+            <span className="font-extrabold" style={{ fontSize: 26, lineHeight: 1.1 }}>{NH[id].title}</span>
+            <span style={{ fontSize: 14, fontWeight: 700, opacity: 0.92 }}>{NH[id].d}</span>
+            <span className="nh-go">Let’s go →</span>
+          </button>
+        ))}
+      </div>
+      {lastTopic && (
+        <div className="mt-4">
+          <button className="btn btn-lg btn-navy" onClick={() => go({ name: 'practice', sid: last.sid, tc: last.tc, key: last.key })}>Continue where you left off: {lastTopic.n} <IconChevron size={16} /></button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SubjectHome({ sid, onBack }) {
+  const hub = useHub();
+  const { go } = useRouter();
+  const [year, setYr] = useYear();
+  const [code, setCode] = useState('');
+  const [err, setErr] = useState('');
+  const N = NH[sid];
+  const done = doneStore();
+  const all = questionsOf(sid);
+  const byCh = {};
+  all.forEach((q) => { (byCh[q.tc] = byCh[q.tc] || { n: 0, d: 0 }); byCh[q.tc].n++; if (done[q.k]) byCh[q.tc].d++; });
+  const chs = chapters(sid);
+  const last = lsJson('aplus-last', null);
+  const lastTopic = last && last.sid === sid ? chs.find((t) => t.c === last.tc) : null;
+  const w = THIS_WEEK && THIS_WEEK.keys && THIS_WEEK.keys.length && subjectOfKey(THIS_WEEK.keys[0]) === sid ? THIS_WEEK : null;
+  const quick10 = () => {
+    const picks = [];
+    const used = new Set();
+    while (picks.length < Math.min(10, all.length)) {
+      const q = all[Math.floor(Math.random() * all.length)];
+      if (!used.has(q.k)) { used.add(q.k); picks.push(q.k); }
+    }
+    startRevision({ id: 'quick10', title: 'Quick 10' }, picks, 'Quick 10');
+    go({ name: 'practice', sid, task: true });
+  };
+  const startWeek = () => {
+    startRevision({ id: 'thisweek', title: w.title }, w.keys, w.title);
+    go({ name: 'practice', sid, task: true });
+  };
+  const find = (e) => {
+    e.preventDefault();
+    const q = questionByCode(code);
+    if (q) go({ name: 'practice', sid: q.sid || subjectOfKey(q.k), tc: q.tc, key: q.k });
+    else setErr('No question with that code. A code is 7 digits, like 1001001.');
+  };
+  const links = Object.entries(LINKS).filter(([, l]) => (l.teacher ? hub.isTeacher : hub.isGuest ? l.guest : true));
+  const toolCols = ['#FF4F7B', '#FF7A2F', '#8B4DFF', '#00A884', '#2F6BFF', '#E6A800', '#DC2626'];
+  const total = all.length;
+  const marked = all.filter((q) => done[q.k]).length;
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center gap-3 justify-between">
+        <button className="font-extrabold" onClick={onBack} style={{ color: N.col, background: 'none', border: 0, cursor: 'pointer', fontSize: 16 }}>← Change subject</button>
+        {NH_IDS.length > 1 && sid === 'm' && (
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Which year are you in?">
+            <span className="label">My year</span>
+            {[['10', 'Year 10'], ['11', 'Year 11'], ['all', 'All']].map(([v, l]) => (
+              <button key={v} onClick={() => setYr(v)} className={'chip ' + (year === v ? 'chip-on' : '')}>{l}</button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <section className="nh-hero" style={{ background: `linear-gradient(120deg, ${N.col}, #ff4f7b, ${N.col})` }}>
+        <span className="nh-lab">{w ? 'This week' : lastTopic ? 'Keep going' : 'Start here'}</span>
+        <h2 className="m-0 font-extrabold" style={{ fontSize: 'clamp(24px,4.5vw,32px)', lineHeight: 1.1 }}>{w ? w.title : lastTopic ? lastTopic.n : N.title}</h2>
+        <p className="m-0" style={{ maxWidth: '56ch', fontWeight: 700, opacity: 0.95 }}>
+          {w ? (w.note || 'Your teacher set these questions.') + ' · ' + w.keys.length + ' questions' : lastTopic ? 'Pick up where you stopped, or try ten mixed questions.' : total.toLocaleString() + ' past-paper questions with mark schemes. Pick a chapter below, or start with ten mixed questions.'}
+        </p>
+        <div className="flex flex-wrap gap-2 mt-1">
+          {w ? <button className="nh-b p" onClick={startWeek}>Start</button>
+            : lastTopic ? <button className="nh-b p" onClick={() => go({ name: 'practice', sid, tc: last.tc, key: last.key })}>Continue</button> : null}
+          <button className={'nh-b ' + (w || lastTopic ? 's' : 'p')} onClick={quick10}>Quick 10</button>
+          {!hub.isGuest && <button className="nh-b s" onClick={() => go('progress')}>My progress</button>}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="m-0 font-extrabold" style={{ fontSize: 24 }}>Choose a chapter</h2>
+        <p className="muted mt-1 mb-3" style={{ fontWeight: 700 }}>{chs.length} chapters · {marked} of {total.toLocaleString()} questions marked{sid === 'm' && year === '10' ? ' · Year 10 questions only' : ''}</p>
+        <div className="grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(210px,100%), 1fr))' }}>
+          {chs.map((t, i) => {
+            const st = byCh[t.c] || { n: t.q.length, d: 0 };
+            const frac = st.n ? st.d / st.n : 0;
+            const isDone = st.n > 0 && st.d >= st.n;
+            return (
+              <button key={t.c} className={'card nh-tile nh-pop ' + (isDone ? 'done' : '')} style={{ '--c': TILE_COLS[i % TILE_COLS.length], animationDelay: Math.min(i, 20) * 40 + 'ms' }} onClick={() => go({ name: 'practice', sid, tc: t.c })}>
+                <span className="flex items-center justify-between gap-2">
+                  <span className="nh-num">{isDone ? '✓' : t.c}</span>
+                  {isDone && <span className="label" style={{ color: '#00A884' }}>Done</span>}
+                </span>
+                <span className="font-bold" style={{ fontSize: 16, lineHeight: 1.2 }}>{t.n}</span>
+                <span className="muted" style={{ fontSize: 13, fontWeight: 700 }}>{st.n} questions{st.d ? ' · ' + st.d + ' marked' : ''}</span>
+                <span className="nh-bar" aria-hidden="true"><i style={{ width: Math.round(frac * 100) + '%' }} /></span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="m-0 font-extrabold" style={{ fontSize: 24 }}>Quick tools</h2>
+        <div className="flex flex-wrap gap-2 mt-3">
+          {links.map(([k, l], i) => (
+            <a key={k} href={l.href} className="nh-tool" style={{ background: toolCols[i % toolCols.length] }}>{l.label}</a>
+          ))}
+          <a href="pworksheets.html" className="nh-tool" style={{ background: '#8B4DFF' }}>Printable worksheets</a>
+          <a href="notes.html" className="nh-tool" style={{ background: '#00A884' }}>Notes</a>
+          {!hub.isGuest && <button className="nh-tool" style={{ background: '#E6A800' }} onClick={() => emit(EV.OPEN_GAMES)}>Game Zone</button>}
+          {hub.isTeacher && <button className="nh-tool" style={{ background: '#1B2F5E' }} onClick={() => go('teacher')}>Teacher dashboard</button>}
+        </div>
+        <form onSubmit={find} className="flex flex-wrap items-center gap-2 mt-4">
+          <label htmlFor="codebox" className="font-bold">Find a question by code</label>
+          <input id="codebox" inputMode="numeric" value={code} onChange={(e) => { setCode(e.target.value); setErr(''); }} placeholder="e.g. 1001001" className="rounded-lg px-3 py-2 text-[16px]" style={{ border: '1px solid var(--color-line-strong)', width: 170 }} />
+          <button type="submit" className="btn btn-navy">Go</button>
+          {err && <span className="text-[12.5px]" style={{ color: 'var(--color-bad-500)' }}>{err}</span>}
+        </form>
+      </section>
+    </div>
+  );
+}
+
 export function HomePage() {
   const hub = useHub();
-  const [focus, setFocus] = useFocus();
-  const [year, setYr] = useYear();
-  const [showAll, setShowAll] = useState(false);
-  const total = SUBJECT_IDS.reduce((n, s) => n + questionCount(s), 0);
-  const sids = sidsOf(focus);
+  const { go } = useRouter();
+  const [sid, setSid] = useState(() => { const v = lsGet('aplus-home-sid', ''); return NH_IDS.includes(v) ? v : ''; });
+  const pick = (s) => { setSid(s); lsSet('aplus-home-sid', s); lsSet('aplus-last-sid', s); try { window.scrollTo(0, 0); } catch (e) { /* ignore */ } };
+  const back = () => { setSid(''); lsSet('aplus-home-sid', ''); };
+  const p = hub.profile || {};
+  const c = hub.rewards;
+  const L = c ? c.L : levelOf(0);
+  const first = hub.isGuest ? '' : (p.name || '').split(' ')[0];
   return (
-    <div className="mx-auto px-4 pt-5 pb-tabbar" style={{ maxWidth: 1200 }}>
-      <WelcomeCard />
-      <ThisWeekCard />
-      <QuickActions focus={focus} />
-      <FocusChips focus={focus} setFocus={setFocus} />
-      <YearChips year={year} setYr={setYr} />
-
-      <div className="grid gap-4 mt-4" style={{ gridTemplateColumns: 'repeat(12, minmax(0, 1fr))' }}>
-        <style>{`.bento-main{grid-column:span 12}.bento-side{grid-column:span 12}@media(min-width:900px){.bento-main{grid-column:span 8}.bento-side{grid-column:span 4}}`}</style>
-        <div className="bento-main flex flex-col gap-4">
-          <Noticeboard />
+    <div className="mx-auto px-4 pt-5 pb-tabbar" style={{ maxWidth: 1000 }}>
+      <style>{NH_CSS}</style>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div className="flex items-center gap-3">
+          <span className="grid place-items-center font-extrabold text-white" style={{ width: 44, height: 44, borderRadius: 14, background: 'linear-gradient(135deg,#2f6bff,#8b4dff)', fontSize: 20 }}>A+</span>
           <div>
-            <div className="flex flex-wrap items-end justify-between gap-x-3 mb-3">
-              <h2 className="m-0 text-[18px] font-bold">Subjects</h2>
-              <span className="muted text-[13px]">{sids.reduce((n, s) => n + questionCount(s), 0).toLocaleString()} past-paper questions with mark schemes</span>
-            </div>
-            <div className="grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(190px, 46%), 1fr))' }}>
-              {sids.map((s, i) => (
-                <SubjectTile key={s} sid={s} i={i} />
-              ))}
-            </div>
+            <div className="font-extrabold" style={{ fontSize: 22, lineHeight: 1.1 }}>{greeting()}{first ? ', ' + first : ''}</div>
+            <div className="muted" style={{ fontSize: 13, fontWeight: 700 }}>A+ Maths Hub</div>
           </div>
         </div>
-        <div className="bento-side flex flex-col gap-4">
-          <div className="grid grid-cols-3 gap-2">
-            <div className="card p-3 text-center"><div className="text-[20px] font-extrabold tnum">{total.toLocaleString()}</div><div className="label">Questions</div></div>
-            <div className="card p-3 text-center"><div className="text-[20px] font-extrabold tnum">{total.toLocaleString()}</div><div className="label">Mark schemes</div></div>
-            <div className="card p-3 text-center"><div className="text-[20px] font-extrabold tnum" style={{ color: 'var(--color-ok-500)' }}>{doneCount()}</div><div className="label">You’ve marked</div></div>
+        {hub.isGuest ? (
+          <button onClick={hub.signOut} className="btn btn-navy">Sign in to save progress</button>
+        ) : c ? (
+          <div className="flex items-center gap-2 rounded-full px-3 py-1.5" style={{ border: '2px solid #FFC933', fontWeight: 800 }}>
+            <Medal b={L.cur} size={26} shape="hex" /> {L.cur.n} · {c.an.pts} pts · <IconFire size={15} /> {c.an.streak}
           </div>
+        ) : null}
+      </div>
+      {sid ? <SubjectHome key={sid} sid={sid} onBack={back} /> : <SubjectPicker onPick={pick} />}
+      <div className="grid gap-4 mt-8" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px,100%), 1fr))' }}>
+        <Noticeboard />
+        <div className="flex flex-col gap-4">
           {!hub.isGuest && <Reviews />}
-          <QuickLinks />
           <div className="card p-3">
             <div className="label mb-2">A+ Maths Hub</div>
             <SiteStats compact />
