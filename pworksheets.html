@@ -43,7 +43,9 @@ button.on,.btn.pri{background:var(--navy);color:#fff}
 var P=window.PACK,app=document.getElementById('app');
 var NAMES={m:'Maths A (4MA1)',f:'Further Pure Maths',s:'Statistics 1',p:'Pure 1',mm:'Mechanics 1',s2:'Statistics 2',ph:'Physics',cm:'Chemistry',bi:'Biology',bs:'Business'};
 var ORDER=['m','f','s','p','mm','s2','ph','cm','bi','bs'].filter(function(k){return P.subjects[k]});
-var PER=8;
+var SIZES={s:['Short',9,'about 45 minutes'],m:['Medium',15,'a lesson and a half'],l:['Large',25,'a full homework']};
+function getSize(){try{return localStorage.getItem('aplus-sheetsize')||'s'}catch(e){return 's'}}
+function PERN(){return SIZES[getSize()][1]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function b64(t){var e=atob(t),a=new Uint8Array(e.length);for(var i=0;i<e.length;i++)a[i]=e.charCodeAt(i);return a}
 var full={};
@@ -58,18 +60,19 @@ function url(u8){return URL.createObjectURL(new Blob([u8],{type:'image/webp'}))}
 function sheetsOf(sub,ti){
  var t=P.subjects[sub].topics[ti];
  var qs=t.q.filter(function(q){return !(sub==='m'&&getYear()==='10'&&Y11_SET[sub+t.c+'-'+q[4].replace(/\s/g,'')+'-'+q[5].replace(/\s/g,'')+'-'+q[6]])}).sort(function(a,b){return a[8]-b[8]||a[7]-b[7]});
- var out=[];for(var i=0;i<qs.length;i+=PER)out.push(qs.slice(i,i+PER));
+ var out=[];for(var i=0;i<qs.length;i+=PERN())out.push(qs.slice(i,i+PERN()));
  // balance last short sheet into previous
- if(out.length>1&&out[out.length-1].length<4){var l=out.pop();out[out.length-1]=out[out.length-1].concat(l)}
+ if(out.length>1&&out[out.length-1].length<Math.ceil(PERN()/2)){var l=out.pop();out[out.length-1]=out[out.length-1].concat(l)}
  return out;
 }
 var DL=['Foundation','Standard','Challenge','Challenge+'];
 function lvl(qs){var a=qs.reduce(function(x,q){return x+q[8]},0)/qs.length;return a<.75?'Foundation':a<1.6?'Standard':'Challenge'}
 function marks(qs){return qs.reduce(function(x,q){return x+q[7]},0)}
+function sizeChips(){var c=getSize();return '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center"><span class="mut">Sheet size:</span>'+Object.keys(SIZES).map(function(k){var z=SIZES[k];return '<button data-z="'+k+'" style="padding:8px 14px;border-radius:12px;border:1px solid #888;cursor:pointer;color:inherit;background:'+(c===k?'#f5b700':'transparent')+'"><b>'+z[0]+'</b> '+z[1]+' questions <span class="mut">('+z[2]+')</span></button>'}).join('')+'</div>'}
 function home(sub){
  sub=sub||ORDER[0];
  var h='<div class="tabs">'+ORDER.map(function(k){return '<button data-k="'+k+'" class="'+(k===sub?'on':'')+'">'+NAMES[k]+'</button>'}).join('')+'</div>';
- h+=(sub==='m'?yearChips(getYear()):'')+'<p class="mut">Pick a topic and a sheet. Sheets run from easier to harder questions. Open one, then press <b>Print / Save as PDF</b>. The mark scheme prints on separate pages.</p>';
+ h+=(sub==='m'?yearChips(getYear()):'')+sizeChips()+'<p class="mut">Pick a topic and a sheet. Sheets run from easier to harder questions. Open one, then press <b>Print / Save as PDF</b>. The mark scheme prints on separate pages.</p>';
  P.subjects[sub].topics.forEach(function(t,ti){
   var ss=sheetsOf(sub,ti);if(!ss.length)return;
   h+='<div class="topic"><h3>'+esc(t.n)+'</h3><div class="mut">'+ss.reduce(function(a,s){return a+s.length},0)+' questions • '+ss.length+' sheet'+(ss.length>1?'s':'')+'</div><div class="sheets">'+
@@ -77,6 +80,7 @@ function home(sub){
  });
  app.innerHTML=h;
  app.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){home(b.dataset.k)}});
+ app.querySelectorAll('[data-z]').forEach(function(b){b.onclick=function(){try{localStorage.setItem('aplus-sheetsize',b.dataset.z)}catch(e){}home(sub)}});
  app.querySelectorAll('.yb').forEach(function(b){b.onclick=function(){setYear(b.dataset.y);home(sub)}});
  window.scrollTo(0,0);
 }
