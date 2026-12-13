@@ -3,12 +3,13 @@
 const PACK = (typeof window !== 'undefined' && window.PACK) || { blobs: [], subjects: {} };
 
 import { OFFLINE_SUBJECTS } from './offline';
+import { Y11_KEYS, Y11_WORKSHEET_TOPICS } from './years';
 
 export const ALL_SUBJECT_IDS = ['m', 'f', 's', 'p', 'mm', 's2', 'ph', 'cm', 'bi', 'bs', 'hi'];
 export const SUBJECT_IDS = ALL_SUBJECT_IDS.filter((s) => !OFFLINE_SUBJECTS.includes(s));
 
 export const SUBJECTS = {
-  m: { id: 'm', title: 'Maths A (4MA1)', short: 'Maths A', sub: 'Year 10 • Higher tier', blurb: 'Past-paper questions by topic, with mark schemes', accent: '#D4A62A', soft: '#FDF3D6', dark: '#8A6D12', ink: '#1B2A4A', hasPapers: true, board: 'Pearson Edexcel International GCSE', emoji: '∑' },
+  m: { id: 'm', title: 'Maths A (4MA1)', short: 'Maths A', sub: 'Years 10 & 11 • Higher tier', blurb: 'Past-paper questions by topic, with mark schemes', accent: '#D4A62A', soft: '#FDF3D6', dark: '#8A6D12', ink: '#1B2A4A', hasPapers: true, board: 'Pearson Edexcel International GCSE', emoji: '∑' },
   f: { id: 'f', title: 'Further Pure Maths (4PM1)', short: 'FPM', sub: 'Year 10 & Year 11', blurb: 'Past-paper questions by topic, Paper 1 & Paper 2', accent: '#2F8FD8', soft: '#E3F1FC', dark: '#1D6F93', ink: '#1B2A4A', hasPapers: true, board: 'Pearson Edexcel International GCSE', emoji: '∫' },
   s: { id: 's', title: 'Statistics 1 (WST01)', short: 'Stats 1', sub: 'Edexcel IAL • Year 12 & 13', blurb: 'Past-paper questions by topic, with mark schemes', accent: '#3FAE5A', soft: '#E3F6E8', dark: '#2F7D45', ink: '#12301a', hasPapers: false, board: 'Edexcel International A Level', emoji: 'σ' },
   p: { id: 'p', title: 'Pure Mathematics 1 (WMA11)', short: 'Pure 1', sub: 'Edexcel IAL • Year 12', blurb: 'Past-paper questions by topic, with mark schemes', accent: '#E05A8C', soft: '#FCE4EE', dark: '#A8456A', ink: '#3a1426', hasPapers: false, board: 'Edexcel International A Level', emoji: 'ƒ' },
@@ -39,9 +40,34 @@ export const LEVELS = [
 
 export const PACK_BLOBS = PACK.blobs;
 
-export function chapters(sid) {
+/* Year filter. '10' hides Year 11 content (Unit 2 questions of Maths A and the FPM11 worksheets); anything else shows
+   everything. Question codes are always computed from the full list, so they never change with the filter. */
+let YEAR = 'all';
+try { YEAR = (typeof localStorage !== 'undefined' && localStorage.getItem('aplus-year')) || 'all'; } catch (e) { /* storage blocked */ }
+export function getYear() { return YEAR; }
+export function setYear(y) {
+  YEAR = y === '10' || y === '11' ? y : 'all';
+  try { localStorage.setItem('aplus-year', YEAR); } catch (e) { /* storage blocked */ }
+}
+function rowKey(sid, t, r) { return sid + t.c + '-' + r[4].replace(/\s/g, '') + '-' + r[5].replace(/\s/g, '') + '-' + r[6]; }
+function hiddenForYear10(sid, t, r) {
+  if (sid === 'm') return Y11_KEYS.has(rowKey(sid, t, r));
+  if (sid === 'w') return Y11_WORKSHEET_TOPICS.includes(t.c);
+  return false;
+}
+
+/** Every topic with every question (no year filter). */
+export function allChapters(sid) {
   const s = PACK.subjects[sid];
   return s ? s.topics : [];
+}
+
+const chapCache = {};
+export function chapters(sid) {
+  const all = allChapters(sid);
+  if (YEAR !== '10' || (sid !== 'm' && sid !== 'w')) return all;
+  if (chapCache[sid]) return chapCache[sid];
+  return (chapCache[sid] = all.map((t) => ({ ...t, q: t.q.filter((r) => !hiddenForYear10(sid, t, r)) })).filter((t) => t.q.length));
 }
 
 export function questionCount(sid) {
@@ -49,7 +75,7 @@ export function questionCount(sid) {
 }
 
 export function chapterName(sid, code) {
-  const t = chapters(sid).find((x) => x.c === code);
+  const t = allChapters(sid).find((x) => x.c === code);
   return t ? t.n : code;
 }
 
@@ -64,12 +90,14 @@ export function paperNumber(p) {
  * The key format must stay identical to the old app (it is stored in Firestore and in task links).
  */
 const flatCache = {};
-export function questionsOf(sid) {
-  if (flatCache[sid]) return flatCache[sid];
+/** All questions of a subject, with the current year filter applied. Pass all=true to ignore the filter (codes, task links). */
+export function questionsOf(sid, all) {
+  const fk = sid + (all ? '*' : YEAR === '10' ? '10' : '');
+  if (flatCache[fk]) return flatCache[fk];
   const out = [];
-  chapters(sid).forEach((t, ti) =>
+  allChapters(sid).forEach((t, ti) =>
     t.q.forEach((r, qi) =>
-      out.push({
+      (all || YEAR !== '10' || !hiddenForYear10(sid, t, r)) && out.push({
         k: sid + t.c + '-' + r[4].replace(/\s/g, '') + '-' + r[5].replace(/\s/g, '') + '-' + r[6],
         code: SUBJECT_CODES[sid] + t.c + String(qi + 1).padStart(3, '0'),
         sid,
@@ -83,7 +111,7 @@ export function questionsOf(sid) {
       }),
     ),
   );
-  flatCache[sid] = out;
+  flatCache[fk] = out;
   return out;
 }
 
@@ -95,14 +123,14 @@ export function questionByCode(code) {
   if (!sid) return null;
   const tc = c.slice(2, 4);
   const n = parseInt(c.slice(4), 10);
-  return questionsOf(sid).find((q) => q.tc === tc && parseInt(q.code.slice(4), 10) === n) || null;
+  return questionsOf(sid, true).find((q) => q.tc === tc && parseInt(q.code.slice(4), 10) === n) || null;
 }
 
 /** Look a question up by its key across all subjects (keys like "m01-June2023-Paper2H-7"). */
 export function findQuestion(key) {
   for (const s of [...SUBJECT_IDS, 'w']) {
     if (!key.startsWith(s)) continue;
-    const q = questionsOf(s).find((x) => x.k === key);
+    const q = questionsOf(s, true).find((x) => x.k === key);
     if (q) return q;
   }
   return null;

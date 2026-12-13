@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { useHub } from '../../app/HubContext';
 import { useRouter } from '../../app/router';
 import { LINKS } from '../../app/links';
-import { SUBJECTS, SUBJECT_IDS, questionCount, questionsOf } from '../../data/subjects';
+import { SUBJECTS, SUBJECT_IDS, questionCount, questionsOf, getYear, setYear } from '../../data/subjects';
 import { doneCount, doneStore, lsGet, lsSet, lsJson } from '../../data/local';
 import { emit, EV } from '../../data/bus';
 import { levelOf, LEVELS as RLEVELS } from '../../rewards/rewards';
@@ -102,6 +102,29 @@ function useFocus() {
   const [f, setF] = useState(() => lsGet('aplus-focus', ''));
   const cur = PATHS.find((x) => x.id === f) ? f : f === 'all' ? 'all' : dflt;
   return [cur, (v) => { setF(v); lsSet('aplus-focus', v); }];
+}
+/* "My year": Year 10 hides Year 11 content (Unit 2). Year 11 and "All" show everything. Defaults from the class on the profile. */
+function useYear() {
+  const hub = useHub();
+  const cls = String((hub.profile || {}).cls || '');
+  let stored = '';
+  try { stored = localStorage.getItem('aplus-year') || ''; } catch (e) { /* blocked */ }
+  if (!stored) {
+    const d = /^\s*(y(ear)?\s*)?10/i.test(cls) ? '10' : /^\s*(y(ear)?\s*)?11/i.test(cls) ? '11' : 'all';
+    if (d !== getYear()) setYear(d);
+  }
+  const [y, setY] = useState(getYear());
+  return [y, (v) => { setYear(v); setY(v); }];
+}
+function YearChips({ year, setYr }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2 mt-2" role="group" aria-label="Which year are you in?">
+      <span className="label mr-1">My year</span>
+      {[['10', 'Year 10'], ['11', 'Year 11'], ['all', 'All']].map(([v, l]) => (
+        <button key={v} onClick={() => setYr(v)} className={'chip ' + (year === v ? 'chip-on' : '')}>{l}</button>
+      ))}
+    </div>
+  );
 }
 function sidsOf(focus) {
   const p = PATHS.find((x) => x.id === focus);
@@ -328,6 +351,7 @@ export function BreakingNewsCard() {
 export function HomePage() {
   const hub = useHub();
   const [focus, setFocus] = useFocus();
+  const [year, setYr] = useYear();
   const [showAll, setShowAll] = useState(false);
   const total = SUBJECT_IDS.reduce((n, s) => n + questionCount(s), 0);
   const sids = sidsOf(focus);
@@ -337,6 +361,7 @@ export function HomePage() {
       <ThisWeekCard />
       <QuickActions focus={focus} />
       <FocusChips focus={focus} setFocus={setFocus} />
+      <YearChips year={year} setYr={setYr} />
 
       <div className="grid gap-4 mt-4" style={{ gridTemplateColumns: 'repeat(12, minmax(0, 1fr))' }}>
         <style>{`.bento-main{grid-column:span 12}.bento-side{grid-column:span 12}@media(min-width:900px){.bento-main{grid-column:span 8}.bento-side{grid-column:span 4}}`}</style>
