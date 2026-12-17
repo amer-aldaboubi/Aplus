@@ -138,7 +138,7 @@ function QuickActions({ focus }) {
   const sids = sidsOf(focus);
   const main = sids[0];
   const quick10 = () => {
-    const pool = sids.flatMap((s) => questionsOf(s));
+    const pool = sids.flatMap((s) => questionsOf(s).filter((q) => q.s !== 'Book'));
     const picks = [];
     const used = new Set();
     while (picks.length < Math.min(10, pool.length)) {
@@ -427,6 +427,7 @@ function SubjectHome({ sid, onBack }) {
   const N = NH[sid];
   const done = doneStore();
   const all = questionsOf(sid);
+  const bookTotal = all.filter((q) => q.s === 'Book').length;
   const byCh = {};
   all.forEach((q) => { (byCh[q.tc] = byCh[q.tc] || { n: 0, d: 0 }); byCh[q.tc].n++; if (done[q.k]) byCh[q.tc].d++; });
   const chs = chapters(sid);
@@ -475,7 +476,7 @@ function SubjectHome({ sid, onBack }) {
         <span className="nh-lab">{w ? 'This week' : lastTopic ? 'Keep going' : 'Start here'}</span>
         <h2 className="m-0 font-extrabold" style={{ fontSize: 'clamp(24px,4.5vw,32px)', lineHeight: 1.1 }}>{w ? w.title : lastTopic ? lastTopic.n : N.title}</h2>
         <p className="m-0" style={{ maxWidth: '56ch', fontWeight: 700, opacity: 0.95 }}>
-          {w ? (w.note || 'Your teacher set these questions.') + ' · ' + w.keys.length + ' questions' : lastTopic ? 'Pick up where you stopped, or try ten mixed questions.' : total.toLocaleString() + ' past-paper questions with mark schemes. Pick a chapter below, or start with ten mixed questions.'}
+          {w ? (w.note || 'Your teacher set these questions.') + ' · ' + w.keys.length + ' questions' : lastTopic ? 'Pick up where you stopped, or try ten mixed questions.' : (total - bookTotal).toLocaleString() + ' past-paper questions with mark schemes' + (bookTotal ? ' and ' + bookTotal + ' questions from the book' : '') + '. Pick a chapter below, or start with ten mixed questions.'}
         </p>
         <div className="flex flex-wrap gap-2 mt-1">
           {w ? <button className="nh-b p" onClick={startWeek}>Start</button>

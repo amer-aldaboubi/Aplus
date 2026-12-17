@@ -2,7 +2,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useHub } from '../../app/HubContext';
 import { useRouter } from '../../app/router';
-import { SUBJECTS, LEVELS, chapters, questionsOf, chapterName, paperNumber, orderedQuestions, checkAnswer } from '../../data/subjects';
+import { SUBJECTS, LEVELS, chapters, questionsOf, chapterName, paperNumber, orderedQuestions, checkAnswer, isBook, bookLabel } from '../../data/subjects';
 import { useQuestionImage, loadImage } from '../../data/packs';
 import { loadOrdering, loadCalculator } from '../../data/lazy';
 import { lsGet, lsSet, lsJson, setDone } from '../../data/local';
@@ -107,6 +107,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
   const [sid, setSid] = useState(sid0);
   const [topic, setTopic] = useState(tc0 || null);
   const [paper, setPaper] = useState('all');
+  const [source, setSource] = useState('all');
   const [level, setLevel] = useState(-1);
   const [cur, setCur] = useState(key0 || (task ? (task.meta && task.meta.startKey) || task.keys[0] : null));
   const [states, setStates] = useState({});
@@ -144,10 +145,11 @@ export function PracticePage({ sid0, tc0, key0 }) {
   }, [cur]);
 
   // Visible, ordered question list
-  const filt = (q) => q.tc === topic && (paper === 'all' || paperNumber(q.p) === paper) && (level < 0 || q.d === level);
+  const filt = (q) => q.tc === topic && (paper === 'all' || paperNumber(q.p) === paper) && (source === 'all' || (source === 'book') === isBook(q)) && (level < 0 || q.d === level);
   const list = task ? taskQuestions(task) : topic ? orderedQuestions(all.filter(filt), level) : [];
   const idx = cur ? list.findIndex((q) => q.k === cur) : -1;
   const q = idx >= 0 ? list[idx] : null;
+  const book = isBook(q);
   const st = q ? states[q.k] || EMPTY : null;
   const patch = (p) => setStates((s) => ({ ...s, [q.k]: { ...(s[q.k] || EMPTY), ...p } }));
 
@@ -207,7 +209,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
   const sidebar = task ? (
     <TaskSidebar teacher={hub.isTeacher} task={task} questions={list} states={states} current={cur} onPick={pick} S={S} />
   ) : (
-    <ChapterSidebar sid={sid} setSid={changeSubject} chapters={chaps} questions={all} paper={paper} setPaper={(p) => { setPaper(p); setCur(null); }} level={level} setLevel={(l) => { setLevel(l); setCur(null); }} topic={topic} setTopic={(t) => { setTopic(t); setCur(null); }} current={cur} onPick={pick} ordered={list} S={S} />
+    <ChapterSidebar sid={sid} setSid={changeSubject} chapters={chaps} questions={all} paper={paper} setPaper={(p) => { setPaper(p); setCur(null); }} source={source} setSource={(v) => { setSource(v); setCur(null); }} level={level} setLevel={(l) => { setLevel(l); setCur(null); }} topic={topic} setTopic={(t) => { setTopic(t); setCur(null); }} current={cur} onPick={pick} ordered={list} S={S} />
   );
 
   const title = q ? (task ? (task.title || (task.ch ? 'Challenge' : 'Class task')) : topic + '. ' + chapterName(sid, topic)) : S.title;
@@ -251,7 +253,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
               <div className="font-bold" style={{ fontSize: wide ? 21 : 16, color: S.dark }}>{title}</div>
               {q && (
                 <div className="muted text-[13px] flex flex-wrap items-center gap-x-1.5">
-                  <span>{q.s} • {q.p} • Question {q.n} • {q.m} mark{q.m === 1 ? '' : 's'} • {idx + 1} of {list.length}</span>
+                  <span>{book ? bookLabel(q) + ' • Question ' + q.n : q.s + ' • ' + q.p + ' • Question ' + q.n + ' • ' + q.m + ' mark' + (q.m === 1 ? '' : 's')} • {idx + 1} of {list.length}</span>
                   <CodeChip code={q.code} />
                   <span className="rounded-full px-2 py-0.5 text-[11.5px] font-extrabold" style={{ background: LEVELS[q.d].c, color: LEVELS[q.d].fg }}>{LEVELS[q.d].label}</span>
                 </div>
@@ -272,7 +274,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
             <div key={q.k} className="anim-fade-up">
               <div className="flex gap-2 mb-2.5">
                 <Tab on={st.view === 'q'} onClick={() => patch({ view: 'q' })}>Question</Tab>
-                <Tab on={st.view === 'ms'} onClick={() => patch({ view: 'ms' })} disabled={!(st.shown && !classTask)}>Mark scheme</Tab>
+                <Tab on={st.view === 'ms'} onClick={() => patch({ view: 'ms' })} disabled={book || !(st.shown && !classTask)}>Mark scheme</Tab>
               </div>
               <div ref={box} className="card" style={{ border: '3px solid ' + S.accent, height: wide ? 'calc(100vh - 300px)' : '68vh', minHeight: 320, overflow: 'auto', WebkitOverflowScrolling: 'touch', padding: 4 }}>
                 {st.view === 'q' ? (
@@ -306,7 +308,9 @@ export function PracticePage({ sid0, tc0, key0 }) {
                       <input type="checkbox" checked={st.paper} onChange={(e) => patch({ paper: e.target.checked })} style={{ width: 17, height: 17 }} /> I worked it out on paper (graph, drawing or long working)
                     </label>
                   )}
-                  {st.shown ? (
+                  {book ? (
+                    <div className="muted text-[13px] font-semibold mt-3">Book question: no mark scheme. Check your answer in the back of your book or ask your teacher, then rate how it went.</div>
+                  ) : st.shown ? (
                     <button onClick={() => patch({ view: st.view === 'ms' ? 'q' : 'ms' })} className="btn btn-secondary btn-lg w-full mt-3">{st.view === 'ms' ? '← Back to the question' : 'View the mark scheme'}</button>
                   ) : (
                     <button disabled={!hasAnswer} onClick={classTask ? () => { patch({ done: true }); idx < list.length - 1 && move(1); } : () => patch({ shown: true, view: 'ms' })} className="btn btn-lg w-full mt-3" style={{ background: S.accent, color: S.ink }}>
@@ -321,7 +325,20 @@ export function PracticePage({ sid0, tc0, key0 }) {
                   )}
                 </div>
 
-                {!classTask && (
+                {!classTask && book && (
+                  <div className="card p-3.5">
+                    <div className="text-[14px] font-bold mb-1">How did it go?</div>
+                    <div className="muted text-[12px] mb-2.5">Be honest. This is saved to your progress.</div>
+                    <div className="flex flex-wrap gap-2">
+                      {[[2, 'Got it', '#16a34a'], [1, 'Partly', '#d97706'], [0, 'Stuck', '#dc2626']].map(([v, l, c]) => {
+                        const on = st.got === v;
+                        return <button key={v} onClick={() => mark(v)} className={on ? 'anim-pop' : ''} style={{ minWidth: 92, padding: '11px 14px', borderRadius: 11, fontWeight: 800, fontSize: 15, border: '2px solid ' + c, background: on ? c : '#fff', color: on ? '#fff' : 'var(--color-ink)', opacity: st.got !== null && !on ? 0.35 : 1 }}>{l}</button>;
+                      })}
+                    </div>
+                    {st.got !== null && <div className="anim-fade-up text-[13px] mt-2.5 font-semibold" style={{ color: 'var(--color-ok-500)' }}>✓ Saved{hub.mode === 'off' ? '' : ' (added to your progress)'}</div>}
+                  </div>
+                )}
+                {!classTask && !book && (
                   <div className="card p-3.5" style={{ opacity: st.shown ? 1 : 0.5 }}>
                     <div className="text-[14px] font-bold mb-1">Mark yourself honestly</div>
                     <div className="muted text-[12px] mb-2.5">{st.shown ? 'How many marks did you earn? Out of ' + q.m + '. Method marks count even if the final answer is wrong.' : 'Unlocks after you view the mark scheme.'}</div>

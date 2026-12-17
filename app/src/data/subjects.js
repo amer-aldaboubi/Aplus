@@ -79,6 +79,13 @@ export function chapterName(sid, code) {
   return t ? t.n : code;
 }
 
+/** Questions cut from the student book (series "Book", paper "Ch8p130" = chapter 8, page 130). They have no mark scheme. */
+export function isBook(q) { return !!q && q.s === 'Book'; }
+export function bookLabel(q) {
+  const m = /Ch(\d+)p(\d+)/.exec(q.p || '');
+  return m ? 'Book · Chapter ' + m[1] + ' · page ' + m[2] : 'Book';
+}
+
 export function paperNumber(p) {
   const m = /Paper (\d)/.exec(p || '');
   return m ? m[1] : '';
@@ -161,6 +168,7 @@ export function allChapterKeys() {
 /** Human label for a question key, e.g. "June 2023 · Paper 2 · Q7". */
 export function questionLabel(k) {
   const a = String(k).split('-');
+  if (a[1] === 'Book' && a.length > 3) { const m = /Ch(\d+)p(\d+)/.exec(a[2]); return 'Book · Ch ' + (m ? m[1] + ' p' + m[2] : a[2]) + ' · Q' + a[3]; }
   if (a[1] === 'ICS' && a.length > 3) return 'Lesson ' + a[2].replace(/\D/g, '') + ' · Q' + a[3];
   return a.length > 3
     ? a[1].replace(/([a-z])(\d)/i, '$1 $2') + ' · ' + a[2].replace(/([a-z])(\d)/i, '$1 $2') + ' · Q' + a[3]
