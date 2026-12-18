@@ -45,7 +45,7 @@ function tips(text) {
 }
 
 const COLS = [['#1d4ed8', '#dbeafe'], ['#b91c1c', '#fee2e2'], ['#15803d', '#dcfce7'], ['#a21caf', '#fae8ff'], ['#c2410c', '#ffedd5'], ['#0e7490', '#cffafe']];
-const lines = (t) => t.split(/(?<=[.!?:])\s+(?=[A-Z(0-9−-])/).filter(Boolean);
+const splitLines = (t) => t.split(/(?<=[.!?:])\s+(?=[A-Z(0-9−-])/).filter(Boolean);
 const Badge = ({ children }) => <span style={{ ...hand, fontSize: 20, background: '#fde68a', border: '2px solid #d4a62a', borderRadius: 10, padding: '0 10px', fontWeight: 700 }}>{children}</span>;
 
 export function Solution({ lines }) {
@@ -86,7 +86,7 @@ export function Solution({ lines }) {
           return (
             <div key={i} className="anim-fade-up flex gap-3 items-start" style={{ background: bg, borderLeft: '8px solid ' + c, borderRadius: 14, padding: '10px 14px' }}>
               <span style={{ ...hand, fontSize: 24, fontWeight: 700, background: c, color: '#fff', borderRadius: 99, minWidth: 34, height: 34, display: 'grid', placeItems: 'center' }}>{i + 1}</span>
-              <div style={{ ...hand, color: c, fontSize: 26, lineHeight: '34px', fontWeight: 600, wordBreak: 'break-word' }}>{lines(st).map((l, j) => <div key={j}>{l}</div>)}</div>
+              <div style={{ ...hand, color: c, fontSize: 26, lineHeight: '34px', fontWeight: 600, wordBreak: 'break-word' }}>{splitLines(st).map((l, j) => <div key={j}>{l}</div>)}</div>
             </div>
           );
         })}
