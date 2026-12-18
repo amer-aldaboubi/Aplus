@@ -9,6 +9,7 @@ import { lsGet, lsSet, lsJson, setDone } from '../../data/local';
 import { currentTask, clearTask, taskQuestions, startTask } from '../../data/task';
 import { GraphTool, TableTool, hasWorking } from './GraphTool';
 import { HelpPanel } from './HelpPanel';
+import { Solution } from './Solution';
 import { QuestionBar } from './QuestionBar';
 import { ActivityBar, TrayButtons, useRelease } from './teacherTools';
 import { SimilarQuestions } from './SimilarQuestions';
@@ -284,7 +285,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
                 {st.view === 'q' ? (
                   qImg.url ? <PageImage src={qImg.url} zoom={zq} boxW={boxW} /> : <div className="p-12 text-center muted">{qImg.err ? 'Could not load this question. Check your connection and try again.' : <><div className="spinner mb-3" />Loading question…</>}</div>
                 ) : st.view === 'sol' ? (
-                  <div className="p-4"><div className="label mb-2" style={{ color: '#8A6D12' }}>Step-by-step solution</div><ol className="text-[17px] leading-relaxed pl-6">{(solSteps || []).map((y, i) => <li key={i} className="mb-2">{y}</li>)}</ol><div className="muted text-[13px] mt-3">Compare with the official mark scheme in the Mark scheme tab.</div></div>
+                  <div className="p-3"><Solution lines={solSteps || []} /></div>
                 ) : msImg.url ? (
                   <PageImage src={msImg.url} zoom={zms} boxW={boxW} />
                 ) : (
