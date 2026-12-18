@@ -19,6 +19,7 @@ function parse(lines) {
     if (!cur) open('Steps');
     cur.steps.push(ln);
   });
+  if (groups.length > 1 && groups[0].label === 'Steps') { groups[1].steps = groups[0].steps.concat(groups[1].steps); groups.shift(); }
   if (!groups.length) open('Steps');
   // marks per part: "(a) B1; (b) M1 A1"
   const mm = marks.split(/;\s*/).map((x) => x.match(/^(\([^)]*\)(?:\([^)]*\))?)\s*(.*)$/)).filter(Boolean);
