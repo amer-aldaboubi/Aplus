@@ -60,11 +60,6 @@ export function Solution({ lines }) {
 
   return (
     <div style={{ background: '#fffdf5', border: '2px solid #e5d9a8', borderRadius: 16, padding: 14 }}>
-      <div className="flex flex-wrap items-center gap-2 mb-2">
-        <span style={{ ...hand, fontSize: 26, fontWeight: 700 }}>Let’s solve it together ✏️</span>
-        <button onClick={allShown} className="btn btn-ghost btn-sm" style={{ marginLeft: 'auto' }}>Show everything</button>
-      </div>
-
       {/* 1. Hint */}
       {!hint ? (
         <button onClick={() => setHint(true)} className="btn w-full" style={{ background: '#fde68a', border: '2px dashed #d4a62a', padding: 12 }}><span style={{ ...hand, fontSize: 24, fontWeight: 700 }}>💡 Stuck? Show me a hint</span></button>
@@ -94,23 +89,16 @@ export function Solution({ lines }) {
         <button onClick={() => setShown((s) => ({ ...s, [gi]: n + 1 }))} className="btn btn-secondary w-full mt-3" style={{ padding: 12 }}><span style={{ ...hand, fontSize: 24, fontWeight: 700 }}>{n === 0 ? 'Show the first step' : 'Show the next step'} ➜</span></button>
       ) : (
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          {(g.marks || d.overall) && <><span style={{ ...hand, fontSize: 22 }}>Marks for {g.marks ? 'this part' : 'this question'}:</span><Badge>{g.marks || d.overall}</Badge></>}
+          
           {gi < d.groups.length - 1 && <button onClick={() => setGi(gi + 1)} className="btn btn-secondary btn-sm" style={{ marginLeft: 'auto' }}><span style={{ ...hand, fontSize: 20, fontWeight: 700 }}>Next part ➜</span></button>}
         </div>
       )}
 
       {/* Answer */}
-      {d.answer && (ans ? (
+      {d.answer && ((ans || (done && gi === d.groups.length - 1)) ? (
         <div className="mt-3 anim-fade-up" style={{ background: '#dcfce7', border: '2px solid #16a34a', borderRadius: 14, padding: '10px 14px' }}><span style={{ ...hand, fontSize: 28, fontWeight: 700, color: '#166534' }}>✅ Answer: {d.answer}</span></div>
-      ) : (
-        <button onClick={() => setAns(true)} className="btn btn-ghost w-full mt-3"><span style={{ ...hand, fontSize: 22, fontWeight: 700 }}>Check my final answer</span></button>
-      ))}
+      ) : null)}
 
-      {/* 5. Watch out */}
-      <div className="mt-3" style={{ background: '#fee2e2', border: '2px dashed #dc2626', borderRadius: 14, padding: '8px 14px' }}>
-        <div style={{ ...hand, fontSize: 24, fontWeight: 700, color: '#991b1b' }}>⚠️ Watch out</div>
-        <ul style={{ ...hand, fontSize: 22, color: '#7f1d1d', paddingLeft: 20, margin: 0 }}>{tips(lines.join(' ')).map((x, i) => <li key={i}>{x}</li>)}</ul>
-      </div>
     </div>
   );
 }
