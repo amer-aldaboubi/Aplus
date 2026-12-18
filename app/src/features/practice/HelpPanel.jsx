@@ -45,6 +45,8 @@ export function HelpPanel({ q, got }) {
         <>
           <H>Step-by-step explanation of this question</H>
           <Steps list={qh.e} />
+          {qh.s && (
+            <>
           <H>Now try a similar question</H>
           <div className="card text-[16px] font-bold px-3.5 py-3">{qh.s.q}</div>
           {sol ? (
@@ -55,6 +57,8 @@ export function HelpPanel({ q, got }) {
             </div>
           ) : (
             <button onClick={() => setSol(true)} className={btn}>Tried it? Show the step-by-step solution</button>
+          )}
+            </>
           )}
         </>
       )}
