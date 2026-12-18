@@ -44,6 +44,8 @@ function tips(text) {
   return o.slice(0, 3);
 }
 
+const COLS = [['#1d4ed8', '#dbeafe'], ['#b91c1c', '#fee2e2'], ['#15803d', '#dcfce7'], ['#a21caf', '#fae8ff'], ['#c2410c', '#ffedd5'], ['#0e7490', '#cffafe']];
+const lines = (t) => t.split(/(?<=[.!?:])\s+(?=[A-Z(0-9−-])/).filter(Boolean);
 const Badge = ({ children }) => <span style={{ ...hand, fontSize: 20, background: '#fde68a', border: '2px solid #d4a62a', borderRadius: 10, padding: '0 10px', fontWeight: 700 }}>{children}</span>;
 
 export function Solution({ lines }) {
@@ -79,12 +81,15 @@ export function Solution({ lines }) {
 
       {/* 3. Steps one at a time */}
       <div className="mt-3 grid gap-2">
-        {g.steps.slice(0, n).map((st, i) => (
-          <div key={i} className="anim-fade-up flex gap-3 items-start" style={paper}>
-            <span style={{ ...hand, fontSize: 24, fontWeight: 700, background: INK, color: '#fff', borderRadius: 99, minWidth: 34, height: 34, display: 'grid', placeItems: 'center' }}>{i + 1}</span>
-            <div style={{ ...hand, fontSize: 25, lineHeight: '32px', wordBreak: 'break-word' }}>{st}</div>
-          </div>
-        ))}
+        {g.steps.slice(0, n).map((st, i) => {
+          const [c, bg] = COLS[i % COLS.length];
+          return (
+            <div key={i} className="anim-fade-up flex gap-3 items-start" style={{ background: bg, borderLeft: '8px solid ' + c, borderRadius: 14, padding: '10px 14px' }}>
+              <span style={{ ...hand, fontSize: 24, fontWeight: 700, background: c, color: '#fff', borderRadius: 99, minWidth: 34, height: 34, display: 'grid', placeItems: 'center' }}>{i + 1}</span>
+              <div style={{ ...hand, color: c, fontSize: 26, lineHeight: '34px', fontWeight: 600, wordBreak: 'break-word' }}>{lines(st).map((l, j) => <div key={j}>{l}</div>)}</div>
+            </div>
+          );
+        })}
       </div>
       {!done ? (
         <button onClick={() => setShown((s) => ({ ...s, [gi]: n + 1 }))} className="btn btn-secondary w-full mt-3" style={{ padding: 12 }}><span style={{ ...hand, fontSize: 24, fontWeight: 700 }}>{n === 0 ? 'Show the first step' : 'Show the next step'} ➜</span></button>

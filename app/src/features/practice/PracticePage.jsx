@@ -279,7 +279,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
               <div className="flex gap-2 mb-2.5">
                 <Tab on={st.view === 'q'} onClick={() => patch({ view: 'q' })}>Question</Tab>
                 <Tab on={st.view === 'ms'} onClick={() => patch({ view: 'ms' })} disabled={book || !(st.shown && !classTask)}>Mark scheme</Tab>
-                {solSteps && <Tab on={st.view === 'sol'} onClick={() => patch({ view: 'sol' })} disabled={!(st.shown && !classTask)}>Step-by-step solution</Tab>}
+                {solSteps && <Tab on={st.view === 'sol'} onClick={() => patch({ view: 'sol' })} disabled={!(st.shown && !classTask)}>🪄 Step-by-step solution <span style={{ background: '#dc2626', color: '#fff', fontSize: 10, fontWeight: 800, borderRadius: 6, padding: '1px 5px', marginLeft: 4 }}>NEW</span></Tab>}
               </div>
               <div ref={box} className="card" style={{ border: '3px solid ' + S.accent, height: wide ? 'calc(100vh - 300px)' : '68vh', minHeight: 320, overflow: 'auto', WebkitOverflowScrolling: 'touch', padding: 4 }}>
                 {st.view === 'q' ? (
