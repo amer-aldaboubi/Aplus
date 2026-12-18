@@ -4,7 +4,7 @@ import { useHub } from '../../app/HubContext';
 import { useRouter } from '../../app/router';
 import { SUBJECTS, LEVELS, chapters, questionsOf, chapterName, paperNumber, orderedQuestions, checkAnswer, isBook, bookLabel } from '../../data/subjects';
 import { useQuestionImage, loadImage } from '../../data/packs';
-import { loadOrdering, loadCalculator } from '../../data/lazy';
+import { loadOrdering, loadCalculator, loadHelp } from '../../data/lazy';
 import { lsGet, lsSet, lsJson, setDone } from '../../data/local';
 import { currentTask, clearTask, taskQuestions, startTask } from '../../data/task';
 import { GraphTool, TableTool, hasWorking } from './GraphTool';
@@ -153,6 +153,9 @@ export function PracticePage({ sid0, tc0, key0 }) {
   const st = q ? states[q.k] || EMPTY : null;
   const patch = (p) => setStates((s) => ({ ...s, [q.k]: { ...(s[q.k] || EMPTY), ...p } }));
 
+  const [qhAll, setQhAll] = useState(null);
+  useEffect(() => { loadHelp().then((d) => setQhAll(d.qhelp || {})).catch(() => setQhAll({})); }, []);
+  const solSteps = q && qhAll && qhAll[q.k] ? qhAll[q.k].e : null;
   const qImg = useQuestionImage(q, 'q', !!q);
   const msImg = useQuestionImage(q, 'ms', !!(q && st && st.shown));
   const narrow = boxW && boxW < 600;
@@ -275,10 +278,13 @@ export function PracticePage({ sid0, tc0, key0 }) {
               <div className="flex gap-2 mb-2.5">
                 <Tab on={st.view === 'q'} onClick={() => patch({ view: 'q' })}>Question</Tab>
                 <Tab on={st.view === 'ms'} onClick={() => patch({ view: 'ms' })} disabled={book || !(st.shown && !classTask)}>Mark scheme</Tab>
+                {solSteps && <Tab on={st.view === 'sol'} onClick={() => patch({ view: 'sol' })} disabled={!(st.shown && !classTask)}>Step-by-step solution</Tab>}
               </div>
               <div ref={box} className="card" style={{ border: '3px solid ' + S.accent, height: wide ? 'calc(100vh - 300px)' : '68vh', minHeight: 320, overflow: 'auto', WebkitOverflowScrolling: 'touch', padding: 4 }}>
                 {st.view === 'q' ? (
                   qImg.url ? <PageImage src={qImg.url} zoom={zq} boxW={boxW} /> : <div className="p-12 text-center muted">{qImg.err ? 'Could not load this question. Check your connection and try again.' : <><div className="spinner mb-3" />Loading question…</>}</div>
+                ) : st.view === 'sol' ? (
+                  <div className="p-4"><div className="label mb-2" style={{ color: '#8A6D12' }}>Step-by-step solution</div><ol className="text-[17px] leading-relaxed pl-6">{(solSteps || []).map((y, i) => <li key={i} className="mb-2">{y}</li>)}</ol><div className="muted text-[13px] mt-3">Compare with the official mark scheme in the Mark scheme tab.</div></div>
                 ) : msImg.url ? (
                   <PageImage src={msImg.url} zoom={zms} boxW={boxW} />
                 ) : (
