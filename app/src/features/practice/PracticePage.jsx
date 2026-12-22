@@ -10,6 +10,7 @@ import { currentTask, clearTask, taskQuestions, startTask } from '../../data/tas
 import { GraphTool, TableTool, hasWorking } from './GraphTool';
 import { HelpPanel } from './HelpPanel';
 import { Solution } from './Solution';
+import { DictTap } from '../glossary/DictTap';
 import { QuestionBar } from './QuestionBar';
 import { ActivityBar, TrayButtons, useRelease } from './teacherTools';
 import { SimilarQuestions } from './SimilarQuestions';
@@ -285,7 +286,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
                 {st.view === 'q' ? (
                   qImg.url ? <PageImage src={qImg.url} zoom={zq} boxW={boxW} /> : <div className="p-12 text-center muted">{qImg.err ? 'Could not load this question. Check your connection and try again.' : <><div className="spinner mb-3" />Loading question…</>}</div>
                 ) : st.view === 'sol' ? (
-                  <div className="p-3"><Solution lines={solSteps || []} /></div>
+                  <div className="p-3"><DictTap><Solution lines={solSteps || []} /></DictTap></div>
                 ) : msImg.url ? (
                   <PageImage src={msImg.url} zoom={zms} boxW={boxW} />
                 ) : (

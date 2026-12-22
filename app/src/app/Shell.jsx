@@ -105,6 +105,8 @@ export function Header({ onSearch }) {
                 </MenuItem>
               ))}
             </Dropdown>
+            <button onClick={() => go('test')} className={'nav-item ' + (route.name === 'test' ? 'on' : '')}>📝 My test</button>
+            <button onClick={() => go('glossary')} className={'nav-item ' + (route.name === 'glossary' ? 'on' : '')}>📖 Dictionary</button>
             <a href="worksheets.html" className="nav-item nav-wide"><IconDoc size={17} /> Worksheets</a>
             <a href="exam.html" className="nav-item nav-wide"><IconExam size={17} /> Exam practice</a>
             <Dropdown label="More">
@@ -175,6 +177,8 @@ export function Header({ onSearch }) {
               {SUBJECT_IDS.map((s) => (
                 <MenuItem key={s} onClick={() => go({ name: 'practice', sid: s })} colour={SUBJECTS[s].accent} icon={() => <span style={{ fontSize: 15, fontWeight: 800 }}>{SUBJECTS[s].emoji}</span>}>{SUBJECTS[s].title}</MenuItem>
               ))}
+              <MenuItem onClick={() => go('test')}>📝 Make my own test</MenuItem>
+              <MenuItem onClick={() => go('glossary')}>📖 Maths dictionary</MenuItem>
               <div className="label px-3 pt-3 pb-1">More</div>
               {extra.map(([k, l]) => (
                 <MenuItem key={k} href={l.href} icon={l.icon}>{l.label}</MenuItem>

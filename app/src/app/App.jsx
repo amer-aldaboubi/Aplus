@@ -5,6 +5,8 @@ import { Header, BottomTabs } from './Shell';
 import { HomePage } from '../features/home/HomePage';
 import { PracticePage } from '../features/practice/PracticePage';
 import { ProgressPage } from '../features/progress/ProgressPage';
+import { GlossaryPage } from '../features/glossary/GlossaryPage';
+import { TestPage } from '../features/test/TestPage';
 import { TeacherPage } from '../features/teacher/TeacherPage';
 import { GlobalSearch } from '../features/search/GlobalSearch';
 import { SignInScreen, ProfileSetup, LoadingScreen } from '../features/auth/SignIn';
@@ -27,6 +29,8 @@ function Screen() {
   let page;
   if (route.name === 'practice') page = <PracticePage key={route.sid + ':' + (route.tc || '') + ':' + (route.key || '') + ':' + (route.task ? 't' : '')} sid0={route.sid} tc0={route.tc} key0={route.key} />;
   else if (route.name === 'progress') page = <ProgressPage />;
+  else if (route.name === 'glossary') page = <GlossaryPage />;
+  else if (route.name === 'test') page = <TestPage />;
   else if (route.name === 'teacher') page = <TeacherPage />;
   else page = <HomePage />;
   return (

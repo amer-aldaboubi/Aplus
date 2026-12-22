@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { loadHelp } from '../../data/lazy';
 import { IconBulb } from '../../ui/Icons';
 import { Solution } from './Solution';
+import { DictTap } from '../glossary/DictTap';
 
 const Steps = ({ list }) => (
   <ol className="text-[16px] leading-relaxed mt-1 pl-6">
@@ -45,7 +46,7 @@ export function HelpPanel({ q, got }) {
       {qh && (
         <>
           <H>Step-by-step explanation of this question</H>
-          <Solution lines={qh.e} />
+          <DictTap><Solution lines={qh.e} /></DictTap>
           {qh.s && (
             <>
           <H>Now try a similar question</H>
