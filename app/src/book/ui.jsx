@@ -1,4 +1,4 @@
-/* Small building blocks of the exercise-book look: icons, squares, tabs, accordion, word card, moving strip, score, picture viewer. */
+/* Small building blocks of the exercise-book look: icons, progress words, tabs, accordion, word card, score, picture viewer. */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { GLOSSARY } from '../data/glossary';
 import { loadImage } from '../data/packs';
@@ -25,8 +25,9 @@ export const APlus = ({ size = 1 }) => (
 );
 export const Tick = ({ size = 64 }) => <svg className="tick" role="img" aria-label="Tick" width={size} height={size * 0.8} viewBox="0 0 64 52" fill="none"><path pathLength="1" d="M5 29c6 4 9 9 12 17C24 28 38 12 59 4" stroke="#C81E2B" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
-/** One square for each idea: empty, half shaded (started) or shaded (you know it). */
-export const Squares = ({ cells, big, light }) => <span className={'sq' + (big ? ' big' : '') + (light ? ' light' : '')} aria-hidden="true">{cells.map((v, i) => <i key={i} data-v={v} />)}</span>;
+/** Progress in words. Nothing is shown before the student starts an idea. */
+export const State = ({ v }) => (v ? <span className={'state s' + v}>{v === 2 ? '✓ Done' : 'Started'}</span> : null);
+export const Line = ({ n, of }) => <span className="pline" aria-hidden="true"><i style={{ width: `${of ? Math.round((n / of) * 100) : 0}%` }} /></span>;
 
 /** Our own markup (fractions, powers, roots) as HTML. The text is written by us. */
 export const T = ({ t, as: As = 'span', className, style }) => <As className={className} style={style} dangerouslySetInnerHTML={{ __html: tex(t) }} />;
@@ -96,12 +97,6 @@ export function Fold({ id, n, title, right, open, onToggle, children }) {
       <div className="fbody" id={id + '-b'} role="region" aria-hidden={!open}><div>{(open || keep) && children}</div></div>
     </section>
   );
-}
-
-/* ---------- Moving strip (stops under the finger or the mouse, still when motion is switched off) ---------- */
-export function Marquee({ items, label }) {
-  const row = (hide) => <ul aria-hidden={hide || undefined}>{items.map((x, i) => <li key={i}>{x}</li>)}</ul>;
-  return <div className="marq" role="group" aria-label={label} tabIndex={0}><div>{row(false)}{row(true)}</div></div>;
 }
 
 /* ---------- Score that settles digit by digit ---------- */

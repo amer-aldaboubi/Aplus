@@ -1,8 +1,8 @@
 /* The contents page, the notes of one idea, and the frame round every screen. */
 import React, { useEffect, useMemo, useState } from 'react';
-import { ALL_IDEAS, BOOKS, EXAM_DATES, daysTo, paperById, questionsFor, whereIs } from './data';
+import { ALL_IDEAS, BOOKS, paperById, questionsFor, whereIs } from './data';
 import { ideaState, partState, setPaper, useBook } from './store';
-import { APlus, Icon, Squares, T, Tabs, W } from './ui';
+import { APlus, Icon, T, Tabs, W } from './ui';
 import { lineHTML } from '../data/lines';
 import { useOneLine } from '../data/oneline';
 
@@ -40,7 +40,7 @@ export function Bar({ back, title, count, label = 'Back' }) {
   return <header className="bar"><a className="ib" href={back} aria-label={label}><Icon n="back" w={2.4} /></a><h1>{title}</h1>{count && <span className="cnt">{count}</span>}</header>;
 }
 
-/* ---------- contents: one line for each part, one square for each idea ---------- */
+/* ---------- contents: one line for each part ---------- */
 export function PaperTabs({ paper }) {
   if (paper.book.papers.length < 2) return null;
   return <Tabs label="Paper" value={paper.id} onChange={(id) => { setPaper(id); if (/^#\/(p1|p2)/.test(window.location.hash)) go('/'); }} tabs={paper.book.papers.map((p) => ({ id: p.id, name: p.name }))} />;
@@ -56,16 +56,14 @@ export function Contents({ paper, current }) {
           return (
             <a key={p.id} className="row" href={`#/${paper.id}/${p.id}`} aria-current={current === p.id ? 'true' : undefined}>
               <span className="no">{p.n}</span>
-              <span className="tx"><span className="nm">{p.t}</span><span className="sub"><Squares cells={st.cells} /><span>{st.known ? `${st.known} of ${plural(p.ideas.length, 'idea')}` : plural(p.ideas.length, 'idea')}</span></span></span>
+              <span className="tx"><span className="nm">{p.t}</span><span className="sub">{st.known} of {p.ideas.length} done</span></span>
             </a>
           );
         })}
       </nav>
-      <div className="in" style={{ paddingTop: 12, paddingBottom: 18 }}><Key /></div>
     </>
   );
 }
-export const Key = () => <p className="key"><span><Squares cells={[0]} /> Not started</span><span><Squares cells={[1]} /> Started</span><span><Squares cells={[2]} /> You know it</span></p>;
 
 /* ---------- the note of one idea ---------- */
 const PENS = ['var(--pen)', 'var(--pen2)', 'var(--pen3)'];
@@ -138,12 +136,5 @@ function Own({ list }) {
   );
 }
 
-/* ---------- exam dates ---------- */
-export function dateItems() {
-  const now = new Date();
-  return EXAM_DATES.map((e) => ({ ...e, days: daysTo(e.date, now) })).filter((e) => e.days >= 0);
-}
-export const nextExam = (paper) => dateItems().find((e) => e.paper === paper.id);
-export const inDays = (d) => (d === 0 ? 'today' : d === 1 ? 'tomorrow' : `in ${d} days`);
 export const totals = (s, papers) => { let known = 0, all = 0; papers.forEach((p) => p.parts.forEach((t) => t.ideas.forEach((x) => { all++; if (ideaState(s, x.id) === 2) known++; }))); return { known, all }; };
 export { ALL_IDEAS, paperById };

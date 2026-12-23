@@ -2,9 +2,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ALL_TERMS } from '../data/glossary';
 import { ALL_IDEAS, BOOKS, paperById, questionsFor, whereIs } from './data';
-import { Bar, Contents, Idea, Key, PaperTabs, Spread, dateItems, firstOpen, go, inDays, nextExam, plural, totals } from './parts';
+import { Bar, Contents, Idea, PaperTabs, Spread, firstOpen, plural, totals } from './parts';
 import { clearAll, ideaState, mistakes, nextStep, partState, setLast, setName, setPaper, setRead, useBook } from './store';
-import { APlus, Fold, Icon, Marquee, Squares, T, Tabs } from './ui';
+import { APlus, Fold, Icon, Line, State, T, Tabs } from './ui';
 import { getQuestion, labelOf } from './questions';
 
 /* ---------- home ---------- */
@@ -32,7 +32,7 @@ function CarryOn({ paper }) {
     : <a className="go" href={`#/q/${n.idea.id}/${n.n + 1}`}><span><b>Carry on: question {n.n + 1}</b><small><T t={n.idea.t} /></small></span><Icon n="go" size={28} w={2.6} /></a>;
 }
 export function Home({ paper }) {
-  const dates = useMemo(dateItems, []), ex = nextExam(paper), s = useBook(), t = totals(s, [paper]);
+  const s = useBook(), t = totals(s, [paper]);
   return (
     <Spread
       className="home"
@@ -44,9 +44,8 @@ export function Home({ paper }) {
           <div className="pad stack" style={{ paddingTop: 14, paddingBottom: 14 }}>
             <h2 className="only-wide">{paper.book.papers.length > 1 ? `${paper.book.name}, ${paper.name}` : paper.book.name}</h2>
             <CarryOn paper={paper} />
-            {ex && <p className="note">{ex.name} is {inDays(ex.days)}: {ex.label}. {t.known ? `You know ${t.known} of ${t.all} ideas.` : `${t.all} ideas to learn.`}</p>}
+            <p className="note">{t.known ? `You know ${t.known} of ${t.all} ideas.` : `${t.all} ideas to learn.`}</p>
           </div>
-          <Marquee label="Exam dates" items={dates.map((d) => `${d.name}: ${d.label.replace(/ \d{4}$/, '')}, ${d.days} days`)} />
           <div className="only-wide pad" style={{ paddingTop: 18 }}><More paper={paper} /></div>
         </div>
       }
@@ -76,18 +75,17 @@ export function PartView({ paper, part, open }) {
         <>
           <Bar back="#/" label="Back to the contents" title={part.t} count={`${st.known} of ${part.ideas.length}`} />
           <div className="in stack" style={{ paddingTop: 14, paddingBottom: 12 }}>
-            <p><Squares cells={st.cells} big /></p>
             <Tabs label="This part" value={tab} onChange={setTab} tabs={[{ id: 'learn', name: 'Learn' }, { id: 'practise', name: 'Practise' }, { id: 'print', name: 'Print' }]} />
           </div>
           {tab === 'learn' && part.ideas.map((x, i) => (
-            <Fold key={x.id} id={'i-' + x.id} n={i + 1} title={<T t={x.t} />} right={<Squares cells={[ideaState(s, x.id)]} />} open={open === x.id} onToggle={() => { const h = `#/${paper.id}/${part.id}${open === x.id ? '' : '/' + x.id}`; window.history.replaceState(null, '', h); window.dispatchEvent(new HashChangeEvent('hashchange')); }}>
+            <Fold key={x.id} id={'i-' + x.id} n={i + 1} title={<T t={x.t} />} right={<State v={ideaState(s, x.id)} />} open={open === x.id} onToggle={() => { const h = `#/${paper.id}/${part.id}${open === x.id ? '' : '/' + x.id}`; window.history.replaceState(null, '', h); window.dispatchEvent(new HashChangeEvent('hashchange')); }}>
               <Idea x={x} paper={paper} part={part} />
             </Fold>
           ))}
           {tab === 'practise' && (
             <>
               {part.ideas.map((x, i) => { const q = questionsFor(x.id), d = q.filter((k) => s.marks[k]).length; return q.length ? (
-                <a key={x.id} className="row" href={`#/q/${x.id}/${firstOpen(s, x.id)}`}><span className="no">{i + 1}</span><span className="tx"><span className="nm"><T t={x.t} /></span><span className="sub"><Squares cells={[ideaState(s, x.id)]} /><span>{d ? `${d} of ${plural(q.length, 'question')} done` : plural(q.length, 'question')}</span></span></span></a>
+                <a key={x.id} className="row" href={`#/q/${x.id}/${firstOpen(s, x.id)}`}><span className="no">{i + 1}</span><span className="tx"><span className="nm"><T t={x.t} /></span><span className="sub"><span>{d ? `${d} of ${plural(q.length, 'question')} done` : plural(q.length, 'question')}</span></span></span></a>
               ) : null; })}
               <div className="in" style={{ paddingTop: 16, paddingBottom: 24 }}><a className="btn2" href={`#/test/${paper.id}/${part.id}`}>Test me on this part</a></div>
             </>
@@ -119,7 +117,7 @@ export function Practise({ paper }) {
           {paper.parts.map((p) => (
             <section key={p.id}>
               <h3 className="in" style={{ paddingTop: 16, paddingBottom: 2, fontSize: 18, fontWeight: 800 }}>{p.t}</h3>
-              {p.ideas.map((x) => { const q = questionsFor(x.id), d = q.filter((k) => s.marks[k]).length; return q.length ? <a key={x.id} className="row" href={`#/q/${x.id}/${firstOpen(s, x.id)}`}><span className="no"><Squares cells={[ideaState(s, x.id)]} /></span><span className="tx"><span className="nm" style={{ fontSize: 16 }}><T t={x.t} /></span><span className="sub">{d ? `${d} of ${q.length} done` : plural(q.length, 'question')}</span></span></a> : null; })}
+              {p.ideas.map((x) => { const q = questionsFor(x.id), d = q.filter((k) => s.marks[k]).length; return q.length ? <a key={x.id} className="row" href={`#/q/${x.id}/${firstOpen(s, x.id)}`}><span className="no">{p.ideas.indexOf(x) + 1}</span><span className="tx"><span className="nm" style={{ fontSize: 16 }}><T t={x.t} /></span><span className="sub">{d ? `${d} of ${q.length} done` : plural(q.length, 'question')}</span></span></a> : null; })}
             </section>
           ))}
         </>
@@ -188,11 +186,10 @@ export function Me({ paper }) {
             <label className="field"><span style={{ fontWeight: 700 }}>The name on the cover</span><input className="txt hand" style={{ fontSize: 26 }} value={s.name} maxLength={18} onChange={(e) => setName(e.target.value)} placeholder="Your first name" autoComplete="given-name" /></label>
             {BOOKS.map((b) => b.papers.map((p) => { const t = totals(s, [p]); return (
               <div key={p.id} style={{ '--cover': b.cover, '--hatch': { m: '#8FB2E6', f: '#DE9AA6', s: '#86C3A2' }[b.id] }}>
-                <p style={{ fontWeight: 700, marginBottom: 6 }}>{b.papers.length > 1 ? `${b.name}, ${p.name}` : b.name}: {t.known} of {t.all}</p>
-                <Squares cells={p.parts.flatMap((x) => partState(s, x).cells)} />
+                <p style={{ fontWeight: 700, marginBottom: 6 }}>{b.papers.length > 1 ? `${b.name}, ${p.name}` : b.name}: {t.known} of {t.all} done</p>
+                <Line n={t.known} of={t.all} />
               </div>
             ); }))}
-            <Key />
           </div>
         </>
       }
