@@ -1,33 +1,9 @@
 /* Hand-written style step-by-step solution: hint first, then one step at a time, per part, with marks, answer and watch-outs. */
 import React, { useEffect, useMemo, useState } from 'react';
+import { parseSolution } from '../../data/solution';
 
 const INK = '#1d3a8a';
 const hand = { fontFamily: "'Caveat', 'Segoe Print', 'Comic Sans MS', cursive", color: INK };
-const PART = /^\(([a-z]{1,3}|[ivx]+)\)(\([ivx]+\))?\s*/i;
-
-function parse(lines) {
-  let idea = '', marks = '', answer = '';
-  const groups = [];
-  let cur = null;
-  const open = (label) => { cur = { label, steps: [], marks: '' }; groups.push(cur); };
-  lines.forEach((ln) => {
-    if (/^Idea:/i.test(ln)) { idea = ln.replace(/^Idea:\s*/i, ''); return; }
-    if (/^Marks?:/i.test(ln)) { marks = ln.replace(/^Marks?:\s*/i, ''); return; }
-    if (/^Answers?:/i.test(ln)) { answer = ln.replace(/^Answers?:\s*/i, ''); return; }
-    const m = ln.match(PART);
-    if (m) { open(m[0].trim().replace(/\.$/, '')); cur.steps.push(ln.replace(PART, '')); return; }
-    if (!cur) open('Steps');
-    cur.steps.push(ln);
-  });
-  if (groups.length > 1 && groups[0].label === 'Steps') { groups[1].steps = groups[0].steps.concat(groups[1].steps); groups.shift(); }
-  if (!groups.length) open('Steps');
-  // marks per part: "(a) B1; (b) M1 A1"
-  const mm = marks.split(/;\s*/).map((x) => x.match(/^(\([^)]*\)(?:\([^)]*\))?)\s*(.*)$/)).filter(Boolean);
-  if (mm.length && mm.length >= groups.length - 1) mm.forEach((x) => { const g = groups.find((y) => y.label === x[1]); if (g) g.marks = x[2]; });
-  const overall = groups.some((g) => g.marks) ? '' : marks.replace(/\.$/, '');
-  return { idea, groups, answer, overall };
-}
-
 function tips(text) {
   const t = text.toLowerCase();
   const o = [];
@@ -45,11 +21,32 @@ function tips(text) {
 }
 
 const COLS = [['#1d4ed8', '#dbeafe'], ['#b91c1c', '#fee2e2'], ['#15803d', '#dcfce7'], ['#a21caf', '#fae8ff'], ['#c2410c', '#ffedd5'], ['#0e7490', '#cffafe']];
+/* Powers and small numbers are typed as x², yⁿ⁺¹, a₁ or 3^(2x + 1). The handwriting font does not have those small letters,
+   so each one is turned into a real raised or lowered number. */
+const UP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁺': '+', '⁻': '−', '⁽': '(', '⁾': ')', 'ᐟ': '/', 'ⁿ': 'n', 'ˣ': 'x', 'ʸ': 'y', 'ᶻ': 'z', 'ᵃ': 'a', 'ᵇ': 'b', 'ᶜ': 'c', 'ᵈ': 'd', 'ʰ': 'h', 'ʲ': 'j', 'ᵏ': 'k', 'ᵐ': 'm', 'ᵖ': 'p', 'ʳ': 'r', 'ᵗ': 't', 'ᵘ': 'u', 'ᵠ': 'φ' };
+const DOWN = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', '₊': '+', '₋': '−', '₍': '(', '₎': ')', 'ₙ': 'n', 'ₓ': 'x', 'ₐ': 'a', 'ₖ': 'k', 'ₘ': 'm', 'ₚ': 'p', 'ᵣ': 'r' };
+const RUN = new RegExp('([' + Object.keys(UP).join('') + ']+|[' + Object.keys(DOWN).join('') + ']+|\\^(?:\\((?:[^()]|\\([^()]*\\))*\\)|−?\\d+(?:\\.\\d+)?|−?\\([^()]*\\)|[A-Za-z]))');
+const small = { fontSize: '0.68em', lineHeight: 0 };
+export function Maths({ t }) {
+  return t.split(RUN).map((x, i) => {
+    if (i % 2 === 0) return x;
+    if (x[0] === '^') {
+      const inner = x[1] === '(' ? x.slice(2, -1) : x.slice(1);
+      return <sup key={i} style={small}><Maths t={inner} /></sup>;
+    }
+    const up = UP[x[0]] !== undefined;
+    const txt = [...x].map((c) => (up ? UP[c] : DOWN[c]) || c).join('');
+    return up ? <sup key={i} style={small}>{txt}</sup> : <sub key={i} style={small}>{txt}</sub>;
+  });
+}
+const cap = (t) => (/^(?!sin|cos|tan|log|frac)(?:[a-z]{3,}|if|we|to|in|at|on|so|by|do|it|is|of|no|as|an|or)\b/.test(t) ? t[0].toUpperCase() + t.slice(1) : t);
+/* the coloured circle already shows the step number, so "Step 2:" is not repeated in the text */
+const tidy = (t, n) => cap(t.replace(new RegExp('^Step ' + n + ':\\s*'), ''));
 const splitLines = (t) => t.split(/(?<=[.!?:])\s+(?=[A-Z(0-9−-])/).filter(Boolean);
 const Badge = ({ children }) => <span style={{ ...hand, fontSize: 20, background: '#fde68a', border: '2px solid #d4a62a', borderRadius: 10, padding: '0 10px', fontWeight: 700 }}>{children}</span>;
 
 export function Solution({ lines }) {
-  const d = useMemo(() => parse(lines), [lines]);
+  const d = useMemo(() => parseSolution(lines), [lines]);
   const [hint, setHint] = useState(false);
   const [gi, setGi] = useState(0);
   const [shown, setShown] = useState({});
@@ -67,7 +64,7 @@ export function Solution({ lines }) {
       {!hint ? (
         <button onClick={() => setHint(true)} className="btn w-full" style={{ background: '#fde68a', border: '2px dashed #d4a62a', padding: 12 }}><span style={{ ...hand, fontSize: 24, fontWeight: 700 }}>💡 Stuck? Show me a hint</span></button>
       ) : (
-        <div style={{ ...paper, borderColor: '#d4a62a' }}><div style={{ ...hand, fontSize: 24, fontWeight: 700 }}>💡 Hint</div><div style={{ ...hand, fontSize: 24, lineHeight: '32px' }}>{d.idea || 'Read the question slowly and write what you know.'}</div></div>
+        <div style={{ ...paper, borderColor: '#d4a62a' }}><div style={{ ...hand, fontSize: 24, fontWeight: 700 }}>💡 Hint</div><div style={{ ...hand, fontSize: 24, lineHeight: '32px' }}><Maths t={cap(d.idea || 'Read the question slowly and write what you know.')} /></div></div>
       )}
 
       {/* 2. Part tabs */}
@@ -86,7 +83,7 @@ export function Solution({ lines }) {
           return (
             <div key={i} className="anim-fade-up flex gap-3 items-start" style={{ background: bg, borderLeft: '8px solid ' + c, borderRadius: 14, padding: '10px 14px' }}>
               <span style={{ ...hand, fontSize: 24, fontWeight: 700, background: c, color: '#fff', borderRadius: 99, minWidth: 34, height: 34, display: 'grid', placeItems: 'center' }}>{i + 1}</span>
-              <div style={{ ...hand, color: c, fontSize: 26, lineHeight: '34px', fontWeight: 600, wordBreak: 'break-word' }}>{splitLines(st).map((l, j) => <div key={j}>{l}</div>)}</div>
+              <div style={{ ...hand, color: c, fontSize: 26, lineHeight: '34px', fontWeight: 600, wordBreak: 'break-word' }}>{splitLines(tidy(st, i + 1)).map((l, j) => <div key={j}><Maths t={l} /></div>)}</div>
             </div>
           );
         })}
@@ -102,9 +99,11 @@ export function Solution({ lines }) {
 
       {/* Answer */}
       {d.answer && ((ans || (done && gi === d.groups.length - 1)) ? (
-        <div className="mt-3 anim-fade-up" style={{ background: '#dcfce7', border: '2px solid #16a34a', borderRadius: 14, padding: '10px 14px' }}><span style={{ ...hand, fontSize: 28, fontWeight: 700, color: '#166534' }}>✅ Answer: {d.answer}</span></div>
+        <div className="mt-3 anim-fade-up" style={{ background: '#dcfce7', border: '2px solid #16a34a', borderRadius: 14, padding: '10px 14px' }}><span style={{ ...hand, fontSize: 28, fontWeight: 700, color: '#166534' }}>✅ Answer: <Maths t={d.answer} /></span></div>
       ) : null)}
 
+      {/* a note about the official mark scheme picture (missing, or it starts in the middle) */}
+      {d.note && <p className="mt-3" style={{ fontSize: 13, lineHeight: '19px', color: '#6b5b1e' }}>ℹ️ {d.note.charAt(0).toUpperCase() + d.note.slice(1)}</p>}
     </div>
   );
 }

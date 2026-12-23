@@ -24,12 +24,12 @@ export function loadScript(src) {
 
 /** Chapter key points + per-question explanations (help.js 52 KB, qhelp.js 1.1 MB). */
 export function loadHelp() {
-  return Promise.all([loadScript('help.js'), loadScript('qhelp.js')]).then(() => ({ help: window.APHELP || {}, qhelp: window.APQH || {} }));
+  return Promise.all([loadScript('help.js'), loadScript('qhelp.js?v=2')]).then(() => ({ help: window.APHELP || {}, qhelp: window.APQH || {} }));
 }
 
 /** "Idea" grouping of questions within chapters (qorder.js + qidea.js). */
 export function loadOrdering() {
-  return loadScript('qorder.js?v=1').then(() => loadScript('qidea.js?v=3'));
+  return loadScript('qorder.js?v=2').then(() => loadScript('qidea.js?v=4'));
 }
 
 /** Scientific calculator (calc.js). Returns the UI controller. */
