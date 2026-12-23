@@ -24,7 +24,7 @@ export function loadScript(src) {
 
 /** Chapter key points + per-question explanations (help.js 52 KB, qhelp.js 1.1 MB). */
 export function loadHelp() {
-  return Promise.all([loadScript('help.js'), loadScript('qhelp.js?v=2')]).then(() => ({ help: window.APHELP || {}, qhelp: window.APQH || {} }));
+  return Promise.all([loadScript('help.js'), loadScript('qhelp.js?v=3')]).then(() => ({ help: window.APHELP || {}, qhelp: window.APQH || {} }));
 }
 
 /** "Idea" grouping of questions within chapters (qorder.js + qidea.js). */

@@ -69,6 +69,8 @@ export default defineConfig({
     emptyOutDir: true,
     sourcemap: true,
     rollupOptions: {
+      // index.html = the Hub. new.html = the exercise-book look on trial.
+      input: { main: path.resolve(import.meta.dirname, 'index.html'), book: path.resolve(import.meta.dirname, 'new.html') },
       output: {
         manualChunks(id) {
           if (id.includes('node_modules/@firebase') || id.includes('node_modules/firebase')) return 'firebase';

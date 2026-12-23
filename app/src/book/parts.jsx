@@ -1,0 +1,130 @@
+/* The contents page, the notes of one idea, and the frame round every screen. */
+import React, { useEffect, useMemo, useState } from 'react';
+import { ALL_IDEAS, BOOKS, EXAM_DATES, daysTo, paperById, questionsFor } from './data';
+import { figOf } from './figs';
+import { ideaState, partState, setPaper, useBook } from './store';
+import { APlus, Icon, Squares, T, Tabs, W } from './ui';
+
+export const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+export const go = (h) => { window.location.hash = h; };
+
+/* ---------- frame ---------- */
+const NAV = [['home', 'Home', '#/'], ['pen', 'Practise', '#/practise'], ['test', 'Test', '#/test'], ['sheet', 'Sheets', '#/sheets'], ['me', 'Me', '#/me']];
+export function Frame({ book, at, children }) {
+  const s = useBook();
+  useEffect(() => { const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = book.cover; document.documentElement.style.setProperty('--cover', book.cover); }, [book]);
+  const css = { '--cover': book.cover, '--dark': book.dark, '--tint': book.tint, '--hatch': { m: '#8FB2E6', f: '#DE9AA6', s: '#86C3A2' }[book.id] };
+  return (
+    <div className="app" style={css}>
+      <header className="top">
+        <a className="plate" href="#/"><APlus /><span className="t"><b>Maths Hub</b><span className="hand">{s.name || ' '}</span></span></a>
+        <nav aria-label="Main">{NAV.map(([i, n, h]) => <a key={i} href={h} aria-current={at === i ? 'page' : undefined}>{n}</a>)}</nav>
+        <a className="find" href="#/find"><Icon n="find" size={20} w={2.6} /> Find an idea or a maths word</a>
+      </header>
+      <div className="subs only-wide" role="group" aria-label="Subject">
+        {BOOKS.map((b) => <button key={b.id} style={{ '--c': b.cover }} aria-pressed={b.id === book.id} onClick={() => { setPaper(b.papers[0].id); go('/'); }}>{b.name}</button>)}
+      </div>
+      {children}
+      <nav className="nav" aria-label="Main">{NAV.map(([i, n, h]) => <a key={i} href={h} aria-current={at === i ? 'page' : undefined}><Icon n={i} />{n}</a>)}</nav>
+    </div>
+  );
+}
+export const Spread = ({ className = '', left, right, hideLeft }) => (
+  <main className={'spread ' + className}>
+    <section className={'page paper left' + (hideLeft ? ' wide-only' : '')}>{left}</section>
+    <section className="page paper right">{right}</section>
+  </main>
+);
+export function Bar({ back, title, count, label = 'Back' }) {
+  return <header className="bar"><a className="ib" href={back} aria-label={label}><Icon n="back" w={2.4} /></a><h1>{title}</h1>{count && <span className="cnt">{count}</span>}</header>;
+}
+
+/* ---------- contents: one line for each part, one square for each idea ---------- */
+export function PaperTabs({ paper }) {
+  if (paper.book.papers.length < 2) return null;
+  return <Tabs label="Paper" value={paper.id} onChange={(id) => { setPaper(id); if (/^#\/(p1|p2)/.test(window.location.hash)) go('/'); }} tabs={paper.book.papers.map((p) => ({ id: p.id, name: p.name }))} />;
+}
+export function Contents({ paper, current }) {
+  const s = useBook();
+  return (
+    <>
+      <div className="in chead"><h2>Contents</h2><PaperTabs paper={paper} /></div>
+      <nav aria-label="Contents">
+        {paper.parts.map((p) => {
+          const st = partState(s, p);
+          return (
+            <a key={p.id} className="row" href={`#/${paper.id}/${p.id}`} aria-current={current === p.id ? 'true' : undefined}>
+              <span className="no">{p.n}</span>
+              <span className="tx"><span className="nm">{p.t}</span><span className="sub"><Squares cells={st.cells} /><span>{st.known ? `${st.known} of ${plural(p.ideas.length, 'idea')}` : plural(p.ideas.length, 'idea')}</span></span></span>
+            </a>
+          );
+        })}
+      </nav>
+      <div className="in" style={{ paddingTop: 12, paddingBottom: 18 }}><Key /></div>
+    </>
+  );
+}
+export const Key = () => <p className="key"><span><Squares cells={[0]} /> Not started</span><span><Squares cells={[1]} /> Started</span><span><Squares cells={[2]} /> You know it</span></p>;
+
+/* ---------- the note of one idea ---------- */
+export function Pen({ t }) { return <T t={t} as="p" className="pen" />; }
+export function Idea({ x, paper, part }) {
+  const s = useBook(), fig = useMemo(() => figOf(x), [x]), seen = useMemo(() => new Set(), [x]);
+  const n = questionsFor(x.id).length, done = questionsFor(x.id).filter((k) => s.marks[k]).length;
+  return (
+    <div className="in idea">
+      <W t={x.what} seen={seen} as="p" className="what" />
+      {fig && <div className="fig" dangerouslySetInnerHTML={{ __html: fig }} />}
+      <div>
+        <h4>How to do it</h4>
+        <ol className="how">{x.how.map((h, i) => <li key={i} data-n={i + 1} className="maths"><W t={h} seen={seen} /></li>)}</ol>
+      </div>
+      <Example ex={x.ex} />
+      {x.trap && <p className="trap"><T t={x.trap} /></p>}
+      {x.own && x.own.length > 0 && <Own list={x.own} />}
+      {n > 0 && (
+        <a className="go" href={`#/q/${x.id}/${firstOpen(s, x.id)}`}>
+          <span><b>{done ? 'Carry on with the questions' : 'Now practise'}</b><small>{plural(n, 'exam question')}, easiest first{done ? `. ${done} done` : ''}</small></span><Icon n="go" size={28} w={2.6} />
+        </a>
+      )}
+    </div>
+  );
+}
+export function firstOpen(s, id) { const q = questionsFor(id), i = q.findIndex((k) => !s.marks[k]); return (i < 0 ? 0 : i) + 1; }
+function Example({ ex }) {
+  const [all, setAll] = useState(false);
+  return (
+    <div>
+      <h4>Example</h4>
+      <div className="ex">
+        <T t={ex.q} as="p" className="maths" />
+        {ex.fig && <div className="fig" dangerouslySetInnerHTML={{ __html: ex.fig }} />}
+        {all ? (
+          <>
+            <ol className="st">{ex.s.map(([why, m], i) => <li key={i}><T t={why} as="p" className="why" />{m && <Pen t={m} />}</li>)}</ol>
+            <p className="ansline">Answer <T t={ex.a} className="val" /></p>
+          </>
+        ) : <button className="lnk" onClick={() => setAll(true)}>Try it first, then see the steps <Icon n="down" size={20} /></button>}
+      </div>
+    </div>
+  );
+}
+function Own({ list }) {
+  const [open, setOpen] = useState({});
+  return (
+    <div>
+      <h4>Your turn</h4>
+      <div className="own">{list.map(([q, a], i) => <button key={i} aria-expanded={!!open[i]} onClick={() => setOpen((o) => ({ ...o, [i]: !o[i] }))}><T t={q} className="maths" />{open[i] ? <T t={a} className="pen hand" /> : <small>Tap for the answer</small>}</button>)}</div>
+    </div>
+  );
+}
+
+/* ---------- exam dates ---------- */
+export function dateItems() {
+  const now = new Date();
+  return EXAM_DATES.map((e) => ({ ...e, days: daysTo(e.date, now) })).filter((e) => e.days >= 0);
+}
+export const nextExam = (paper) => dateItems().find((e) => e.paper === paper.id);
+export const inDays = (d) => (d === 0 ? 'today' : d === 1 ? 'tomorrow' : `in ${d} days`);
+export const totals = (s, papers) => { let known = 0, all = 0; papers.forEach((p) => p.parts.forEach((t) => t.ideas.forEach((x) => { all++; if (ideaState(s, x.id) === 2) known++; }))); return { known, all }; };
+export { ALL_IDEAS, paperById };

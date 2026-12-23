@@ -1,0 +1,131 @@
+/*
+  Turns the short markup of the notes into HTML.
+    [a//b] fraction   ^{..} power   _{..} small number below   √{..} ∛{..} root   vec{AB} arrow   col{a//b} column vector
+    sum{r = 1//30} sigma with limits   int{0//2} integral with limits   ~3 recurring dot (X ~ N stays as it is)   **a** bold   three spaces = a gap
+  The text is our own, so the result is safe to put in the page.
+*/
+const UP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁺': '+', '⁻': '−', '⁽': '(', '⁾': ')', 'ᐟ': '/', 'ⁿ': 'n', 'ˣ': 'x', 'ʸ': 'y', 'ᵃ': 'a', 'ᵇ': 'b', 'ᵏ': 'k', 'ᵐ': 'm', 'ᵖ': 'p', 'ᵗ': 't' };
+const DN = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', 'ₙ': 'n', 'ₓ': 'x', 'ₐ': 'a' };
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function close(s, i) {
+  const o = s[i], c = o === '[' ? ']' : '}';
+  let d = 0;
+  for (let j = i; j < s.length; j++) {
+    if (s[j] === o) d++;
+    else if (s[j] === c && --d === 0) return j;
+  }
+  return -1;
+}
+/** The bracket that closes the "(" at place i, or -1. */
+function pair(s, i) { let d = 0; for (let j = i; j < s.length; j++) { if (s[j] === '(') d++; else if (s[j] === ')' && --d === 0) return j; } return -1; }
+/** The text without what stands in inner (…) and in powers {…}. */
+function flat(s) { let o = '', d = 0; for (const c of s) { if (c === '(' || c === '{') d++; if (!d) o += c; if (c === ')' || c === '}') d--; } return o; }
+/** Split at the first "//" that is not inside another bracket. */
+function two(s) {
+  let d = 0;
+  for (let j = 0; j < s.length - 1; j++) {
+    if (s[j] === '[' || s[j] === '{') d++;
+    else if (s[j] === ']' || s[j] === '}') d--;
+    else if (!d && s[j] === '/' && s[j + 1] === '/') return [s.slice(0, j), s.slice(j + 2)];
+  }
+  return null;
+}
+
+const WORD2 = new Set('or so is to of in by at as no cm mm km kg ml do we it on up be if go an ln am pm me my us vs'.split(' '));
+/* capital words that are English, not points of a diagram */
+const CAPS = new Set('HCF LCM SSS SAS ASA RHS IQR OK TV BOTH NOT EVERY ALL ONE TWO THREE ADD SUM NEW OLD TOP WHOLE LINE CURVE SAME LEAST FIRST SUBTRACT MULTIPLY DIVIDE PRODUCT DIFFERENT END MINUS PLUS GREATEST BEFORE AFTER ONLY RADIAN MIDPOINT MINIMUM MAXIMUM UP DOWN EDGE FACE VARIANCE GIVEN BETWEEN FROM EVERYTHING EQUAL OPPOSITE HALF NUMBER OR NONE ALWAYS IN OUT LEFT RIGHT SLANTED LENGTH SHORTEST SMALL VALUE AREA AND ALONG CAUSES ALSO SHARE BIG LONG TOTAL SMALLER BIGGER ON OUTSIDE INSIDE HOW WANT PER NEGATIVE POSITIVE'.split(' '));
+/** Letters that stand for numbers, points or lines are set in italics, like in the exam papers. */
+function word(w, before, after) {
+  const b = before.replace(/\s+$/, ''), prev = b.slice(-1), next = after.replace(/^\s+/, ''), n0 = next[0] || '';
+  const op = /[=+−×÷<>≤≥≈(,|∩∪∈→±√^/]/, opn = /[=+−×÷<>≤≥≈),|∩∪∈′→±^_/([]/;
+  if (w.length === 1) {
+    // names of functions stand upright, like in the exam papers: f(x), g⁻¹(x), P(A), E(X), N(40, 16), F(3). The point P(2, 5) stays in italics
+    if (/^[fgF]$/.test(w) && /^(?:[⁻¹′″'²]|\^\{[^}]*\})*\(/.test(after)) return false;
+    if (w === 'h' && /^[⁻¹′″]*\((x|t|−?\d+)\)/.test(after)) return false;
+    if (/^[PEN]$/.test(w) && /^\([^()]*([A-Z]|[a-z]{3,}|μ)/.test(after)) return false;
+    if (w === 'N' && /~\s*$/.test(before)) return false;
+    if (w === 'd' && /^θ/.test(after)) return false;
+    // units after a number stay upright: 6.4 m, 9 s, 20°C, 15 m/s, 90 km/h
+    if (w === 'D' && /\d$/.test(before)) return false;
+    if (/[mgshlCF]/.test(w) && (/\d\s$/.test(before) || (/°$/.test(before)) || /(\d (m|km|g|kg)|cm|km|kg|\bm|\bg)\/$/.test(before)) && !/^\s*[=<>≤≥]/.test(after)) return false;
+    if (w === 'a') return /^\*\*[a-z]\*\*/.test(after) || /^([.,;:!?]|$| :|[⁰-⁹¹²³⁺⁻ⁿˣᵐ₁₂₃])/.test(after) || op.test(prev) || opn.test(n0) || /[0-9)}\]]$/.test(before) || /^[(0-9^_{]/.test(after) || (n0 === '' && op.test(prev)) || (/^(and|or|is the|in front)/.test(next) && /[=(,]|(^|find|of)$/.test(b.slice(-4))) || (/\b[Ss]ides? $/.test(before) && /^( is| and|,)/.test(after));
+    if (w === 'A') return !/^ (?!is\b|and\b|to\b|or\b|gets\b|happens\b|only\b|then\b|on\b|with\b|by\b|has mass\b)[a-z]/.test(after) || op.test(prev);
+    return w !== 'I' && w !== 'U';
+  }
+  if (/^[A-Z]{2,5}$/.test(w)) return !CAPS.has(w);
+  if (/^(fg|gf|ff|gg|hg|gh|fh|hf)$/.test(w) && /^\(/.test(after)) return false;
+  if (/^d[a-zA-Z]$/.test(w)) return w !== 'do';
+  if (/^[a-k][XYEZ]$/.test(w)) return true;
+  if (/^[a-z]{2}$/.test(w)) return !WORD2.has(w) || ((w === 'at' || w === 'by') && /[+−=]$/.test(b));
+  if (/^(abc|bcd|xyz|nab|ghk)$/.test(w)) return true;
+  return false;
+}
+
+/* the root sign is drawn, so that it always joins its line and grows with a fraction. The letter √ stays in the text for copying */
+const ROOT = Object.fromEntries(['√', '∛'].map((c) => [c, `${c === '∛' ? '<span class="ri">3</span>' : ''}<svg class="rs" viewBox="0 0 12 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.6 12.2 3 10.8 6.300 19 11.700 0"/></svg><span class="rx">${c}</span>`]));
+export function tex(s) {
+  let out = '', i = 0, bold = false;
+  const tall = new Set();
+  const N = s.length;
+  const arg = (k) => { const j = close(s, k); return j < 0 ? null : [s.slice(k + 1, j), j + 1]; };
+  while (i < N) {
+    const c = s[i];
+    if (s.startsWith('**', i)) { out += bold ? '</b>' : '<b>'; bold = !bold; i += 2; continue; }
+    if (c === '[') {
+      const a = arg(i), p = a && two(a[0]);
+      if (p) { out += `<span class="fr"><span>${tex(p[0])}</span><span>${tex(p[1])}</span></span>`; i = a[1]; continue; }
+    }
+    if (c === '(') {
+      const lab = /^\((a|b|c|d|e|i|ii|iii|iv)\)(?=\s|$)/.exec(s.slice(i));
+      if (lab && !/[A-Za-z0-9)\]′¹]$/.test(s.slice(0, i))) { out += lab[0]; i += lab[0].length; continue; }   // part labels (a), (b) stand upright
+      const e = pair(s, i); if (e > 0 && /\[[^\]]*\/\//.test(flat(s.slice(i + 1, e)))) { out += '<span class="bp">(</span>'; tall.add(e); i++; continue; }
+    }
+    if (c === ')' && tall.has(i)) { out += '<span class="bp">)</span>'; i++; continue; }
+    if ((c === '^' || c === '_') && s[i + 1] === '{') { const a = arg(i + 1); if (a) { out += c === '^' ? `<sup>${tex(a[0])}</sup>` : `<sub>${tex(a[0])}</sub>`; i = a[1]; continue; } }
+    if (c === '√' || c === '∛') { const r = /^(\d+(?:\.\d+)?|[a-z](?![a-z]))/.exec(s.slice(i + 1)); if (r) { out += `<span class="rt${c === '∛' ? ' r3' : ''}">${ROOT[c]}<span class="rb">${tex(r[1])}</span></span>`; i += 1 + r[1].length; continue; } }
+    if ((c === '√' || c === '∛') && s[i + 1] === '{') { const a = arg(i + 1); if (a) { out += `<span class="rt${c === '∛' ? ' r3' : ''}">${ROOT[c]}<span class="rb">${tex(a[0])}</span></span>`; i = a[1]; continue; } }
+    const f = /^(vec|col|sum|int)\{/.exec(s.slice(i, i + 4));
+    if (f) {
+      const a = arg(i + 3);
+      if (a) {
+        const p = two(a[0]);
+        if (f[1] === 'vec') out += `<span class="vec">${esc(a[0])}</span>`;
+        else if (f[1] === 'col') out += `<span class="col"><span>${tex(p[0])}</span><span>${tex(p[1])}</span></span>`;
+        else if (f[1] === 'sum') out += `<span class="sum"><small>${tex(p[1])}</small><span>Σ</span><small>${tex(p[0])}</small></span>`;
+        else out += `<span class="int"><span>∫</span><span class="lim"><small>${tex(p[1])}</small><small>${tex(p[0])}</small></span></span>`;
+        i = a[1]; continue;
+      }
+    }
+    if (c === '~' && /[0-9a-z]/.test(s[i + 1] || '')) { out += `<span class="rec">${s[i + 1]}</span>`; i += 2; continue; }   // 0.4~3. In X ~ N(40, 16) the sign stays
+    if (UP[c] || DN[c]) {
+      const M = UP[c] ? UP : DN; let t = '';
+      while (i < N && M[s[i]]) t += M[s[i++]];
+      out += M === UP ? `<sup>${tex(t)}</sup>` : `<sub>${tex(t)}</sub>`; continue;
+    }
+    const g = /^ {3,}/.exec(s.slice(i));
+    if (g) { out += '<span class="gap"></span> '; i += g[0].length; continue; }
+    const w = /^[A-Za-z]+/.exec(s.slice(i));
+    if (w && w[0].length === 1 && bold && s.slice(i - 2, i) === '**' && s.slice(i + 1, i + 3) === '**') { out += w[0]; i++; continue; }   // vectors **a**, **i** are bold and upright, like in the exam
+    if (w) { out += word(w[0], s.slice(0, i), s.slice(i + w[0].length)) ? (/^d[a-zA-Z]$/.test(w[0]) ? `d<i>${w[0][1]}</i>` : /^[a-k]E$/.test(w[0]) && s[i + 2] === '(' ? `<i>${w[0][0]}</i>E` : `<i>${w[0]}</i>`) : w[0]; i += w[0].length; continue; }
+    if (/[αβθλμσδξ]/.test(c)) { out += `<i>${c}</i>`; i++; continue; }
+    out += esc(c); i++;
+  }
+  return out + (bold ? '</b>' : '');
+}
+
+export const TEX_CSS = `
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.12;margin:0 .14em;font-size:.88em}
+.fr>span{padding:0 .22em .06em;display:block;white-space:nowrap}.fr>span+span{border-top:.075em solid currentColor;padding-top:.1em}
+.fr .fr{font-size:.86em}
+.bp{font-size:1.75em;vertical-align:middle;font-weight:300;line-height:.6;margin:0 -.03em}
+sup,sub{font-size:.7em;line-height:0}sup{vertical-align:.46em}sub{vertical-align:-.24em}sup .fr{font-size:.8em}.bp+sup{vertical-align:1.3em}
+.rt{display:inline-block;position:relative;white-space:nowrap;margin:0 .03em}.rs{position:absolute;left:0;top:0;width:.58em;height:calc(100% - .06em);overflow:visible;fill:none;stroke:currentColor;stroke-width:.07em}.rs path{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}.rb{display:inline-block;margin-left:.57em;border-top:.07em solid currentColor;padding:.09em .1em 0 .06em;line-height:1.1}.rx{font-size:0}.r3{padding-left:.16em}.r3 .rs{left:.16em}.ri{position:absolute;left:0;top:-.1em;font-size:.55em;line-height:1}
+.vec{position:relative;font-style:italic;display:inline-block;padding-top:.02em}.vec::before{content:'';position:absolute;left:.04em;right:.02em;top:.02em;border-top:.065em solid currentColor}.vec::after{content:'';position:absolute;right:.02em;top:-.055em;width:.17em;height:.17em;border-top:.065em solid currentColor;border-right:.065em solid currentColor;transform:rotate(45deg)}
+.col{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.16;padding:0 .3em;margin:0 .1em;position:relative;font-size:.92em}
+.col::before,.col::after{content:'';position:absolute;top:0;bottom:0;width:.28em;border:.075em solid currentColor}.col::before{left:0;border-right:0;border-radius:.4em 0 0 .4em/1em 0 0 1em;border-top-width:0;border-bottom-width:0}.col::after{right:0;border-left:0;border-radius:0 .4em .4em 0/0 1em 1em 0;border-top-width:0;border-bottom-width:0}
+.sum{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em}.sum>span{font-size:1.5em;line-height:.95}.sum small,.lim small{font-size:.62em;line-height:1.1;white-space:nowrap}
+.int{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .1em 0 0}.int>span:first-child{font-size:1.75em;line-height:1;font-weight:300}.lim{display:inline-flex;flex-direction:column;justify-content:space-between;height:2.1em;margin-left:.02em}
+.rec{position:relative;display:inline-block}.rec::before{content:'';position:absolute;left:50%;top:.02em;width:.14em;height:.14em;border-radius:9px;background:currentColor;transform:translateX(-40%)}
+.gap{display:inline-block;width:1.7em}
+`;

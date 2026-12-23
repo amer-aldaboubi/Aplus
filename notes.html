@@ -3,45 +3,62 @@
 <title>A+ Notes</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--navy:#0E5A78;--ink:#14202b;--mut:#5b6b78;--bg:#f4f7f9;--card:#fff;--line:#d9e2e8;--acc:#D4AF37}
+:root{--navy:#0E5A78;--ink:#14202b;--mut:#566673;--bg:#f4f7f9;--card:#fff;--line:#d9e2e8;--acc:#D4AF37}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Arial,sans-serif;line-height:1.45}
 header{background:var(--navy);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-header h1{margin:0;font-size:19px;flex:1}header a{color:#fff;font-weight:600}
+header h1{margin:0;font-size:19px;flex:1}header a{color:#fff;font-weight:600;padding:8px 0}
 main{max-width:960px;margin:0 auto;padding:16px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
-.tabs button{white-space:nowrap;font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 14px;background:#e3ecf1;color:var(--ink);cursor:pointer}
-.tabs button.on{background:var(--navy);color:#fff}
-.topic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;scroll-margin-top:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{font:inherit;font-weight:700;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;background:#fff;color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 6px}.top p{margin:0;flex:1 1 240px}
+.book{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:11px 16px}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:10px 0;scroll-margin-top:12px}
 .topic.hl{outline:3px solid var(--acc)}
-.topic h3{margin:0 0 2px;font-size:16px}.mut{color:var(--mut);font-size:13px}
+.topic h2{margin:0 0 3px;font-size:17px}.mut{color:var(--mut);font-size:14px}
 .files{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.files a{background:#eaf3f7;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink);text-decoration:none;font-size:14px;min-width:180px}
-.files a:hover{border-color:var(--navy)}.files a b{display:block}
-.files a.ms{background:#f3fbf6}
+.files a{background:#fff;border:1px solid #b9cad4;border-radius:10px;padding:9px 13px;color:var(--ink);text-decoration:none;font-size:14.5px;flex:1 1 200px;max-width:320px}
+.files a:hover,.files a:focus-visible{border-color:var(--navy)}.files a b{display:block;color:var(--navy)}
+.files a.main{background:#e6f2f7;border-color:var(--navy)}
+h2.sec{font-size:17px;margin:24px 0 4px}
+@media(max-width:480px){.files a{max-width:none}}
 </style></head><body>
 <header><h1>📚 A+ Notes</h1><a href="index.html">← Back to Hub</a></header>
 <main id="app"></main>
-<script src="notes-data.js?v=5"></script>
+<script src="notes-data.js?v=6"></script>
 <script>
 (function(){
-var N=window.APNOTES_LIST,app=document.getElementById('app');
+var OLD=window.APNOTES_LIST,NEW=window.APSIMPLE||[],MAP=window.APSIMPLE_TOPIC||{},app=document.getElementById('app');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var LBL={ws:['📝 Worksheet','Rules, worked examples, past-paper questions, real-life problems'],hw:['🏠 Homework','Past-paper questions to do at home'],wsms:['✅ Worksheet mark scheme','Answers and official mark schemes'],hwms:['✅ Homework mark scheme','Answers and official mark schemes']};
-function show(sub,focus){
- sub=sub||N[0].k;
- var S=N.filter(function(x){return x.k===sub})[0]||N[0];
- var h='<div class="tabs">'+N.map(function(x){return '<button data-k="'+x.k+'" class="'+(x.k===S.k?'on':'')+'">'+esc(x.name)+'</button>'}).join('')+'</div>';
- h+='<p class="mut">Each topic has a worksheet and a homework. Open a PDF to read it, or download and print it.</p>';
- S.topics.forEach(function(t){
-  h+='<div class="topic" id="'+S.k+t.c+'"><h3>'+esc(S.k==='s'?t.n:t.c+'. '+t.n)+'</h3><div class="mut">'+esc(t.note||'')+'</div><div class="files">'+
-   ['ws','hw','wsms','hwms'].filter(function(k){return t.f[k]}).map(function(k){return '<a class="'+(k.indexOf('ms')>0?'ms':'')+'" href="'+esc(t.f[k])+'" target="_blank" rel="noopener"><b>'+LBL[k][0]+'</b><span class="mut">'+LBL[k][1]+'</span></a>'}).join('')+'</div></div>';
- });
+function get(L,k){return L.filter(function(x){return x.k===k})[0]}
+function file(u,t,d,main){return '<a'+(main?' class="main"':'')+' href="'+esc(u)+'" target="_blank" rel="noopener"><b>'+t+'</b><span class="mut">'+d+'</span></a>'}
+function oldFiles(t){return (t.f.ws?file(t.f.ws,'📄 Long worksheet','Rules, examples and past-paper questions'):'')+(t.f.hw?file(t.f.hw,'🏠 Homework','Past-paper questions to do at home'):'')}
+var TABS=NEW.map(function(x){return [x.k,x.name]}).concat([['m','Maths A by topic']]);
+function show(k,focus){
+ if(!TABS.some(function(t){return t[0]===k}))k=TABS[0][0];
+ var S=get(NEW,k),O=get(OLD,k),h='<nav class="tabs">'+TABS.map(function(t){return '<button data-k="'+t[0]+'" class="'+(t[0]===k?'on':'')+'"'+(t[0]===k?' aria-current="page"':'')+'>'+esc(t[1])+'</button>'}).join('')+'</nav>';
+ if(S){
+  h+='<div class="top"><p class="mut"><b>Exam:</b> '+esc(S.when)+'<br>Read the simple notes first. Then do the worksheet.</p><a class="book" href="'+esc(S.all)+'" target="_blank" rel="noopener">All the notes in one book ('+S.pages+' pages)</a></div>';
+  S.parts.forEach(function(p){
+   var c=(p.n<10?'0':'')+p.n,o=O&&O.topics.filter(function(t){return t.c===c})[0];
+   h+='<div class="topic" id="'+k+c+'"><h2>'+p.n+'. '+esc(p.t)+'</h2><div class="mut">'+p.i.map(esc).join(' · ')+'</div><div class="files">'+
+    file(p.f,'📘 Simple notes',p.i.length+' ideas, each with one example',1)+(p.w?file(p.w,'📝 Worksheet',p.q+' past-paper questions, '+p.m+' marks, with answers',1):'')+(o?oldFiles(o):'')+'</div></div>';
+  });
+  if(O){var rest=O.topics.filter(function(t){return !S.parts.some(function(p){return +t.c===p.n})});
+   if(rest.length)h+='<h2 class="sec">More</h2>'+rest.map(function(t){return '<div class="topic" id="'+k+t.c+'"><h2>'+esc(t.n)+'</h2><div class="files">'+oldFiles(t)+'</div></div>'}).join('');}
+ }else{
+  h+='<p class="mut">The same chapters as the Practice page. Each one has a long worksheet and a homework.</p>';
+  O.topics.forEach(function(t){
+   var L=(MAP[k+t.c]||[]).map(function(m){var b=get(NEW,m[0]),p=b.parts[m[1]-1];return file(p.f,'📘 '+esc(p.t),'Simple notes · Paper '+m[0].slice(1),1)}).join('');
+   h+='<div class="topic" id="'+k+t.c+'"><h2>'+(+t.c)+'. '+esc(t.n)+'</h2><div class="files">'+L+oldFiles(t)+'</div></div>';
+  });
+ }
  app.innerHTML=h;
  app.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){location.hash=b.dataset.k}});
- if(focus){var el=document.getElementById(focus);if(el){el.classList.add('hl');el.scrollIntoView()}}else window.scrollTo(0,0);
+ var el=focus&&document.getElementById(focus);if(el){el.classList.add('hl');el.scrollIntoView()}else window.scrollTo(0,0);
 }
 function route(){
- var m=/^#([a-z]+[0-9]*?)(\d{2})?$/.exec(location.hash);
+ var m=/^#(p1|p2|[a-z]+?)(\d{2})?$/.exec(location.hash);
  if(m&&m[2])show(m[1],m[1]+m[2]);else show(m?m[1]:null);
 }
 window.addEventListener('hashchange',route);route();
