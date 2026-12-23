@@ -5,6 +5,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react';
 import { createFirebaseBackend } from '../backend/firebase';
 import { createDemoBackend } from '../backend/demo';
+import { safeReads } from '../backend/clean';
 import { lsGet, lsSet, lsRemove, ssGet, ssSet } from '../data/local';
 import { emit, EV } from '../data/bus';
 
@@ -23,7 +24,7 @@ export function suggestedName(user) {
 export function HubProvider({ children, renderSignIn, renderSetup, renderLoading }) {
   const config = window.APLUS_CONFIG || {};
   const mode = config.mode === 'firebase' && config.firebase ? 'firebase' : config.mode === 'demo' ? 'demo' : 'off';
-  const backend = useMemo(() => (mode === 'firebase' ? createFirebaseBackend(config) : mode === 'demo' ? createDemoBackend(config) : null), []);
+  const backend = useMemo(() => safeReads(mode === 'firebase' ? createFirebaseBackend(config) : mode === 'demo' ? createDemoBackend(config) : null), []);
   const [session, setSession] = useState({ status: mode === 'off' ? 'ready' : 'loading', user: null, profile: null, error: '' });
   const [rewards, setRewards] = useState({ c: null, board: [], liked: {} });
 

@@ -81,14 +81,14 @@ export function createFirebaseBackend(config) {
       return s.exists() ? s.data() : {};
     },
     async getBoard() {
-      return (await getDocs(collection(db, 'board'))).docs.map((x) => x.data());
+      return (await getDocs(collection(db, 'board'))).docs.map((x) => ({ ...x.data(), uid: x.id }));
     },
     async getAll() {
       const [profiles, progress] = await Promise.all([getDocs(collection(db, 'profiles')), getDocs(collection(db, 'progress'))]);
       const byId = {};
       progress.docs.forEach((x) => (byId[x.id] = x.data()));
       merge(d('stats', 'global'), { users: profiles.docs.length }).catch(() => {});
-      return profiles.docs.map((x) => ({ profile: x.data(), progress: byId[x.id] || {} }));
+      return profiles.docs.map((x) => ({ profile: { ...x.data(), uid: x.id }, progress: byId[x.id] || {} }));
     },
 
     async getStats() {

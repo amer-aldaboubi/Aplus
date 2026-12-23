@@ -1,0 +1,115 @@
+rules_version = '2';
+// A+ Maths Hub - who may read and write what. Paste all of it in Firebase console > Firestore > Rules, then Publish.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // ----- who is asking: only school accounts, and one teacher -----
+    function school() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email.lower().matches('^[^@]+@icschools[.]ae$');
+    }
+    function teacher() { return school() && request.auth.token.email.lower() in ['br4amer@icschools.ae']; }
+    function mine(uid) { return school() && request.auth.uid == uid; }
+
+    // ----- what is being saved -----
+    function rec() { return request.resource.data; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function okText(key, most) { return rec().get(key, '') is string && rec().get(key, '').size() <= most; }
+    function okNum(key) { return rec().get(key, 0) is number; }
+    function okMap(key) { return rec().get(key, {}) is map; }
+
+    // a student's own card (name, class, email): only he and the teacher see it
+    function okProfile(uid) {
+      return rec().uid == uid && rec().email == request.auth.token.email
+        && okText('name', 60) && okText('cls', 30) && okNum('joined');
+    }
+    match /profiles/{uid} {
+      allow get: if mine(uid) || teacher();
+      allow list, delete: if teacher();
+      allow create: if teacher() || (mine(uid) && okProfile(uid)
+        && rec().keys().hasOnly(['uid', 'email', 'name', 'cls', 'joined']));
+      allow update: if teacher() || (mine(uid) && okProfile(uid)
+        && changed().hasOnly(['uid', 'email', 'name', 'cls', 'joined']));
+    }
+
+    // a student's own practice: only he and the teacher see it; gift tokens (tokGift) come from the teacher only
+    function okProgress(uid) {
+      return rec().get('uid', uid) == uid
+        && okNum('pts') && okNum('pc') && okNum('pcUsed') && okNum('tokSpent') && okNum('last')
+        && okMap('ch') && okMap('qs') && okMap('rv') && okMap('days') && okMap('liked') && okMap('gm');
+    }
+    match /progress/{uid} {
+      allow get: if mine(uid) || teacher();
+      allow list, delete: if teacher();
+      allow create: if teacher() || (mine(uid) && okProgress(uid)
+        && rec().keys().hasOnly(['uid', 'ch', 'qs', 'rv', 'days', 'pts', 'pc', 'pcUsed', 'tokSpent', 'liked', 'gm', 'last']));
+      allow update: if teacher() || (mine(uid) && okProgress(uid)
+        && changed().hasOnly(['uid', 'ch', 'qs', 'rv', 'days', 'pts', 'pc', 'pcUsed', 'tokSpent', 'liked', 'gm', 'last']));
+    }
+
+    // leaderboard: school accounts see it, each student writes only his own row
+    function okRow(uid) {
+      return rec().get('uid', uid) == uid && okText('name', 60) && okText('cls', 30) && okNum('pts')
+        && okMap('wk') && okMap('lastB') && okMap('chal');
+    }
+    match /board/{uid} {
+      allow read: if school();
+      allow delete: if teacher();
+      allow create: if teacher() || (mine(uid) && okRow(uid)
+        && rec().keys().hasOnly(['uid', 'name', 'cls', 'pts', 'wk', 'lastB', 'chal']));
+      allow update: if teacher() || (mine(uid) && okRow(uid)
+        && changed().hasOnly(['uid', 'name', 'cls', 'pts', 'wk', 'lastB', 'chal']));
+    }
+
+    // tasks, news and class activities: the teacher writes, school accounts read
+    match /news/{id} {
+      allow read: if school();
+      allow write: if teacher();
+    }
+
+    // counters: the sign-in page shows them, so anyone can read; a visit adds one and changes nothing else
+    function upByOne(key) {
+      return okNum(key) && rec().get(key, 0) - resource.data.get(key, 0) >= 0
+        && rec().get(key, 0) - resource.data.get(key, 0) <= 1;
+    }
+    match /stats/{id} {
+      allow get: if true;
+      allow create: if teacher();
+      allow update: if teacher()
+        || (id == 'global' && changed().hasOnly(['visits', 'guests', 'solved', 'users'])
+          && upByOne('visits') && upByOne('guests') && upByOne('solved') && upByOne('users'))
+        || (id in ['tug', 'likes'] && school() && changed().size() <= 1);
+    }
+
+    // reviews: 1 to 5 stars and a short text; only the teacher hides or deletes
+    function okReview() {
+      return rec().stars is int && rec().stars >= 1 && rec().stars <= 5
+        && okText('text', 200) && okText('first', 20) && okNum('at');
+    }
+    match /reviews/{uid} {
+      allow read: if school();
+      allow delete: if teacher();
+      allow create: if teacher() || (mine(uid) && okReview() && rec().keys().hasOnly(['stars', 'text', 'first', 'at']));
+      allow update: if teacher() || (mine(uid) && okReview() && changed().hasOnly(['stars', 'text', 'first', 'at']));
+    }
+
+    // feedback to the teacher
+    match /feedback/{id} {
+      allow create: if school() && id.matches('^[A-Za-z0-9]{20}$')
+        && rec().keys().hasOnly(['uid', 'name', 'cls', 'cat', 'stars', 'text', 'at', 'read'])
+        && rec().uid == request.auth.uid && rec().read == false
+        && rec().stars is int && rec().stars >= 0 && rec().stars <= 5
+        && rec().cat in ['Lesson', 'Worksheet', 'Slides', 'Website', 'Other']
+        && okText('text', 500) && okText('name', 60) && okText('cls', 20) && okNum('at');
+      allow read: if teacher() || (school() && resource.data.uid == request.auth.uid);
+      allow update, delete: if teacher();
+    }
+
+    // worksheet answers: a student sees them only after the teacher shares them
+    match /wsAnswers/{id} {
+      allow get: if teacher() || (school()
+        && (resource.data.get('all', false) == true || request.auth.uid in resource.data.get('to', [])));
+      allow list, write: if teacher();
+    }
+  }
+}

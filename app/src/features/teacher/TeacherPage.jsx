@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useHub } from '../../app/HubContext';
 import { useRouter } from '../../app/router';
 import { analyse, scoreColour } from '../../data/analytics';
+import { csvCell } from '../../backend/clean';
 import { dayKey } from '../../data/dates';
 import { REVISIONS } from '../../data/revision';
 import { RevisionCard, BreakingNewsCard } from '../home/HomePage';
@@ -214,7 +215,7 @@ export function TeacherPage() {
     const rows = [['Name', 'Class', 'Email', 'Questions', 'Score %', 'Got it', 'Partly', 'Stuck', 'Streak', 'Last active']].concat(
       d.map((s) => [s.profile.name, s.profile.cls, s.profile.email || '', s.an.total, s.an.acc, s.an.got, s.an.partly, s.an.stuck, s.an.streak, s.an.last ? dayKey(new Date(s.an.last)) : '']),
     );
-    const csv = rows.map((r) => r.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+    const csv = rows.map((r) => r.map(csvCell).join(',')).join('\n');
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
     const a = document.createElement('a');
     a.href = url;

@@ -25,6 +25,11 @@ var C=window.APLUS_CONFIG||{},app=document.getElementById('app'),who=document.ge
 var S={user:null,teacher:false,db:null,auth:null,prog:null,profiles:null,view:null,err:''};
 var NAME={};try{Object.keys(WS_CH).forEach(function(g){WS_CH[g].ch.forEach(function(c){NAME[c[0]]=c[1]})})}catch(e){}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* Students' browsers write these records, so check them first: numbers stay numbers, text stays text, topics look like m:01. */
+function num(v){return typeof v==='number'&&isFinite(v)?Math.max(0,v):0}
+function txt(v,n){return typeof v==='string'?v.slice(0,n):''}
+function tidyProf(d){var p=d.data()||{};return{uid:d.id,name:txt(p.name,60),email:txt(p.email,120),cls:txt(p.cls,30)}}
+function tidyProg(p){p=p||{};var ch={},days={};Object.keys(p.ch||{}).forEach(function(k){var v=p.ch[k]||{};if(/^[a-z][a-z0-9]{0,3}:[A-Za-z0-9]{1,5}$/.test(k))ch[k]={a:num(v.a),g:num(v.g),p:num(v.p),s:num(v.s)}});Object.keys(p.days||{}).forEach(function(k){days[k]=num(p.days[k])});return{ch:ch,days:days,pts:num(p.pts),last:num(p.last)}}
 function col(x){return x>=70?'var(--ok)':x>=45?'var(--mid)':'var(--bad)'}
 try{
  if(C.firebase&&C.mode!=='demo'&&window.firebase){firebase.initializeApp(C.firebase);S.auth=firebase.auth();S.db=firebase.firestore();
@@ -38,9 +43,9 @@ signBtn.onclick=function(){if(!S.auth){alert('Sign in from the main A+ page firs
  if(S.user){S.auth.signOut();return}
  var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({hd:C.domain||'icschools.ae',prompt:'select_account'});S.auth.signInWithPopup(p).catch(function(e){alert(e.message)})};
 function load(){
- if(S.teacher){S.db.collection('profiles').get().then(function(q){S.profiles=q.docs.map(function(d){return d.data()}).filter(function(p){return p.uid}).sort(function(a,b){return (a.cls||'').localeCompare(b.cls||'')||(a.name||'').localeCompare(b.name||'')});render()}).catch(function(e){S.err=e.message;render()});return}
- S.view=S.user.uid;S.db.collection('progress').doc(S.user.uid).get().then(function(d){S.prog=d.exists?d.data():{};render()}).catch(function(e){S.err=e.message;render()})}
-function loadFor(uid){S.view=uid;S.prog=null;render();S.db.collection('progress').doc(uid).get().then(function(d){S.prog=d.exists?d.data():{};render()}).catch(function(e){S.err=e.message;render()})}
+ if(S.teacher){S.db.collection('profiles').get().then(function(q){S.profiles=q.docs.map(tidyProf).sort(function(a,b){return (a.cls||'').localeCompare(b.cls||'')||(a.name||'').localeCompare(b.name||'')});render()}).catch(function(e){S.err=e.message;render()});return}
+ S.view=S.user.uid;S.db.collection('progress').doc(S.user.uid).get().then(function(d){S.prog=tidyProg(d.exists?d.data():{});render()}).catch(function(e){S.err=e.message;render()})}
+function loadFor(uid){S.view=uid;S.prog=null;render();S.db.collection('progress').doc(uid).get().then(function(d){S.prog=tidyProg(d.exists?d.data():{});render()}).catch(function(e){S.err=e.message;render()})}
 function dkey(d){var y=d.getFullYear(),m=('0'+(d.getMonth()+1)).slice(-2),x=('0'+d.getDate()).slice(-2);return y+'-'+m+'-'+x}
 function streak(days){var n=0,d=new Date();if(!days||!days[dkey(d)])d.setDate(d.getDate()-1);while(days&&days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
 function plan(ch){

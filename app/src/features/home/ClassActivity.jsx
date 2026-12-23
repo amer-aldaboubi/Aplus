@@ -101,7 +101,7 @@ export function ClassActivity({ news, setNews, feed }) {
     try {
       const at = Date.now();
       const set = {};
-      for (const it of INSPECTION[n]) for (const c of it.classes) set[c] = it.groups ? { keys: it.groups.C || it.keys, at, title: it.title, groups: it.groups, asg: (it.asg || {})[c] || {}, extra: it.extra || [] } : { keys: it.keys, at, title: it.title, extra: it.extra || [] };
+      for (const it of INSPECTION[n]) for (const c of it.classes) set[c] = it.groups ? { keys: it.groups.C || it.keys, at, title: it.title, groups: it.groups, asg: (acts[c] || {}).asg || {}, extra: it.extra || [] } : { keys: it.keys, at, title: it.title, extra: it.extra || [] };
       await Promise.all(Object.entries(set).map(([c, v]) => hub.backend.setActivity(c, v)));
       setNews((nw) => ({ ...(nw || {}), acts: { ...((nw || {}).acts || {}), ...set } }));
       setMsg('Lesson ' + n + ' loaded into ' + Object.keys(set).join(', ') + '.');

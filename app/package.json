@@ -17,6 +17,10 @@
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.2",
     "tailwindcss": "^4.3.3",
-    "vite": "^8.3.5"
+    "vite": "~8.3.8"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.13.6",
+    "websocket-driver": "^0.8.3"
   }
 }

@@ -27,6 +27,11 @@ var C=window.APLUS_CONFIG||{},app=document.getElementById('app'),who=document.ge
 var S={user:null,teacher:false,db:null,auth:null,profiles:null,progress:null,cls:'All',days:7,min:5,err:'',sortS:'last'};
 var NAME={};try{Object.keys(WS_CH).forEach(function(g){WS_CH[g].ch.forEach(function(c){NAME[c[0]]=c[1]})})}catch(e){}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* Students' browsers write these records, so check them first: numbers stay numbers, text stays text, topics look like m:01. */
+function num(v){return typeof v==='number'&&isFinite(v)?Math.max(0,v):0}
+function txt(v,n){return typeof v==='string'?v.slice(0,n):''}
+function tidyProf(d){var p=d.data()||{};return{uid:d.id,name:txt(p.name,60),email:txt(p.email,120),cls:txt(p.cls,30)}}
+function tidyProg(p){p=p||{};var ch={},days={};Object.keys(p.ch||{}).forEach(function(k){var v=p.ch[k]||{};if(/^[a-z][a-z0-9]{0,3}:[A-Za-z0-9]{1,5}$/.test(k))ch[k]={a:num(v.a),g:num(v.g),p:num(v.p),s:num(v.s)}});Object.keys(p.days||{}).forEach(function(k){days[k]=num(p.days[k])});return{ch:ch,days:days,pts:num(p.pts),last:num(p.last)}}
 function chName(k){var id=k.replace(':','');return NAME[id]||k}
 try{
  if(C.firebase&&C.mode!=='demo'&&window.firebase){firebase.initializeApp(C.firebase);S.auth=firebase.auth();S.db=firebase.firestore();
@@ -39,8 +44,8 @@ try{
 signBtn.onclick=function(){if(!S.auth){alert('Sign in from the main A+ page first.');return}
  if(S.user){S.auth.signOut();return}
  var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({hd:C.domain||'icschools.ae',prompt:'select_account'});S.auth.signInWithPopup(p).catch(function(e){alert(e.message)})};
-function load(){Promise.all([S.db.collection('profiles').get(),S.db.collection('progress').get(),S.db.collection('stats').doc('global').get().catch(function(){return null})]).then(function(r){S.stats=r[2]&&r[2].exists?r[2].data():{};
- S.profiles=r[0].docs.map(function(d){return d.data()}).filter(function(p){return p.uid});S.progress={};r[1].docs.forEach(function(d){S.progress[d.id]=d.data()});render()}).catch(function(e){S.err='Could not load data: '+e.message;render()})}
+function load(){Promise.all([S.db.collection('profiles').get(),S.db.collection('progress').get(),S.db.collection('stats').doc('global').get().catch(function(){return null})]).then(function(r){S.stats=r[2]&&r[2].exists?{visits:num((r[2].data()||{}).visits)}:{};
+ S.profiles=r[0].docs.map(tidyProf);S.progress={};r[1].docs.forEach(function(d){S.progress[d.id]=tidyProg(d.data())});render()}).catch(function(e){S.err='Could not load data: '+e.message;render()})}
 function sum(p){var a=0,g=0,pp=0,s=0;Object.keys(p.ch||{}).forEach(function(k){var v=p.ch[k];a+=v.a||0;g+=v.g||0;pp+=v.p||0;s+=v.s||0});return {a:a,g:g,p:pp,s:s}}
 function col(x){return x>=70?'var(--ok)':x>=45?'var(--mid)':'var(--bad)'}
 function render(){
@@ -64,7 +69,7 @@ function render(){
  app.innerHTML=h;
  document.getElementById('cls').onchange=function(){S.cls=this.value;render()};document.getElementById('days').onchange=function(){S.days=+this.value;render()};
  app.querySelectorAll('th[data-s]').forEach(function(t){t.onclick=function(){S.sortS=t.dataset.s;render()}});
- document.getElementById('csv').onclick=function(){var q=function(x){return '"'+String(x).replace(/"/g,'""')+'"'};var t='Name,Class,Attempts,Accuracy %,Last active,Suggested focus\n'+rows.map(function(r){return [q(r.name),q(r.cls),r.a,r.acc==null?'':r.acc,r.last?new Date(r.last).toISOString().slice(0,10):'',q(r.focus)].join(',')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='aplus-students.csv';a.click()};
+ document.getElementById('csv').onclick=function(){var q=function(x){return '"'+String(x).replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"'};var t='Name,Class,Attempts,Accuracy %,Last active,Suggested focus\n'+rows.map(function(r){return [q(r.name),q(r.cls),r.a,r.acc==null?'':r.acc,r.last?new Date(r.last).toISOString().slice(0,10):'',q(r.focus)].join(',')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='aplus-students.csv';a.click()};
 }
 render();
 })();

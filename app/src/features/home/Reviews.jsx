@@ -4,7 +4,8 @@ import { useHub } from '../../app/HubContext';
 import { daysAgoLabel } from '../../data/dates';
 import { Empty } from '../../ui/primitives';
 
-function Stars({ n, size = 15 }) {
+function Stars({ n: k, size = 15 }) {
+  const n = Math.max(0, Math.min(5, Math.round(k) || 0));
   return <span style={{ color: 'var(--color-gold-500)', fontSize: size, letterSpacing: 1 }}>{'★'.repeat(n) + '☆'.repeat(5 - n)}</span>;
 }
 

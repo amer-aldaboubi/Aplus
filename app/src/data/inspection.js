@@ -1,9 +1,8 @@
 /*
   Inspection-week lessons. Each class gets its lesson's worksheet questions (the ICS worksheet, as images)
   split by the worksheet's own levels: Support = Level E, Core = Level M, Challenge = Level H.
-  10A and 10B start from their Term 3 attainment (Below / At / Above Expected -> Support / Core / Challenge),
-  stored against a one-way key of each student's school email. Everyone else starts in Core. Students can
-  open any level to show progress, and the teacher can move a student to another level.
+  Students' own levels are not kept in this public file: a lesson keeps the groups already saved for the class,
+  everyone else starts in Core, and the teacher can move a student to another level.
 */
 export const INSPECTION = {
  "1": [
@@ -37,60 +36,6 @@ export const INSPECTION = {
      "w01-ICS-L1-6",
      "w01-ICS-L1-7"
     ]
-   },
-   "asg": {
-    "10A": {
-     "e1a5qxsv34xa": "H",
-     "e1n5eauxy9dq": "H",
-     "e18jpx8ufd7p": "S",
-     "e1x930x7ww8y": "C",
-     "e1k4a1hcu39k": "S",
-     "eztq41acy68": "H",
-     "e1pxfclu1unt": "H",
-     "e1qc1g4371kx": "H",
-     "eit709s8u7r": "H",
-     "ewhrro40mh4": "H",
-     "edmv4e4cvjh": "S",
-     "e2e3f8kdjfpx": "C",
-     "e2cjzf70uwb8": "S",
-     "e2ghom3yt9ud": "C",
-     "e2pwqu5ywbl": "S",
-     "e2fz66pvrn6x": "S",
-     "eeowdlouic9": "S",
-     "ebscbio9ab8": "H"
-    },
-    "10B": {
-     "e29fjl78arri": "H",
-     "e23xy2dmat4y": "H",
-     "e1ozppce0wlt": "H",
-     "eqhjssnktxj": "H",
-     "ei8d6zhap25": "H",
-     "e1zxskkuycrf": "H",
-     "e1mm8f2gpmw5": "H",
-     "ehyxnc9qdye": "H",
-     "eocs82g7pyh": "H",
-     "eee0r63fl53": "C",
-     "e20lv18iuuz": "H",
-     "e1g8dkxu1x42": "S",
-     "e153h2a0jb94": "C",
-     "e1tob4qpl5ri": "C",
-     "e18fclsop5sg": "C",
-     "e1ycc6rhbpry": "S",
-     "ez6pyybzkrf": "C",
-     "e25324qi38fu": "S",
-     "ecwy951sszv": "S",
-     "ezuofdzu652": "H"
-    },
-    "10C": {
-     "e1ec59irhgim": "S",
-     "e2dakwo4zruc": "S",
-     "e7wr0rafu9g": "S",
-     "e2c8gg6yse1l": "S",
-     "e20nx2i1ksq7": "H",
-     "e1gsuaftqv22": "S",
-     "eo48ft3nkqu": "H",
-     "evt33eboz6": "H"
-    }
    },
    "extra": [
     "m14-June2017-Paper4H-4",
@@ -237,60 +182,6 @@ export const INSPECTION = {
      "w02-ICS-L2-6",
      "w02-ICS-L2-7"
     ]
-   },
-   "asg": {
-    "10A": {
-     "e1a5qxsv34xa": "H",
-     "e1n5eauxy9dq": "H",
-     "e18jpx8ufd7p": "S",
-     "e1x930x7ww8y": "C",
-     "e1k4a1hcu39k": "S",
-     "eztq41acy68": "H",
-     "e1pxfclu1unt": "H",
-     "e1qc1g4371kx": "H",
-     "eit709s8u7r": "H",
-     "ewhrro40mh4": "H",
-     "edmv4e4cvjh": "S",
-     "e2e3f8kdjfpx": "C",
-     "e2cjzf70uwb8": "S",
-     "e2ghom3yt9ud": "C",
-     "e2pwqu5ywbl": "S",
-     "e2fz66pvrn6x": "S",
-     "eeowdlouic9": "S",
-     "ebscbio9ab8": "H"
-    },
-    "10B": {
-     "e29fjl78arri": "H",
-     "e23xy2dmat4y": "H",
-     "e1ozppce0wlt": "H",
-     "eqhjssnktxj": "H",
-     "ei8d6zhap25": "H",
-     "e1zxskkuycrf": "H",
-     "e1mm8f2gpmw5": "H",
-     "ehyxnc9qdye": "H",
-     "eocs82g7pyh": "H",
-     "eee0r63fl53": "C",
-     "e20lv18iuuz": "H",
-     "e1g8dkxu1x42": "S",
-     "e153h2a0jb94": "C",
-     "e1tob4qpl5ri": "C",
-     "e18fclsop5sg": "C",
-     "e1ycc6rhbpry": "S",
-     "ez6pyybzkrf": "C",
-     "e25324qi38fu": "S",
-     "ecwy951sszv": "S",
-     "ezuofdzu652": "H"
-    },
-    "10C": {
-     "e1ec59irhgim": "S",
-     "e2dakwo4zruc": "S",
-     "e7wr0rafu9g": "S",
-     "e2c8gg6yse1l": "S",
-     "e20nx2i1ksq7": "H",
-     "e1gsuaftqv22": "S",
-     "eo48ft3nkqu": "H",
-     "evt33eboz6": "H"
-    }
    },
    "extra": [
     "m14-June2024-Paper1HR-9",
@@ -439,60 +330,6 @@ export const INSPECTION = {
      "w03-ICS-L3-6",
      "w03-ICS-L3-7"
     ]
-   },
-   "asg": {
-    "10A": {
-     "e1a5qxsv34xa": "H",
-     "e1n5eauxy9dq": "H",
-     "e18jpx8ufd7p": "S",
-     "e1x930x7ww8y": "C",
-     "e1k4a1hcu39k": "S",
-     "eztq41acy68": "H",
-     "e1pxfclu1unt": "H",
-     "e1qc1g4371kx": "H",
-     "eit709s8u7r": "H",
-     "ewhrro40mh4": "H",
-     "edmv4e4cvjh": "S",
-     "e2e3f8kdjfpx": "C",
-     "e2cjzf70uwb8": "S",
-     "e2ghom3yt9ud": "C",
-     "e2pwqu5ywbl": "S",
-     "e2fz66pvrn6x": "S",
-     "eeowdlouic9": "S",
-     "ebscbio9ab8": "H"
-    },
-    "10B": {
-     "e29fjl78arri": "H",
-     "e23xy2dmat4y": "H",
-     "e1ozppce0wlt": "H",
-     "eqhjssnktxj": "H",
-     "ei8d6zhap25": "H",
-     "e1zxskkuycrf": "H",
-     "e1mm8f2gpmw5": "H",
-     "ehyxnc9qdye": "H",
-     "eocs82g7pyh": "H",
-     "eee0r63fl53": "C",
-     "e20lv18iuuz": "H",
-     "e1g8dkxu1x42": "S",
-     "e153h2a0jb94": "C",
-     "e1tob4qpl5ri": "C",
-     "e18fclsop5sg": "C",
-     "e1ycc6rhbpry": "S",
-     "ez6pyybzkrf": "C",
-     "e25324qi38fu": "S",
-     "ecwy951sszv": "S",
-     "ezuofdzu652": "H"
-    },
-    "10C": {
-     "e1ec59irhgim": "S",
-     "e2dakwo4zruc": "S",
-     "e7wr0rafu9g": "S",
-     "e2c8gg6yse1l": "S",
-     "e20nx2i1ksq7": "H",
-     "e1gsuaftqv22": "S",
-     "eo48ft3nkqu": "H",
-     "evt33eboz6": "H"
-    }
    },
    "extra": [
     "m14-June2025-Paper2HR-10",
