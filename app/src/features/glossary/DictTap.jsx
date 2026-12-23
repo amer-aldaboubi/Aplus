@@ -30,7 +30,7 @@ export function DictTap({ children }) {
             </div>
             {hit.res.length ? hit.res.map((r) => (
               <div key={r.term} className="mt-2">
-                <div className="font-bold text-[14px]" style={{ textTransform: 'capitalize' }}>{r.term} <span dir="rtl" className="muted" style={{ fontWeight: 600 }}>· {r.ar}</span></div>
+                <div className="font-bold text-[14px]" style={{ textTransform: 'capitalize' }}>{r.term}</div>
                 <div className="text-[15px]">{r.en}</div>
               </div>
             )) : <div className="muted mt-2 text-[14px]">No meaning saved for this word yet. Ask your teacher.</div>}
