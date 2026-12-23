@@ -4,6 +4,7 @@
     { t, pen: true }            one line of maths
     { l, r: [..], pen: true }   the same thing worked out: the left side once, then one "=" on each line
 */
+import { tex } from '../book/markup';
 import { toMarkup } from '../book/say';
 
 export const cap = (t) => (/^(?!(?:sin|cos|tan|log|ln|lg)\b)(?:[a-z]{3,}|if|we|to|in|at|on|so|by|do|it|is|of|no|as|an|or|go|be|up|a(?= [a-z]{3,}))\b(?! ?=|[(²³{])/.test(t) ? t[0].toUpperCase() + t.slice(1) : t);
@@ -176,8 +177,14 @@ export function fit(t, room = 26) {
   for (let i = 0; i < m.length; i++) if (m[i] === '[' || (m[i] === '√' && m[i + 1] === '{')) { const j = close(m, m[i] === '[' ? i : i + 1), x = m.slice(i, j + 1); if (m[i] !== '[' || over(x.slice(1, -1))) { big = Math.max(big, long(x)); i = j; } }
   return big > room ? Math.max(0.6, room / big) : 1;
 }
+/** One line of maths as HTML. When it is too long for the page it goes on below in front of a "+" or "−", and each term stays whole. */
+export function lineHTML(m) {
+  const at = free(m).filter((i) => (m[i] === '+' || m[i] === '−') && m[i - 1] === ' ' && m[i + 1] === ' ' && i > 1 && !/[=≈<>≤≥×÷(,]$/.test(m.slice(0, i - 1)));
+  if (!at.length || / {3}/.test(m) || long(m) < 18) return tex(m);
+  return [0, ...at].map((a, k, A) => m.slice(a, A[k + 1]).trim()).map((x) => `<span class="tg">${tex(x.replace(/ ([+−×÷=≈]) (?=\S)/g, ' $1\u00a0').replace(/^([+−=≈]) /, '$1\u00a0'))}</span>`).join(' ');
+}
 /** Side by side only when it fits on a phone: tan 2θ = … / = … */
-export const beside = (x, room = 26) => width(x.l) <= 3 || width(x.l) + Math.max(...x.r.map(width)) <= room;
+export const beside = (x, room = 26) => { const l = width(x.l), r = Math.max(...x.r.map(width)); return l + r <= room || (l <= 3 && r <= room + 4); };
 /** The hint: one short line for each part or sentence. */
 export function hintOf(idea) {
   const t = limits(idea.replace(/\s*\(?\d+ marks?(?: in total)?(?: \([^)]*\))?\)?\.?\s*$/, ''));

@@ -7,12 +7,15 @@ import { useLayoutEffect, useRef } from 'react';
 const LINES = 'p.m,p.pen,.ch .l,.ch .r', MIN = 0.72;
 export function oneLine(root) {
   const L = root.matches(LINES) ? [root] : [...root.querySelectorAll(LINES)];
-  for (const e of L) { if (e.dataset.fz === undefined) e.dataset.fz = e.style.fontSize; e.style.fontSize = e.dataset.fz; e.style.whiteSpace = 'nowrap'; }
-  const size = L.map((e) => [e.clientWidth, e.scrollWidth, parseFloat(getComputedStyle(e).fontSize)]);        // read all, then write all
+  // the room is measured first: a box in a grid would grow with the long line in it
+  for (const e of L) { if (e.dataset.fz === undefined) e.dataset.fz = e.style.fontSize; e.style.fontSize = e.dataset.fz; e.style.whiteSpace = 'normal'; }
+  const room = L.map((e) => e.clientWidth);
+  for (const e of L) e.style.whiteSpace = 'nowrap';
+  const R = document.createRange(), size = L.map((e) => { R.selectNodeContents(e); return [R.getBoundingClientRect().right - e.getBoundingClientRect().left, parseFloat(getComputedStyle(e).fontSize)]; });
   L.forEach((e, i) => {
-    const [room, long, px] = size[i];
-    if (room < 40 || long <= room + 1) return;
-    if (room / long >= MIN) e.style.fontSize = `${(px * room * 0.985) / long}px`; else e.style.whiteSpace = '';
+    const [long, px] = size[i];
+    if (room[i] < 40 || long <= room[i] + 1) return;
+    if (room[i] / long >= MIN) e.style.fontSize = `${(px * room[i] * 0.985) / long}px`; else { e.style.whiteSpace = ''; e.style.fontSize = `${px * 0.86}px`; }
   });
 }
 const all = new Set();

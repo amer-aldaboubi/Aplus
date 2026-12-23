@@ -6,7 +6,7 @@ import { LEVEL, getQuestion, labelOf, linesOf, loadSteps, stepsOf } from './ques
 import { setLast, setMark, useBook } from './store';
 import { Icon, Picture, T, Tick } from './ui';
 import { toMarkup } from './say';
-import { beside, fit } from '../data/lines';
+import { beside, fit, lineHTML } from '../data/lines';
 import { useOneLine } from '../data/oneline';
 import { hintFor, rulesFor } from '../data/rules';
 
@@ -16,12 +16,13 @@ export function useSteps(key) {
   useEffect(() => { let on = true; setErr(false); const h = stepsOf(key); setD(h); if (!h) loadSteps().then(() => on && setD(stepsOf(key) || false)).catch(() => on && setErr(true)); return () => { on = false; }; }, [key]);
   return [d, err];
 }
+const M = ({ t, className, style }) => <span className={className} style={style} dangerouslySetInnerHTML={{ __html: lineHTML(toMarkup(t)) }} />;
 /** One line of a step: a sentence, a line of maths, or a calculation with one "=" on each line */
 export function Line({ t, pen, l, r }) {
   const ref = useOneLine();
   const small = (x, room) => { const z = pen ? fit(x, room) : 1; return z < 1 ? { fontSize: `${z}em` } : undefined; };
-  if (l) return <div ref={ref} className={'pen ch' + (beside({ l, r }) ? '' : ' long')}><T t={toMarkup(l)} className="l" style={small(l)} />{r.map((x, i) => <T key={i} t={toMarkup(x)} className="r" style={small(x, 21.5)} />)}</div>;
-  return pen ? <p ref={ref} className="pen"><T t={toMarkup(t)} style={small(t)} /></p> : <T t={toMarkup(t)} as="p" />;
+  if (l) return <div ref={ref} className={'pen ch' + (beside({ l, r }) ? '' : ' long')}><M t={l} className="l" style={small(l)} />{r.map((x, i) => <M key={i} t={x} className="r" style={small(x, 21.5)} />)}</div>;
+  return pen ? <p ref={ref} className="pen"><M t={t} style={small(t)} /></p> : <T t={toMarkup(t)} as="p" />;
 }
 export function Steps({ steps, n }) {
   return (

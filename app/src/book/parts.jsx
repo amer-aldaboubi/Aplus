@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ALL_IDEAS, BOOKS, EXAM_DATES, daysTo, paperById, questionsFor, whereIs } from './data';
 import { ideaState, partState, setPaper, useBook } from './store';
 import { APlus, Icon, Squares, T, Tabs, W } from './ui';
+import { lineHTML } from '../data/lines';
 import { useOneLine } from '../data/oneline';
 
 export const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -68,7 +69,7 @@ export const Key = () => <p className="key"><span><Squares cells={[0]} /> Not st
 
 /* ---------- the note of one idea ---------- */
 const PENS = ['var(--pen)', 'var(--pen2)', 'var(--pen3)'];
-export function Pen({ t, end }) { return <p ref={useOneLine()} className={end ? 'pen end' : 'pen'}><T t={t} /></p>; }
+export function Pen({ t, end }) { return <p ref={useOneLine()} className={end ? 'pen end' : 'pen'}><span dangerouslySetInnerHTML={{ __html: lineHTML(t) }} /></p>; }
 /** The rules a student needs from before, each with a link to the idea that teaches it. */
 function Before({ list }) {
   return (

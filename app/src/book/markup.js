@@ -96,7 +96,8 @@ const glue = (s) => s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(\d)
   .replace(/ ([∪∩|]) (?=\S)/g, '\u00a0$1\u00a0').replace(/\(([CFZ]) shape\)/g, '($1\u00a0shape)')
   .replace(/(^|[^A-Za-z0-9α-ω])([A-Za-zα-ω]{1,2}) = (?=−?\d[\d.]*(?![\d/^]))/g, '$1$2\u00a0=\u00a0').replace(/\((−?[A-Za-z\d.]+), (−?[A-Za-z\d.]+)\)/g, '($1,\u00a0$2)').replace(/\((−?[\w.²³]+) ([+−×]) (−?[\w.²³]+)\)/g, '($1\u00a0$2\u00a0$3)')
   .replace(/\b(sin|cos|tan|log|ln)((?:\^\{[^}]*\}|_\{[^}]*\}|[⁻¹²]+)?) (?=\(|\d|[A-Za-zα-ω](?![a-z]))/g, '$1$2\u00a0')
-  .replace(/(^|[\s(])([^\s()[\]{}]{1,6}) ([+−×÷]) ((?:[^\s()[\]{}]{1,6}|[^\s()[\]{}]{0,4}√\{[^{}\s]{1,5}\})(?=[\s.,;:)]|$))/g, '$1$2\u00a0$3\u00a0$4');        // 5 + 2√3 inside a sentence
+  .replace(/(^|[\s(])([^\s()[\]{}]{1,6}) ([+−×÷]) ((?:[^\s()[\]{}√]{0,4}√(?:\{[^{}\s]{1,5}\}|[\da-z]{1,3})|[^\s()[\]{}√]{1,6}))(?=[\s.,;:)]|$)/g, '$1$2\u00a0$3\u00a0$4')        // 5 + 2√3 inside a sentence
+  .replace(/([\dA-Za-zπ)])(√(?:\{[^{}\s]{1,5}\}|[\da-z]{1,3}))(?![\dA-Za-z{])/g, '$1\u2060$2').replace(/ ([=≈]) (?=\S)/g, ' $1\u00a0');
 export function tex(src) {
   const s = glue(src);
   const P = / {3}/.test(s) ? parts(s) : null;
@@ -182,5 +183,5 @@ sup,sub{font-size:.7em;line-height:0}sup{vertical-align:.46em}sub{vertical-align
 .sum{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em}.sum>span{font-size:1.5em;line-height:.95}.sum small,.lim small{font-size:.62em;line-height:1.1;white-space:nowrap}
 .int{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .1em 0 0}.int>span:first-child{font-size:1.75em;line-height:1;font-weight:300}.lim{display:inline-flex;flex-direction:column;justify-content:space-between;height:2.1em;margin-left:.02em}.int.lm>.lim{font-size:1em;height:1.9em}
 .rec{position:relative;display:inline-block}.rec::before{content:'';position:absolute;left:50%;top:.02em;width:.14em;height:.14em;border-radius:9px;background:currentColor;transform:translateX(-40%)}
-.gap{display:inline-block;width:1.7em}.pc{display:inline-block;baseline-source:first;margin-right:1.7em}.pc:last-child{margin-right:0}
+.tg{display:inline-block;max-width:100%;baseline-source:first;text-indent:0}.gap{display:inline-block;width:1.7em}.pc{display:inline-block;baseline-source:first;margin-right:1.7em}.pc:last-child{margin-right:0}
 `;

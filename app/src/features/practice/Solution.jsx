@@ -1,10 +1,10 @@
 /* Hand-written style step-by-step solution: hint first, then one step at a time, per part, with marks, answer and watch-outs. */
 import React, { useEffect, useMemo, useState } from 'react';
 import { parseSolution } from '../../data/solution';
-import { beside, fit, linesOf } from '../../data/lines';
+import { beside, fit, lineHTML, linesOf } from '../../data/lines';
 import { useOneLine } from '../../data/oneline';
 import { hintFor, rulesFor } from '../../data/rules';
-import { say } from '../../book/say';
+import { say, toMarkup } from '../../book/say';
 import { TEX_CSS, tex } from '../../book/markup';
 
 const INK = '#1d3a8a';
@@ -21,12 +21,12 @@ const CSS = `${TEX_CSS}
 .sx .ch{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.28em;row-gap:3px;align-items:baseline}.sx .ch .l{white-space:nowrap}.sx .ch .r{grid-column:2;padding-left:.95em;text-indent:-.95em}.sx .ch .r>*{text-indent:0}
 .sx .ch.long{display:block}.sx .ch.long .l{display:block;white-space:normal}.sx .ch.long .r{display:block;margin:3px 0 0 10px}
 @media(min-width:640px){.sxb{padding:14px}.sxs{padding:10px 14px;gap:12px}.sxs>b{min-width:34px;height:34px}.sx p{font-size:24px;line-height:31px}.sx .m,.sx p.m{font-size:28px;line-height:37px}}`;
-export function Maths({ t, className, room }) { const z = room ? fit(t, room) : 1; return <span className={className} style={z < 1 ? { fontSize: `${z}em` } : undefined} dangerouslySetInnerHTML={{ __html: say(t) }} />; }
+export function Maths({ t, className, room, pen }) { const z = room ? fit(t, room) : 1; return <span className={className} style={z < 1 ? { fontSize: `${z}em` } : undefined} dangerouslySetInnerHTML={{ __html: pen ? lineHTML(toMarkup(t)) : say(t) }} />; }
 /** One line of a step: a sentence, a line of maths, or a calculation with one "=" on each line */
 function Line({ t, pen, l, r }) {
   const ref = useOneLine();
-  if (l) return <div ref={ref} className={'m ch' + (beside({ l, r }, 21) ? '' : ' long')}><Maths className="l" t={l} room={21} />{r.map((x, i) => <Maths key={i} className="r" t={x} room={17} />)}</div>;
-  return <p ref={pen ? ref : null} className={pen ? 'm' : ''}><Maths t={t} room={pen ? 21 : 0} /></p>;
+  if (l) return <div ref={ref} className={'m ch' + (beside({ l, r }, 21) ? '' : ' long')}><Maths className="l" t={l} room={21} pen />{r.map((x, i) => <Maths key={i} className="r" t={x} room={17} pen />)}</div>;
+  return <p ref={pen ? ref : null} className={pen ? 'm' : ''}><Maths t={t} room={pen ? 21 : 0} pen={pen} /></p>;
 }
 
 export function Solution({ lines, k = '' }) {
@@ -73,7 +73,7 @@ export function Solution({ lines, k = '' }) {
       )}
 
       {/* 3. Steps one at a time */}
-      <div className="mt-3 grid gap-2">
+      <div className="mt-3 grid gap-2" style={{ gridTemplateColumns: 'minmax(0,1fr)' }}>
         {g.steps.slice(0, n).map((st, i) => {
           const [c, bg] = COLS[i % COLS.length];
           return (
