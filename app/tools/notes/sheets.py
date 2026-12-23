@@ -66,7 +66,10 @@ def clean(k):
     b,o,lq=D[k]['row'][:3]
     with open(f'{PACKS}/b{b}.bin','rb') as f: f.seek(o); im=Image.open(io.BytesIO(f.read(lq))).convert('L')
     a=np.asarray(im); W=a.shape[1]
-    a=no_rules(a)
+    a=no_rules(a).copy()
+    for x in [*range(int(W*0.985),W),*range(0,int(W*0.008))]:      # pale dots that are left of the page rule at the very edge
+        near=a[:,max(0,x-14):max(1,x-6)] if x>W/2 else a[:,x+6:x+14]
+        if (a[:,x]<249).mean()>0.12 and a[:,x].min()>140 and (near>248).mean()>0.985: a[:,x]=255
     a=no_spare(cut_total(a))
     ink=ink_rows(a); keep=[]; gap=0; lim=max(14,int(W*0.021)); seen=False
     for y,v in enumerate(ink):
@@ -146,8 +149,8 @@ body{margin:0;font:400 12pt/1.4 'STIX Two Text','STIX Two Math','Times New Roman
 .end{text-align:center;font-weight:700;margin:6mm 0 0;font-size:12.5pt}
 .key{}.key h2{font-size:16pt;border-bottom:2pt solid #000;padding-bottom:1.5mm;margin-bottom:2mm}.key table{width:100%;border-collapse:collapse}.key td{border-bottom:.5pt solid #aaa;padding:1.5mm 1mm;vertical-align:top;font-size:11.4pt}.key td:first-child{width:9mm;font-weight:700}.key td:last-child{width:50mm;font-size:8.8pt;color:#555;text-align:right;white-space:nowrap}
 sup,sub{font-size:.7em;line-height:0}
-.rem{border:1pt solid #000;padding:2.4mm 3.4mm;margin-bottom:4mm}.rem h2,.we h2{font-size:12.5pt;margin-bottom:1mm}.rem table{width:100%;border-collapse:collapse}.rem td{vertical-align:top;padding:1mm 0;border-top:.4pt solid #bbb;font-size:11.2pt;line-height:1.34}.rem tr:first-child td{border-top:0}.rem td:first-child{width:46mm;font-weight:700;padding-right:3mm}
-.we{margin-bottom:4mm;break-inside:avoid}.we .q{font-weight:500}.we .st{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);margin:1mm 0 0 4mm}.we .st>div{padding:.6mm 0;font-size:11.4pt;border-top:.4pt solid #ccc}.we .st .w{padding-right:4mm;color:#333}.we .a{margin:1mm 0 0 4mm;font-weight:700}
+.rem{border:1pt solid #000;padding:2.4mm 3.4mm;margin-bottom:4mm}.rem h2,.we h2{font-size:12.5pt;margin-bottom:1mm}.rem table{width:100%;border-collapse:collapse;table-layout:fixed}.rem td{vertical-align:top;padding:1.2mm 3mm 1.4mm 0;border-top:.4pt solid #bbb;font-size:11pt;line-height:1.32}.rem tr:first-child td{border-top:0;padding-top:.4mm}.rem td+td{border-left:.4pt solid #bbb;padding:1.2mm 0 1.4mm 3mm}.rem td>b{display:block}.rem td>div{display:list-item;list-style:disc outside;margin-left:3.8mm}.rem td>div::marker{font-size:.8em}
+.wes{display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;align-items:start}.wes .we .st,.wes .we .a{margin-left:0}.wes .we .st{grid-template-columns:minmax(0,46%) minmax(0,1fr)}.we{margin-bottom:4mm;break-inside:avoid}.we .q{font-weight:500}.we .st{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);margin:1mm 0 0 4mm}.we .st>div{padding:.6mm 0;font-size:11.4pt;border-top:.4pt solid #ccc}.we .st .w{padding-right:4mm;color:#333}.we .a{margin:1mm 0 0 4mm;font-weight:700}
 body{width:182mm;--ff:#eee;--fa:#000;--fi:#000}.pg{break-after:page;height:266mm;overflow:hidden}.pg:last-child{break-after:auto;height:auto;overflow:visible}
 .key a{color:#555;text-decoration:none}'''
 os.makedirs(OUT,exist_ok=True); info=[]
@@ -163,7 +166,8 @@ for part in IDX:
         body.append(f'<div class="qn">{num if len(P)==1 else "<div></div>"}<div><div class="pic"><img src="data:image/jpeg;base64,{jpg(P[-1])}" style="width:{wd:.0f}mm"><p class="src">{html.escape(name(k))}</p></div>{"" if only_grid else f'<div class="sq" style="height:{sp}mm"></div>'}<p class="tot">(Total for Question {i+1} is {m} mark{"s" if m!=1 else ""})</p></div></div>')
     key=''.join(f'<tr><td>{i+1}</td><td>{answer(k)}</td><td><a href="https://amer-aldaboubi.github.io/Aplus/#c={k}">{html.escape(name(k))}</a></td></tr>' for i,k in enumerate(Q))
     ids=[part['book']+':'+i for i in part['ideas']]; N=len(ids); two=sorted({min(N-1,N//4),min(N-1,(3*N)//4)})
-    rem=''.join(f"<tr><td>{IDH['ideas'][i]['t']}</td><td>{'<br>'.join(IDH['ideas'][i]['rule'])}</td></tr>" for i in ids)
+    cell=lambda i,w='': f"<td{w}><b>{IDH['ideas'][i]['t']}</b>{''.join(f'<div>{l}</div>' for l in IDH['ideas'][i]['rule'])}</td>"
+    rem=''.join(f"<tr>{cell(ids[z])}{cell(ids[z+1])}</tr>" if z+1<N else f"<tr>{cell(ids[z],' colspan=2')}</tr>" for z in range(0,N,2))
     we=''.join(f'''<div class="we"><h2>Worked example {j+1}</h2><p class="q">{IDH['ideas'][ids[i]]['q']}</p><div class="st">{''.join(f'<div class="w">{w}</div><div class="m">{m}</div>' for w,m in IDH['ideas'][ids[i]]['s'])}</div><p class="a">Answer: {IDH['ideas'][ids[i]]['a']}</p></div>''' for j,i in enumerate(two))
     page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{book} · {part['n']}. {part['t']} · worksheet</title><style>{CSS}</style></head><body>
 <div id="top"><div class="top"><span>Al Manhal International Community Schools</span><span>{spec}</span></div><h1>{html.escape(part['t'])}</h1><p class="sub">{book} · part {part['n']} · worksheet</p>
@@ -178,6 +182,9 @@ window.paginate=async()=>{{
   const mm=96/25.4,H=264*mm,full=(e)=>{{const c=getComputedStyle(e);return e.getBoundingClientRect().height+parseFloat(c.marginTop)+parseFloat(c.marginBottom);}};
   const els=[...document.body.children].filter((e)=>e.tagName!=='SCRIPT'),pages=[];let cur=null,used=0;
   const start=()=>{{cur=document.createElement('div');cur.className='pg';pages.push(cur);used=0;}};
+  const we=els.filter((e)=>e.classList.contains('we'));   // two worked examples stand side by side when the second one does not fit on the first page
+  if(we.length===2){{const at=els.indexOf(we[0]),base=els.slice(0,at).reduce((x,e)=>x+full(e),0),room=H-base;
+    if(room>0&&full(we[0])<=room&&full(we[0])+full(we[1])>room){{const r=document.createElement('div');r.className='wes';we[0].before(r);r.append(...we);if(full(r)<=room)els.splice(at,2,r);else{{r.before(...we);r.remove();}}}}}}
   const sizes=els.map(full);start();
   els.forEach((e,i)=>{{
     let h=sizes[i];const q=e.classList.contains('qn'),sq=e.querySelector('.sq');
@@ -188,6 +195,7 @@ window.paginate=async()=>{{
       cur.append(b);used+=u;e.remove();cur.dataset.used=used;return;}}
     if(e.dataset.split&&sq){{ if(used>0)start(); const tail=document.createElement('div');tail.className='qn';tail.innerHTML='<div></div><div></div>';tail.lastChild.append(sq,e.querySelector('.tot'));cur.append(e);start();cur.append(tail);used=parseFloat(sq.style.height)*mm+12*mm;return; }}
     if(e.classList.contains('end')&&used+h>H+2){{const z=[...cur.querySelectorAll('.sq')].pop(),less=Math.ceil((used+h-H)/mm/5)*5;if(z&&parseFloat(z.style.height)-less>=25){{z.style.height=parseFloat(z.style.height)-less+'mm';used-=less*mm;}}}} // the last line stays with the last question
+    if(q&&sq&&!e.dataset.split&&used>0&&used<0.5*H&&used+h>H+2){{const less=Math.ceil((used+h-H)/mm/5)*5,was=parseFloat(sq.style.height);if(was-less>=Math.max(40,0.55*was)){{sq.style.height=was-less+'mm';h-=less*mm;}}}} // a little less working space is better than a page that is nearly empty
     if((e.classList.contains('key')||(q&&!pages.some((p)=>p.querySelector('.qn')))&&pages.length===1)||used+h>H+2){{if(used>0)start();}}
     cur.append(e);used+=h;cur.dataset.used=used;
   }});

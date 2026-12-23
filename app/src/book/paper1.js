@@ -88,7 +88,7 @@ export const IDEAS = [
   {
     id: 'N8', t: 'Fractions, decimals and percentages', f: 0,
     what: 'Change between the three forms, and write one amount as a percentage of another.',
-    how: ['Fraction to decimal: top ÷ bottom.', 'Decimal to percentage: × 100.', 'One amount as a percentage of another: amount ÷ total × 100.'],
+    how: ['Fraction to decimal: top ÷ bottom.', 'Decimal to percentage: × 100.', 'One amount as a percentage of another: amount ÷ total × 100.', 'Fraction of an amount: divide by the bottom, multiply by the top. [3//4] of 60 = 60 ÷ 4 × 3 = 45.', 'To put numbers in order, change them all to decimals.'],
     ex: { q: 'A club has 24 boys and 36 girls. Work out the number of boys as a percentage of the club.', s: [['Find the total first.', '24 + 36 = 60'], ['Put the boys over the total.', '[24//60] = 0.4'], ['Multiply by 100.', '0.4 × 100 = 40%']], a: '40%' },
     trap: 'Divide by the TOTAL (60), not by the number of girls.',
     own: [['Write [7//8] as a decimal and as a percentage.', '0.875 and 87.5%'], ['Sara scores 34 out of 40. Write this as a percentage.', '85%'], ['Put in order, smallest first: 0.6, [5//8], 58%', '58%, 0.6, [5//8]']],
@@ -113,7 +113,7 @@ export const IDEAS = [
   {
     id: 'P2', t: 'Negative and fractional powers', f: 3,
     what: 'Work with powers like −1, [1//2] and −[2//3].',
-    how: ['A minus sign means flip the fraction.', 'The bottom of the power is a root: power [1//3] means cube root.', 'The top of the power is a normal power.', 'Do it in this order: flip, root, power.'],
+    how: ['A minus sign means flip the fraction. The flipped number is called the reciprocal.', 'The bottom of the power is a root: power [1//3] means cube root.', 'The top of the power is a normal power.', 'Do it in this order: flip, root, power.'],
     ex: { q: 'Simplify fully ( [27a⁶//8] )^{−2/3}', s: [['The minus sign: flip it.', '( [8//27a⁶] )^{2/3}'], ['The 3 is a cube root.', '( [2//3a²] )²'], ['The 2 means square every part.', '[4//9a⁴]']], a: '[4//9a⁴]' },
     trap: 'A negative power does not make the answer negative. It only flips.',
   },
@@ -143,7 +143,7 @@ export const IDEAS = [
   {
     id: 'S1', t: 'Set symbols and lists', f: 2,
     what: 'Read the symbols, then list the right members.',
-    how: ['ξ = everything we may use.   ∅ = empty, nothing in it.', 'A ∩ B = in BOTH.   A ∪ B = in A or B or both.', 'A′ = NOT in A.   n(A) = how many are in A.', 'x ∈ A = x is in A.   B ⊂ A = all of B is inside A.'],
+    how: ['ξ = everything we may use (the universal set).   ∅ = empty, nothing in it.', 'A ∩ B = in BOTH (intersection).   A ∪ B = in A or B or both (union).', 'A′ = NOT in A.   n(A) = how many members are in A.', 'x ∈ A = x is in A.   B ⊂ A = all of B is inside A.', 'A = {x : x < 5} means A is all the x that are less than 5.'],
     ex: { q: 'ξ = {whole numbers from 1 to 10}, A = {even numbers}, B = {multiples of 3}. List the members of (a) A ∩ B, (b) A ∪ B, (c) A′', s: [['Write the lists first.', 'A = 2, 4, 6, 8, 10     B = 3, 6, 9'], ['(a) In both lists.', '6'], ['(b) In at least one list.', '2, 3, 4, 6, 8, 9, 10'], ['(c) In ξ but not in A.', '1, 3, 5, 7, 9']], a: '(a) 6   (b) 2, 3, 4, 6, 8, 9, 10   (c) 1, 3, 5, 7, 9' },
     trap: 'Use only the members of ξ, and write each member once.',
   },
@@ -263,7 +263,7 @@ export const IDEAS = [
   /* ---------- 6 Graphs ---------- */
   {
     id: 'G1', t: 'Midpoint, gradient and length', f: 2,
-    what: 'Three things you can find from two points.',
+    what: 'Three things you can find from two points. The point O (0, 0) is called the origin.',
     how: ['Midpoint: average the x values, average the y values.', 'Gradient: change in y ÷ change in x.', 'Length: use Pythagoras with the two changes.'],
     ex: { q: 'A is (−2, 3) and B is (4, 11). Find the midpoint of AB, the gradient of AB and the length of AB.', s: [['Midpoint: average each one.', '( [−2 + 4//2] , [3 + 11//2] ) = (1, 7)'], ['Gradient: up ÷ across.', '[11 − 3//4 − (−2)] = [8//6] = [4//3]'], ['Length: Pythagoras.', '√{6² + 8²} = √100 = 10']], a: '(1, 7),  [4//3],  10' },
     trap: 'Subtract in the same order on the top and on the bottom.',
@@ -317,7 +317,7 @@ export const IDEAS = [
   {
     id: 'K1', t: 'Angles on lines and parallel lines', f: 0, fig: 'parallel',
     what: 'Find a missing angle and write the reason in words.',
-    how: ['Angles on a straight line add up to 180°. Angles round a point add up to 360°.', 'Vertically opposite angles are equal.', 'Alternate angles are equal (Z shape). Corresponding angles are equal (F shape).', 'Co-interior angles add up to 180° (C shape).'],
+    how: ['Acute: less than 90°. Obtuse: between 90° and 180°. Reflex: more than 180°.', 'Angles on a straight line add up to 180°. Angles round a point add up to 360°.', 'Vertically opposite angles are equal.', 'Alternate angles are equal (Z shape). Corresponding angles are equal (F shape).', 'Co-interior angles add up to 180° (C shape).'],
     ex: { q: 'AB is parallel to CD. A line crosses both. The angle at AB is 68°. Find the co-interior angle at CD. Give a reason.', s: [['Co-interior angles add up to 180°.', '180 − 68 = 112'], ['Write the reason in words.', '“Co-interior angles add up to 180°”']], a: '112°' },
     trap: 'Write “alternate angles are equal”. “Z angles” gets no mark.',
     own: [['Two straight lines cross. One angle is 47°. Write down the vertically opposite angle.', '47°'], ['Three angles round a point are 140°, 95° and x. Find x.', '125°'], ['Two angles on a straight line are 2x and 3x + 30. Find x.', '5x + 30 = 180, so x = 30']],
@@ -493,7 +493,7 @@ export const IDEAS = [
   {
     id: 'H4', t: 'Probabilities add up to 1', f: 4,
     what: 'Find a missing probability, then the number of times you expect it.',
-    how: ['All the probabilities add up to 1.', 'If two are unknown, call one x and make an equation.', 'Expected number = probability × number of tries.'],
+    how: ['All the probabilities add up to 1.', 'If two are unknown, call one x and make an equation.', 'Expected number = probability × number of tries.', 'From an experiment: probability = times it happened ÷ number of tries.'],
     ex: { q: 'A spinner can land on red (0.2), blue (0.35), green (x) or yellow (2x). It is spun 300 times. Work out an estimate for the number of times it lands on yellow.', s: [['They add up to 1.', '0.2 + 0.35 + x + 2x = 1'], ['Solve.', '3x = 0.45   so   x = 0.15'], ['Yellow is 2x.', '2 × 0.15 = 0.3'], ['Multiply by 300.', '0.3 × 300 = 90']], a: '90 times' },
     trap: 'Do not stop at the probability. The question asks for the NUMBER of times.',
   },
