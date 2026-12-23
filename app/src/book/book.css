@@ -119,6 +119,12 @@ h2{font-size:21px;font-weight:800;line-height:1.25;letter-spacing:-.015em}
 .ansline{margin-top:10px;font-size:16px;font-weight:700}
 .ansline .val{display:inline-block;max-width:100%;font-family:var(--hand);font-weight:700;font-size:27px;line-height:1.3;color:var(--pen);border-bottom:4px double var(--pen);padding:0 4px 1px;margin-left:6px}
 .ansline .val .fr{font-size:.85em}
+.ez{display:flex;flex-direction:column;gap:12px}.ez+.ez{margin-top:12px}.idea .ez h4{font-size:18px;line-height:1.3;margin:0}
+.eq{background:#fff;border:1.5px solid var(--edge);border-radius:3px;padding:10px 14px}.eq .lnk{padding-bottom:0}.eq .fig{margin-top:8px}
+.ez .steps{gap:12px}.ez .ansline{margin-top:2px}
+.step .pen.end{width:fit-content;max-width:100%;border-bottom:4px double var(--p);padding:0 4px 1px 0}
+.rem{background:var(--tint);border-left:6px solid var(--cover);border-radius:0 6px 6px 0;padding:10px 14px 12px}.rem .maths+.maths{margin-top:4px}
+.xv p{display:flex;align-items:baseline;gap:10px}.xv .pen{font-family:var(--hand);font-weight:700;font-size:25px;line-height:1.35}.xv .b .pen{color:var(--red)}.xv .g .pen{color:#1C6B46}.xv .yes,.xv .nope{width:20px;height:18px;flex:none}
 .trap{font-family:var(--hand);font-weight:700;font-size:23px;line-height:1.25;color:var(--red)}
 .own{display:flex;flex-direction:column;gap:6px}
 .own button{width:100%;text-align:left;border:1.5px solid var(--edge);border-radius:6px;background:#fff;padding:10px 12px;display:flex;flex-direction:column;gap:2px}

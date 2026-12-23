@@ -16,7 +16,7 @@ const T = (x, y, t, o = {}) => {
   }).join('');
   return `<text x="${r1(x)}" y="${r1(y)}" font-size="${o.z || 11.5}" text-anchor="${o.a || 'middle'}" fill="${o.c || K}"${o.i ? ' font-style="italic"' : ''}${o.b ? ' font-weight="700"' : ''}${o.r ? ` transform="rotate(${o.r} ${r1(x)} ${r1(y)})"` : ''}>${body}</text>`;
 };
-const svg = (w, h, b) => `<svg class="fig" viewBox="0 0 ${w} ${h}" style="max-width:${w}px" role="img" xmlns="http://www.w3.org/2000/svg" font-family="'STIX Two Text','Times New Roman',serif">${b}</svg>`;
+const svg = (w, h, b, l = 0) => `<svg class="fig" viewBox="${-l} 0 ${w + l} ${h}" style="max-width:${Math.round((w + l) * 1.15)}px" role="img" xmlns="http://www.w3.org/2000/svg" font-family="'STIX Two Text','Times New Roman',serif">${b}</svg>`;
 const head = (x, y, a, c = K, s = 5) => { const p = (t, l) => `${r1(x + l * Math.cos(a + t))} ${r1(y + l * Math.sin(a + t))}`; return `<path d="M${r1(x)} ${r1(y)}L${p(2.7, s * 1.25)}L${p(-2.7, s * 1.25)}Z" fill="${c}"/>`; };
 const arrow = (a, b, c, d, o = {}) => L(a, b, c, d, o) + head(c, d, Math.atan2(d - b, c - a), o.s || K, o.h || 5);
 const mid = (a, b, c, d, o = {}) => head(a + (c - a) * (o.t || 0.55), b + (d - b) * (o.t || 0.55), Math.atan2(d - b, c - a), o.s || K, o.h || 5.4);
@@ -30,6 +30,8 @@ const fn = (f, a, b, ox, oy, sx, sy, o = {}) => { let d = '', n = o.n || 70; for
 const tickx = (x, oy, t, o = {}) => L(x, oy - 2.5, x, oy + 2.5, { w: 1.1 }) + T(x, oy + 13, t, { z: 10, ...o });
 const ticky = (ox, y, t, o = {}) => L(ox - 2.5, y, ox + 2.5, y, { w: 1.1 }) + T(ox - 6, y + 3.5, t, { z: 10, a: 'end', ...o });
 const cap = (x, y, t, o = {}) => T(x, y, t, { z: 10.5, c: A, ...o });
+
+export { K, A, F, G, D, r1, P, L, poly, C, dot, T, svg, head, arrow, mid, right, arc, axes, fn, tickx, ticky, cap };
 
 /* ---- shared shapes ---- */
 const cuboid = (w, h, k, q) => { const x = 18, y = 128, a = [x, y], b = [x + w, y], c = [x + w + k, y - q], d = [x + k, y - q], up = (p) => [p[0], p[1] - h]; return { a, b, c, d, A: up(a), B: up(b), C: up(c), D: up(d) }; };

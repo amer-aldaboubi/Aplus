@@ -67,21 +67,41 @@ export function Contents({ paper, current }) {
 export const Key = () => <p className="key"><span><Squares cells={[0]} /> Not started</span><span><Squares cells={[1]} /> Started</span><span><Squares cells={[2]} /> You know it</span></p>;
 
 /* ---------- the note of one idea ---------- */
-export function Pen({ t }) { return <T t={t} as="p" className="pen" />; }
+const PENS = ['var(--pen)', 'var(--pen2)', 'var(--pen3)'];
+export function Pen({ t, end }) { return <T t={t} as="p" className={end ? 'pen end' : 'pen'} />; }
+/** One step = one short sentence and its maths. Every step has its own colour. */
+function ExSteps({ s, a }) {
+  const last = s.length - 1;
+  return <ol className="steps">{s.map(([say, m], i) => <li key={i} className="step" data-n={i + 1} style={{ '--p': PENS[i % 3] }}>{say && <T t={say} as="p" />}{m && m.split('\n').map((l, j, L) => <Pen key={j} t={l} end={!a && i === last && j === L.length - 1} />)}</li>)}</ol>;
+}
+const Fig = ({ html }) => <div className="fig" dangerouslySetInnerHTML={{ __html: html }} />;
+function Easy({ e, seen }) {
+  return (
+    <section className="ez">
+      <h4><T t={e.t} /></h4>
+      <div className="eq"><W t={e.q} seen={seen} as="p" className="maths" />{e.fig && <Fig html={e.fig()} />}</div>
+      <ExSteps s={e.s} a={e.a} />
+      {e.a && <p className="ansline">Answer <T t={e.a} className="val" /></p>}
+    </section>
+  );
+}
 export function Idea({ x, paper, part }) {
   const s = useBook(), fig = useMemo(() => figOf(x), [x]), seen = useMemo(() => new Set(), [x]);
   const n = questionsFor(x.id).length, done = questionsFor(x.id).filter((k) => s.marks[k]).length;
   return (
     <div className="in idea">
       <W t={x.what} seen={seen} as="p" className="what" />
-      {fig && <div className="fig" dangerouslySetInnerHTML={{ __html: fig }} />}
-      <div>
-        <h4>How to do it</h4>
-        <ol className="how">{x.how.map((h, i) => <li key={i} data-n={i + 1} className="maths"><W t={h} seen={seen} /></li>)}</ol>
-      </div>
-      <Example ex={x.ex} />
-      {x.trap && <p className="trap"><T t={x.trap} /></p>}
+      {x.easy ? x.easy.map((e, i) => <Easy key={i} e={e} seen={seen} />) : (
+        <>
+          {fig && <Fig html={fig} />}
+          <div><h4>How to do it</h4><ol className="how">{x.how.map((h, i) => <li key={i} data-n={i + 1} className="maths"><W t={h} seen={seen} /></li>)}</ol></div>
+        </>
+      )}
+      {x.rule && <div className="rem"><h4>Remember</h4>{x.rule.map((h, i) => <T key={i} t={h} as="p" className="maths" />)}</div>}
+      {x.bad ? <div className="xv"><h4>Careful</h4><p className="b"><T t="✗" /><T t={x.bad} className="pen" /></p><p className="g"><T t="✓" /><T t={x.good} className="pen" /></p></div> : null}
+      {x.easy ? x.tip && <p className="trap"><T t={x.tip} /></p> : x.trap && <p className="trap"><T t={x.trap} /></p>}
       {x.own && x.own.length > 0 && <Own list={x.own} />}
+      <Example ex={x.ex} />
       {n > 0 && (
         <a className="go" href={`#/q/${x.id}/${firstOpen(s, x.id)}`}>
           <span><b>{done ? 'Carry on with the questions' : 'Now practise'}</b><small>{plural(n, 'exam question')}, easiest first{done ? `. ${done} done` : ''}</small></span><Icon n="go" size={28} w={2.6} />
@@ -94,19 +114,12 @@ export function firstOpen(s, id) { const q = questionsFor(id), i = q.findIndex((
 function Example({ ex }) {
   const [all, setAll] = useState(false);
   return (
-    <div>
-      <h4>Example</h4>
-      <div className="ex">
-        <T t={ex.q} as="p" className="maths" />
-        {ex.fig && <div className="fig" dangerouslySetInnerHTML={{ __html: ex.fig }} />}
-        {all ? (
-          <>
-            <ol className="st">{ex.s.map(([why, m], i) => <li key={i}><T t={why} as="p" className="why" />{m && <Pen t={m} />}</li>)}</ol>
-            <p className="ansline">Answer <T t={ex.a} className="val" /></p>
-          </>
-        ) : <button className="lnk" onClick={() => setAll(true)}>Try it first, then see the steps <Icon n="down" size={20} /></button>}
-      </div>
-    </div>
+    <section className="ez">
+      <h4>Exam example</h4>
+      <div className="eq"><T t={ex.q} as="p" className="maths" />{ex.fig && <Fig html={typeof ex.fig === 'function' ? ex.fig() : ex.fig} />}
+        {!all && <button className="lnk" onClick={() => setAll(true)}>Try it first, then see the steps <Icon n="down" size={20} /></button>}</div>
+      {all && <><ExSteps s={ex.s} a={ex.a} /><p className="ansline">Answer <T t={ex.a} className="val" /></p></>}
+    </section>
   );
 }
 function Own({ list }) {

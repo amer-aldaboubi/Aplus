@@ -1,0 +1,169 @@
+@A1
+w: Put the same letters together. Or put a number in place of a letter.
+* Put the same letters together
+? Simplify 5x + 2y + 3x − y
+- Take the x parts. || 5x + 3x = 8x
+- Take the y parts. || 2y − y = y
+- Write them together. || 8x + y
+* Put a number in place of the letter
+? x = 3. Work out 2x² + 1
+- Write 3 in place of x. || 2 × 3² + 1
+- Do the power first. || 2 × 9 + 1
+- Now × and then +. || 18 + 1 = 19
+r: 2x means 2 × x     ab means a × b
+r: x and x² are different. Do not add them.
+r: Put a negative number in brackets.
+#
+? Work out the value of 3a² − 2ab when a = −2 and b = 5
+- Write the numbers in brackets. || 3(−2)² − 2(−2)(5)
+- Do the first part. || 3 × 4 = 12
+- Do the second part. Minus × minus = plus. || −2 × −2 × 5 = +20
+- Add. || 12 + 20 = 32
+= 32
+x: (−2)² = −4
+v: (−2)² = −2 × −2 = 4
+o: Simplify 7x − 2y − 3x + 5y || 4x + 3y
+o: p = −4. Work out p² − 3p || 16 + 12 = 28
+o: Simplify 5ab + 2a² − ab + 3a² || 4ab + 5a²
+
+@A2
+w: Take the brackets away. Multiply everything inside.
+* One bracket
+? Expand 3(x + 4)
+- Multiply 3 by x, and 3 by 4. || 3 × x + 3 × 4
+- Work it out. || 3x + 12
+* Two brackets
+? Expand and simplify (x + 5)(x − 2)
+- Multiply x by the second bracket. || x² − 2x
+- Multiply 5 by the second bracket. || 5x − 10
+- Put the x parts together: −2x + 5x = 3x || x² + 3x − 10
+* A bracket with a square
+? Expand (x + 3)²
+- Write the bracket two times. || (x + 3)(x + 3)
+- Multiply every part. || x² + 3x + 3x + 9
+- Put the x parts together. || x² + 6x + 9
+r: Multiply EVERY part by EVERY part.
+r: Three brackets: do two of them first. Then multiply by the third.
+#
+? Expand and simplify (2x + 1)(x − 3)(x + 4)
+- Do the first two brackets. || 2x² − 6x + x − 3
+- Put the x parts together. || 2x² − 5x − 3
+- Multiply all of it by x. || 2x³ − 5x² − 3x
+- Multiply all of it by 4. || 8x² − 20x − 12
+- Add the same powers together. || 2x³ + 3x² − 23x − 12
+= 2x³ + 3x² − 23x − 12
+x: (x − 5)² = x² + 25
+v: (x − 5)² = x² − 10x + 25
+o: Expand and simplify (x + 4)(x − 1) || x² + 3x − 4
+o: Expand and simplify (3x − 1)² || 9x² − 6x + 1
+o: Expand and simplify (x + 1)(x + 2)(x + 3) || x³ + 6x² + 11x + 6
+
+@A3
+w: Put the brackets back. Factorise is the opposite of expand.
+* Take out what is the same
+? Factorise 10x² + 15x
+- What goes into 10 and 15? || 5
+- What letter is in both? || x
+- Write 5x outside. What is left goes inside. || 5x(2x + 3)
+* Find two numbers
+? Factorise x² + 7x + 12
+- × must make 12 and + must make 7. || 3 × 4 = 12 \\ 3 + 4 = 7
+- Put 3 and 4 in the brackets. || (x + 3)(x + 4)
+* Two squares with a minus
+? Factorise x² − 25
+- Take the square roots. || √{x²} = x \\ √{25} = 5
+- One bracket has −, the other has +. || (x − 5)(x + 5)
+r: Always look first: is something the same in every part?
+r: Check your answer: expand it again.
+#
+? Factorise 6x² + 7x − 3
+- Multiply the first number and the last number. || 6 × −3 = −18
+- Find two numbers: × makes −18, + makes 7. || 9 and −2
+- Write 7x as 9x − 2x. || 6x² + 9x − 2x − 3
+- Factorise the first two parts, then the last two. || 3x(2x + 3) − 1(2x + 3)
+- The bracket is the same. Write it one time. || (2x + 3)(3x − 1)
+= (2x + 3)(3x − 1)
+x: 12x² − 8x = 2(6x² − 4x)
+v: 12x² − 8x = 4x(3x − 2)
+o: Factorise fully 6x² − 9x || 3x(2x − 3)
+o: Factorise x² − 5x − 14 || (x − 7)(x + 2)
+o: Factorise 25 − 4y² || (5 − 2y)(5 + 2y)
+
+@A4
+w: Add or subtract fractions with letters. It works like normal fractions.
+* Numbers on the bottom
+? Write [x//2] + [x//3] as one fraction
+- 2 and 3 both go into 6. || [3x//6] + [2x//6]
+- Add the tops. || [5x//6]
+* Letters on the bottom
+? Write [1//x] + [2//x + 3] as one fraction
+- Multiply the two bottoms. || x(x + 3)
+- Each top is multiplied by the other bottom. || [1(x + 3)//x(x + 3)] + [2x//x(x + 3)]
+- Add the tops. || [3x + 3//x(x + 3)]
+r: Make the bottoms the same. Then add or subtract the tops.
+r: A top with two parts needs brackets.
+#
+? Write as a single fraction in its simplest form [x + 3//4] − [2x − 1//6]
+- 4 and 6 both go into 12. || [3(x + 3)//12] − [2(2x − 1)//12]
+- Write one long fraction. || [3(x + 3) − 2(2x − 1)//12]
+- Expand. Minus × minus = plus. || [3x + 9 − 4x + 2//12]
+- Put the same parts together. || [11 − x//12]
+= [11 − x//12]
+x: −2(2x − 1) = −4x − 2
+v: −2(2x − 1) = −4x + 2
+o: Write [x//3] + [x//4] as a single fraction || [7x//12]
+o: Write [2//x] + [3//x + 1] as a single fraction || [5x + 2//x(x + 1)]
+
+@A5
+w: Factorise first. Then cross out the brackets that are the same.
+* Cancel a bracket
+? Simplify [x² + 5x//x + 5]
+- Factorise the top. || [x(x + 5)//x + 5]
+- (x + 5) is on the top and on the bottom. Cancel it. || x
+* Multiply
+? Simplify [4x//x + 2] × [x + 2//2]
+- Cancel (x + 2). || [4x//2]
+- Divide 4 by 2. || 2x
+* Divide: flip the second one
+? Simplify [x//3] ÷ [x//12]
+- Flip the second fraction. Change ÷ to ×. || [x//3] × [12//x]
+- Cancel x. Then divide 12 by 3. || 4
+r: Factorise first. Then cancel WHOLE brackets.
+r: ÷: flip the second fraction, then multiply.
+#
+? Simplify fully [x² − 9//2x² + 7x + 3]
+- Factorise the top. || (x − 3)(x + 3)
+- Factorise the bottom. || (2x + 1)(x + 3)
+- Cancel (x + 3). || [x − 3//2x + 1]
+= [x − 3//2x + 1]
+x: [x + 6//x + 2] = [6//2]
+v: [x + 6//x + 2] does not cancel
+o: Simplify [x² + 3x//x] || x + 3
+o: Simplify fully [x² − 4//x² + 5x + 6] || [x − 2//x + 3]
+o: Simplify fully [6x²//x + 1] × [x + 1//3x] || 2x
+
+@A6
+w: Write a quadratic with one bracket that is squared.
+* Halve the number with x
+? Write x² + 6x + 10 in the form (x + a)² + b
+- Halve 6. It goes in the bracket. || 6 ÷ 2 = 3
+- Write (x + 3)². Subtract 3². || (x + 3)² − 9 + 10
+- Work out the numbers. || (x + 3)² + 1
+* Find the lowest point
+? Write down the lowest point of y = (x − 4)² + 7
+- The bracket is 0 when x is 4. || x = 4
+- Then y is 7. || (4, 7)
+r: Halve the number with x. Then subtract its square.
+r: y = (x − p)² + q has its lowest point at (p, q).
+#
+? Write 2x² − 12x + 7 in the form a(x + b)² + c
+- Take 2 out of the first two parts. || 2(x² − 6x) + 7
+- Halve −6. It is −3. Subtract 3² = 9. || 2[(x − 3)² − 9] + 7
+- Multiply −9 by 2. || 2(x − 3)² − 18 + 7
+- Work out the numbers. || 2(x − 3)² − 11
+= 2(x − 3)² − 11
+x: x² + 6x = (x + 3)²
+v: x² + 6x = (x + 3)² − 9
+o: Write x² + 8x + 3 in the form (x + a)² + b || (x + 4)² − 13
+o: Write down the lowest point of y = (x − 5)² + 2 || (5, 2)
+o: Write 3x² + 6x + 10 in the form a(x + b)² + c || 3(x + 1)² + 7

@@ -151,6 +151,8 @@ export function tex(src) {
     const w = /^[A-Za-z]+/.exec(s.slice(i));
     if (w && w[0].length === 1 && bold && s.slice(i - 2, i) === '**' && s.slice(i + 1, i + 3) === '**') { out += w[0]; i++; continue; }   // vectors **a**, **i** are bold and upright, like in the exam
     if (w) { out += word(w[0], s.slice(0, i), s.slice(i + w[0].length)) ? (/^d[a-zA-Z]$/.test(w[0]) && w[0] !== 'dn' ? `d<i>${w[0][1]}</i>` : /^[a-k]E$/.test(w[0]) && s[i + 2] === '(' ? `<i>${w[0][0]}</i>E` : `<i>${w[0]}</i>`) : w[0]; i += w[0].length; continue; }
+    if (c === '✓') { out += '<svg class="yes" viewBox="0 0 20 18" role="img" aria-label="right"><path d="M2 10c3 1.500 4 3.500 5 6C9.500 9.500 13 5 18.500 2"/></svg>'; i++; continue; }
+    if (c === '✗') { out += '<svg class="nope" viewBox="0 0 20 18" role="img" aria-label="wrong"><path d="M3 2.500 17 16M16.500 2 4 16"/></svg>'; i++; continue; }
     if (/[αβθλμσδξ]/.test(c)) { out += `<i>${c}</i>`; i++; continue; }
     out += esc(c); i++;
   }
@@ -158,6 +160,7 @@ export function tex(src) {
 }
 
 export const TEX_CSS = `
+.yes,.nope{display:inline-block;width:.95em;height:.85em;vertical-align:-.05em;fill:none;stroke:#1C7C46;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.nope{stroke:#C81E2B}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.12;margin:0 .14em;font-size:.88em}
 .fr>span{padding:0 .22em .06em;display:block;white-space:nowrap}.fr>span+span{border-top:.075em solid currentColor;padding-top:.1em}
 .fr .fr{font-size:.86em}

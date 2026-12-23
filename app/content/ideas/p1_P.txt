@@ -1,0 +1,122 @@
+@P1
+w: The small number up high is a power. Learn what to do with powers.
+* Multiply: add the powers
+? Simplify a³ × a⁴
+- The letter is the same. Add 3 and 4. || a³ × a⁴ = a⁷
+* Divide: subtract the powers
+? Simplify a⁹ ÷ a²
+- Subtract 2 from 9. || a⁹ ÷ a² = a⁷
+* Power of a power: multiply
+? Simplify (a³)⁴
+- Multiply 3 and 4. || (a³)⁴ = a¹²
+r: ×: add     ÷: subtract     ( )⁴: multiply
+r: a⁰ = 1     a¹ = a
+#
+? Simplify (2x³y)⁴
+- The power 4 goes on every part. || 2⁴ × (x³)⁴ × y⁴
+- Do the number. || 2 × 2 × 2 × 2 = 16
+- Do x: multiply the powers. || (x³)⁴ = x¹²
+- Put it together. || 16x¹²y⁴
+= 16x¹²y⁴
+x: 2⁴ = 2 × 4 = 8
+v: 2⁴ = 2 × 2 × 2 × 2 = 16
+
+@P2
+w: A power can be negative, or a fraction. Each one tells you what to do.
+* A minus power: flip it
+? Work out 5^{−2}
+- The minus means 1 over. || 5^{−2} = [1//5²]
+- Work out the power. || [1//25]
+* A fraction power: the bottom is a root
+? Work out 8^{1/3}
+- The bottom is 3, so take the cube root. || ∛8 = 2
+* Root first, then power
+? Work out 8^{2/3}
+- The bottom is 3: cube root. || ∛8 = 2
+- The top is 2: square it. || 2² = 4
+r: Minus: flip.     Bottom: root.     Top: power.
+r: Do them in this order: flip, root, power.
+#
+? Simplify fully ( [27a⁶//8] )^{−2/3}
+- Minus: flip the fraction. || ( [8//27a⁶] )^{2/3}
+- Bottom is 3: cube root of every part. || ( [2//3a²] )²
+- Top is 2: square every part. || [4//9a⁴]
+= [4//9a⁴]
+x: 5^{−2} = −25
+v: 5^{−2} = [1//25]
+o: Work out 2^{−3} || [1//8]
+o: Work out 27^{2/3} || 9
+o: Write [1//x³] as a power of x || x^{−3}
+
+@P3
+w: The unknown letter is in the power. Make the big numbers the same.
+* The same base on both sides
+? 2^{x} = 32. Find x.
+- Write 32 with the number 2. || 32 = 2 × 2 × 2 × 2 × 2 = 2⁵
+- The big numbers are the same, so the powers are the same. || 2^{x} = 2⁵ \\ x = 5
+* Change both sides
+? 9^{x} = 27. Find x.
+- Write 9 and 27 with the number 3. || 9 = 3² \\ 27 = 3³
+- Put them in. || (3²)^{x} = 3³ \\ 3^{2x} = 3³
+- The powers are the same. || 2x = 3 \\ x = 1.5
+r: 4, 8, 16 and 32 are powers of 2.     9, 27 and 81 are powers of 3.
+r: Same big number on both sides: the powers are equal.
+#
+? [4^{x} × 8²//2⁵] = 2⁹     Find the value of x.
+- Write 4 and 8 with the number 2. || 4^{x} = 2^{2x} \\ 8² = 2⁶
+- For ×, add the powers. || 2^{2x} × 2⁶ = 2^{2x + 6}
+- For ÷, subtract the power 5. || 2^{2x + 6 − 5} = 2^{2x + 1}
+- The powers are equal. || 2x + 1 = 9
+- Solve it. || 2x = 8 \\ x = 4
+= x = 4
+t: Write the line with the same big number. The answer alone does not get full marks.
+o: 2^{x} = 64. Find x. || x = 6
+o: 4^{x} = 8. Find x. || x = 1.5
+o: [5^{n} × 5⁴//5²] = 5⁹. Find n. || n = 7
+
+@P4
+w: √9 = 3 is easy. √3 does not work out, so we leave it as √3. It is called a surd.
+* Make a surd smaller
+? Simplify √{12}
+- Find a square number inside. || 12 = 4 × 3
+- The root of 4 is 2. || √{12} = √4 × √3 = 2√3
+* Add surds that are the same
+? Work out 5√3 − 2√3
+- It works like 5x − 2x. || 5√3 − 2√3 = 3√3
+* A surd times itself
+? Work out √5 × √5
+- The root goes away. || √5 × √5 = 5
+r: Square numbers to look for: 4, 9, 16, 25, 36, 49
+#
+? Write (4 − √5)² in the form a − b√5
+- Write the bracket two times. || (4 − √5)(4 − √5)
+- Multiply every part. || 16 − 4√5 − 4√5 + 5
+- Add the numbers. Add the surds. || 21 − 8√5
+= 21 − 8√5
+x: (4 − √5)² = 16 − 5
+v: (4 − √5)² = 16 − 8√5 + 5
+
+@P5
+w: We do not want a root on the bottom. Change the bottom into a normal number.
+* One root on the bottom
+? Rationalise [10//√5]
+- Multiply the top and the bottom by √5. || [10 × √5//√5 × √5]
+- √5 × √5 = 5 || [10√5//5]
+- 10 ÷ 5 = 2 || 2√5
+* A number and a root on the bottom
+? Rationalise [2//3 − √7]
+- Change the sign: use 3 + √7. || [2(3 + √7)//(3 − √7)(3 + √7)]
+- The bottom is 3² − 7. || 9 − 7 = 2
+- The 2s cancel. || [2(3 + √7)//2] = 3 + √7
+r: Bottom √a: multiply by √a.
+r: Bottom a − √b: multiply by a + √b. The bottom becomes a² − b.
+#
+? Show that [6//4 − √{10}] can be written as 4 + √{10}
+- Change the sign. Multiply the top and the bottom by 4 + √{10}. || [6(4 + √{10})//(4 − √{10})(4 + √{10})]
+- Work out the bottom: 4² − 10. || 16 − 10 = 6
+- The 6s cancel. || [6(4 + √{10})//6] = 4 + √{10}
+= 4 + √{10}
+t: “Show that” means the marks are for the lines, not for the answer.
+o: Rationalise [6//√3] || 2√3
+o: Rationalise [1//√3] || [√3//3]
+o: Show that [4//3 − √5] = 3 + √5 || [4(3 + √5)//9 − 5] = 3 + √5

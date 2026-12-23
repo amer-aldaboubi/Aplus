@@ -4,13 +4,14 @@ import { EXAM2, IDEAS2, PARTS2 } from './paper2';
 import { EXAMF, IDEASF, PARTSF } from './fpm';
 import { EXAMS, IDEASS, PARTSS } from './s1';
 import { PRACTICE } from './practice';
+import { EASY } from './easy';
 
 const slug = (t) => t.replace(/[^A-Za-z0-9]+/g, '_');
 const paper = (id, name, file, exams, parts, ideas, inPart) => ({
   id, name, exams, all: `notes/simple/${file}_All_simple_notes.pdf`,
   parts: parts.map((p) => {
     const base = `notes/simple/${file}_${String(p.n).padStart(2, '0')}_${slug(p.t)}`;
-    return { id: p.id, n: p.n, t: p.t, paper: id, pdf: base + '.pdf', sheet: base + '_Worksheet.pdf', ideas: ideas.filter((x) => inPart(x, p)) };
+    return { id: p.id, n: p.n, t: p.t, paper: id, pdf: base + '.pdf', sheet: base + '_Worksheet.pdf', ideas: ideas.filter((x) => inPart(x, p)).map((x) => ({ ...x, ...EASY[x.id] })) };
   }),
 });
 const first = (x, p) => x.id[0] === p.id;

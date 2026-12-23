@@ -1,0 +1,102 @@
+@S1
+w: A set is a list of things. Each symbol has an easy meaning.
+* ∩ means BOTH
+? A = {1, 2, 3, 4} and B = {3, 4, 5}. List A ∩ B
+- Look for the numbers that are in both lists. || 3, 4
+* ∪ means ALL TOGETHER
+? A = {1, 2, 3, 4} and B = {3, 4, 5}. List A ∪ B
+- Write every number. Write each one only once. || 1, 2, 3, 4, 5
+* ′ means NOT
+? ξ = {1, 2, 3, 4, 5, 6} and A = {1, 2, 3, 4}. List A′
+- Look in ξ. Take the numbers that are NOT in A. || 5, 6
+r: ∩ both     ∪ all together     ′ not
+r: ξ everything we use     ∅ nothing     n(A) how many are in A
+r: 3 ∈ A: 3 is in A     7 ∉ A: 7 is not in A     B ⊂ A: B is inside A
+#
+? ξ = {whole numbers from 1 to 10}, A = {even numbers}, B = {multiples of 3}. List the members of (a) A ∩ B, (b) A ∪ B, (c) A′
+- Write the two lists first. || A = 2, 4, 6, 8, 10 \\ B = 3, 6, 9
+- (a) In both lists. || 6
+- (b) All together, each one once. || 2, 3, 4, 6, 8, 9, 10
+- (c) In ξ, but not in A. || 1, 3, 5, 7, 9
+= (a) 6   (b) 2, 3, 4, 6, 8, 9, 10   (c) 1, 3, 5, 7, 9
+x: A ∪ B = 2, 3, 4, 6, 6, 8, 9, 10
+v: A ∪ B = 2, 3, 4, 6, 8, 9, 10
+o: A = {1, 2, 3, 4, 5} and B = {4, 5, 6}. List the members of A ∩ B. || 4, 5
+o: For the same sets, find n(A ∪ B). || 6
+o: A = {x : x is a whole number and 0 < x < 5}. List the members of A. || 1, 2, 3, 4
+
+@S2
+w: The circles show who is in A, in B, in both, or in none.
+* Start in the middle
+fig: venn({ A: 'tea', B: 'coffee', a: 3, m: 3, b: 2, o: 2 })
+? There are 10 students. 6 like tea, 5 like coffee and 3 like both. How many like none?
+- Put the 3 in the middle. || both = 3
+- Tea has 6. Take the middle away. || 6 − 3 = 3
+- Coffee has 5. Take the middle away. || 5 − 3 = 2
+- Add the parts. Subtract from 10. || 3 + 3 + 2 = 8 \\ 10 − 8 = 2
+r: Start in the middle. Then go out.
+r: All the parts add up to the total.
+#
+? There are 30 students. 18 study French, 15 study Spanish and 4 study neither. How many study both?
+- Take away the 4 who study neither. || 30 − 4 = 26
+- Add the two languages. || 18 + 15 = 33
+- 33 is too big. The middle was counted two times. || 33 − 26 = 7
+= 7 students
+x: only tea = 6
+v: only tea = 6 − 3 = 3
+o: In the French and Spanish question, how many study only Spanish? || 15 − 7 = 8
+o: 50 people: 30 like tea, 27 like coffee and 5 like neither. How many like both? || 57 − 45 = 12
+
+@S3
+w: Three circles. Start in the centre and work out.
+* Two circles, but not the third
+fig: venn3({ ab: 3, abc: 2, hi: 'ab' })
+? 5 people like tea and coffee. 2 of them like juice too. How many like tea and coffee, but not juice?
+- The 5 has the centre inside it. Take the centre away. || 5 − 2 = 3
+* Only one circle
+fig: venn3({ a: 4, ab: 3, abc: 2, ac: 1, hi: 'a' })
+? 10 people like tea. Three parts of the tea circle are 3, 2 and 1. How many like only tea?
+- Add the three parts. || 3 + 2 + 1 = 6
+- Subtract from 10. || 10 − 6 = 4
+r: 1. the centre   2. the pairs   3. only one   4. outside
+r: Each time, take away what is already there.
+#
+fig: venn3({ a: 7, b: 9, c: 3, ab: 7, bc: 4, ac: 3, abc: 5, o: 2 })
+? 40 people were asked about tea, coffee and juice. 5 like all three. 12 like tea and coffee, 9 like coffee and juice, 8 like tea and juice. 22 like tea, 25 like coffee, 15 like juice. How many like none?
+- Take the centre (5) away from each pair. || 12 − 5 = 7 \\ 9 − 5 = 4 \\ 8 − 5 = 3
+- Only tea. || 22 − (5 + 7 + 3) = 7
+- Only coffee. || 25 − (5 + 7 + 4) = 9
+- Only juice. || 15 − (5 + 4 + 3) = 3
+- Add all the parts. || 5 + 7 + 4 + 3 + 7 + 9 + 3 = 38
+- Subtract from 40. || 40 − 38 = 2
+= 2 people
+t: “12 like tea and coffee” has the 5 in the centre inside it.
+o: In the exam example, how many people like only coffee? || 9
+o: In the exam example, how many people like exactly two drinks? || 7 + 4 + 3 = 14
+
+@S4
+w: Count what you want. Count what you choose from. Write a fraction.
+* Choose from everyone
+fig: venn({ A: 'tea', B: 'coffee', a: 3, m: 3, b: 2, o: 2 })
+? One of the 10 students is chosen. Find the probability that the student likes tea and coffee.
+- How many like both? || 3
+- How many are there? || 10
+- Write the fraction. || [3//10]
+* Choose from one circle
+fig: venn({ A: 'tea', B: 'coffee', a: 3, m: 3, b: 2, o: 2, f: 'A' })
+? One of the students who like tea is chosen. Find the probability that this student likes coffee.
+- Choose only from the tea circle. || 3 + 3 = 6
+- How many of them like coffee? || 3
+- Write the fraction. || [3//6] = [1//2]
+r: probability = [how many you want//how many you choose from]
+r: “Given that…” and “one of the people who…” make the bottom smaller.
+#
+? 40 people were asked. 22 like tea and 12 of them also like coffee. One of the people who like tea is chosen at random. Find the probability that this person likes coffee.
+- We choose only from the tea people. || bottom = 22
+- How many of them like coffee? || top = 12
+- Write the fraction. Make it simpler. || [12//22] = [6//11]
+= [6//11]
+x: One of the 6 tea students is chosen: [3//10]
+v: One of the 6 tea students is chosen: [3//6]
+o: 15 people have a cat. 6 of them also have a dog. One person with a cat is chosen. Find the probability that this person also has a dog. || [6//15] = [2//5]
+o: 20 students play football. 8 of them also swim. One of the football players is chosen. Find the probability that this student does not swim. || [12//20] = [3//5]

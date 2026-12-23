@@ -1,0 +1,244 @@
+@N0
+w: Some parts of a calculation come first. Do them in the right order.
+* × and ÷ come before + and −
+? Work out 2 + 3 × 4
+- Do × first. || 3 × 4 = 12
+- Now do +. || 2 + 12 = 14
+* Two minus signs together make a plus
+? Work out −3 − (−8)
+- Change − (−8) into + 8. || −3 + 8
+- Start at −3. Go up 8. || = 5
+* Multiply with minus signs
+? Work out −4 × −2 and −4 × 2
+- The signs are the same: the answer is +. || −4 × −2 = 8
+- The signs are different: the answer is −. || −4 × 2 = −8
+r: Order: brackets, powers, × and ÷, then + and −.
+r: − − makes +     − × − makes +     − × + makes −
+#
+? Work out [7.2 − 2.4//0.6 × 2]
+- Work out the top. || 7.2 − 2.4 = 4.8
+- Work out the bottom. || 0.6 × 2 = 1.2
+- Top ÷ bottom. || 4.8 ÷ 1.2 = 4
+= 4
+x: 2 + 3 × 4 = 5 × 4 = 20
+v: 2 + 3 × 4 = 2 + 12 = 14
+o: Work out −5 − (−2) || −3
+o: Work out 5 + 2 × 3² || 23
+o: The temperature is −4°C. It goes up by 9°C. What is it now? || 5°C
+
+@N1
+w: Add, subtract, multiply and divide fractions. Write every step.
+* Change a mixed number
+? Write 2[3//5] as one fraction
+- Whole number × bottom, then + top. || 2 × 5 + 3 = 13
+- Keep the same bottom. || [13//5]
+* Add or subtract: make the bottoms the same
+? Work out [1//2] + [1//3]
+- 2 and 3 both go into 6. || [3//6] + [2//6]
+- Add the tops. Keep the bottom. || [5//6]
+* Multiply: top × top, bottom × bottom
+? Work out [2//3] × [4//5]
+- Multiply the tops and the bottoms. || [2 × 4//3 × 5] = [8//15]
+* Divide: flip the second one
+? Work out [2//3] ÷ [5//7]
+- Flip the second fraction. Change ÷ to ×. || [2//3] × [7//5]
+- Multiply. || [14//15]
+r: + and −: same bottom first.
+r: ÷: flip the second fraction, then multiply.
+#
+? Show that 2[2//5] ÷ 1[1//15] = 2[1//4]
+- Change the first mixed number. || 2[2//5] = [12//5]
+- Change the second one. || 1[1//15] = [16//15]
+- Flip the second one and multiply. || [12//5] × [15//16] = [180//80]
+- Make it simpler. Divide by 20. || [180//80] = [9//4]
+- Change it back to a mixed number. || [9//4] = 2[1//4]
+= 2[1//4]
+t: Do not write only the calculator answer. No steps, no marks.
+
+@N2
+w: 0.777… goes on for ever. Change it into a fraction.
+* One digit repeats: multiply by 10
+? Write 0.~7 as a fraction
+- Call it x. || x = 0.777…
+- Multiply by 10. || 10x = 7.777…
+- Subtract the first line from the second. || 9x = 7
+- Divide by 9. || x = [7//9]
+* The first digit does not repeat
+? Write 0.1~6 as a fraction
+- Call it x. || x = 0.1666…
+- Multiply by 10, and by 100. || 10x = 1.666… \\ 100x = 16.666…
+- Subtract. The 6s go away. || 90x = 15
+- Divide by 90. || x = [15//90] = [1//6]
+r: 1 digit repeats: use 10x.     2 digits repeat: use 100x.
+r: Then subtract. The part that repeats goes away.
+#
+? Use algebra to show that 0.~4~5 = [5//11]
+- Call it x. || x = 0.4545…
+- 2 digits repeat, so multiply by 100. || 100x = 45.4545…
+- Subtract the first line from the second. || 99x = 45
+- Divide by 99. || x = [45//99]
+- Divide the top and the bottom by 9. || x = [5//11]
+= [5//11]
+t: “Use algebra” means you must write the lines with x.
+o: Write 0.~4 as a fraction || x = [4//9]
+o: Write 0.2~3 as a fraction || 100x − 10x = 21, so x = [21//90] = [7//30]
+
+@N3
+w: Make a number easier. Then you can work out a quick answer.
+* Round to 1 significant figure
+? Round 0.0384 to 1 significant figure
+- Find the first digit that is not 0. || 0.0**3**84
+- Look at the next digit. It is 8. || 8 is 5 or more
+- So the 3 goes up to 4. || 0.04
+* Estimate: round first, then work it out
+? Work out an estimate for 4.92 × 31.6
+- Round each number to 1 significant figure. || 4.92 → 5 \\ 31.6 → 30
+- Use the easy numbers. || 5 × 30 = 150
+r: The next digit is 5 or more: go up. It is less than 5: stay.
+r: Estimate = round EVERY number to 1 significant figure, then calculate.
+#
+? Work out an estimate for [812 × 0.39//19.6]. Show the numbers you use.
+- Round each number. || 812 → 800 \\ 0.39 → 0.4 \\ 19.6 → 20
+- Work out the top. || 800 × 0.4 = 320
+- Divide by the bottom. || 320 ÷ 20 = 16
+= 16
+x: 812 → 8
+v: 812 → 800
+
+@N4
+w: A rounded number is not exact. Find the smallest and the biggest it could be.
+* Half down, half up
+fig: bound(8, 0.5, 'cm')
+? A pencil is 8 cm, to the nearest cm. Find the lower bound and the upper bound.
+- It is to the nearest 1 cm. Halve it. || 1 ÷ 2 = 0.5
+- Subtract for the lower bound. || 8 − 0.5 = 7.5 cm
+- Add for the upper bound. || 8 + 0.5 = 8.5 cm
+r: Nearest 10: half is 5.     Nearest 1: half is 0.5
+r: 1 decimal place: half is 0.05     2 decimal places: half is 0.005
+#
+? A rope is 6.4 m long, correct to 1 decimal place. Write down the lower bound and the upper bound.
+- 1 decimal place is the nearest 0.1. Halve it. || 0.1 ÷ 2 = 0.05
+- Subtract. || 6.4 − 0.05 = 6.35 m
+- Add. || 6.4 + 0.05 = 6.45 m
+= 6.35 m and 6.45 m
+x: 8 cm to the nearest cm: upper bound = 8.4
+v: 8 cm to the nearest cm: upper bound = 8.5
+
+@N5
+w: Find the biggest or the smallest possible answer.
+* Biggest area: use the two big numbers
+? A rectangle is 8 cm by 3 cm, to the nearest cm. Find the upper bound of the area.
+- Find the upper bounds. || 8.5 and 3.5
+- Multiply them. || 8.5 × 3.5 = 29.75 cm²
+* Biggest difference: big − small
+? a = 12 and b = 5, to the nearest whole number. Find the upper bound of a − b.
+- Take a as big as you can. || 12.5
+- Take b as small as you can. || 4.5
+- Subtract. || 12.5 − 4.5 = 8
+* Biggest fraction: big ÷ small
+? A car goes 100 m (nearest 10 m) in 8 s (nearest second). Find the upper bound of the speed.
+- Big distance. || 105
+- Small time. || 7.5
+- Divide. || 105 ÷ 7.5 = 14 m/s
+r: Biggest: big + big, big × big, big − small, big ÷ small
+r: Smallest: small + small, small × small, small − big, small ÷ big
+#
+? T = [a//b − c]     a = 8.4, b = 5.6 and c = 2.1, each correct to 1 decimal place. Work out the upper bound of T. Give your answer to 3 significant figures.
+- We want a big top. || a = 8.45
+- We want a small bottom, so small b − big c. || 5.55 − 2.15 = 3.4
+- Divide. || 8.45 ÷ 3.4 = 2.485…
+- Round to 3 significant figures. || 2.49
+= 2.49
+x: Biggest a ÷ b = big ÷ big
+v: Biggest a ÷ b = big ÷ small
+o: a = 20 and b = 6, to the nearest whole number. Find the upper bound of a − b. || 20.5 − 5.5 = 15
+o: A rectangle is 8 cm by 3 cm, to the nearest cm. Find the lower bound of its area. || 7.5 × 2.5 = 18.75 cm²
+o: A car goes 100 m (nearest 10 m) in 8 s (nearest second). Find the lower bound of the speed, to 3 significant figures. || 95 ÷ 8.5 = 11.2 m/s
+
+@N6
+w: Two bounds are different. Find one number that is right for both.
+* Round both until they are the same
+? The answer is between 14.23 and 14.28. Write it to a suitable degree of accuracy.
+- Round both to 1 decimal place. || 14.2 and 14.3 ✗
+- They are different. Round to a whole number. || 14 and 14 ✓
+- Write the number and the reason. || 14, because both round to 14
+r: Both bounds must round to the same number.
+r: Always write the reason.
+#
+? v = [s//t]     s = 41.3 correct to 1 decimal place, t = 6.25 correct to 2 decimal places. Work out v to a suitable degree of accuracy. Give a reason.
+- Lower bound: small top ÷ big bottom. || 41.25 ÷ 6.255 = 6.594…
+- Upper bound: big top ÷ small bottom. || 41.35 ÷ 6.245 = 6.621…
+- Round both to 2 decimal places. || 6.59 and 6.62 ✗
+- Round both to 1 decimal place. || 6.6 and 6.6 ✓
+= v = 6.6, because both bounds round to 6.6
+t: You need the reason in words to get the last mark.
+
+@N7
+w: Learn five words: factor, multiple, prime, square, cube.
+* Factors go into the number
+? Find all the factors of 12
+- Find the pairs that make 12. || 1 × 12 \\ 2 × 6 \\ 3 × 4
+- Write them in order. || 1, 2, 3, 4, 6, 12
+* Multiples are the times table
+? Write the first four multiples of 12
+- Count in 12s. || 12, 24, 36, 48
+* A prime has only 2 factors: 1 and itself
+? Is 13 prime? Is 15 prime?
+- Only 1 × 13 makes 13. || 13 is prime
+- 3 × 5 also makes 15. || 15 is not prime
+r: Primes: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29
+r: Squares: 1, 4, 9, 16, 25     Cubes: 1, 8, 27, 64, 125
+#
+? From the numbers 2, 9, 15, 16, 27, 29 write down (a) the prime numbers, (b) a cube number, (c) two factors of 45.
+- (a) They have only 2 factors. || 2 and 29
+- (b) 3 × 3 × 3 = 27 || 27
+- (c) They go into 45. || 45 = 9 × 5 = 15 × 3
+= (a) 2, 29   (b) 27   (c) 9, 15
+x: 1 is prime
+v: 1 is not prime. 2 is the smallest prime.
+
+@N8
+w: [3//4], 0.75 and 75% are the same amount. Change from one to another.
+* Fraction → decimal → percentage
+? Write [3//4] as a decimal and as a percentage
+- Top ÷ bottom. || 3 ÷ 4 = 0.75
+- Multiply by 100. || 0.75 × 100 = 75%
+* Fraction of an amount
+? Work out [3//4] of 60
+- Divide by the bottom. || 60 ÷ 4 = 15
+- Multiply by the top. || 15 × 3 = 45
+* One number as a percentage of another
+? Sara gets 17 out of 20. Write this as a percentage.
+- Write it as a fraction. || [17//20] = 0.85
+- Multiply by 100. || 0.85 × 100 = 85%
+r: To put numbers in order, change them all to decimals.
+#
+? A club has 24 boys and 36 girls. Work out the number of boys as a percentage of the club.
+- Find the total. || 24 + 36 = 60
+- Boys over total. || [24//60] = 0.4
+- Multiply by 100. || 0.4 × 100 = 40%
+= 40%
+x: 24 boys and 36 girls: [24//36] are boys
+v: 24 boys and 36 girls: [24//60] are boys
+
+@N9
+w: Change money, time and units.
+* Money: one way ×, the other way ÷
+? $1 = 3.67 dirhams. (a) Change $80 to dirhams. (b) Change 734 dirhams to dollars.
+- (a) Dollars to dirhams: multiply. || 80 × 3.67 = 293.60 dirhams
+- (b) Dirhams to dollars: divide. || 734 ÷ 3.67 = $200
+* Minutes to hours: ÷ 60
+? Write 2 hours 45 minutes in hours
+- Divide the minutes by 60. || 45 ÷ 60 = 0.75
+- Add the 2 hours. || 2.75 hours
+r: 1 km = 1000 m     1 m = 100 cm     1 cm = 10 mm
+r: 1 kg = 1000 g     1 litre = 1000 ml
+#
+? £1 = 4.60 dirhams. Rami changes 1150 dirhams into pounds. How many pounds does he get?
+- 4.60 dirhams make £1. Find how many 4.60s there are. || 1150 ÷ 4.60 = 250
+= £250
+x: 2 hours 45 minutes = 2.45 hours
+v: 2 hours 45 minutes = 2.75 hours
+o: A film starts at 18:35 and lasts 1 hour 50 minutes. At what time does it end? || 20:25
+o: $1 = 3.67 dirhams. Change $50 into dirhams. || 183.50 dirhams
+o: A bottle holds 1.5 litres. How many 125 ml glasses can it fill? || 1500 ÷ 125 = 12
