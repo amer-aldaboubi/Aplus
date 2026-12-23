@@ -40,26 +40,6 @@ export function SiteStats({ compact }) {
   );
 }
 
-function IntroVideo() {
-  const [on, setOn] = useState(false);
-  return (
-    <div className="card overflow-hidden mt-5 text-left">
-      {on ? (
-        <video src="episode1.mp4" poster="episode1-poster.jpg" controls autoPlay playsInline preload="metadata" style={{ display: 'block', width: '100%', background: '#000' }} />
-      ) : (
-        <button onClick={() => setOn(true)} aria-label="Play the A+ Maths Hub video" className="relative block w-full p-0" style={{ background: '#000' }}>
-          <img src="episode1-poster.jpg" alt="" style={{ display: 'block', width: '100%', opacity: 0.92 }} />
-          <span className="absolute left-1/2 top-1/2 flex items-center justify-center rounded-full" style={{ transform: 'translate(-50%,-50%)', width: 64, height: 64, background: 'rgba(47,111,228,.95)', color: '#fff', fontSize: 26, paddingLeft: 5 }}>▶</span>
-        </button>
-      )}
-      <div className="px-4 py-3">
-        <div className="font-bold text-[15px]">Watch: How to use A+ (4 min)</div>
-        <div className="muted text-[13px]">Sign in, mark yourself, get help, calculator and games.</div>
-      </div>
-    </div>
-  );
-}
-
 export function SignInScreen() {
   const hub = useHub();
   const [busy, setBusy] = useState(false);
@@ -99,7 +79,6 @@ export function SignInScreen() {
           {hub.config.domain && hub.mode === 'firebase' && <div className="faint text-[12px] mt-3">School accounts: only @{hub.config.domain} can sign in.</div>}
         </div>
 
-        <IntroVideo />
         <div className="mt-5"><SiteStats /></div>
       </div>
     </div>
