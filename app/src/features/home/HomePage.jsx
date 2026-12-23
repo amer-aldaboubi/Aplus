@@ -362,7 +362,7 @@ const NH_CSS = `
 .nh-subj{position:relative;overflow:hidden;color:#fff;border:0;border-radius:24px;padding:24px;min-height:200px;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left;transition:transform .25s,box-shadow .25s}
 .nh-subj:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 22px 34px -16px rgba(30,40,120,.55)}
 .nh-subj:active{transform:scale(.97)}
-.nh-glyph{position:absolute;right:6px;top:-18px;font:700 130px/1 Georgia,serif;opacity:.25;animation:nhfloat 5s ease-in-out infinite;pointer-events:none}
+.nh-glyph{position:absolute;right:10px;bottom:2px;font:700 122px/1 Georgia,serif;opacity:.25;animation:nhfloat 5s ease-in-out infinite;pointer-events:none}
 .nh-go{margin-top:auto;align-self:flex-start;background:rgba(255,255,255,.25);padding:8px 16px;border-radius:999px;font-weight:800;font-size:14px}
 .nh-hero{position:relative;overflow:hidden;color:#fff;border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:12px;background-size:240% 240%;animation:nhshift 9s ease infinite,nhup .6s both}
 .nh-lab{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;background:rgba(255,255,255,.22);padding:5px 14px;border-radius:999px;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase}

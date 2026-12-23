@@ -85,13 +85,20 @@ export function Header({ onSearch }) {
         .nav-item.on{background:rgba(255,255,255,.16);color:#fff}
         .hdr-desktop{display:none}
         @media (min-width:900px){.hdr-desktop{display:flex}.hdr-mobile{display:none!important}}
-        @media (max-width:1399px){.nav-wide{display:none}}
+        /* The bar must fit on every laptop. Wide screens show everything; smaller ones drop the least useful words first (Worksheets and Exam practice are always in More). */
+        .hdr-in{max-width:1320px;height:60px}.hdr-search{width:170px;height:38px}
+        .hdr-who{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        @media (min-width:1600px){.hdr-in{max-width:1580px}}
+        @media (max-width:1599px){.nav-wide{display:none}}
+        @media (max-width:1279px){.hdr-w1{display:none!important}}
+        @media (max-width:1179px){.hdr-w2{display:none!important}.hdr-search{width:42px;justify-content:center}}
+        @media (max-width:1059px){.hdr-w3{display:none!important}.hdr-who{max-width:92px}.nav-item{padding:8px 9px}}
       `}</style>
       <header className="no-print" style={{ background: 'var(--color-navy-800)', color: '#fff', position: 'sticky', top: 0, zIndex: 50, boxShadow: '0 1px 0 rgba(255,255,255,.06), 0 2px 12px rgba(15,30,61,.25)' }}>
-        <div className="mx-auto flex items-center gap-2 px-4" style={{ maxWidth: 1320, height: 60 }}>
+        <div className="hdr-in mx-auto flex items-center gap-2 px-4">
           <button onClick={() => go('home')} className="flex items-center gap-2.5 bg-transparent border-0 p-0 text-white" aria-label="A+ Maths Hub home">
             <span className="flex items-center justify-center rounded-[10px] font-extrabold" style={{ width: 36, height: 36, background: 'var(--color-brand-500)', fontSize: 16 }}>A+</span>
-            <span className="font-bold text-[17px] tracking-tight whitespace-nowrap hidden min-[1200px]:inline">Maths Hub</span>
+            <span className="hdr-w1 font-bold text-[17px] tracking-tight whitespace-nowrap hidden min-[900px]:inline">Maths Hub</span>
           </button>
 
           <nav className="hdr-desktop items-center gap-1 ml-4">
@@ -120,18 +127,18 @@ export function Header({ onSearch }) {
 
           <div className="flex-1" />
 
-          <button onClick={onSearch} className="hdr-desktop items-center gap-2 rounded-[10px] px-3 text-left" style={{ height: 38, width: 170, background: 'rgba(255,255,255,.12)', color: 'rgba(255,255,255,.75)', fontSize: 14 }}>
+          <button onClick={onSearch} aria-label="Search questions" className="hdr-desktop hdr-search items-center gap-2 rounded-[10px] px-3 text-left" style={{ background: 'rgba(255,255,255,.12)', color: 'rgba(255,255,255,.75)', fontSize: 14 }}>
             <IconSearch size={17} />
-            <span className="whitespace-nowrap">Search questions…</span>
-            <span className="ml-auto text-[11px] font-semibold px-1.5 py-0.5 rounded" style={{ background: 'rgba(255,255,255,.14)' }}>/</span>
+            <span className="hdr-w2 whitespace-nowrap">Search</span>
+            <span className="hdr-w2 ml-auto text-[11px] font-semibold px-1.5 py-0.5 rounded" style={{ background: 'rgba(255,255,255,.14)' }}>/</span>
           </button>
           <button onClick={onSearch} className="hdr-mobile btn btn-ghost btn-sm text-white" aria-label="Search" style={{ color: '#fff' }}>
             <IconSearch size={22} />
           </button>
 
           {!guest && (
-            <button onClick={() => emit(EV.OPEN_GAMES)} className="hdr-desktop nav-item" title="Game Zone">
-              <IconGame size={18} /> Games <GamesBadge dark />
+            <button onClick={() => emit(EV.OPEN_GAMES)} className="hdr-desktop nav-item" title="Game Zone" aria-label="Games">
+              <IconGame size={18} /> <span className="hdr-w3">Games</span> <GamesBadge dark />
             </button>
           )}
 
@@ -143,11 +150,11 @@ export function Header({ onSearch }) {
                 <button onClick={() => go('progress')} className="flex items-center gap-2 rounded-[10px] px-2 py-1 text-left text-white" style={{ background: route.name === 'progress' ? 'rgba(255,255,255,.16)' : 'transparent' }} title="My progress">
                   <Medal b={L.cur} size={32} shape="hex" />
                   <span className="leading-tight">
-                    <span className="block text-[13px] font-bold">{p.name}</span>
-                    <span className="block text-[11px]" style={{ color: 'rgba(255,255,255,.7)' }}>{L.cur.n}{p.cls && p.cls !== 'All students' ? ' · ' + p.cls : ''}</span>
+                    <span className="hdr-who block text-[13px] font-bold">{p.name}</span>
+                    <span className="hdr-who block text-[11px]" style={{ color: 'rgba(255,255,255,.7)' }}>{L.cur.n}{p.cls && p.cls !== 'All students' ? ' · ' + p.cls : ''}</span>
                   </span>
                 </button>
-                <button onClick={hub.signOut} className="btn btn-sm" style={{ background: 'rgba(255,255,255,.12)', color: '#fff' }}><IconLogout size={16} /> Sign out</button>
+                <button onClick={hub.signOut} className="btn btn-sm" style={{ background: 'rgba(255,255,255,.12)', color: '#fff' }} title="Sign out" aria-label="Sign out"><IconLogout size={16} /> <span className="hdr-w2">Sign out</span></button>
               </>
             )}
           </div>
