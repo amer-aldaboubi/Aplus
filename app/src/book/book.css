@@ -213,6 +213,12 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   .stick{position:sticky;top:16px}
 }
 @media (max-width:979px){body{background:var(--paper)}.home .right{order:-1}.home .right::before,.question .left::before{display:none}.page.wide-only{display:none}.spread>.page:last-child,.home .left{flex:1 0 auto}.home .right{flex:none!important}.app .spread{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}}
+/* tablets and half-size windows: three real books in a row, contents in two columns */
+@media (min-width:600px) and (max-width:979px){
+  .cover{flex:1 1 0;width:auto;height:150px;padding:16px 14px 12px 26px}.cover::before{width:12px}.cover .lab{font-size:17px;padding:8px 10px}.cover small{font-size:14px}
+  .cover[aria-pressed='true']{flex:1.7 1 0;padding:16px 14px 12px 26px}
+  .home nav[aria-label='Contents']{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row}
+}
 @media (max-width:360px){:root{--m:42px}.cover{width:86px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.marq>div{width:auto;overflow-x:auto}.marq ul[aria-hidden]{display:none}}
 @media print{.nav,.top,.subs,.bar{display:none}}
