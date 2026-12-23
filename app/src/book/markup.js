@@ -93,7 +93,7 @@ function word(w, before, after) {
 const ROOT = Object.fromEntries(['√', '∛'].map((c) => [c, `${c === '∛' ? '<span class="ri">3</span>' : ''}<svg class="rs" viewBox="0 0 12 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.6 12.2 3 10.8 6.300 19 11.700 0"/></svg><span class="rx">${c}</span>`]));
 /** 1 000 000, 12 cm, sin A, log 5 and (x − 3) are never cut at the end of a line. */
 const glue = (s) => s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/(\d) (?=(?:cm|mm|km|kg|ml|m|g|s)(?![A-Za-z]))/g, '$1\u00a0')
-  .replace(/ ([∪∩|]) (?=\S)/g, '\u00a0$1\u00a0').replace(/\(([CFZ]) shape\)/g, '($1\u00a0shape)')
+  .replace(/ ([∪∩|]) (?=\S)/g, '\u00a0$1\u2060\u00a0').replace(/\(([CFZ]) shape\)/g, '($1\u00a0shape)')
   .replace(/(^|[^A-Za-z0-9α-ω])([A-Za-zα-ω]{1,2}) = (?=−?\d[\d.]*(?![\d/^]))/g, '$1$2\u00a0=\u00a0').replace(/\((−?[A-Za-z\d.]+), (−?[A-Za-z\d.]+)\)/g, '($1,\u00a0$2)').replace(/\((−?[\w.²³]+) ([+−×]) (−?[\w.²³]+)\)/g, '($1\u00a0$2\u00a0$3)')
   .replace(/\b(sin|cos|tan|log|ln)((?:\^\{[^}]*\}|_\{[^}]*\}|[⁻¹²]+)?) (?=\(|\d|[A-Za-zα-ω](?![a-z]))/g, '$1$2\u00a0')
   .replace(/(^|[\s(])([^\s()[\]{}]{1,6}) ([+−×÷]) ((?:[^\s()[\]{}√]{0,4}√(?:\{[^{}\s]{1,5}\}|[\da-z]{1,3})|[^\s()[\]{}√]{1,6}))(?=[\s.,;:)]|$)/g, '$1$2\u00a0$3\u00a0$4')        // 5 + 2√3 inside a sentence
