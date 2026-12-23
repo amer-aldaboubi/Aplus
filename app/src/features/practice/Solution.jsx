@@ -1,51 +1,35 @@
 /* Hand-written style step-by-step solution: hint first, then one step at a time, per part, with marks, answer and watch-outs. */
 import React, { useEffect, useMemo, useState } from 'react';
 import { parseSolution } from '../../data/solution';
+import { beside, fit, linesOf } from '../../data/lines';
+import { useOneLine } from '../../data/oneline';
+import { hintFor, rulesFor } from '../../data/rules';
+import { say } from '../../book/say';
+import { TEX_CSS, tex } from '../../book/markup';
 
 const INK = '#1d3a8a';
 const hand = { fontFamily: "'Caveat', 'Segoe Print', 'Comic Sans MS', cursive", color: INK };
-function tips(text) {
-  const t = text.toLowerCase();
-  const o = [];
-  if (/round (it )?up|whole number of|full tins|cannot buy part/.test(t)) o.push('Round UP to a whole number when you are counting things you must buy.');
-  if (/s\.f\.|sig/.test(t)) o.push('Give the answer to the accuracy the question asks for (significant figures or decimal places).');
-  if (/cm²|m²|cm³|units?/.test(t)) o.push('Write the units, and use square units (cm², m²) for area.');
-  if (/without replacement|not replaced|nothing is replaced|denominators? (go|drop)/.test(t)) o.push('Nothing is put back, so the bottom number of each fraction goes down by 1.');
-  if (/negative/.test(t)) o.push('Check the sign: a negative answer may not make sense here.');
-  if (/reason/.test(t)) o.push('Write the reason in words, for example “angles on a straight line add up to 180°”.');
-  if (/percentage|%/.test(t)) o.push('For a percentage: divide by the ORIGINAL amount, then × 100.');
-  if (/show that|shown/.test(t)) o.push('In a “show that” question write every line of working. The answer is given, so the marks are for the method.');
-  if (/check/.test(t)) o.push('Always check your answer by putting it back into the question.');
-  o.push('Write down every step: method marks are given even if the final answer is wrong.');
-  return o.slice(0, 3);
-}
 
 const COLS = [['#1d4ed8', '#dbeafe'], ['#b91c1c', '#fee2e2'], ['#15803d', '#dcfce7'], ['#a21caf', '#fae8ff'], ['#c2410c', '#ffedd5'], ['#0e7490', '#cffafe']];
-/* Powers and small numbers are typed as x², yⁿ⁺¹, a₁ or 3^(2x + 1). The handwriting font does not have those small letters,
-   so each one is turned into a real raised or lowered number. */
-const UP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁺': '+', '⁻': '−', '⁽': '(', '⁾': ')', 'ᐟ': '/', 'ⁿ': 'n', 'ˣ': 'x', 'ʸ': 'y', 'ᶻ': 'z', 'ᵃ': 'a', 'ᵇ': 'b', 'ᶜ': 'c', 'ᵈ': 'd', 'ʰ': 'h', 'ʲ': 'j', 'ᵏ': 'k', 'ᵐ': 'm', 'ᵖ': 'p', 'ʳ': 'r', 'ᵗ': 't', 'ᵘ': 'u', 'ᵠ': 'φ' };
-const DOWN = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', '₊': '+', '₋': '−', '₍': '(', '₎': ')', 'ₙ': 'n', 'ₓ': 'x', 'ₐ': 'a', 'ₖ': 'k', 'ₘ': 'm', 'ₚ': 'p', 'ᵣ': 'r' };
-const RUN = new RegExp('([' + Object.keys(UP).join('') + ']+|[' + Object.keys(DOWN).join('') + ']+|\\^(?:\\((?:[^()]|\\([^()]*\\))*\\)|−?\\d+(?:\\.\\d+)?|−?\\([^()]*\\)|[A-Za-z]))');
-const small = { fontSize: '0.68em', lineHeight: 0 };
-export function Maths({ t }) {
-  return t.split(RUN).map((x, i) => {
-    if (i % 2 === 0) return x;
-    if (x[0] === '^') {
-      const inner = x[1] === '(' ? x.slice(2, -1) : x.slice(1);
-      return <sup key={i} style={small}><Maths t={inner} /></sup>;
-    }
-    const up = UP[x[0]] !== undefined;
-    const txt = [...x].map((c) => (up ? UP[c] : DOWN[c]) || c).join('');
-    return up ? <sup key={i} style={small}>{txt}</sup> : <sub key={i} style={small}>{txt}</sub>;
-  });
+/* fractions, roots and powers are drawn as in a textbook */
+const CSS = `${TEX_CSS}
+.sxb{background:#fffdf5;border:2px solid #e5d9a8;border-radius:16px;padding:8px}.sxs{border-radius:12px;padding:9px 9px 9px 10px;border-left:6px solid var(--c);display:flex;gap:9px;align-items:flex-start}
+.sxs>b{background:var(--c);color:#fff;border-radius:99px;min-width:30px;height:30px;display:grid;place-items:center;font-size:22px;line-height:1}
+.sxr{background:#fff;border:2px dashed #d4a62a;border-radius:12px;padding:8px 12px 10px;color:#26324f}.sxr b{font-size:22px}.sxr p{margin:3px 0 0;font-size:17px;line-height:1.6}.sxr sup,.sxr sub{position:static}
+.sx{min-width:0;flex:1;font-family:'Caveat','Segoe Print','Comic Sans MS',cursive}.sx sup,.sx sub{position:static;top:auto;bottom:auto}.sx i{font-style:normal}
+.sx p{margin:0;font-size:22px;line-height:28px;color:#26324f;font-weight:600}.sx .m,.sx p.m{font-size:25px;line-height:34px;font-weight:700;color:var(--c);overflow-wrap:anywhere}.sx p+.m,.sx .m+p{margin-top:2px}
+.sx .ch{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.28em;row-gap:3px;align-items:baseline}.sx .ch .l{white-space:nowrap}.sx .ch .r{grid-column:2;padding-left:.95em;text-indent:-.95em}.sx .ch .r>*{text-indent:0}
+.sx .ch.long{display:block}.sx .ch.long .l{display:block;white-space:normal}.sx .ch.long .r{display:block;margin:3px 0 0 10px}
+@media(min-width:640px){.sxb{padding:14px}.sxs{padding:10px 14px;gap:12px}.sxs>b{min-width:34px;height:34px}.sx p{font-size:24px;line-height:31px}.sx .m,.sx p.m{font-size:28px;line-height:37px}}`;
+export function Maths({ t, className, room }) { const z = room ? fit(t, room) : 1; return <span className={className} style={z < 1 ? { fontSize: `${z}em` } : undefined} dangerouslySetInnerHTML={{ __html: say(t) }} />; }
+/** One line of a step: a sentence, a line of maths, or a calculation with one "=" on each line */
+function Line({ t, pen, l, r }) {
+  const ref = useOneLine();
+  if (l) return <div ref={ref} className={'m ch' + (beside({ l, r }, 21) ? '' : ' long')}><Maths className="l" t={l} room={21} />{r.map((x, i) => <Maths key={i} className="r" t={x} room={17} />)}</div>;
+  return <p ref={pen ? ref : null} className={pen ? 'm' : ''}><Maths t={t} room={pen ? 21 : 0} /></p>;
 }
-const cap = (t) => (/^(?!sin|cos|tan|log|frac)(?:[a-z]{3,}|if|we|to|in|at|on|so|by|do|it|is|of|no|as|an|or)\b/.test(t) ? t[0].toUpperCase() + t.slice(1) : t);
-/* the coloured circle already shows the step number, so "Step 2:" is not repeated in the text */
-const tidy = (t, n) => cap(t.replace(new RegExp('^Step ' + n + ':\\s*'), ''));
-const splitLines = (t) => t.split(/(?<=[.!?:])\s+(?=[A-Z(0-9−-])/).filter(Boolean);
-const Badge = ({ children }) => <span style={{ ...hand, fontSize: 20, background: '#fde68a', border: '2px solid #d4a62a', borderRadius: 10, padding: '0 10px', fontWeight: 700 }}>{children}</span>;
 
-export function Solution({ lines }) {
+export function Solution({ lines, k = '' }) {
   const d = useMemo(() => parseSolution(lines), [lines]);
   const [hint, setHint] = useState(false);
   const [gi, setGi] = useState(0);
@@ -55,16 +39,23 @@ export function Solution({ lines }) {
   const g = d.groups[Math.min(gi, d.groups.length - 1)];
   const n = shown[gi] || 0;
   const done = n >= g.steps.length;
+  const h = hintFor(d, Math.min(gi, d.groups.length - 1)), hintLines = [...h.all, ...h.own].length ? [...h.all, ...h.own] : ['Read the question slowly and write what you know.'];
+  // the rules that this part needs. When the steps do not name one, the rule of the idea stands above the first part
+  const named = useMemo(() => (k ? rulesFor(d, Math.min(gi, d.groups.length - 1), k).map((r) => r.rule) : []), [d, gi, k]), [ideaRule, setIdeaRule] = useState([]);
+  useEffect(() => { let on = true; setIdeaRule([]); if (hint && k) import('../../book/ruleof').then((m) => on && setIdeaRule(m.ruleOf(k))).catch(() => {}); return () => { on = false; }; }, [hint, k]);
+  const rules = named.length ? named : gi === 0 ? ideaRule : [];
+  const parts = (d.answer || '').replace(/\.$/, '').split(/;\s+(?=\([a-z]+\))/);
   const paper = { background: 'repeating-linear-gradient(#fffdf5 0 31px, #cfe3f5 31px 32px)', border: '2px solid #e5d9a8', borderRadius: 14, padding: '14px 16px' };
   const allShown = () => { const s = {}; d.groups.forEach((x, i) => { s[i] = x.steps.length; }); setShown(s); setAns(true); setHint(true); };
 
   return (
-    <div style={{ background: '#fffdf5', border: '2px solid #e5d9a8', borderRadius: 16, padding: 14 }}>
+    <div className="sxb">
+      <style>{CSS}</style>
       {/* 1. Hint */}
       {!hint ? (
         <button onClick={() => setHint(true)} className="btn w-full" style={{ background: '#fde68a', border: '2px dashed #d4a62a', padding: 12 }}><span style={{ ...hand, fontSize: 24, fontWeight: 700 }}>💡 Stuck? Show me a hint</span></button>
       ) : (
-        <div style={{ ...paper, borderColor: '#d4a62a' }}><div style={{ ...hand, fontSize: 24, fontWeight: 700 }}>💡 Hint</div><div style={{ ...hand, fontSize: 24, lineHeight: '32px' }}><Maths t={cap(d.idea || 'Read the question slowly and write what you know.')} /></div></div>
+        <div style={{ ...paper, borderColor: '#d4a62a' }}><div style={{ ...hand, fontSize: 24, fontWeight: 700 }}>💡 Hint</div><div className="sx">{hintLines.map((x, i) => <p key={i}><Maths t={x} /></p>)}</div></div>
       )}
 
       {/* 2. Part tabs */}
@@ -76,14 +67,19 @@ export function Solution({ lines }) {
         </div>
       )}
 
+      {/* the rule to remember, before the steps */}
+      {(hint || n > 0) && rules.length > 0 && (
+        <div className="sxr mt-3"><b style={hand}>📌 Remember</b>{rules.map((r, i) => <p key={i} dangerouslySetInnerHTML={{ __html: tex(r) }} />)}</div>
+      )}
+
       {/* 3. Steps one at a time */}
       <div className="mt-3 grid gap-2">
         {g.steps.slice(0, n).map((st, i) => {
           const [c, bg] = COLS[i % COLS.length];
           return (
-            <div key={i} className="anim-fade-up flex gap-3 items-start" style={{ background: bg, borderLeft: '8px solid ' + c, borderRadius: 14, padding: '10px 14px' }}>
-              <span style={{ ...hand, fontSize: 24, fontWeight: 700, background: c, color: '#fff', borderRadius: 99, minWidth: 34, height: 34, display: 'grid', placeItems: 'center' }}>{i + 1}</span>
-              <div style={{ ...hand, color: c, fontSize: 26, lineHeight: '34px', fontWeight: 600, wordBreak: 'break-word' }}>{splitLines(tidy(st, i + 1)).map((l, j) => <div key={j}><Maths t={l} /></div>)}</div>
+            <div key={i} className="sxs anim-fade-up" style={{ '--c': c, background: bg }}>
+              <b style={hand}><span style={{ color: '#fff' }}>{i + 1}</span></b>
+              <div className="sx">{linesOf(st, i + 1).map((l, j) => <Line key={j} {...l} />)}</div>
             </div>
           );
         })}
@@ -99,7 +95,7 @@ export function Solution({ lines }) {
 
       {/* Answer */}
       {d.answer && ((ans || (done && gi === d.groups.length - 1)) ? (
-        <div className="mt-3 anim-fade-up" style={{ background: '#dcfce7', border: '2px solid #16a34a', borderRadius: 14, padding: '10px 14px' }}><span style={{ ...hand, fontSize: 28, fontWeight: 700, color: '#166534' }}>✅ Answer: <Maths t={d.answer} /></span></div>
+        <div className="mt-3 anim-fade-up" style={{ background: '#dcfce7', border: '2px solid #16a34a', borderRadius: 14, padding: '10px 14px' }}><div style={{ ...hand, fontSize: 28, lineHeight: '38px', fontWeight: 700, color: '#166534' }}>✅ {parts.length > 1 ? 'Answers' : 'Answer:'} {parts.length > 1 ? parts.map((x, i) => <div key={i} className="sx"><Maths t={x} /></div>) : <span className="sx"><Maths t={d.answer} /></span>}</div></div>
       ) : null)}
 
       {/* a note about the official mark scheme picture (missing, or it starts in the middle) */}

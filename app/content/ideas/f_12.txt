@@ -1,0 +1,191 @@
+@fn1
+w: A radian is another unit for angles. π radians = 180°.
+* Degrees to radians
+? Change 60° to radians
+- Multiply by π, divide by 180. || 60 × [π//180] = [π//3]
+* Arc and area
+fig: sect(115, { a: '2 rad', r: '5 cm', arc: '?arc' })
+? The radius is 5 cm and the angle is 2 radians. Find the arc and the area.
+- Arc = rθ. || 5 × 2 = 10 cm
+- Area = [1//2]r²θ. || [1//2] × 5² × 2 = 25 cm²
+r: Arc = rθ     Sector = [1//2]r²θ     Triangle = [1//2]r² sin θ
+r: Segment = sector − triangle
+r: θ is in radians. Change the calculator to RAD.
+#
+? A sector has radius 8 cm and angle 1.5 radians. Find its area and its perimeter.
+- Area = [1//2]r²θ. || [1//2] × 8² × 1.5 = 48 cm²
+- Arc = rθ. || 8 × 1.5 = 12 cm
+- Perimeter: arc + two radii. || 12 + 8 + 8 = 28 cm
+= 48 cm² and 28 cm
+x: perimeter = 12
+v: perimeter = 12 + 8 + 8
+o: Change 150° to radians. || [5π//6]
+o: A sector has radius 4 cm and area 12 cm². Find the angle in radians. || 8θ = 12, so θ = 1.5
+o: A circle has radius 10 cm. A chord makes an angle of 1 radian at the centre. Find the area of the smaller segment, to 3 significant figures. || 50 − 50 sin 1 = 7.93 cm²
+
+@fn2
+w: Learn a few exact values. Then find the sign: + or −.
+* The table
+fig: table([['', '30°', '45°', '60°'], ['sin', '1/2', '√2/2', '√3/2'], ['cos', '√3/2', '√2/2', '1/2'], ['tan', '1/√3', '1', '√3']])
+? Write the exact value of sin 60°
+- Read it from the table. || [√3//2]
+* The sign
+fig: old('cast')
+? Write the exact value of cos 150°
+- How far is it from 180°? || 180 − 150 = 30°
+- cos 30° = [√3//2]. Between 90° and 180° only sin is +. || cos 150° = −[√3//2]
+* The greatest value
+? Find the greatest and the least value of 5 + 2 sin x
+- sin x goes from −1 to 1. || greatest: 5 + 2 = 7
+- Put −1. || least: 5 − 2 = 3
+r: 0° to 90°: all +     90° to 180°: sin +
+r: 180° to 270°: tan +     270° to 360°: cos +
+#
+fig: tri({ ang: [22.6, 90], a: '5', b: '13', c: '?12' })
+? sin β = [5//13] and β is obtuse. Find the exact value of cos β.
+- Draw a triangle: opposite 5, longest side 13. || √{13² − 5²} = 12
+- cos = next to the angle ÷ longest side. || [12//13]
+- Obtuse: between 90° and 180°. cos is −. || cos β = −[12//13]
+= −[12//13]
+t: Always ask: which part of the circle? Then write + or −.
+o: Write down the exact value of cos 120°. || −[1//2]
+o: Find the greatest value of 2 + 3 sin x. || 5
+
+@fn3
+w: The triangle has no right angle. Use the sine rule or the cosine rule.
+* Sine rule: a side and its opposite angle
+fig: tri({ ang: [50, 30], A: '50°', B: '30°', b: '8 cm', a: '?x' })
+? Find x.
+- Each side goes over the sin of its opposite angle. || [x//sin 50°] = [8//sin 30°]
+- Multiply by sin 50°. || x = [8 × sin 50°//sin 30°] = 12.3 cm
+* Cosine rule: two sides and the angle between them
+fig: tri({ s: [7, 5, 8], A: '60°', b: '5 cm', c: '8 cm', a: '?x' })
+? Find x.
+- Put the numbers in. || x² = 5² + 8² − 2 × 5 × 8 × cos 60°
+- Work it out. || x² = 25 + 64 − 40 = 49
+- Take the square root. || x = 7 cm
+* Area
+? Two sides are 6 cm and 10 cm. The angle between them is 30°. Find the area.
+- Half × side × side × sin. || [1//2] × 6 × 10 × sin 30° = 15 cm²
+r: [a//sin A] = [b//sin B]     Area = [1//2]ab sin C
+r: a² = b² + c² − 2bc cos A
+r: Sine rule for an angle: there can be two answers, θ and 180° − θ.
+#
+? In triangle ABC, AB = 9 cm, BC = 7 cm and angle A = 40°. Find the two possible sizes of angle C.
+- 9 is opposite C. 7 is opposite A. || [sin C//9] = [sin 40°//7]
+- Multiply by 9. || sin C = [9 × sin 40°//7] = 0.8264…
+- First answer: sin⁻¹. || C = 55.7°
+- Second answer. || 180 − 55.7 = 124.3°
+- Does it fit? A + C must be less than 180°. || 124.3 + 40 = 164.3 ✓
+= 55.7° or 124.3°
+t: Always check the second angle. Together with A it must be less than 180°.
+o: A triangle has sides 5 cm, 6 cm and 7 cm. Find the largest angle. || cos x = 0.2, so x = 78.5°
+o: Two sides are 5 cm and 8 cm. The angle between them is 30°. Find the area. || 10 cm²
+
+@fn4
+w: Find a right-angled triangle inside the solid. Draw it alone.
+* A line and the floor
+fig: cub({ w: '4 cm', d: '3 cm', h: '5 cm', dia: 1, base: 1, ang: '?x' })
+? Find the angle x.
+- The red line on the floor. || √{4² + 3²} = 5
+- 5 up and 5 across: tan. || tan x = [5//5] = 1
+- Use tan⁻¹. || x = 45°
+r: A line and a floor: use the shadow of the line on the floor.
+r: Two flat faces: stand in the MIDDLE of the line where they meet.
+#
+fig: old('pyramid')
+? A pyramid has a square base of side 6 cm. The top is 4 cm above the centre of the base. Find the angle between a sloping face and the base.
+- M is the middle of one side of the base. || centre to M = 3 cm
+- Look at the triangle: 4 up and 3 across. || tan θ = [4//3]
+- Use tan⁻¹. || θ = 53.1°
+= 53.1°
+x: for a face, use the corner
+v: for a face, use the middle of the side
+o: For the same pyramid, find the angle between a sloping EDGE and the base. || centre to corner = √{18}, so tan x = [4//√{18}], x = 43.3°
+o: A cuboid is 3 cm by 4 cm by 12 cm. Find its longest diagonal. || √{169} = 13 cm
+
+@fn5
+w: Two rules that are always true. Use them to have only sin, only cos or only tan.
+* Find cos from sin
+? sin θ = 0.6 and θ is acute. Find cos θ.
+- sin²θ + cos²θ = 1 || 0.36 + cos²θ = 1
+- Subtract 0.36. || cos²θ = 0.64
+- Take the square root. Acute: +. || cos θ = 0.8
+* Change to tan
+? Solve 2 sin θ = 3 cos θ for 0° < θ < 90°
+- Divide both sides by cos θ. || 2 tan θ = 3
+- Divide by 2. || tan θ = 1.5
+- Use tan⁻¹. || θ = 56.3°
+r: sin²θ + cos²θ = 1     tan θ = [sin θ//cos θ]
+r: sin²θ = 1 − cos²θ     cos²θ = 1 − sin²θ
+#
+? Solve 2 sin²θ + 3 cos θ = 3 for 0° ≤ θ ≤ 180°
+- Change sin²θ to 1 − cos²θ. || 2(1 − cos²θ) + 3 cos θ = 3
+- Expand. || 2 − 2 cos²θ + 3 cos θ = 3
+- Make one side 0. || 2 cos²θ − 3 cos θ + 1 = 0
+- Factorise. Think of cos θ as x. || (2 cos θ − 1)(cos θ − 1) = 0
+- First bracket. || cos θ = [1//2]: θ = 60°
+- Second bracket. || cos θ = 1: θ = 0°
+= θ = 0° or 60°
+x: sin θ cos θ = sin θ, so cos θ = 1 (an answer is lost)
+v: sin θ (cos θ − 1) = 0: two answers
+o: Solve 3 sin θ = 4 cos θ for 0° < θ < 90°. || tan θ = [4//3], so 53.1°
+o: cos θ = [5//13] and θ is acute. Find sin θ. || [12//13]
+
+@fn6
+w: Open sin (A + B) with a rule. You cannot just add.
+* Two angles you know
+? Find the exact value of sin 75°
+- 75 = 45 + 30. || sin (45° + 30°)
+- Use the rule. || sin 45° cos 30° + cos 45° sin 30°
+- Put the exact values in. || [√2//2] × [√3//2] + [√2//2] × [1//2]
+- Make one fraction. || [√6 + √2//4]
+* Double angle
+? sin A = [3//5] and cos A = [4//5]. Find sin 2A.
+- sin 2A = 2 sin A cos A. || 2 × [3//5] × [4//5] = [24//25]
+r: sin (A + B) = sin A cos B + cos A sin B
+r: cos (A + B) = cos A cos B − sin A sin B
+r: tan (A + B) = [tan A + tan B//1 − tan A tan B]
+r: sin 2A = 2 sin A cos A     cos 2A = 2 cos²A − 1 = 1 − 2 sin²A
+#
+? Show that [sin 2A//1 + cos 2A] = tan A
+- Choose cos 2A = 2 cos²A − 1. The 1 goes away. || 1 + 2 cos²A − 1 = 2 cos²A
+- Write sin 2A too. || [2 sin A cos A//2 cos²A]
+- Cancel 2 cos A. || [sin A//cos A]
+- This is tan A. || tan A ✓
+= tan A
+x: sin (A + B) = sin A + sin B
+v: sin (A + B) = sin A cos B + cos A sin B
+o: Write cos 2A using sin A only. || 1 − 2 sin²A
+o: Find the exact value of cos 75°. || [√6 − √2//4]
+o: tan A = [1//2] and tan B = [1//3]. Find tan (A + B). || [5//6] ÷ [5//6] = 1
+o: Write sin²x using cos 2x. || [1//2](1 − cos 2x)
+
+@fn7
+w: The calculator gives one angle. There are more. Find all of them.
+* sin: 180° − the angle
+fig: graph({ x: [0, 360], y: [-1, 1], u: 0.5, v: 38, gx: 90, gy: 1, f: [[(x) => Math.sin(x * Math.PI / 180), 0, 360]], l: [[0, 0.5, 360, 0.5, 1, 1]], p: [[30, 0.5, '', 1], [150, 0.5, '', 1]] })
+? Solve sin x = 0.5 for 0° ≤ x ≤ 360°
+- Use sin⁻¹. || x = 30°
+- The second one for sin. || 180 − 30 = 150°
+* cos: 360° − the angle
+? Solve cos x = 0.5 for 0° ≤ x ≤ 360°
+- Use cos⁻¹. || x = 60°
+- The second one for cos. || 360 − 60 = 300°
+* tan: add 180°
+? Solve tan x = 1 for 0° ≤ x ≤ 360°
+- Use tan⁻¹. || x = 45°
+- The second one for tan. || 45 + 180 = 225°
+r: sin: 180° − x     cos: 360° − x     tan: x + 180°
+r: You see 2x? Double the range first. Divide at the END.
+#
+? Solve sin 2x = 0.5 for 0° ≤ x ≤ 180°
+- Double the range. || 0° ≤ 2x ≤ 360°
+- First angle: sin⁻¹. || 2x = 30°
+- Second one for sin. || 2x = 180 − 30 = 150°
+- Now divide by 2. || x = 15°   or   x = 75°
+= x = 15° or 75°
+x: 2x = 30°, x = 15°, then 180 − 15 = 165°
+v: 2x = 30° or 150°, then x = 15° or 75°
+o: Solve cos θ = −0.5 for 0° ≤ θ ≤ 360°. || 120° and 240°
+o: Solve tan (x − 20°) = 1 for 0° ≤ x ≤ 360°. || 65° and 245°

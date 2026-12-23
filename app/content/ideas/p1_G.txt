@@ -1,0 +1,210 @@
+@G1
+w: You have two points. Find the middle, the gradient and the length.
+* Midpoint: the point in the middle
+fig: graph({ x: [0, 6], y: [0, 5], u: 24, l: [[1, 2, 5, 4]], p: [[1, 2, 'A', 0, -8, 4], [5, 4, 'B'], [3, 3, 'M', 1, 4, 16]] })
+? A is (1, 2) and B is (5, 4). Find the midpoint of AB.
+- Add the x numbers. Halve. || (1 + 5) ÷ 2 = 3
+- Add the y numbers. Halve. || (2 + 4) ÷ 2 = 3
+- Write the point. || (3, 3)
+* Gradient: how steep the line is
+? A is (1, 2) and B is (5, 4). Find the gradient of AB.
+- How much does y change? || 4 − 2 = 2
+- How much does x change? || 5 − 1 = 4
+- y change ÷ x change || [2//4] = [1//2]
+* Length: use Pythagoras
+fig: graph({ x: [0, 6], y: [0, 6], u: 21, l: [[1, 1, 4, 5], [1, 1, 4, 1, 1, 1], [4, 1, 4, 5, 1, 1]], p: [[1, 1, 'A', 0, -8, 4], [4, 5, 'B']] })
+? A is (1, 1) and B is (4, 5). Find the length of AB.
+- x changes by 3 and y changes by 4. || 4 − 1 = 3 \\ 5 − 1 = 4
+- Use Pythagoras. || √{3² + 4²} = √{25} = 5
+r: gradient = [change in y//change in x]
+r: The line goes up: +     The line goes down: −
+r: (0, 0) is called the origin, O.
+#
+? A is (−2, 3) and B is (4, 11). Find the midpoint of AB, the gradient of AB and the length of AB.
+- Midpoint: add and halve. || (−2 + 4) ÷ 2 = 1 \\ (3 + 11) ÷ 2 = 7
+- x change and y change. || 4 − (−2) = 6 \\ 11 − 3 = 8
+- Gradient: y change ÷ x change. || [8//6] = [4//3]
+- Length: Pythagoras. || √{6² + 8²} = √{100} = 10
+= (1, 7),   [4//3],   10
+x: A(1, 2), B(5, 4): [4 − 2//1 − 5]
+v: A(1, 2), B(5, 4): [4 − 2//5 − 1]
+o: Find the gradient of the line through (1, 2) and (3, 10). || 4
+o: Find the midpoint of (−3, 5) and (7, 1). || (2, 3)
+o: Find the length of the line from (0, 0) to (5, 12). || 13
+
+@G2
+w: Every straight line has an equation: y = mx + c. Find m and c.
+* Read m and c
+? A line is y = 2x − 3. Write the gradient. Where does it cross the y-axis?
+- The number with x is the gradient. || m = 2
+- The number alone tells you where it crosses. || c = −3: at (0, −3)
+* Find the equation from a graph
+fig: graph({ x: [0, 4], y: [0, 6], u: 22, l: [[0, 1, 2.4, 5.8], [0, 1, 2, 1, 1, 1], [2, 1, 2, 5, 1, 1]], p: [[0, 1, ''], [2, 5, '']] })
+? Find the equation of this line.
+- Where does it cross the y-axis? || c = 1
+- It goes 2 across and 4 up. || m = 4 ÷ 2 = 2
+- Put m and c in y = mx + c. || y = 2x + 1
+* y must be alone
+? Find the gradient of 2y = 8x + 6
+- Divide everything by 2. || y = 4x + 3
+- Read the number with x. || m = 4
+r: y = mx + c     m: how steep     c: where it crosses the y-axis
+r: The line goes down? Then m is negative.
+#
+? A line goes through (0, −3) and (4, 5). Find its equation.
+- It crosses the y-axis at −3. || c = −3
+- y change ÷ x change. || m = [5 − (−3)//4 − 0] = [8//4] = 2
+- Put m and c in y = mx + c. || y = 2x − 3
+= y = 2x − 3
+x: 2y = 8x + 6: the gradient is 8
+v: y = 4x + 3: the gradient is 4
+o: Find the gradient of the line 2y = 6x − 5. || 3
+o: A line has gradient −1 and goes through (2, 7). Find its equation. || 7 = −2 + c, so y = −x + 9
+o: Is the point (3, 10) on the line y = 4x − 2? || yes, because 4 × 3 − 2 = 10
+
+@G3
+w: Parallel lines never meet. Perpendicular lines meet at 90°.
+* Parallel: the same gradient
+? Find the gradient of a line parallel to y = 4x + 1
+- The gradient of this line is 4. Keep it. || m = 4
+* Perpendicular: flip and change the sign
+fig: graph({ x: [-2, 4], y: [-1, 5], u: 20, nox: [-1], noy: [-1], l: [[0, 0, 2.4, 4.8], [-2, 4, 4, 1, 1]] })
+? Find the gradient of a line perpendicular to y = 2x + 5
+- The gradient is 2. Flip it. || [2//1] → [1//2]
+- Change the sign. || m = −[1//2]
+* Find c with a point
+? A line has gradient 3 and goes through (2, 10). Find its equation.
+- Write the gradient in y = mx + c. || y = 3x + c
+- Put x = 2 and y = 10. || 10 = 6 + c
+- Solve it. || c = 4
+- Write the equation. || y = 3x + 4
+r: Parallel: same gradient.
+r: Perpendicular: flip the gradient and change the sign.
+#
+? Line L has equation y = 2x + 5. Find the equation of the line perpendicular to L that goes through (6, 1).
+- Flip 2 and change the sign. || m = −[1//2]
+- Write it in y = mx + c. || y = −[1//2]x + c
+- Put x = 6 and y = 1. || 1 = −3 + c
+- Solve it. || c = 4
+- Write the equation. || y = −[1//2]x + 4
+= y = −[1//2]x + 4
+x: perpendicular to y = 2x: gradient −2
+v: perpendicular to y = 2x: gradient −[1//2]
+o: Write down the gradient of a line parallel to y = 5x + 1. || 5
+o: Write down the gradient of a line perpendicular to y = 5x + 1. || −[1//5]
+o: Are the lines y = 3x + 2 and 6y = −2x + 5 perpendicular? || yes: the gradients are 3 and −[1//3]
+
+@G4
+w: Fill the table, plot the points, draw the curve.
+* Fill the table
+fig: table([['x', '−1', '0', '1', '2', '3'], ['y', '?3', '0', '−1', '?0', '3']])
+? y = x² − 2x. Find y when x = −1 and when x = 2.
+- Put −1 in brackets. || (−1)² − 2(−1) = 1 + 2 = 3
+- Put 2 in place of x. || 2² − 2 × 2 = 4 − 4 = 0
+* Draw the curve
+fig: graph({ x: [-1, 3], y: [-1, 3], u: 28, noy: [-1], nox: [-1], f: [[(x) => x * x - 2 * x, -1, 3]], p: [[-1, 3, ''], [0, 0, ''], [1, -1, ''], [2, 0, ''], [3, 3, '']] })
+? Draw y = x² − 2x
+- Put a small cross at each point. || (−1, 3)   (0, 0)   (1, −1)   (2, 0)   (3, 3)
+- Join them with one smooth curve. || no ruler
+r: A negative x goes in brackets.
+r: One smooth curve. Never use a ruler for a curve.
+#
+? Complete the table for y = x³ − 4x + 1 for x = −2, −1, 0, 1, 2
+- x = −2 || (−2)³ − 4(−2) + 1 \\ = −8 + 8 + 1 = 1
+- x = −1 || (−1)³ − 4(−1) + 1 \\ = −1 + 4 + 1 = 4
+- x = 0 || 0 − 0 + 1 = 1
+- x = 1 || 1 − 4 + 1 = −2
+- x = 2 || 8 − 8 + 1 = 1
+= y = 1, 4, 1, −2, 1
+x: (−1)² = −1
+v: (−1)² = 1
+o: y = x² − 2x. Find y when x = −3. || 9 + 6 = 15
+o: y = x³ + 5. Find y when x = −2. || −8 + 5 = −3
+
+@G5
+w: Look at the equation. Say the shape of the graph.
+* x² makes a U
+fig: graph({ x: [-3, 3], y: [0, 5], u: 19, noy: [2, 3, 4, 5], nox: [-3, -2, -1, 1, 2, 3], f: [[(x) => x * x + 1, -2, 2]] })
+? What shape is y = x² + 1 ?
+- The biggest power is x². || U shape
+- Put x = 0: y = 1. || it crosses the y-axis at 1
+* A minus turns it upside down
+fig: graph({ x: [-3, 3], y: [-2, 3], u: 19, noy: [-2, -1, 1, 2], nox: [-3, -2, -1, 1, 2, 3], f: [[(x) => 3 - x * x, -2.23, 2.23]] })
+? What shape is y = 3 − x² ?
+- x² has a minus. || ∩ shape
+- Put x = 0: y = 3. || it crosses the y-axis at 3
+* x³ and 1 over x
+fig: old('shapes')
+? What do y = x³ and y = [1//x] look like?
+- x³ is one curve with a bend. || it goes up from left to right
+- [1//x] is two curves. || they never touch the axes
+r: x²: U     −x²: ∩     x³: one curve with a bend
+r: [1//x] and [1//x²]: two curves
+r: Put x = 0 to see where it crosses the y-axis.
+#
+? Which shape is y = −x² + 4 ?
+- The biggest power is x². || U shape
+- x² has a minus. Turn it upside down. || ∩ shape
+- Put x = 0: y = 4. || it crosses the y-axis at 4
+= an upside-down U that crosses the y-axis at 4
+o: What shape is y = x² − 3 ? || a U that crosses the y-axis at −3
+o: What shape is y = [2//x] ? || two curves that never touch the axes
+o: What shape is y = 5 − 2x ? || a straight line that goes down
+
+@G6
+w: Learn three waves: sin, cos and tan.
+* sin starts at 0
+fig: old('trig')
+? Write the values of sin x at 0°, 90°, 180°, 270°, 360°
+- Up, back to 0, down, back to 0. || 0, 1, 0, −1, 0
+* cos starts at 1
+? Write the values of cos x at 0°, 90°, 180°, 270°, 360°
+- Start at the top, go down, come back. || 1, 0, −1, 0, 1
+* tan starts again every 180°
+? Where is tan x = 0 ? Which lines does it never touch?
+- It is 0 at the start of each part. || 0°, 180°, 360°
+- It never touches these two lines. || x = 90° and x = 270°
+r: sin starts at 0. cos starts at 1.
+r: sin and cos: highest 1, lowest −1. They repeat every 360°.
+r: tan repeats every 180°.
+#
+? For 0° ≤ x ≤ 360°, write down (a) the highest point of y = sin x, (b) where y = cos x crosses the x-axis.
+- (a) sin is 1 at 90°. || (90, 1)
+- (b) cos is 0 at 90° and at 270°. || (90, 0) and (270, 0)
+= (a) (90, 1)   (b) (90, 0) and (270, 0)
+x: sin 0° = 1
+v: sin 0° = 0 and cos 0° = 1
+o: Write down the lowest point of y = sin x for 0° ≤ x ≤ 360°. || (270, −1)
+o: How many times does y = cos x cross the x-axis for 0° ≤ x ≤ 720°? || 4 times
+o: Write down two values of x between 0° and 360° where tan x = 0. || any two of 0°, 180°, 360°
+
+@G7
+w: Read a trip from a graph. Or read one unit from another.
+* Speed = distance ÷ time
+fig: graph({ x: [0, 5], y: [0, 120], gy: 20, sy: 40, xn: 'time (hours)', yn: 'distance (km)', l: [[0, 0, 2, 100, 1], [2, 100, 3, 100], [3, 100, 5, 0]] })
+? Find the speed in the first 2 hours.
+- Read the distance. || 100 km
+- Read the time. || 2 hours
+- Divide. || 100 ÷ 2 = 50 km/h
+* A flat line means stopped
+fig: graph({ x: [0, 5], y: [0, 120], gy: 20, sy: 40, xn: 'time (hours)', yn: 'distance (km)', l: [[0, 0, 2, 100], [2, 100, 3, 100, 1], [3, 100, 5, 0]] })
+? What happens from 2 hours to 3 hours?
+- The distance stays 100 km. || the car stops for 1 hour
+* Change money with a graph
+fig: graph({ x: [0, 30], y: [0, 150], gx: 5, sx: 10, gy: 25, sy: 50, xn: 'pounds', yn: 'dirhams', l: [[0, 0, 30, 138], [20, 0, 20, 92, 1, 1], [20, 92, 0, 92, 1, 1]] })
+? Use the graph to change £20 into dirhams.
+- Go up from 20 to the line. Then go across. || about 92 dirhams
+r: Steep line: fast     Flat line: stopped     Line going down: coming back
+r: Speed–time graph: a flat line means the same speed.
+#
+fig: old('travel')
+? Omar cycles 12 km in 40 minutes, stops for 20 minutes, then cycles 12 km home in 30 minutes. Find his speed on each part, in km/h.
+- Change 40 minutes to hours. || [40//60] = [2//3] hour
+- Divide the distance by the time. || 12 ÷ [2//3] = 18 km/h
+- Home: 30 minutes is half an hour. || 12 ÷ 0.5 = 24 km/h
+= 18 km/h and 24 km/h
+x: 30 minutes = 0.3 hours
+v: 30 minutes = [30//60] = 0.5 hours
+o: On a distance–time graph a line goes from (0, 0) to (3, 150). Distance is in km and time in hours. Find the speed. || 50 km/h
+o: What does a flat line mean on a speed–time graph? || the speed stays the same
+o: A conversion graph goes through (0, 0) and (10, 46). It changes pounds to dirhams. Change £25 to dirhams. || 115 dirhams

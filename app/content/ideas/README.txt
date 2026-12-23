@@ -11,3 +11,5 @@ r: ...       one line of the "Remember" box
 #            the exam example starts here (same marks: fig ? - =)
 x: ...       a common mistake   v: ... the right way   t: ... one sentence about it
 o: question || answer      one "Your turn" question (never the same as an easy example)
+
+before.txt: the rules a student needs from before, one line for each idea:  ID | rule > idea that teaches it | rule

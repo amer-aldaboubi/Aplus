@@ -1,0 +1,70 @@
+@fd1
+w: An asymptote is a line that the curve comes near but never touches.
+* The bottom is 0
+? Find the asymptotes of y = [1//x − 2]
+- Up and down: make the bottom 0. || x − 2 = 0 \\ x = 2
+- Across: there is no x on the top. || y = 0
+* x on the top and on the bottom
+? Find the asymptotes of y = [3x + 1//x + 1]
+- Up and down: make the bottom 0. || x + 1 = 0 \\ x = −1
+- Across: divide the numbers in front of x. || y = [3//1] = 3
+r: Up and down: bottom = 0     Across: y = [a//c] for y = [ax + b//cx + d]
+r: Crosses the x-axis: top = 0     Crosses the y-axis: put x = 0
+#
+fig: old('hyperb')
+? C is the curve y = [2x − 5//x − 3]. Find the equations of its asymptotes and the points where it crosses the axes.
+- Bottom = 0. || x − 3 = 0 \\ x = 3
+- Divide the numbers in front of x. || y = [2//1] = 2
+- Top = 0: it crosses the x-axis. || 2x − 5 = 0 \\ x = [5//2]
+- Put x = 0: it crosses the y-axis. || y = [−5//−3] = [5//3]
+= x = 3, y = 2, ([5//2], 0) and (0, [5//3])
+x: asymptote 3
+v: asymptote x = 3
+o: Write down the asymptotes of y = [3//x + 1] || x = −1 and y = 0
+o: Write down the asymptotes of y = 3 + [1//x − 2] || x = 2 and y = 3
+
+@fd2
+w: Find the points where the curve crosses the axes. Then draw it.
+* Three brackets
+fig: graph({ x: [-2, 4], y: [-4, 5], u: 17, nox: [-2], noy: [-4], f: [[(x) => (x + 1) * (x - 1) * (x - 3), -1.45, 3.4]], p: [[-1, 0, '', 1], [1, 0, '', 1], [3, 0, '', 1], [0, 3, '', 1]] })
+? Where does y = (x + 1)(x − 1)(x − 3) cross the axes?
+- x-axis: each bracket is 0. || x = −1, 1, 3
+- y-axis: put x = 0. || 1 × −1 × −3 = 3
+- x³ with +: it starts low and ends high. || draw the curve
+* A bracket with a square: it only touches
+fig: graph({ x: [-1, 4], y: [-2, 4], u: 20, nox: [-1], noy: [-2], f: [[(x) => x * (x - 2) ** 2, -0.33, 3.25]], p: [[0, 0, '', 1], [2, 0, '', 1]] })
+? What happens to y = x(x − 2)² at x = 0 and at x = 2 ?
+- x has no square. || it crosses at 0
+- (x − 2) has a square. || it touches at 2
+r: + x³: from bottom left to top right     − x³: from top left to bottom right
+r: Turning points: [dy//dx] = 0
+r: With asymptotes the curve has separate parts. Never join them.
+#
+? Show that the curve y = [x + 1//x − 2] has no turning points.
+- Use the quotient rule. || [dy//dx] = [(x − 2) − (x + 1)//(x − 2)²]
+- Work out the top. || x − 2 − x − 1 = −3
+- Write it. || [dy//dx] = [−3//(x − 2)²]
+- The top is −3. It is never 0. || [dy//dx] is never 0
+= no turning points
+t: Finish with a sentence: “dy/dx is never 0, so there are no turning points”.
+o: Where does y = (x + 2)(x − 1)(x − 4) cross the axes? || (−2, 0), (1, 0), (4, 0) and (0, 8)
+o: Where does y = (x + 1)(x − 3)² cross the x-axis? Where does it touch it? || crosses at (−1, 0), touches at (3, 0)
+o: Write down the asymptotes of y = [x + 1//x − 2] || x = 2 and y = 1
+
+@fd3
+w: You have a curve. Draw one straight line to solve a new equation.
+* Find the line
+? You have drawn y = x². Which line solves x² + x − 6 = 0 ?
+- Leave x² alone on one side. || x² = 6 − x
+- The other side is the line. || y = 6 − x
+r: Make one side the SAME as the curve you drew.
+r: The other side is the line. Read the x values where they cross.
+#
+? You have drawn y = 2^{x} + 1. Which line do you draw to solve 2^{x} + 3x − 6 = 0?
+- Leave 2^{x} alone on one side. || 2^{x} = 6 − 3x
+- The curve is 2^{x} + 1. Add 1 to both sides. || 2^{x} + 1 = 7 − 3x
+- The other side is the line. || y = 7 − 3x
+= y = 7 − 3x
+t: There is a log in the equation? Change it into a power first.
+o: You have drawn y = x² − 2x. Which line solves x² − 2x − 5 = 0? || y = 5
+o: You have drawn y = x³ − 4x. Which line solves x³ − 2x − 5 = 0? || y = 5 − 2x

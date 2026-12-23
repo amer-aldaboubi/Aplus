@@ -1,0 +1,135 @@
+@B1
+w: Show that something is always true. Use the letter n, not examples.
+* Write numbers with n
+? Write an even number, an odd number, and the number after n.
+- Even: 2 times a whole number. || 2n
+- Odd: one more than an even number. || 2n + 1
+- The next whole number. || n + 1
+* A small proof
+? Show that n + (n + 1) is always odd.
+- Add. || n + n + 1 = 2n + 1
+- 2n is even. One more is odd. || always odd
+* Show that it is false
+? “All odd numbers are prime.” Show that this is false.
+- One example is enough. || 9 = 3 × 3, so 9 is not prime
+r: Even: 2n     Odd: 2n + 1     Next number: n + 1
+r: A multiple of 8? Take out 8: write 8( … ).
+r: Finish with a sentence.
+#
+? Prove that the difference between the squares of two consecutive odd numbers is always a multiple of 8.
+- Write two odd numbers, one after the other. || 2n + 1 and 2n + 3
+- Square the bigger one. || (2n + 3)² = 4n² + 12n + 9
+- Square the smaller one. || (2n + 1)² = 4n² + 4n + 1
+- Subtract. || 8n + 8
+- Take out 8. || 8(n + 1)
+= 8(n + 1) is 8 × a whole number, so it is always a multiple of 8
+t: Trying some numbers is not a proof.
+o: Write three consecutive whole numbers with n. || n, n + 1, n + 2
+o: Show that the sum of three consecutive whole numbers is a multiple of 3. || 3n + 3 = 3(n + 1)
+o: “n² + 1 is always prime.” Show that this is false. || n = 3 gives 10, which is not prime
+
+@B2
+w: A function is a machine. A number goes in and a number comes out.
+* Put a number in
+fig: machine('3', ['× 2', '+ 1'], '?7')
+? f(x) = 2x + 1. Find f(3).
+- Write 3 in place of x. || 2 × 3 + 1 = 7
+* Find the number that went in
+? f(x) = 2x + 1. Solve f(x) = 9.
+- The answer that comes out is 9. || 2x + 1 = 9
+- Solve it. || 2x = 8 \\ x = 4
+* A number you cannot use
+? f(x) = [1//x − 4]. Which number can x not be?
+- The bottom cannot be 0. || x − 4 = 0
+- Solve it. || x = 4 cannot go in
+r: Domain: the numbers that go IN     Range: the numbers that come OUT
+r: Not allowed: 0 on the bottom, or a negative number in a square root.
+r: f : x ↦ 2x + 1 is the same as f(x) = 2x + 1.
+#
+? f(x) = [6//x − 4]. (a) Find f(7). (b) Which value of x cannot be in the domain?
+- (a) Write 7 in place of x. || [6//7 − 4] = [6//3] = 2
+- (b) The bottom cannot be 0. || x − 4 = 0 \\ x = 4
+= (a) 2   (b) 4
+x: f(x) = 3 means put 3 in
+v: f(3) means put 3 in
+o: g(x) = x² − 5. Find g(−2). || 4 − 5 = −1
+o: g(x) = x² + 3 for all x. Write the range. || g(x) ≥ 3
+o: f(x) = √{x − 2}. Which values of x can you use? || x ≥ 2
+
+@B3
+w: Two machines, one after the other. The one next to x goes first.
+* With a number
+fig: machine('4', ['g', 'f'], '?14')
+? f(x) = 2x and g(x) = x + 3. Find fg(4).
+- g is next to 4. Do g first. || g(4) = 4 + 3 = 7
+- Put 7 in f. || f(7) = 2 × 7 = 14
+* With x
+? f(x) = 2x and g(x) = x + 3. Find fg(x).
+- g first. || x + 3
+- Put x + 3 in f. Use a bracket. || 2(x + 3)
+- Expand. || 2x + 6
+r: fg(x): first g, then f     gf(x): first f, then g
+#
+? f(x) = 2x − 3 and g(x) = x² + 1. (a) Find fg(4). (b) Find gf(x).
+- (a) g first. || g(4) = 16 + 1 = 17
+- Put 17 in f. || f(17) = 34 − 3 = 31
+- (b) f first: 2x − 3. Put it in g. || (2x − 3)² + 1
+- Expand. || 4x² − 12x + 9 + 1
+- Add the numbers. || 4x² − 12x + 10
+= (a) 31   (b) 4x² − 12x + 10
+x: fg(x) = f(x) × g(x)
+v: fg(x) = f( g(x) )
+o: f(x) = 3x and g(x) = x + 2. Find fg(x). || 3x + 6
+o: For the same functions, find gf(5). || 17
+o: f(x) = [1//x] and g(x) = x − 4. Solve fg(x) = [1//3]. || x − 4 = 3, so x = 7
+
+@B4
+w: The inverse goes backwards. It brings you back to the start.
+* Go back through the machine
+fig: machine('?3', ['÷ 2', '− 1'], '7')
+? f(x) = 2x + 1. Find f⁻¹(x).
+- f does × 2, then + 1. || 3 → 6 → 7
+- Go back: first − 1, then ÷ 2. || 7 → 6 → 3
+- Write it with x. || f⁻¹(x) = [x − 1//2]
+* With algebra
+? f(x) = [x//3] − 4. Find f⁻¹(x).
+- Write y. || y = [x//3] − 4
+- Swap x and y. || x = [y//3] − 4
+- Add 4. || x + 4 = [y//3]
+- Multiply by 3. || y = 3(x + 4)
+r: 1. Write y = …   2. Swap x and y   3. Make y alone
+#
+? f(x) = [x + 5//x − 2]. Find f⁻¹(x).
+- Write y, then swap x and y. || x = [y + 5//y − 2]
+- Multiply by the bottom. || x(y − 2) = y + 5
+- Expand. || xy − 2x = y + 5
+- Put the y parts on one side. || xy − y = 2x + 5
+- Take y out. || y(x − 1) = 2x + 5
+- Divide by the bracket. || y = [2x + 5//x − 1]
+= f⁻¹(x) = [2x + 5//x − 1]
+x: f⁻¹(x) = [1//f(x)]
+v: f⁻¹(x) goes backwards
+o: f(x) = 4x − 7. Find f⁻¹(x). || [x + 7//4]
+o: f(x) = [x//3] + 2. Find f⁻¹(10). || (10 − 2) × 3 = 24
+
+@B5
+w: The function has x². First write it with one bracket. Then go backwards.
+* Go back from a square
+? f(x) = (x − 1)² + 3 for x ≥ 1. Find f⁻¹(x).
+- Write y, then swap x and y. || x = (y − 1)² + 3
+- Subtract 3. || x − 3 = (y − 1)²
+- Take the square root. || √{x − 3} = y − 1
+- Add 1. || y = 1 + √{x − 3}
+r: x² + bx + c: complete the square first.
+r: x ≥ 1: use + √     x ≤ 1: use − √
+#
+? f(x) = x² − 6x + 11 for x ≥ 3. Find f⁻¹(x).
+- Complete the square. || (x − 3)² − 9 + 11 = (x − 3)² + 2
+- Write y, then swap x and y. || x = (y − 3)² + 2
+- Subtract 2. || x − 2 = (y − 3)²
+- Take the square root. x ≥ 3, so use +. || √{x − 2} = y − 3
+- Add 3. || y = 3 + √{x − 2}
+= f⁻¹(x) = 3 + √{x − 2}
+t: Look at the domain. It tells you + or −.
+o: f(x) = x² + 4 for x ≥ 0. Find f⁻¹(x). || √{x − 4}
+o: f(x) = (x + 1)² − 5 for x ≥ −1. Find f⁻¹(x). || √{x + 5} − 1

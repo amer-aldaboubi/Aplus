@@ -1,0 +1,260 @@
+@sa1
+w: A model is a simple copy of something real. We use it to predict.
+* Six steps
+? How do you make and use a model?
+- See a real problem. Make a simple model of it. || steps 1 and 2
+- Use the model to predict. || step 3
+- Collect real data. || step 4
+- Compare the real data with the prediction. || step 5
+- They are different? Change the model. || step 6
+* Good and bad
+? Write one good thing and one bad thing about models.
+- Good. || quick and cheap, and it can predict
+- Bad. || it does not have every detail
+r: problem → model → prediction → real data → compare → improve
+r: “Refine the model” means make it better.
+#
+? Give one advantage and one disadvantage of using a mathematical model.
+- Advantage: a good thing. || it makes a real problem simple, and it can predict
+- Disadvantage: a bad thing. || it does not have every detail, so it may not be accurate
+= Advantage: it simplifies the situation and can make predictions. Disadvantage: it does not include everything, so it may not be accurate.
+x: “A model is always right”
+v: “A model may not be accurate”
+o: The predictions do not match the real data. What do you do next? || refine (change) the model and test it again
+o: Which comes first: collect real data, or make the model? || make the model
+
+@sa2
+w: Do you count it, or do you measure it?
+* Count or measure?
+? Number of cars, and height of a tree. Discrete or continuous?
+- You COUNT cars: 0, 1, 2, 3. || discrete
+- You MEASURE height: any number, like 3.72 m. || continuous
+* A class with a gap
+? The classes are 20–24, 25–29. Find the real start and end of 20–24, and its width.
+- From 24 to 25 there is a gap of 1. Half of it is 0.5. || 1 ÷ 2 = 0.5
+- Go 0.5 down and 0.5 up. || 19.5 to 24.5
+- Width = end − start. || 24.5 − 19.5 = 5
+r: Numbers: quantitative     Words, like colours: qualitative
+r: Count: discrete     Measure: continuous
+#
+? Times are recorded to the nearest minute. For the class 30–34, find the lower class boundary, the class width and the midpoint.
+- Go 0.5 down and 0.5 up. || 29.5 to 34.5
+- Width. || 34.5 − 29.5 = 5
+- Midpoint: add and halve. || (29.5 + 34.5) ÷ 2 = 32
+= 29.5, 5 and 32
+t: Age is different. “10–14 years” goes from 10 up to 15.
+o: Is the number of text messages discrete or continuous? || discrete
+o: Is eye colour quantitative or qualitative? || qualitative
+o: Is the mass of a baby discrete or continuous? || continuous
+
+@sb1
+w: The mean, the median and the mode. Σ means add them all.
+* Mean
+? There are 8 numbers and Σx = 40. Find the mean.
+- Total ÷ how many. || 40 ÷ 8 = 5
+* Mean from a table
+fig: table([['x', '0', '1', '2'], ['f', '3', '5', '2']])
+? Find the mean.
+- Multiply x by f. Add. || 0 × 3 + 1 × 5 + 2 × 2 = 9
+- Add the frequencies. || 3 + 5 + 2 = 10
+- Divide. || 9 ÷ 10 = 0.9
+* Median
+? Find the median of 8, 3, 5
+- Put them in order. || 3, 5, 8
+- Take the middle one. || 5
+r: mean = [Σx//n]     from a table: [Σfx//Σf]
+r: Groups: use the midpoint for x. It is an estimate.
+r: One very big or very small value: the median is better.
+#
+? The mean height of 12 boys is 160 cm. The mean height of 8 girls is 155 cm. Find the mean height of all 20 students.
+- Total for the boys. || 12 × 160 = 1920
+- Total for the girls. || 8 × 155 = 1240
+- Add them. || 1920 + 1240 = 3160
+- Divide by all 20 students. || 3160 ÷ 20 = 158
+= 158 cm
+x: (160 + 155) ÷ 2
+v: (1920 + 1240) ÷ 20
+o: Find the median of 2, 9, 4, 7, 11. || 7
+o: x is 0, 1, 2, 3 with frequencies 2, 1, 5, 2. Find the mean. || 17 ÷ 10 = 1.7
+o: The data is 3, 5, 6, 8, 40. Which is better, the mean or the median? Why? || the median, because 40 is an extreme value
+
+@sb2
+w: How far are the numbers from the mean? A small answer means close together.
+* Mean of the squares − square of the mean
+? Find the variance and the standard deviation of 2, 2, 6, 6.
+- Find the mean. || 16 ÷ 4 = 4
+- Square each number. Find their mean. || (4 + 4 + 36 + 36) ÷ 4 = 20
+- Subtract the square of the mean. || 20 − 4² = 4
+- Square root: the standard deviation. || √4 = 2
+* You know S_{xx}
+? n = 9 and S_{xx} = 36. Find the standard deviation.
+- Variance = S_{xx} ÷ n. || 36 ÷ 9 = 4
+- Take the square root. || √4 = 2
+r: variance = [Σx²//n] − (mean)²
+r: standard deviation σ = √{variance}
+r: From a table: [Σfx²//Σf] − (mean)²
+#
+? For 10 values, Σx = 50 and Σx² = 290. Find the standard deviation.
+- Find the mean. || 50 ÷ 10 = 5
+- Mean of the squares. || 290 ÷ 10 = 29
+- Subtract the square of the mean. || 29 − 5² = 4
+- Take the square root. || √4 = 2
+= 2
+x: standard deviation = 4
+v: variance = 4, standard deviation = √4 = 2
+o: n = 8 and S_{xx} = 98. Find the standard deviation. || √{12.25} = 3.5
+o: Find the variance of 2, 4, 6. || [56//3] − 16 = [8//3]
+
+@sb3
+w: Make big numbers small. Find the answer. Then change it back.
+* Subtract a number
+? x is 101, 103, 105. Use y = x − 100. Find the mean of x.
+- Write the small numbers. || y: 1, 3, 5
+- Mean of y. || 9 ÷ 3 = 3
+- Go back: add 100. || 3 + 100 = 103
+* Divide by a number
+? y = [x//10]. The mean of y is 3 and its standard deviation is 2. Find both for x.
+- Mean: go back, × 10. || 3 × 10 = 30
+- Standard deviation: also × 10. || 2 × 10 = 20
+r: Mean: undo everything.
+r: Standard deviation: only × or ÷. Never + or −.
+r: Variance: × or ÷ by the square of the number.
+#
+? y = [x − 50//5]. The mean of y is 3.2 and the standard deviation of y is 1.4. Find the mean and the standard deviation of x.
+- Mean: first × 5. || 3.2 × 5 = 16
+- Then + 50. || 16 + 50 = 66
+- Standard deviation: only × 5. || 1.4 × 5 = 7
+= mean 66, standard deviation 7
+x: standard deviation = 1.4 × 5 + 50
+v: standard deviation = 1.4 × 5
+o: Every mark goes up by 4. What happens to the mean and to the standard deviation? || the mean goes up by 4, the standard deviation stays the same
+o: w = 3x. The standard deviation of x is 2. Find the standard deviation of w. || 6
+
+@sb4
+w: The data is in groups. Find where the median is inside its group.
+* Go part of the way into the group
+fig: table([['x', '0 to 10', '10 to 20', '20 to 30'], ['f', '5', '10', '5']])
+? Estimate the median.
+- There are 20 values. Half is 10. || 20 ÷ 2 = 10
+- The first group has 5. We need 5 more. || 10 − 5 = 5
+- The next group has 10. We need 5 of the 10. || [5//10]
+- It starts at 10 and it is 10 wide. || 10 + [5//10] × 10 = 15
+r: Q₁ is at [n//4]     Q₂ is at [n//2]     Q₃ is at [3n//4]
+r: start + [how many more//how many in the group] × width
+r: 90th percentile: at [90n//100]
+#
+fig: table([['x', '0 to 10', '10 to 20', '20 to 30'], ['f', '8', '20', '12']])
+? Estimate the median.
+- There are 40 values. Half is 20. || 40 ÷ 2 = 20
+- The first group has 8. We need 12 more. || 20 − 8 = 12
+- The next group has 20. || [12//20]
+- It starts at 10 and it is 10 wide. || 10 + [12//20] × 10 = 16
+= 16
+x: 10 + [20//20] × 10
+v: 10 + [20 − 8//20] × 10 (first take away the 8)
+o: The groups 0–10, 10–20 and 20–30 have frequencies 8, 20 and 12. Estimate Q₁. || 10 + [2//20] × 10 = 11
+o: For the same data, estimate Q₃ to 1 decimal place. || 20 + [2//12] × 10 = 21.7
+
+@sb5
+w: The first part is the stem. The last digit is the leaf.
+* Read it
+fig: stem([[2, '1 4 7'], [3, '2 2 8'], [4, '0']], '2 | 1 means 21')
+? Find the median.
+- Write the numbers. || 21, 24, 27, 32, 32, 38, 40
+- 7 ÷ 2 = 3.5. Go up to 4. || the 4th number
+- Read it. || 32
+* A whole number: go halfway
+? There are 12 values in order. Where is Q₁?
+- Divide by 4. || 12 ÷ 4 = 3
+- 3 is a whole number. || halfway between the 3rd and the 4th
+r: Q₁: n ÷ 4     Q₂: n ÷ 2     Q₃: 3n ÷ 4
+r: Whole number: halfway to the next one     Decimal: go up
+r: Read the key first.
+#
+? A stem and leaf diagram has 31 values in order. Which values are Q₁, Q₂ and Q₃?
+- Q₁: 31 ÷ 4 = 7.75. Go up. || the 8th
+- Q₂: 31 ÷ 2 = 15.5. Go up. || the 16th
+- Q₃: 3 × 31 ÷ 4 = 23.25. Go up. || the 24th
+= 8th, 16th and 24th
+t: Two sides (back-to-back)? Read the left side from the middle to the outside.
+o: There are 20 values. Where is the median? || halfway between the 10th and the 11th
+o: There are 20 values. The 5th is 38 and the 6th is 42. Find Q₁. || 40
+
+@sb6
+w: Five numbers make a box plot. A value that is very far away is an outlier.
+* Read the box
+fig: boxp({ lo: 2, q1: 6, q2: 8, q3: 12, hi: 18 })
+? Find the median and the interquartile range.
+- The red line is the median. || 8
+- IQR = Q₃ − Q₁. || 12 − 6 = 6
+* Is there an outlier?
+? The rule: more than 1.5 × IQR above Q₃ or below Q₁. Is 18 an outlier?
+- 1.5 × IQR. || 1.5 × 6 = 9
+- Go up from Q₃. || 12 + 9 = 21
+- Go down from Q₁. || 6 − 9 = −3
+- 18 is between −3 and 21. || no outlier
+r: IQR = Q₃ − Q₁
+r: Mark an outlier with a cross ×.
+r: The line (whisker) stops at the last value that is not an outlier.
+#
+? Q₁ = 20 and Q₃ = 32. An outlier is more than 1.5 × IQR above Q₃ or below Q₁. The largest value is 52. Is it an outlier?
+- IQR. || 32 − 20 = 12
+- 1.5 × IQR. || 1.5 × 12 = 18
+- Go up from Q₃. || 32 + 18 = 50
+- 52 is more than 50. || yes
+= Yes, 52 is an outlier
+t: Write both limits, the high one and the low one.
+o: Q₁ = 20 and Q₃ = 32. Find the lower limit. || 20 − 18 = 2
+o: What percentage of the data is inside the box? || 50%
+
+@sb7
+w: The AREA of a bar tells you how many. Not the height.
+* Height = frequency ÷ width
+fig: histo([[0, 10, 2, '20'], [10, 15, 3, '15']], { from: 0, xn: 'time (min)' })
+? The class 0 to 10 has frequency 20. Find the height of its bar.
+- The width is 10. || 20 ÷ 10 = 2
+* Centimetres on paper
+? A bar is 3 cm wide and 4 cm high. It shows 24 people. How many people is 1 cm²?
+- Area of the bar. || 3 × 4 = 12 cm²
+- People ÷ area. || 24 ÷ 12 = 2
+r: Frequency density = [frequency//class width]
+r: First find how many people 1 cm² shows.
+r: The width uses the real start and end of the class.
+#
+? On a histogram, the bar for 0–10 is 2 cm wide and 6 cm high. It shows 24 people. The next class is 10–30 with 32 people. Find the width and the height of its bar.
+- Area of the first bar. || 2 × 6 = 12 cm²
+- 1 cm² shows this many people. || 24 ÷ 12 = 2
+- 32 people need this area. || 32 ÷ 2 = 16 cm²
+- 10–30 is two times as wide as 0–10. || width = 2 × 2 = 4 cm
+- Height = area ÷ width. || 16 ÷ 4 = 4 cm
+= 4 cm wide and 4 cm high
+x: 11–20 (nearest whole number): width 9
+v: 10.5 to 20.5: width 10
+o: A class has width 5 and frequency 40. Find the frequency density. || 40 ÷ 5 = 8
+o: Why do we use a histogram for times? || because time is continuous data
+
+@sb8
+w: Which side has the longer tail? That is the skew.
+* Look at the box
+fig: old('skew')
+? Q₁ = 10, Q₂ = 12 and Q₃ = 20. Describe the skew.
+- Left part of the box. || 12 − 10 = 2
+- Right part of the box. || 20 − 12 = 8
+- The right part is longer. || positive skew
+* Look at the mean and the median
+? The mean is 50 and the median is 45. Describe the skew.
+- The mean is bigger. || positive skew
+r: Right side longer, or mean > median: positive
+r: Left side longer, or mean < median: negative
+r: To compare: one average + one spread, with words from the story
+r: Skewed data: use the median and the IQR.
+#
+? Q₁ = 20, Q₂ = 23 and Q₃ = 31. Describe the skew. Give a reason.
+- Left part of the box. || 23 − 20 = 3
+- Right part of the box. || 31 − 23 = 8
+- The right part is longer. || 8 > 3: positive skew
+= Positive skew, because Q₃ − Q₂ > Q₂ − Q₁
+x: “positive skew”
+v: “positive skew, because 8 > 3”
+o: The mean is 42 and the median is 47. Describe the skew. || negative skew
+o: The data is skewed. Which average is better? || the median

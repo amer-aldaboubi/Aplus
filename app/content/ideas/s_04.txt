@@ -1,0 +1,139 @@
+@se1
+w: The table shows each value and its probability. All of them add up to 1.
+* Find the missing one
+fig: table([['x', '1', '2', '3'], ['P(X = x)', '0.2', '0.5', '?p']])
+? Find p.
+- They add up to 1. || 1 − 0.2 − 0.5 = 0.3
+* More than
+? For the same table, find P(X > 1).
+- More than 1 means 2 or 3. Add them. || 0.5 + 0.3 = 0.8
+* A formula with k
+? P(X = x) = kx for x = 1, 2, 3. Find k.
+- Put 1, 2 and 3 in place of x. || k + 2k + 3k = 6k
+- They make 1. || 6k = 1 \\ k = [1//6]
+r: All the probabilities add up to 1.
+r: X > 2 does not have 2 in it. X ≥ 2 has 2 in it.
+#
+? P(X = x) = kx for x = 1, 2, 3, 4. Find k and P(X > 2).
+- Put 1, 2, 3 and 4 in place of x. Add. || k + 2k + 3k + 4k = 10k
+- They make 1. || 10k = 1 \\ k = 0.1
+- More than 2 means 3 or 4. || 3 × 0.1 + 4 × 0.1 = 0.7
+= k = 0.1 and P(X > 2) = 0.7
+x: X > 2: add for 2, 3, 4
+v: X > 2: add for 3, 4
+o: The probabilities are 0.2, 0.15, p and 0.4. Find p. || 0.25
+o: P(X = x) = 0.1x for x = 1, 2, 3, 4. Find P(X ≤ 3). || 0.1 + 0.2 + 0.3 = 0.6
+
+@se2
+w: F(x) is a running total. Keep adding until x.
+* Make the running total
+fig: table([['x', '1', '2', '3'], ['P(X = x)', '0.2', '0.5', '0.3'], ['F(x)', '?0.2', '?0.7', '?1']])
+? Fill the red row.
+- Start with the first one. || 0.2
+- Add the next one. || 0.2 + 0.5 = 0.7
+- Add the next one. || 0.7 + 0.3 = 1
+* Go back
+? F(2) = 0.7 and F(3) = 1. Find P(X = 3).
+- Subtract the one before. || 1 − 0.7 = 0.3
+r: F(x) = P(X ≤ x)     The last one is always 1.
+r: P(X = 3) = F(3) − F(2)
+#
+? X can be 1, 2 or 3. F(1) = 0.2, F(2) = 0.5 and F(3) = 1. Find P(X = 2) and P(X = 3).
+- F(2) − F(1). || 0.5 − 0.2 = 0.3
+- F(3) − F(2). || 1 − 0.5 = 0.5
+= 0.3 and 0.5
+x: F(2) = P(X = 2)
+v: F(2) = P(X = 1) + P(X = 2)
+o: X can be 1, 2 or 3. P(X = 1) = 0.1 and P(X = 2) = 0.2. Find F(2). || 0.3
+o: F(4) = 0.85 and F(3) = 0.4. Find P(X = 4). || 0.45
+
+@se3
+w: E(X) is the mean. Var(X) tells you how spread out it is.
+* E(X): value × probability, then add
+fig: table([['x', '1', '3'], ['P(X = x)', '0.5', '0.5']])
+? Find E(X).
+- Multiply each value by its probability. Add. || 1 × 0.5 + 3 × 0.5 = 2
+* Var(X)
+? Find Var(X) for the same table.
+- Square each value first. || 1² = 1     3² = 9
+- Multiply by the probabilities. Add. || 1 × 0.5 + 9 × 0.5 = 5
+- Subtract the square of E(X). || 5 − 2² = 1
+r: E(X) = value × probability, added
+r: Var(X) = E(X²) − (E(X))²
+#
+fig: table([['x', '0', '1', '2'], ['P(X = x)', '0.2', '0.5', '0.3']])
+? Find E(X) and Var(X).
+- E(X): value × probability, then add. || 0 × 0.2 + 1 × 0.5 + 2 × 0.3 = 1.1
+- E(X²): square the values first. || 0 × 0.2 + 1 × 0.5 + 4 × 0.3 = 1.7
+- Subtract the square of E(X). || 1.7 − 1.1² = 0.49
+= E(X) = 1.1 and Var(X) = 0.49
+x: E(X²): square the probability
+v: E(X²): square the VALUE
+o: E(X) = 3 and E(X²) = 13. Find Var(X). || 13 − 9 = 4
+o: E(X) = 2 and Var(X) = 1. Find E(X²). || 1 + 4 = 5
+
+@se4
+w: Every value changes in the same way. You do not need a new table.
+* The mean
+? E(X) = 5. Find E(2X + 1).
+- Do the same to the mean: × 2, then + 1. || 2 × 5 + 1 = 11
+* The variance
+? Var(X) = 4. Find Var(2X + 1).
+- Square the 2. Forget the + 1. || 2² × 4 = 16
+r: E(aX + b) = aE(X) + b
+r: Var(aX + b) = a²Var(X)
+#
+? E(X) = 4 and Var(X) = 3. Find E(5 − 2X) and Var(5 − 2X).
+- Mean: × (−2), then + 5. || −2 × 4 + 5 = −3
+- Variance: square the −2. || (−2)² × 3 = 12
+= E(5 − 2X) = −3 and Var(5 − 2X) = 12
+x: Var(5 − 2X) = −2 × 3 + 5
+v: Var(5 − 2X) = (−2)² × 3
+o: Var(X) = 2. Find Var(3X + 1). || 9 × 2 = 18
+o: E(X) = 1.5. Find E(2X + 1). || 4
+
+@se5
+w: Every value has the same chance, like a dice.
+* Use the formulas
+? X is 1, 2, 3, 4 or 5. Each one has the same chance. Find P(X = 3), E(X) and Var(X).
+- There are 5 values. || P(X = 3) = [1//5]
+- E(X) = [n + 1//2]. || [5 + 1//2] = 3
+- Var(X) = [n² − 1//12]. || [25 − 1//12] = 2
+r: P = [1//n]     E(X) = [n + 1//2]     Var(X) = [n² − 1//12]
+r: Only for the values 1, 2, 3, …, n
+r: Its name: discrete uniform distribution
+#
+? X is equally likely to be any whole number from 1 to 9. Find E(X) and Var(X).
+- n = 9. || E(X) = [9 + 1//2] = 5
+- Put n = 9 in the variance. || [81 − 1//12] = [80//12] = [20//3]
+= E(X) = 5 and Var(X) = [20//3]
+t: The values are 2, 4, 6, 8? Use Y = 2X, where X is 1, 2, 3, 4.
+o: X is the score on a fair dice. Find Var(X). || [35//12]
+o: What is the name of the distribution of X? || discrete uniform distribution
+
+@se6
+w: Two values are added. Write every way to make the total.
+* Find the pairs
+? X is 1 or 2, with probabilities 0.4 and 0.6. Two values are added. Find P(total = 3).
+- Which pairs make 3? || (1, 2) and (2, 1)
+- First pair: multiply. || 0.4 × 0.6 = 0.24
+- Second pair: multiply. || 0.6 × 0.4 = 0.24
+- Add them. || 0.24 + 0.24 = 0.48
+* A game
+? You pay $2. You win $10 with probability 0.1. Find the expected profit.
+- Expected win. || 10 × 0.1 = 1
+- Subtract what you pay. || 1 − 2 = −1: you lose $1
+r: Inside a pair: ×     Different pairs: +
+r: Expected profit = expected win − what you pay
+#
+? X is 1, 2 or 3 with probabilities 0.5, 0.3 and 0.2. X₁ and X₂ are two independent values of X. Find P(X₁ + X₂ = 4).
+- Which pairs make 4? || (1, 3), (3, 1) and (2, 2)
+- (1, 3) || 0.5 × 0.2 = 0.1
+- (3, 1) || 0.2 × 0.5 = 0.1
+- (2, 2) || 0.3 × 0.3 = 0.09
+- Add them. || 0.1 + 0.1 + 0.09 = 0.29
+= 0.29
+x: (1, 3) only
+v: (1, 3) and (3, 1) are two ways
+o: X is 1, 2 or 3 with probabilities 0.5, 0.3 and 0.2. Find P(X₁ + X₂ = 2). || 0.5 × 0.5 = 0.25
+o: A game costs $1. You win $7 with probability 0.1. Find the expected profit. || 0.7 − 1 = −$0.30

@@ -112,7 +112,7 @@ w: “Hence” means: use the answer you already have.
 * A number with an easy root
 ? Solve (x − 3)² − 4 = 0
 - Add 4 to both sides. || (x − 3)² = 4
-- Take the square root. Write + and −. || x − 3 = +2   or   x − 3 = −2
+- Take the square root. Write + and −. || x − 3 = 2 \\ x − 3 = −2
 - Add 3. || x = 5   or   x = 1
 * Leave the root
 ? Solve (x + 1)² − 5 = 0. Give exact answers.

@@ -1,0 +1,218 @@
+@fj1
+w: Differentiate gives you the gradient. Each kind of function has a short rule.
+* Powers
+? Differentiate y = x⁵ + 4x
+- x⁵: 5 goes to the front, the power becomes 4. || 5x⁴
+- 4x becomes 4. || [dy//dx] = 5x⁴ + 4
+* A fraction: write a power first
+? Differentiate y = [4//x]
+- Write it with a power. || 4x^{−1}
+- −1 goes to the front, the power becomes −2. || −4x^{−2}
+- Write it as a fraction again. || [dy//dx] = −[4//x²]
+* sin and cos
+? Differentiate sin 3x and cos 3x
+- sin becomes cos. 3 goes to the front. || 3 cos 3x
+- cos becomes MINUS sin. 3 goes to the front. || −3 sin 3x
+* e
+? Differentiate e^{2x}
+- It stays the same. 2 goes to the front. || 2e^{2x}
+r: x^{n} → nx^{n − 1}     e^{ax} → ae^{ax}
+r: sin ax → a cos ax     cos ax → −a sin ax
+r: √x = x^{1/2}
+#
+? y = 3x² + [4//x] − 2 cos 5x + e^{3x}. Find [dy//dx].
+- 3x² || 6x
+- [4//x] = 4x^{−1} || −4x^{−2} = −[4//x²]
+- cos 5x becomes −5 sin 5x. Multiply by −2. || +10 sin 5x
+- e^{3x} || 3e^{3x}
+- Write it all. || 6x − [4//x²] + 10 sin 5x + 3e^{3x}
+= [dy//dx] = 6x − [4//x²] + 10 sin 5x + 3e^{3x}
+x: cos x → sin x
+v: cos x → −sin x
+o: Differentiate √x. || [1//2]x^{−1/2} = [1//2√x]
+o: Differentiate 4 sin 2x. || 8 cos 2x
+o: Differentiate e^{−x}. || −e^{−x}
+
+@fj2
+w: Look first. One inside another: chain. Multiplied: product. Divided: quotient.
+* Chain rule: one inside another
+? Differentiate (3x + 1)⁴
+- Outside first: 4 to the front, power 3. || 4(3x + 1)³
+- Then multiply by the inside: 3x + 1 becomes 3. || 4(3x + 1)³ × 3 = 12(3x + 1)³
+* Product rule: two parts multiplied
+? Differentiate x²e^{x}
+- Name the two parts. || u = x²     v = e^{x}
+- Differentiate each one. || [du//dx] = 2x     [dv//dx] = e^{x}
+- Cross and add: v × [du//dx] + u × [dv//dx]. || 2xe^{x} + x²e^{x}
+* Quotient rule: one part over another
+? Differentiate [x//x + 2]
+- Name the top and the bottom. || u = x     v = x + 2
+- Differentiate each one. || [du//dx] = 1     [dv//dx] = 1
+- Bottom first, then MINUS. Divide by v². || [(x + 2) × 1 − x × 1//(x + 2)²]
+- Work out the top. || [2//(x + 2)²]
+r: Product: v[du//dx] + u[dv//dx]
+r: Quotient: (v[du//dx] − u[dv//dx]) ÷ v²
+r: Chain: outside × inside
+#
+? Differentiate e^{2x}(3x − 1)⁴
+- Name the two parts. || u = e^{2x}     v = (3x − 1)⁴
+- Differentiate u. || [du//dx] = 2e^{2x}
+- Differentiate v with the chain rule. || [dv//dx] = 4(3x − 1)³ × 3 \\ = 12(3x − 1)³
+- Product rule. || 2e^{2x}(3x − 1)⁴ + 12e^{2x}(3x − 1)³
+- Take out what is the same. || 2e^{2x}(3x − 1)³(3x − 1 + 6)
+= 2e^{2x}(3x − 1)³(3x + 5)
+x: (3x + 1)⁴ → 4(3x + 1)³
+v: (3x + 1)⁴ → 4(3x + 1)³ × 3
+o: Differentiate x sin x. || sin x + x cos x
+o: Differentiate (2x + 1)⁵. || 10(2x + 1)⁴
+o: Differentiate [x//x + 1]. || [1//(x + 1)²]
+
+@fj3
+w: A tangent touches the curve. A normal makes 90° with the tangent.
+* The tangent
+fig: old('tangentline')
+? Find the equation of the tangent to y = x² at x = 3.
+- Find y from the curve. || y = 3² = 9
+- Differentiate. Put x = 3. || [dy//dx] = 2x \\ 2 × 3 = 6
+- Line with gradient 6 through (3, 9). || y − 9 = 6(x − 3)
+- Make it shorter. || y = 6x − 9
+* The normal
+? The gradient of the tangent is 6. Find the gradient of the normal.
+- Flip it and change the sign. || −[1//6]
+r: Gradient of the tangent: put x in [dy//dx]
+r: Gradient of the normal: flip and change the sign
+r: The y of the point: put x in the CURVE
+#
+? Find the equation of the normal to y = x² − 3x at the point where x = 2.
+- Find y from the curve. || 4 − 6 = −2: the point (2, −2)
+- Differentiate. || [dy//dx] = 2x − 3
+- Put x = 2. || 4 − 3 = 1
+- Normal: flip and change the sign. || −1
+- Line through (2, −2). || y + 2 = −1(x − 2)
+- Make it shorter. || y = −x
+= y = −x
+t: You need y too. Put x in the curve, not in the gradient.
+o: Find the equation of the tangent to y = e^{x} at x = 0. || y = x + 1
+o: The tangent has gradient −[2//5]. Write down the gradient of the normal. || [5//2]
+
+@fj4
+w: At the top or the bottom of a curve the gradient is 0.
+* Find the point
+fig: graph({ x: [-1, 5], y: [-4, 3], u: 18, nox: [-1], noy: [-4], f: [[(x) => x * x - 4 * x + 1, -0.4, 4.4]], l: [[0.8, -3, 3.2, -3, 1]], p: [[2, -3, '', 1]] })
+? Find the turning point of y = x² − 4x + 1.
+- Differentiate. Make it 0. || 2x − 4 = 0
+- Solve it. || x = 2
+- Put x = 2 in the curve. || 4 − 8 + 1 = −3
+- Write the point. || (2, −3)
+* Is it the top or the bottom?
+? Is (2, −3) a maximum or a minimum?
+- Differentiate again. || [d²y//dx²] = 2
+- It is positive. || minimum (the bottom)
+r: “Stationary point” is another name for turning point.
+r: [d²y//dx²] is positive: minimum     negative: maximum
+#
+fig: old('turning')
+? Find the turning points of y = x³ − 3x² − 9x + 4. Say which one is the maximum.
+- Differentiate. Make it 0. || 3x² − 6x − 9 = 0
+- Divide by 3 and factorise. || (x − 3)(x + 1) = 0
+- Solve it. || x = 3   or   x = −1
+- Put x = 3 in the curve. || 27 − 27 − 27 + 4 = −23
+- Put x = −1 in the curve. || −1 − 3 + 9 + 4 = 9
+- Differentiate again. || [d²y//dx²] = 6x − 6
+- x = 3 gives 12: minimum. x = −1 gives −12. || maximum at (−1, 9)
+= (−1, 9) is the maximum. (3, −23) is the minimum.
+x: positive: maximum
+v: positive: minimum (a smile has a bottom)
+o: y = x² − 2x + 7. Find the x value of the turning point. || x = 1
+o: At a turning point [d²y//dx²] = −8. Is it a maximum or a minimum? || maximum
+
+@fj5
+w: Find the best size. Write a formula, differentiate, make it 0.
+* The formula is given
+? P = 12x − x². Find the greatest value of P.
+- Differentiate. Make it 0. || 12 − 2x = 0
+- Solve it. || x = 6
+- Put x = 6 in P. || 72 − 36 = 36
+- Check: differentiate again. || −2 is negative: maximum ✓
+r: 1. a formula with ONE letter   2. differentiate   3. make it 0   4. check
+r: Read the question: does it want x, or the greatest value?
+#
+? A closed cylinder has volume 250π cm³. Its total surface area is S cm². Find the radius r cm that makes S as small as possible.
+- Write the volume. || πr²h = 250π
+- Make h alone. || h = [250//r²]
+- Write the surface. || S = 2πr² + 2πrh
+- Put h in it. Now there is only r. || S = 2πr² + [500π//r]
+- Differentiate. Make it 0. || 4πr − [500π//r²] = 0
+- Multiply by r². Divide by 4π. || r³ = 125
+- Take the cube root. || r = 5
+- Check: differentiate again. More than 0 is a minimum. || 4π + [1000π//r³] > 0 ✓
+= r = 5
+t: Two letters in the formula? First use the other fact to remove one.
+o: S = x² + [16//x] and x > 0. Find the x that makes S least. || 2x³ = 16, so x = 2
+o: P = 10x − x² − 1. Find the greatest value of P. || x = 5, so P = 24
+
+@fj6
+w: Two things grow together. The chain rule joins their speeds.
+* A square that grows
+? The side of a square grows at 2 cm/s. How fast does the area grow when the side is 5 cm?
+- Write what you know. || [dx//dt] = 2
+- Write the area and differentiate it. || A = x²     [dA//dx] = 2x
+- Chain rule: [dA//dt] = [dA//dx] × [dx//dt]. || 2x × 2 = 4x
+- Put x = 5. || 20 cm²/s
+r: [dA//dt] = [dA//dr] × [dr//dt]
+r: “Rate” means … over dt.
+r: Put the numbers in at the END.
+#
+? The radius of a circle increases at 0.2 cm/s. Find the rate of increase of the area when the radius is 5 cm.
+- Write what you know. || [dr//dt] = 0.2
+- Write the area and differentiate it. || A = πr²     [dA//dr] = 2πr
+- Chain rule. || [dA//dt] = 2πr × 0.2
+- Put r = 5. || 2π × 5 × 0.2 = 2π
+= 2π cm²/s
+t: You need it upside down? [dr//dV] = 1 ÷ [dV//dr].
+o: V = x³ and [dx//dt] = 0.1. Find [dV//dt] when x = 4. || 48 × 0.1 = 4.8
+o: [dV//dt] = 20 and [dV//dr] = 80. Find [dr//dt]. || 20 ÷ 80 = 0.25
+
+@fj7
+w: x changes a little. How much does y change? Gradient × the small change.
+* A small change
+? y = x². x goes from 5 to 5.1. Estimate the change in y.
+- The small change in x. || δx = 0.1
+- Differentiate. Put x = 5. || [dy//dx] = 2x \\ 2 × 5 = 10
+- Multiply. || δy ≈ 10 × 0.1 = 1
+r: δy ≈ [dy//dx] × δx     δ means “a small change in”
+r: x changes by 2%: δx = 0.02x
+r: Percentage change in y = [δy//y] × 100
+#
+? y = 4x³. x increases by 2%. Find the approximate percentage increase in y.
+- 2% of x. || δx = 0.02x
+- Differentiate. || [dy//dx] = 12x²
+- Multiply. || δy ≈ 12x² × 0.02x = 0.24x³
+- Divide by y. The x³ goes away. || [0.24x³//4x³] = 0.06
+- Multiply by 100. || 6%
+= 6%
+t: It is an estimate. Write ≈, not =.
+o: A = πr². r increases from 10 to 10.1. Estimate the increase in A. || 20π × 0.1 = 2π
+o: y = 7x⁵. x increases by 1%. Estimate the percentage increase in y. || 5%
+
+@fj8
+w: Differentiate two times. Put everything in the equation. Show it is true.
+* A short one
+? y = e^{2x}. Show that [d²y//dx²] = 4y
+- Differentiate. || [dy//dx] = 2e^{2x}
+- Differentiate again. || [d²y//dx²] = 4e^{2x}
+- e^{2x} is y. || 4e^{2x} = 4y ✓
+r: Start with ONE side. Make it into the other side.
+r: Finish with a sentence.
+#
+? y = xe^{2x}. Show that [d²y//dx²] − 4[dy//dx] + 4y = 0
+- Product rule. || [dy//dx] = e^{2x} + 2xe^{2x}
+- Differentiate again. || [d²y//dx²] = 4e^{2x} + 4xe^{2x}
+- Work out −4[dy//dx]. || −4e^{2x} − 8xe^{2x}
+- Work out 4y. || 4xe^{2x}
+- Add the e^{2x} parts. || 4 − 4 = 0
+- Add the xe^{2x} parts. || 4 − 8 + 4 = 0
+= the left side is 0
+t: Do not move things across the = sign. Work on one side only.
+o: y = e^{3x}. Find [d²y//dx²]. || 9e^{3x}
+o: y = sin 2x. Write [d²y//dx²] using y. || −4 sin 2x = −4y

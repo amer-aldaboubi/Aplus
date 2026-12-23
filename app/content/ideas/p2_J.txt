@@ -1,0 +1,183 @@
+@J1
+w: Change y = f(x) a little, and the graph moves or stretches.
+* + 3 outside: go up
+fig: graph({ x: [0, 5], y: [0, 7], u: 18, f: [[(x) => (x - 2) ** 2 + 1, 0.1, 3.9], [(x) => (x - 2) ** 2 + 4, 0.35, 3.65, 1]], p: [[2, 1, ''], [2, 4, '', 1]] })
+? (2, 1) is on y = f(x). Where does it go on y = f(x) + 3 ?
+- Outside changes y. Add 3. || (2, 4)
+* − 3 inside: go RIGHT
+fig: graph({ x: [0, 8], y: [0, 4], u: 19, f: [[(x) => (x - 2) ** 2 + 1, 0.4, 3.6], [(x) => (x - 5) ** 2 + 1, 3.4, 6.6, 1]], p: [[2, 1, ''], [5, 1, '', 1]] })
+? (2, 1) is on y = f(x). Where does it go on y = f(x − 3) ?
+- Inside changes x, the opposite way. || x − 3 inside: go RIGHT 3
+- Add 3 to x. || (5, 1)
+* Multiply
+? (2, 1) is on y = f(x). Where does it go on y = 2f(x) and on y = f(2x) ?
+- Outside: multiply y by 2. || (2, 2)
+- Inside, the opposite: divide x by 2. || (1, 1)
+* A minus: flip
+? (2, 1) is on y = f(x). Where does it go on y = −f(x) and on y = f(−x) ?
+- Outside: y changes its sign. || (2, −1)
+- Inside: x changes its sign. || (−2, 1)
+r: OUTSIDE the bracket: y changes.
+r: INSIDE the bracket: x changes, the opposite way.
+#
+? The curve y = f(x) has its maximum at (4, 6). Write the maximum of (a) y = f(x + 1) (b) y = 3f(x) (c) y = f(2x).
+- (a) Inside + 1: go LEFT 1. || (3, 6)
+- (b) Outside × 3: y × 3. || (4, 18)
+- (c) Inside × 2: x ÷ 2. || (2, 6)
+= (a) (3, 6)   (b) (4, 18)   (c) (2, 6)
+x: f(x − 3): go left 3
+v: f(x − 3): go right 3
+o: (2, −5) is on y = f(x). Which point is on y = f(x) − 1? || (2, −6)
+o: (2, −5) is on y = f(x). Which point is on y = f(x − 4)? || (6, −5)
+o: y = a sin (bx)° has greatest value 3 and makes 2 full waves from 0 to 360. Find a and b. || a = 3, b = 2
+
+@J2
+w: Two graphs cross at a point. The x of that point is the answer.
+* Where the curve crosses the x-axis
+fig: graph({ x: [-2, 4], y: [-4, 3], u: 18, nox: [-2], noy: [-4], f: [[(x) => x * x - 2 * x - 3, -1.6, 3.6]], p: [[-1, 0, '', 1], [3, 0, '', 1]] })
+? This is y = x² − 2x − 3. Solve x² − 2x − 3 = 0
+- y is 0 on the x-axis. Read the x values. || x = −1   or   x = 3
+* Draw a line
+fig: graph({ x: [-2, 4], y: [-4, 3], u: 18, nox: [-2], noy: [-4], f: [[(x) => x * x - 2 * x - 3, -1.6, 3.6]], l: [[-2, 1, 4, 1, 1]], p: [[-1.236, 1, '', 1], [3.236, 1, '', 1]] })
+? Use the same curve to solve x² − 2x − 3 = 1
+- Draw the line y = 1. || y = 1
+- Read x where they cross. || x ≈ −1.2   or   x ≈ 3.2
+* Find the line
+? You have the curve y = x². Which line solves x² − x − 2 = 0 ?
+- Leave x² alone on one side. || x² = x + 2
+- The other side is the line. || y = x + 2
+r: Make one side the curve you have. The other side is the line you draw.
+r: The answer is the x values.
+#
+? The graph of y = x² − 3x is drawn. Which line do you draw to solve x² − 4x + 1 = 0?
+- We want x² − 3x on one side. Add x. || x² − 3x + 1 = x
+- Subtract 1. || x² − 3x = x − 1
+- The other side is the line. || y = x − 1
+= y = x − 1
+x: the answer is the point (3, 0)
+v: the answer is x = 3
+o: The graph of y = x² − 5 is drawn. Which line solves x² = 7? || y = 2
+o: The graph of y = x³ − 2x is drawn. Which line solves x³ − 3x − 1 = 0? || y = x + 1
+
+@J3
+w: Draw a straight line that touches the curve. Its gradient is the answer.
+* Use two points on the tangent
+fig: old('tangentline')
+? The tangent goes through (1, 2) and (3, 8). Estimate the gradient of the curve.
+- How much does y change? || 8 − 2 = 6
+- How much does x change? || 3 − 1 = 2
+- y change ÷ x change. || 6 ÷ 2 = 3
+r: A tangent touches the curve at one point.
+r: Draw it long. Use two points that are far apart.
+r: The answer is an estimate.
+#
+? A tangent to a curve goes through (1, 2) and (4, 11). Estimate the gradient of the curve at this point.
+- y change. || 11 − 2 = 9
+- x change. || 4 − 1 = 3
+- Divide. || 9 ÷ 3 = 3
+= 3
+t: Look at the numbers on the axes. One square is not always 1.
+o: A tangent goes through (0, 8) and (4, 0). Find its gradient. || −8 ÷ 4 = −2
+o: What does the gradient of a distance–time graph tell you? || the speed
+
+@J4
+w: Differentiate gives you the gradient of a curve. The rule is short.
+* Power to the front, power minus 1
+? Differentiate y = x³
+- Put the 3 in front. || 3x
+- Subtract 1 from the power: 3 − 1 = 2. || [dy//dx] = 3x²
+* One part at a time
+? Differentiate y = 4x² + 5x + 7
+- 4x²: 2 × 4 = 8, and x² becomes x. || 8x
+- 5x becomes 5. || 5
+- A number alone becomes 0. || [dy//dx] = 8x + 5
+* The gradient at a point
+? y = x² + 3x. Find the gradient when x = 2.
+- Differentiate. || [dy//dx] = 2x + 3
+- Put x = 2. || 2 × 2 + 3 = 7
+r: x^{n} becomes nx^{n − 1}     5x becomes 5     7 becomes 0
+r: [1//x]: write x^{−1} first. It becomes −x^{−2} = −[1//x²].
+#
+? y = 2x³ − 5x² + 7. Find the gradient of the curve at the point where x = 2.
+- 2x³: 3 × 2 = 6. || 6x²
+- 5x²: 2 × 5 = 10. || 10x
+- 7 becomes 0. || [dy//dx] = 6x² − 10x
+- Put x = 2. || 6 × 4 − 10 × 2 = 24 − 20
+- Work it out. || 4
+= 4
+t: Put x in [dy//dx], not in y. y tells you the height, not the gradient.
+o: Differentiate y = x⁴ − 3x. || 4x³ − 3
+o: Differentiate y = [6//x]. || −[6//x²]
+o: y = x² + 4x. Find x where the gradient is 10. || 2x + 4 = 10, so x = 3
+
+@J5
+w: At the top or the bottom of a curve, the gradient is 0.
+* Find the lowest point
+fig: graph({ x: [-1, 5], y: [-4, 3], u: 18, nox: [-1], noy: [-4], f: [[(x) => x * x - 4 * x + 1, -0.4, 4.4]], l: [[0.8, -3, 3.2, -3, 1]], p: [[2, -3, '', 1]] })
+? Find the turning point of y = x² − 4x + 1
+- Differentiate. || [dy//dx] = 2x − 4
+- Flat means the gradient is 0. || 2x − 4 = 0
+- Solve it. || x = 2
+- Put x = 2 in y. || 4 − 8 + 1 = −3
+- Write the point. || (2, −3)
+r: Turning point: [dy//dx] = 0
+r: x² with +: lowest point (minimum)     x² with −: highest point (maximum)
+#
+fig: old('turning')
+? Find the turning points of y = x³ − 12x + 5.
+- Differentiate. || [dy//dx] = 3x² − 12
+- Make it 0. || 3x² − 12 = 0
+- Solve it. || x² = 4 \\ x = 2   or   x = −2
+- Put x = −2 in y. || −8 + 24 + 5 = 21
+- Put x = 2 in y. || 8 − 24 + 5 = −11
+= (−2, 21) maximum and (2, −11) minimum
+t: Write both numbers of the point, x and y.
+o: Find the turning point of y = x² − 6x + 1. || (3, −8)
+o: y = 2x³ − 6x. Find the x values of the turning points. || 6x² − 6 = 0, so x = 1 or x = −1
+
+@J6
+w: Find the biggest or the smallest value. The gradient is 0 there.
+* The formula is given
+? A = 20x − 2x². Find the biggest value of A.
+- Differentiate. || [dA//dx] = 20 − 4x
+- Make it 0. || 20 − 4x = 0
+- Solve it. || x = 5
+- Put x = 5 in A. || 100 − 50 = 50
+r: 1. Write a formula   2. Differentiate   3. Make it 0   4. Put x back
+#
+fig: fence('x', '40 − 2x')
+? A farmer has 40 m of fence for three sides of a rectangle. A wall is the fourth side. Each short side is x m. Find the biggest possible area.
+- The long side is what is left. || 40 − 2x
+- Area = length × width. || A = x(40 − 2x) = 40x − 2x²
+- Differentiate. Make it 0. || 40 − 4x = 0
+- Solve it. || x = 10
+- Put x = 10 in the area. || A = 10 × 20 = 200
+= 200 m²
+t: Read the question again at the end. Does it ask for x, or for the biggest area?
+o: V = 12x − x³, where x > 0. Find x for the biggest V. || 12 − 3x² = 0, so x = 2
+o: A = 60x − 3x². Find the biggest value of A. || x = 10, so A = 300
+
+@J7
+w: s is distance, v is speed, a is acceleration. Differentiate to go to the next one.
+* s to v to a
+? s = t³ + 2t. Find v and a.
+- Differentiate s. || v = 3t² + 2
+- Differentiate v. || a = 6t
+* When does it stop?
+? v = 2t − 6. When is it at rest?
+- At rest means v = 0. || 2t − 6 = 0
+- Solve it. || t = 3
+r: s → v → a: differentiate each time
+r: At rest: v = 0     Biggest speed: a = 0
+#
+? s = t³ − 6t² + 9t. (a) When is the particle at rest? (b) Find the acceleration when t = 4.
+- Differentiate s. || v = 3t² − 12t + 9
+- (a) At rest: v = 0. Divide by 3. || t² − 4t + 3 = 0
+- Factorise. || (t − 1)(t − 3) = 0 \\ t = 1   or   t = 3
+- (b) Differentiate v. || a = 6t − 12
+- Put t = 4. || a = 24 − 12 = 12
+= (a) t = 1 and t = 3   (b) 12 m/s²
+x: at rest: s = 0
+v: at rest: v = 0
+o: s = 5t² + 2t. Find v when t = 3. || 10 × 3 + 2 = 32
+o: v = t² − 8t. When is the acceleration 0? || 2t − 8 = 0, so t = 4

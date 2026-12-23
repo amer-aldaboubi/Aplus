@@ -54,6 +54,8 @@ r: ÷: flip the second fraction, then multiply.
 - Change it back to a mixed number. || [9//4] = 2[1//4]
 = 2[1//4]
 t: Do not write only the calculator answer. No steps, no marks.
+o: Show that 1[2//3] + 2[1//4] = 3[11//12] || [20//12] + [27//12] = [47//12] = 3[11//12]
+o: Show that 3[1//2] × 1[1//7] = 4 || [7//2] × [8//7] = [56//14] = 4
 
 @N2
 w: 0.777… goes on for ever. Change it into a fraction.
@@ -104,6 +106,9 @@ r: Estimate = round EVERY number to 1 significant figure, then calculate.
 = 16
 x: 812 → 8
 v: 812 → 800
+o: Round 0.050 372 to 3 significant figures. || 0.0504
+o: Work out an estimate for 6.13 × 48.7 ÷ 0.52 || 6 × 50 ÷ 0.5 = 600
+o: Work out an estimate for (29.4 + 11.2) ÷ 0.193 || (30 + 10) ÷ 0.2 = 200
 
 @N4
 w: A rounded number is not exact. Find the smallest and the biggest it could be.
@@ -123,6 +128,9 @@ r: 1 decimal place: half is 0.05     2 decimal places: half is 0.005
 = 6.35 m and 6.45 m
 x: 8 cm to the nearest cm: upper bound = 8.4
 v: 8 cm to the nearest cm: upper bound = 8.5
+o: A mass is 340 g, correct to the nearest 10 g. Write down the lower bound. || 335 g
+o: A length is 2.07 m, correct to 2 decimal places. Write down the upper bound. || 2.075 m
+o: A crowd is 5000 people, correct to 1 significant figure. Write down the lower bound. || 4500
 
 @N5
 w: Find the biggest or the smallest possible answer.
@@ -172,6 +180,8 @@ r: Always write the reason.
 - Round both to 1 decimal place. || 6.6 and 6.6 ✓
 = v = 6.6, because both bounds round to 6.6
 t: You need the reason in words to get the last mark.
+o: The bounds of an answer are 27.63 and 27.71. Write the answer to a suitable degree of accuracy. || 28, because both bounds round to 28
+o: The bounds of an answer are 3.142 and 3.148. Write the answer to a suitable degree of accuracy. || 3.1, because both bounds round to 3.1
 
 @N7
 w: Learn five words: factor, multiple, prime, square, cube.
@@ -196,6 +206,9 @@ r: Squares: 1, 4, 9, 16, 25     Cubes: 1, 8, 27, 64, 125
 = (a) 2, 29   (b) 27   (c) 9, 15
 x: 1 is prime
 v: 1 is not prime. 2 is the smallest prime.
+o: Write down all the factors of 28. || 1, 2, 4, 7, 14, 28
+o: Write down the prime numbers between 20 and 40. || 23, 29, 31, 37
+o: Find a number between 50 and 70 that is both a square number and a cube number. || 64
 
 @N8
 w: [3//4], 0.75 and 75% are the same amount. Change from one to another.
@@ -220,6 +233,9 @@ r: To put numbers in order, change them all to decimals.
 = 40%
 x: 24 boys and 36 girls: [24//36] are boys
 v: 24 boys and 36 girls: [24//60] are boys
+o: Write [7//8] as a decimal and as a percentage. || 0.875 and 87.5%
+o: Ali scores 27 out of 36. Write this as a percentage. || 75%
+o: Put in order, smallest first: 0.6, [5//8], 58% || 58%, 0.6, [5//8]
 
 @N9
 w: Change money, time and units.

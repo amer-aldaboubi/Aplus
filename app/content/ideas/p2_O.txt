@@ -1,0 +1,143 @@
+@O1
+w: Count the sides. Then you can find the angles.
+* All the inside angles together
+fig: ngon(5, { split: 1 })
+? Find the sum of the inside angles of a pentagon (5 sides).
+- Cut it into triangles: 5 − 2 = 3. || 3 triangles
+- Each triangle has 180°. || 3 × 180 = 540°
+* One angle of a regular shape
+fig: ngon(5, { i: '?x', e: '72°' })
+? This pentagon is regular. Find x.
+- The outside angles add up to 360°. || 360 ÷ 5 = 72°
+- Inside + outside = 180°. || 180 − 72 = 108°
+* How many sides?
+? One outside angle of a regular polygon is 40°. How many sides does it have?
+- Divide 360 by the outside angle. || 360 ÷ 40 = 9
+r: Inside angles: (n − 2) × 180°     Outside angles: 360°
+r: 5 pentagon   6 hexagon   8 octagon   10 decagon
+#
+? Each interior angle of a regular polygon is 156°. How many sides does it have?
+- Interior means inside. Find the outside angle. || 180 − 156 = 24°
+- Divide 360 by it. || 360 ÷ 24 = 15
+= 15 sides
+t: Always go to the outside angle first. It is the quick way.
+o: Find the sum of the interior angles of a hexagon. || 4 × 180 = 720°
+o: Find one interior angle of a regular 10-sided polygon. || 180 − 36 = 144°
+o: A pentagon has angles 100°, 95°, 120°, 110° and x. Find x. || 540 − 425 = 115°
+
+@O2
+w: Learn four pictures. Each one has a rule. Write the rule as your reason.
+* The centre is 2 times the edge
+fig: cir({ p: { A: 220, B: 320, C: 80 }, l: ['OA', 'OB', 'CA', 'CB'], g: [['O', 'A', 'B', '100°'], ['C', 'A', 'B', '?x']], oy: -6, ox: 0 })
+? O is the centre. Find x.
+- The angle at the centre is twice the angle at the circumference. || 100 ÷ 2 = 50°
+* From the same two points: equal
+fig: cir({ p: { A: 205, B: 335, C: 65, D: 125 }, l: ['CA', 'CB', 'DA', 'DB'], g: [['D', 'A', 'B', '35°'], ['C', 'A', 'B', '?x']] })
+? Find x.
+- Angles in the same segment are equal. || x = 35°
+* On a diameter: 90°
+fig: cir({ p: { A: 180, B: 0, C: 60 }, l: ['AB', 'CA', 'CB'], g: [['C', 'A', 'B', ''], ['A', 'B', 'C', '40°'], ['B', 'A', 'C', '?x']], o: 1, ox: 0, oy: 16 })
+? AB is a diameter. Find x.
+- The angle in a semicircle is 90°. || C = 90°
+- The angles of a triangle make 180°. || 180 − 90 − 40 = 50°
+* Four points on the circle: opposite angles make 180°
+fig: cir({ p: { A: 200, B: 320, C: 40, D: 125 }, l: ['AB', 'BC', 'CD', 'DA'], g: [['A', 'B', 'D', '100°'], ['C', 'B', 'D', '?x']] })
+? Find x.
+- Opposite angles of a cyclic quadrilateral add up to 180°. || 180 − 100 = 80°
+r: Look for O (the centre), a diameter, or four points on the circle.
+r: OA and OB are both radii, so triangle OAB has two equal angles.
+#
+fig: cir({ p: { A: 201, B: 95, C: 339 }, l: ['OA', 'OC', 'BA', 'BC'], g: [['O', 'A', 'C', '138°'], ['B', 'A', 'C', '?']], oy: -6, ox: 0 })
+? A, B and C are points on a circle, centre O. Angle AOC = 138°. Find angle ABC. Give a reason.
+- The angle at the centre is twice the angle at the circumference. || 138 ÷ 2 = 69°
+= 69°
+t: Write the whole reason. A short word like “centre” gets no mark.
+o: AB is a diameter and C is on the circle. Angle BAC = 34°. Find angle ABC. || 180 − 90 − 34 = 56°
+o: ABCD is a cyclic quadrilateral. Angle A = 103°. Find angle C. || 180 − 103 = 77°
+
+@O3
+w: A tangent is a line that touches the circle at one point.
+* Tangent and radius: 90°
+fig: cir({ p: { A: 60, B: -60 }, tan: ['A', 'B'], l: ['TA', 'OA', 'OT'], g: [['A', 'O', 'T', ''], ['O', 'A', 'T', '50°'], ['T', 'A', 'O', '?x']] })
+? TA is a tangent. Find x.
+- A tangent and a radius make 90°. || A = 90°
+- The angles of a triangle make 180°. || 180 − 90 − 50 = 40°
+* Two tangents: equal lengths
+fig: cir({ p: { A: 60, B: -60 }, tan: ['A', 'B'], l: ['TA', 'TB', 'AB'], g: [['T', 'A', 'B', '40°'], ['A', 'B', 'T', '?x']] })
+? TA and TB are tangents. Find x.
+- TA = TB, so two angles are equal. || 180 − 40 = 140
+- Halve it. || 140 ÷ 2 = 70°
+* Alternate segment
+fig: cir({ p: { A: 270, B: 30, C: 130 }, line: 'A', l: ['AB', 'BC', 'CA'], g: [['A', '-', 'B', '60°'], ['C', 'A', 'B', '?x']] })
+? The line at A is a tangent. Find x.
+- The two angles that look at AB are equal. || x = 60°
+r: Tangent and radius: 90°     Two tangents: equal
+r: Reason to write: “alternate segment theorem”
+#
+fig: cir({ p: { A: 60, B: -60 }, tan: ['A', 'B'], l: ['TA', 'TB', 'OA', 'OB'], g: [['A', 'O', 'T', ''], ['B', 'O', 'T', ''], ['T', 'A', 'B', '48°'], ['O', 'A', 'B', '?']] })
+? TA and TB are tangents to a circle, centre O. Angle ATB = 48°. Find angle AOB.
+- A tangent and a radius make 90°. || A = 90°     B = 90°
+- Four angles make 360°. || 360 − 90 − 90 − 48 = 132°
+= 132°
+t: Write the reason next to each angle.
+o: The angle between a tangent and a chord is 62°. Find the angle in the alternate segment. || 62°
+o: TA and TB are tangents and angle AOB = 110°. Find angle ATB. || 360 − 90 − 90 − 110 = 70°
+
+@O4
+w: Two lines cross in a circle. Multiply the two parts of each line.
+* They cross inside
+fig: cir({ p: { A: 160, B: -20, C: 215, D: 60 }, l: ['AB', 'CD'], x: { X: ['AB', 'CD'] }, s: [['A', 'X', '2', -1], ['X', 'B', '6', -1], ['C', 'X', '3', 1], ['X', 'D', '?x', 1]] })
+? Find x.
+- Part × part = part × part. || 2 × 6 = 3 × x
+- Work it out. || 12 = 3x \\ x = 4
+* They meet outside
+fig: cir({ p: { B: 160, D: 212 }, out: ['P', 1.8, -8], near: [['A', 'B', -1], ['C', 'D', 1]], l: ['PB', 'PD'] })
+? PA = 3, PB = 8 and PC = 4. Find PD.
+- Always start from P. || PA × PB = PC × PD
+- Put the numbers in. || 3 × 8 = 4 × PD
+- Divide by 4. || PD = 24 ÷ 4 = 6
+* From the centre to the middle of a chord: 90°
+fig: tri({ ang: [90, 53.13], b: '4 cm', c: '3 cm', a: '?r' })
+? A chord is 8 cm long. Its middle is 3 cm from the centre. Find the radius r.
+- Half of the chord is 4. Use Pythagoras. || √{3² + 4²} = √{25} = 5 cm
+r: Inside: part × part = part × part
+r: Outside: start from P each time, to the near point and to the far point.
+#
+? Chords AB and CD cross at X. AX = 6 cm, XB = 8 cm and CX = 4 cm. Find XD.
+- Part × part = part × part. || 6 × 8 = 4 × XD
+- Divide by 4. || XD = 48 ÷ 4 = 12
+= 12 cm
+x: PA = 3, AB = 5: 3 × 5
+v: PA = 3, AB = 5: 3 × 8 (PB = 3 + 5)
+o: P is outside the circle. PA = 5 and AB = 7 on one line. PC = 4 on the other line. Find PD. || 5 × 12 = 4 × PD, so PD = 15
+o: PX = 3, XQ = 10, RX = x and XS = x + 1. Find x. || x(x + 1) = 30, so x = 5
+o: A chord is 12 cm long. Its middle is 8 cm from the centre. Find the radius. || √{6² + 8²} = 10 cm
+
+@O5
+w: Congruent means the same size and the same shape. You can turn it or flip it.
+* Are two triangles congruent?
+? Both triangles have sides 3 cm, 4 cm and 5 cm. Are they congruent?
+- Three pairs of sides are equal. || SSS: yes
+* Lines of symmetry
+fig: sym('rect')
+? How many lines of symmetry does a rectangle have?
+- Fold it on the line. The two halves must match. || 2
+* Turn it
+fig: sym('tri')
+? Turn an equilateral triangle one full turn. How many times does it look the same?
+- Count the times. This is the order of rotational symmetry. || 3
+r: SSS: 3 sides     SAS: 2 sides and the angle between them
+r: ASA: 2 angles and a side     RHS: right angle, longest side, one more side
+#
+fig: quad('para', { n: 'ABCD', arr: 1 })
+? ABCD is a parallelogram. Show that triangles ABC and CDA are congruent.
+- Opposite sides are equal. || AB = CD
+- The other two sides are equal too. || BC = DA
+- AC is in both triangles. || AC = CA
+- Three sides are the same. || SSS
+= congruent, SSS
+x: three equal angles: congruent
+v: three equal angles: only similar
+o: How many lines of symmetry does a square have? || 4
+o: Write the order of rotational symmetry of a parallelogram. || 2
+o: Write the order of rotational symmetry of a regular pentagon. || 5

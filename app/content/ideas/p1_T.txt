@@ -1,0 +1,207 @@
+@T1
+w: You know two sides of a right-angled triangle. Find the third side.
+* Find the longest side: add
+fig: tri({ ang: [90, 36.87], b: '3 cm', c: '4 cm', a: '?x' })
+? Find x.
+- Square the two sides. Add. || 3² + 4² = 9 + 16 = 25
+- Take the square root. || √{25} = 5 cm
+* Find a short side: subtract
+fig: tri({ ang: [90, 36.87], b: '?x', c: '8 cm', a: '10 cm' })
+? Find x.
+- Square the two sides. Subtract. || 10² − 8² = 100 − 64 = 36
+- Take the square root. || √{36} = 6 cm
+r: Longest side: ADD     Short side: SUBTRACT
+r: The longest side is opposite the right angle. It is the hypotenuse.
+#
+fig: tri({ s: [13, 13, 10], a: '13 cm', b: '13 cm', c: '10 cm', eq: 'ab', h: '?h' })
+? A triangle has sides 13 cm, 13 cm and 10 cm. Work out its area.
+- Cut it in half. Half of 10 is 5. || 10 ÷ 2 = 5
+- h is a short side, so subtract. || 13² − 5² = 169 − 25 = 144
+- Take the square root. || h = √{144} = 12
+- Area = half × base × height. || [1//2] × 10 × 12 = 60
+= 60 cm²
+x: short side: √{10² + 8²}
+v: short side: √{10² − 8²}
+o: A right-angled triangle has short sides 7 cm and 24 cm. Find the longest side. || 25 cm
+o: A right-angled triangle has longest side 17 cm and one short side 8 cm. Find the other side. || 15 cm
+o: A triangle has sides 6, 9 and 11. Does it have a right angle? || no, because 36 + 81 = 117, not 121
+
+@T2
+w: Use an angle to find a side. Or use two sides to find an angle.
+* Find a side
+fig: tri({ ang: [30, 90], A: '30°', a: '?x (O)', b: '10 cm (H)' })
+? Find x.
+- x is opposite the angle: O. 10 is the longest side: H. || O and H
+- O and H: use sin. || sin 30° = [x//10]
+- Multiply both sides by 10. || x = 10 × sin 30° = 5 cm
+* Find an angle
+fig: tri({ ang: [36.87, 90], A: '?x', a: '3 cm (O)', c: '4 cm (A)' })
+? Find x.
+- 3 is opposite: O. 4 is next to the angle: A. || O and A
+- O and A: use tan. || tan x = [3//4]
+- Use tan⁻¹ on the calculator. || x = 36.9°
+r: sin = [O//H]     cos = [A//H]     tan = [O//A]
+r: O: opposite the angle     A: next to the angle     H: the longest side
+r: To find an angle use sin⁻¹, cos⁻¹ or tan⁻¹.
+#
+fig: tri({ ang: [37, 90], A: '37°', a: '?x', b: '12.6 cm' })
+? Find x. Give your answer to 3 significant figures.
+- x is opposite: O. 12.6 is the longest side: H. || O and H: use sin
+- Write it. || sin 37° = [x//12.6]
+- Multiply both sides by 12.6. || x = 12.6 × sin 37°
+- Use the calculator. || x = 7.582…
+= 7.58 cm
+t: Check your calculator: it must show D for degrees.
+o: A right-angled triangle has a side of 5 cm next to an angle of 40°. Find the opposite side, to 3 significant figures. || 5 × tan 40° = 4.20 cm
+o: The opposite side is 6 cm and the hypotenuse is 10 cm. Find the angle, to 1 decimal place. || 36.9°
+
+@T3
+w: Elevation: you look up. Depression: you look down.
+* Look up
+fig: tri({ ang: [40, 90], A: '40°', c: '20 m (A)', a: '?h (O)' })
+? You stand 20 m from a tree. You look up at 40° to see the top. Find the height h.
+- h is opposite: O. 20 is next to the angle: A. || O and A: use tan
+- Write it. || tan 40° = [h//20]
+- Multiply both sides by 20. || h = 20 × tan 40° = 16.8 m
+* Look down: the same angle at the bottom
+fig: par('alt', '30°', '?x')
+? You look down 30° from the top. Find the angle x at the bottom.
+- The two flat lines are parallel. It is a Z shape. || x = 30°
+r: Elevation: up from a flat line     Depression: down from a flat line
+r: The angle down at the top = the angle up at the bottom.
+#
+fig: old('elev')
+? The top of a cliff is 45 m above the sea. The angle of depression of a boat is 28°. How far is the boat from the foot of the cliff? Give your answer to 3 significant figures.
+- The angle at the boat is also 28°. || Z shape
+- 45 is opposite: O. x is next to the angle: A. || tan 28° = [45//x]
+- Multiply by x, then divide by tan 28°. || x = [45//tan 28°]
+- Use the calculator. || x = 84.63…
+= 84.6 m
+t: The angle of depression starts from the flat line, not from the cliff.
+o: A ladder 5 m long makes an angle of 70° with the ground. How high does it reach, to 3 significant figures? || 5 × sin 70° = 4.70 m
+o: A kite string is 60 m long. The angle of elevation is 35°. How high is the kite, to 3 significant figures? || 60 × sin 35° = 34.4 m
+
+@T4
+w: Use it in any triangle. You need a side and the angle opposite it.
+* Find a side
+fig: tri({ ang: [50, 30], A: '50°', B: '30°', b: '8 cm', a: '?x' })
+? Find x.
+- Each side goes with the angle opposite it. || x with 50° \\ 8 with 30°
+- Write two fractions. || [x//sin 50°] = [8//sin 30°]
+- Multiply both sides by sin 50°. || x = [8 × sin 50°//sin 30°]
+- Use the calculator. || x = 12.3 cm
+* Find an angle
+fig: tri({ ang: [59, 40], A: '?x', B: '40°', b: '6 cm', a: '8 cm' })
+? Find x.
+- This time put sin on top. || [sin x//8] = [sin 40°//6]
+- Multiply both sides by 8. || sin x = [8 × sin 40°//6] = 0.857…
+- Use sin⁻¹. || x = 59.0°
+r: [a//sin A] = [b//sin B]     Side a is opposite angle A.
+r: The angle is obtuse? Then it is 180° − the calculator answer.
+#
+fig: tri({ ang: [48, 67], n: 'ABC', A: '48°', B: '67°', a: '9.2 cm', b: '?x' })
+? Work out the length of AC. Give your answer to 3 significant figures.
+- Match each side with its angle. || AC with 67° \\ 9.2 with 48°
+- Write two fractions. || [AC//sin 67°] = [9.2//sin 48°]
+- Multiply both sides by sin 67°. || AC = [9.2 × sin 67°//sin 48°]
+- Use the calculator. || AC = 11.39…
+= 11.4 cm
+x: [x//sin 30°] = [8//sin 50°]
+v: [x//sin 50°] = [8//sin 30°]
+o: In triangle PQR, angle P = 35°, angle Q = 80° and QR = 7 cm. Find PR, to 3 significant figures. || 12.0 cm
+o: In triangle ABC, BC = 8 cm, AC = 6 cm and angle A = 70°. Find angle B, to 1 decimal place. || 44.8°
+
+@T5
+w: Use it with two sides and the angle between them. Or with three sides.
+* Find a side
+fig: tri({ s: [7, 5, 8], A: '60°', b: '5 cm', c: '8 cm', a: '?x' })
+? Find x.
+- Put the numbers in the rule. || x² = 5² + 8² − 2 × 5 × 8 × cos 60°
+- Work out each part. || x² = 25 + 64 − 40 = 49
+- Take the square root. || x = 7 cm
+* Find an angle
+fig: tri({ s: [7, 5, 8], A: '?x', b: '5 cm', c: '8 cm', a: '7 cm' })
+? Find x.
+- 7 is opposite x. It goes last, with a minus. || cos x = [5² + 8² − 7²//2 × 5 × 8]
+- Work it out. || cos x = [40//80] = 0.5
+- Use cos⁻¹. || x = 60°
+r: Side: a² = b² + c² − 2bc cos A
+r: Angle: cos A = [b² + c² − a²//2bc]
+r: The biggest angle is opposite the longest side.
+#
+fig: tri({ s: [5, 6, 8], a: '5 cm', b: '6 cm', c: '8 cm', C: '?x' })
+? Work out the size of the biggest angle in this triangle. Give your answer to 1 decimal place.
+- The longest side is 8. The angle is opposite 8. || cos x = [5² + 6² − 8²//2 × 5 × 6]
+- Work it out. || cos x = [−3//60] = −0.05
+- Use cos⁻¹. || x = 92.86…°
+= 92.9°
+x: 89 − 80 cos 60° = 9 cos 60°
+v: 89 − 80 cos 60° = 89 − 40
+o: Two sides are 7 cm and 10 cm. The angle between them is 60°. Find the third side, to 3 significant figures. || √{79} = 8.89 cm
+o: A triangle has sides 4 cm, 5 cm and 7 cm. Find the biggest angle, to 1 decimal place. || 101.5°
+
+@T6
+w: Find the area without the height. You need two sides and the angle between them.
+* Find the area
+fig: tri({ s: [5.66, 6, 10], A: '30°', b: '6 cm', c: '10 cm' })
+? Find the area.
+- Area = half × side × side × sin(angle). || [1//2] × 6 × 10 × sin 30°
+- Use the calculator. || 15 cm²
+* The area is given: find a side
+fig: tri({ s: [5.66, 6, 10], A: '30°', b: '8 cm', c: '?x' })
+? The area is 20 cm². Find x.
+- Put the numbers in. || 20 = [1//2] × 8 × x × sin 30°
+- Work out the numbers. || 20 = 2x
+- Divide by 2. || x = 10 cm
+r: Area = [1//2]ab sin C
+r: The angle must be BETWEEN the two sides.
+#
+? A triangle has area 30 cm². Two sides are 8 cm and 12 cm. The angle between them, C, is acute. Find C. Give your answer to 1 decimal place.
+- Put the numbers in. || 30 = [1//2] × 8 × 12 × sin C
+- Work out the numbers. || 30 = 48 × sin C
+- Divide by 48. || sin C = 30 ÷ 48 = 0.625
+- Use sin⁻¹. || C = 38.68…°
+= 38.7°
+t: Do not use an angle that is not between the two sides.
+o: Two sides are 9 cm and 14 cm. The angle between them is 50°. Find the area, to 3 significant figures. || 48.3 cm²
+o: An equilateral triangle has side 6 cm. Find its area, to 3 significant figures. || [1//2] × 6 × 6 × sin 60° = 15.6 cm²
+
+@T7
+w: Find the long line inside a box.
+* Square, add, square root
+fig: cub({ w: '2 cm', d: '1 cm', h: '2 cm', dia: 1 })
+? Find the length of the red line.
+- Square the three sides. Add. || 2² + 1² + 2² = 9
+- Take the square root. || √9 = 3 cm
+r: Length² = side² + side² + side²
+#
+fig: cub({ w: '4 cm', d: '3 cm', h: '12 cm', dia: 1 })
+? Work out the length of the longest diagonal of this cuboid.
+- Square the three sides. Add. || 4² + 3² + 12² = 169
+- Take the square root. || √{169} = 13
+= 13 cm
+x: 2 + 1 + 2 = 5 cm
+v: √{2² + 1² + 2²} = 3 cm
+o: A cube has side 5 cm. Find its longest diagonal, to 3 significant figures. || √{75} = 8.66 cm
+o: A box is 6 cm by 6 cm by 7 cm. Can a straight stick of 12 cm fit inside? || no, the longest diagonal is 11 cm
+
+@T8
+w: A line goes up from the floor. Find the angle between the line and the floor.
+* First the line on the floor, then tan
+fig: cub({ w: '4 cm', d: '3 cm', h: '5 cm', dia: 1, base: 1, ang: '?x' })
+? Find the angle x.
+- Find the red line on the floor. Use Pythagoras. || √{4² + 3²} = 5
+- Look at the red triangle: 5 up and 5 across. || tan x = [5//5] = 1
+- Use tan⁻¹. || x = 45°
+r: The angle is between the line and its shadow on the floor.
+r: Draw the triangle again, alone. Then use sin, cos or tan.
+#
+fig: cub({ w: '8 cm', d: '6 cm', h: '5 cm', dia: 1, base: 1, ang: '?x' })
+? Work out the angle between the longest diagonal of this cuboid and the base. Give your answer to 1 decimal place.
+- Find the line on the floor. || √{8² + 6²} = 10
+- 5 up and 10 across. Use tan. || tan x = [5//10] = 0.5
+- Use tan⁻¹. || x = 26.56…°
+= 26.6°
+t: Do not guess the triangle. Draw it alone and write the lengths on it.
+o: A cube has side 10 cm. Find the angle between its longest diagonal and the base, to 1 decimal place. || 35.3°
+o: A pole is 8 m high. A wire goes from the top to a point on the ground 6 m from the pole. Find the angle between the wire and the ground, to 1 decimal place. || 53.1°

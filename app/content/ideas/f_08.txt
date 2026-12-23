@@ -1,0 +1,134 @@
+@fi1
+w: You have two points. Find the gradient, the middle and the distance.
+* Gradient
+fig: graph({ x: [0, 6], y: [0, 5], u: 24, l: [[1, 2, 5, 4]], p: [[1, 2, 'A', 0, -8, 4], [5, 4, 'B']] })
+? A is (1, 2) and B is (5, 4). Find the gradient of AB.
+- y change ÷ x change. || [4 − 2//5 − 1] = [2//4] = [1//2]
+* Midpoint
+? Find the midpoint of the same line AB.
+- Add and halve. || (1 + 5) ÷ 2 = 3 \\ (2 + 4) ÷ 2 = 3
+- Write the point. || (3, 3)
+* Distance
+? Find the distance from (1, 1) to (4, 5).
+- x changes by 3 and y changes by 4. || √{3² + 4²} = 5
+* Is it a right angle?
+? Two lines have gradients 2 and −[1//2]. Do they make 90°?
+- Multiply the gradients. || 2 × (−[1//2]) = −1
+- The answer is −1. || yes, 90°
+r: Two gradients multiply to −1: the lines make 90°.
+#
+? A is (1, 2), B is (7, 5) and C is (4, 11). Show that angle ABC is 90°.
+- Gradient of AB. || [5 − 2//7 − 1] = [3//6] = [1//2]
+- Gradient of BC. || [11 − 5//4 − 7] = [6//−3] = −2
+- Multiply them. || [1//2] × (−2) = −1
+- Write the reason. || AB and BC are perpendicular
+= angle ABC = 90°
+x: [5 − 2//1 − 7]
+v: [5 − 2//7 − 1] (the same order)
+o: Find the distance from (−2, 1) to (4, 9). || √{36 + 64} = 10
+o: Find the midpoint of (3, −4) and (7, 6). || (5, 1)
+
+@fi2
+w: You need two things: the gradient and one point.
+* You know both
+? A line has gradient 3 and goes through (2, 5). Find its equation.
+- Use y − y₁ = m(x − x₁). || y − 5 = 3(x − 2)
+- Expand. || y − 5 = 3x − 6
+- Add 5. || y = 3x − 1
+* You know two points
+? Find the gradient of the line through (1, 2) and (3, 8).
+- First find the gradient. Then use one point. || [8 − 2//3 − 1] = [6//2] = 3
+* No fractions
+? Write y = [1//2]x + 3 with whole numbers.
+- Multiply everything by 2. || 2y = x + 6
+- Put everything on one side. || x − 2y + 6 = 0
+r: y − y₁ = m(x − x₁)
+r: “Integers” means whole numbers: multiply by the bottom.
+#
+? Find the equation of the line through (2, −1) and (6, 5). Give it in the form ax + by + c = 0.
+- Find the gradient. || [5 − (−1)//6 − 2] = [6//4] = [3//2]
+- Use the point (2, −1). || y + 1 = [3//2](x − 2)
+- Multiply by 2. || 2y + 2 = 3x − 6
+- Put everything on one side. || 3x − 2y − 8 = 0
+= 3x − 2y − 8 = 0
+x: y − (−1) = y − 1
+v: y − (−1) = y + 1
+o: A line has gradient −2 and goes through (3, 4). Find its equation. || y = −2x + 10
+o: Where does 3x − 2y − 8 = 0 cross the y-axis? || (0, −4)
+
+@fi3
+w: Parallel: the same gradient. Perpendicular: flip it and change the sign.
+* Parallel
+? Find the line parallel to y = 2x + 1 that goes through (0, 7).
+- Keep the gradient. || m = 2
+- It crosses the y-axis at 7. || y = 2x + 7
+* Perpendicular
+? Find the gradient of a line perpendicular to y = 2x + 1.
+- Flip 2. || [1//2]
+- Change the sign. || −[1//2]
+* The perpendicular bisector: through the middle, at 90°
+? A is (0, 0) and B is (4, 2). Find the perpendicular bisector of AB.
+- Find the middle. || (2, 1)
+- Gradient of AB. || [2//4] = [1//2]
+- Flip it and change the sign. || −2
+- Use the middle point. || y − 1 = −2(x − 2)
+r: Parallel: same m     Perpendicular: −[1//m]
+#
+? A is (1, 3) and B is (5, 11). Find the equation of the perpendicular bisector of AB.
+- Find the middle. || (3, 7)
+- Gradient of AB. || [11 − 3//5 − 1] = [8//4] = 2
+- Flip it and change the sign. || −[1//2]
+- Use the middle point. || y − 7 = −[1//2](x − 3)
+- Multiply by 2. || 2y − 14 = −x + 3
+- Put everything on one side. || x + 2y − 17 = 0
+= x + 2y − 17 = 0
+t: Do two things: flip AND change the sign.
+o: Write down the gradient of a line perpendicular to y = 4x − 1. || −[1//4]
+o: Find the line parallel to y = 3x − 2 that goes through (0, 5). || y = 3x + 5
+
+@fi4
+w: A point cuts the line AB in a ratio. Go part of the way from A to B.
+* Part of the way
+fig: graph({ x: [0, 11], y: [0, 6], u: 16, sx: 2, l: [[0, 0, 10, 5]], p: [[0, 0, 'A', 0, -4, -6], [10, 5, 'B', 0, -2, -7], [4, 2, 'P', 1, 0, -8]] })
+? A is (0, 0) and B is (10, 5). AP : PB = 2 : 3. Find P.
+- Count the parts. || 2 + 3 = 5
+- P is [2//5] of the way. || [2//5]
+- x changes by 10. || [2//5] × 10 = 4
+- y changes by 5. || [2//5] × 5 = 2
+- Start at A and add. || (0 + 4, 0 + 2) = (4, 2)
+r: AP : PB = m : n means P is [m//m + n] of the way from A.
+#
+? A is (−2, 5) and B is (8, 0). P is on AB with AP : PB = 3 : 2. Find P.
+- P is [3//5] of the way. || 3 + 2 = 5
+- x changes from −2 to 8: + 10. || [3//5] × 10 = 6
+- y changes from 5 to 0: − 5. || [3//5] × (−5) = −3
+- Start at A and add. || (−2 + 6, 5 − 3) = (4, 2)
+= (4, 2)
+x: 3 : 2 is [3//2] of the way
+v: 3 : 2 is [3//5] of the way
+o: A is (0, 0) and B is (9, 12). AP : PB = 1 : 2. Find P. || (3, 4)
+o: B is the midpoint of AC. A is (1, 2) and B is (4, 5). Find C. || (7, 8)
+
+@fi5
+w: Find the area of a triangle from its corners.
+* A flat side: base × height
+fig: graph({ x: [0, 8], y: [0, 6], u: 20, q: [[[[1, 1], [7, 1], [3, 5]], 0]], l: [[3, 1, 3, 5, 1, 1]] })
+? The corners are (1, 1), (7, 1) and (3, 5). Find the area.
+- The base is flat. || 7 − 1 = 6
+- The height goes straight up. || 5 − 1 = 4
+- Half × base × height. || [1//2] × 6 × 4 = 12
+* A right angle
+? The two short sides are 6 and 5. Find the area.
+- Multiply and halve. || 6 × 5 ÷ 2 = 15
+r: Any triangle: write the points in order, and the first one again.
+r: Each x × next y, then add. Each y × next x, then add. Subtract and halve.
+#
+? Find the area of the triangle with corners (1, 2), (6, 3) and (4, 8).
+- Write the points. Repeat the first one. || (1, 2)  (6, 3)  (4, 8)  (1, 2)
+- Each x × the next y. || 1 × 3 + 6 × 8 + 4 × 2 = 59
+- Each y × the next x. || 2 × 6 + 3 × 4 + 8 × 1 = 32
+- Subtract and halve. || (59 − 32) ÷ 2 = 13.5
+= 13.5 square units
+t: Go round the shape in order. Do not jump over a corner.
+o: Find the area of the triangle with corners (0, 0), (6, 0) and (2, 5). || [1//2] × 6 × 5 = 15
+o: A right-angled triangle has short sides √{20} and √{45}. Find its area. || √{900} ÷ 2 = 15

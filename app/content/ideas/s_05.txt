@@ -1,0 +1,113 @@
+@sf1
+w: Change x into z. Then read the table. Always draw the curve first.
+* Left side
+fig: bell(null, 1, [[0, '50'], [1, '60', 1]], '?')
+? The mean is 50 and the standard deviation is 10. Find P(X < 60).
+- How many standard deviations from the mean? || z = [60 − 50//10] = 1
+- Read the table for z = 1. || 0.8413
+* Right side: 1 − the table
+fig: bell(1, null, [[0, '50'], [1, '60', 1]], '?')
+? Find P(X > 60).
+- The table gives the left side. Subtract from 1. || 1 − 0.8413 = 0.1587
+* z is negative
+fig: bell(null, -1, [[0, '50'], [-1, '40', 1]], '?')
+? Find P(X < 40).
+- Find z. || z = [40 − 50//10] = −1
+- The curve is the same on both sides. || 1 − 0.8413 = 0.1587
+r: z = [x − μ//σ]     μ is the mean, σ is the standard deviation
+r: Table: left side     Right side: 1 − table
+r: Between two values: big area − small area
+#
+fig: bell(1.5, null, [[0, '40'], [1.5, '46', 1]], '?')
+? X ~ N(40, 16). Find P(X > 46).
+- 16 is the variance. Take the square root. || σ = √{16} = 4
+- Find z. || z = [46 − 40//4] = 1.5
+- Read the table. || P(Z < 1.5) = 0.9332
+- Right side: subtract from 1. || 1 − 0.9332 = 0.0668
+= 0.0668
+x: N(40, 16): σ = 16
+v: N(40, 16): σ² = 16, so σ = 4
+o: X ~ N(40, 16). Find P(X < 34). || z = −1.5, so 0.0668
+o: Z ~ N(0, 1). Find P(−0.8 < Z < 0.8). || 2 × 0.7881 − 1 = 0.5762
+
+@sf2
+w: You know the percentage. Find the value. Go back from z to x.
+* The top part: z is +
+fig: bell(1.645, null, [[0, '100'], [1.645, 'x', 1]], '5%')
+? The mean is 100 and σ = 10. 5% of the values are bigger than x. Find x.
+- Look in the small table for 0.05. || z = 1.6449
+- x = μ + zσ. || x = 100 + 1.6449 × 10 = 116.4
+* The bottom part: z is −
+fig: bell(null, -1.645, [[0, '100'], [-1.645, 'x', 1]], '5%')
+? 5% of the values are smaller than x. Find x.
+- The same z, but minus. || z = −1.6449
+- x = μ + zσ. || x = 100 − 1.6449 × 10 = 83.6
+r: x = μ + zσ
+r: The small table (percentage points) is for the TOP area.
+#
+fig: bell(1.28, null, [[0, '170'], [1.28, 'h', 1]], '10%')
+? Heights are normal with mean 170 cm and standard deviation 6 cm. The tallest 10% of people are taller than h cm. Find h to the nearest whole number.
+- Top 10%: look in the small table for 0.1. || z = 1.2816
+- x = μ + zσ. || h = 170 + 1.2816 × 6
+- Work it out. || h = 177.68…
+= h = 178
+x: the shortest 10%: z = 1.2816
+v: the shortest 10%: z = −1.2816
+o: X ~ N(20, 9) and P(X < k) = 0.1. Find k to 3 significant figures. || 20 − 1.2816 × 3 = 16.2
+o: P(Z > z) = 0.025. Find z. || 1.96
+
+@sf3
+w: The mean or the standard deviation is missing. Write x = μ + zσ and solve.
+* σ is missing
+? The mean is 50 and P(X > 60) = 0.05. Find σ.
+- Top 5%. || z = 1.6449
+- Put the numbers in. || 60 = 50 + 1.6449σ
+- Subtract 50. || 10 = 1.6449σ
+- Divide. || σ = 10 ÷ 1.6449 = 6.08
+* μ is missing
+? σ = 4 and P(X < 20) = 0.1. Find μ.
+- Bottom 10%: minus. || z = −1.2816
+- Put the numbers in. || 20 = μ − 1.2816 × 4
+- Solve it. || μ = 20 + 5.1264 = 25.1
+r: x = μ + zσ
+r: Below the mean: z is MINUS.
+r: Two unknowns: two equations, then subtract.
+#
+? X ~ N(μ, σ²). P(X > 35) = 0.05 and P(X < 20) = 0.1. Find μ and σ.
+- Top 5%: z = 1.6449. || 35 = μ + 1.6449σ
+- Bottom 10%: z = −1.2816. || 20 = μ − 1.2816σ
+- Subtract the equations. μ goes away. || 15 = 2.9265σ
+- Divide. || σ = 15 ÷ 2.9265 = 5.1256…
+- Put σ in the first equation. || 35 − 1.6449 × 5.1256 = 26.6
+= μ = 26.6 and σ = 5.13
+x: bottom 10%: z = +1.2816
+v: bottom 10%: z = −1.2816
+o: X ~ N(50, σ²) and P(X > 62) = 0.1. Find σ. || 12 ÷ 1.2816 = 9.36
+o: X is normal and P(X < 30) = 0.5. Write down μ. || 30
+
+@sf4
+w: First find one probability from the curve. Then use it again.
+* Two items
+? A bag is too heavy with probability 0.2. Two bags are chosen. Find P(both too heavy).
+- Both: multiply. || 0.2 × 0.2 = 0.04
+* Exactly one of the two
+? Find the probability that exactly one of the two bags is too heavy.
+- Heavy, then not heavy. || 0.2 × 0.8 = 0.16
+- Not heavy, then heavy. || 0.8 × 0.2 = 0.16
+- Add them. || 0.16 + 0.16 = 0.32
+* The two sides are the same
+fig: bell(1.28, null, [[0, '50'], [-1.28, '40', 1], [1.28, '60', 1]], '0.1')
+? The mean is 50 and P(X > 60) = 0.1. Find P(X < 40).
+- 40 and 60 are both 10 away from the mean. || 0.1
+r: Given that: P(both) ÷ P(given)
+r: Several items: multiply, and count every order.
+#
+? P(X > 50) = 0.4 and P(X > 60) = 0.1. Find P(X > 60 | X > 50).
+- | means “given that”. || both ÷ given
+- Bigger than 60 AND bigger than 50 is just bigger than 60. || both = 0.1
+- Divide by the given one. || 0.1 ÷ 0.4 = 0.25
+= 0.25
+x: both = 0.1 × 0.4
+v: both = 0.1 (the smaller part)
+o: P(X > 60) = 0.1. Two values are chosen. Find the probability that both are bigger than 60. || 0.1 × 0.1 = 0.01
+o: There are 200 bags. Each one is too heavy with probability 0.15. How many do you expect to be too heavy? || 200 × 0.15 = 30

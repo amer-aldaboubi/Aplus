@@ -1,0 +1,125 @@
+@V1
+w: Change the percentage into one number. Then multiply by it.
+* Go up
+? Increase 200 by 10%
+- Start with 100%. Add 10%. || 100% + 10% = 110%
+- Write it as a decimal. || 110% = 1.1
+- Multiply. || 200 × 1.1 = 220
+* Go down
+? Decrease 200 by 10%
+- Start with 100%. Subtract 10%. || 100% − 10% = 90%
+- Write it as a decimal. || 90% = 0.9
+- Multiply. || 200 × 0.9 = 180
+r: Up 8%: × 1.08     Down 8%: × 0.92
+#
+? A laptop costs $640. In a sale the price is reduced by 15%. Find the sale price.
+- Reduced means down. || 100% − 15% = 85%
+- Write it as a decimal. || 85% = 0.85
+- Multiply. || 640 × 0.85 = 544
+= $544
+x: 15% off: × 0.15
+v: 15% off: × 0.85
+o: Increase 350 by 4%. || 350 × 1.04 = 364
+o: Decrease 80 by 2.5%. || 80 × 0.975 = 78
+o: Write the number you multiply by for a 17.5% increase. || 1.175
+
+@V2
+w: Compare the change with the OLD number.
+* Find the percentage
+? A price goes from $40 to $50. Find the percentage increase.
+- Find the change. || 50 − 40 = 10
+- Divide by the OLD price. || 10 ÷ 40 = 0.25
+- Multiply by 100. || 25%
+* Profit
+? Omar buys a ball for $20. He sells it for $26. Find his percentage profit.
+- Find the profit. || 26 − 20 = 6
+- Divide by what it cost. || 6 ÷ 20 = 0.3
+- Multiply by 100. || 30%
+r: percentage change = [change//old] × 100
+#
+? Sara buys 20 mugs for $90 in total. She sells them all for $6.30 each. Find her percentage profit.
+- Find all the money she gets. || 20 × 6.30 = 126
+- Find the profit. || 126 − 90 = 36
+- Divide by the cost, then × 100. || [36//90] × 100 = 40
+= 40%
+x: $40 to $50: 10 ÷ 50
+v: $40 to $50: 10 ÷ 40
+o: A price goes from $50 to $62. Find the percentage increase. || [12//50] × 100 = 24%
+o: The value of a car falls from $8000 to $6800. Find the percentage decrease. || [1200//8000] × 100 = 15%
+o: A bag costs $25 and is sold for $20. Find the percentage loss. || [5//25] × 100 = 20%
+
+@V3
+w: You know the NEW price. Go back to the OLD price.
+* After a price goes down
+fig: pbar([[80, '$40', '80%'], [20, '20% off', '', 1]])
+? After 20% off, a bag costs $40. Find the old price.
+- What percentage is left? || 100% − 20% = 80%
+- 80% is 0.8. Go back: divide. || 40 ÷ 0.8 = $50
+- Check it. || 50 × 0.8 = 40 ✓
+= $50
+* After a price goes up
+? After a 10% rise, a ticket costs $66. Find the old price.
+- What percentage is it now? || 100% + 10% = 110%
+- 110% is 1.1. Go back: divide. || 66 ÷ 1.1 = $60
+r: Going forward: ×     Going back: ÷
+#
+? In a sale, all prices are reduced by 30%. A coat costs $56 in the sale. Find the normal price.
+- What percentage is $56? || 100% − 30% = 70%
+- Go back: divide by 0.7. || 56 ÷ 0.7 = 80
+- Check it. || 80 × 0.7 = 56 ✓
+= $80
+x: $40 + 20% of $40 = $48
+v: $40 ÷ 0.8 = $50
+o: After a 5% rise Tom earns $2520. What did he earn before? || 2520 ÷ 1.05 = $2400
+o: $45 is 36% of an amount. Find the amount. || 45 ÷ 0.36 = $125
+o: A price with 8% tax is $81. Find the price before tax. || 81 ÷ 1.08 = $75
+
+@V4
+w: The same percentage again and again, every year.
+* Money grows
+? $100 grows by 10% each year. Find the amount after 2 years.
+- Year 1. || 100 × 1.1 = 110
+- Year 2: use the new amount. || 110 × 1.1 = 121
+- The quick way. || 100 × 1.1² = $121
+* A car loses value
+? A car costs $1000. It loses 20% each year. Find its value after 2 years.
+- Down 20%. || 100% − 20% = 80% = 0.8
+- 2 years: power 2. || 1000 × 0.8² = $640
+r: amount = start × multiplier^{years}
+r: The interest = the amount − the start
+#
+? Leila invests 5000 dirhams for 3 years at 2.4% per year compound interest. Work out the interest, to the nearest dirham.
+- Up 2.4%. || 100% + 2.4% = 102.4% = 1.024
+- 3 years: power 3. || 5000 × 1.024³ = 5368.70…
+- Interest: subtract the start. || 5368.70… − 5000 = 368.70…
+= 369 dirhams
+x: 3 years at 10%: 30%
+v: 3 years at 10%: × 1.1³
+o: A car costs $20 000. It loses 12% of its value each year. Find its value after 2 years. || 20 000 × 0.88² = $15 488
+o: $800 is invested at 3% per year compound interest for 4 years. Find the amount, to the nearest dollar. || 800 × 1.03⁴ = $900
+
+@V5
+w: Two changes: multiply them. A missing rate: take a root.
+* Two changes, one after the other
+? A price goes up by 50%, then down by 20%. Find the total change.
+- Write the two numbers you multiply by. || 1.5 and 0.8
+- Multiply them. || 1.5 × 0.8 = 1.2
+- 1.2 means up 20%. || 20% increase
+* Find the yearly rate
+? $100 becomes $121 in 2 years. Find the percentage for each year.
+- Divide the end by the start. || 121 ÷ 100 = 1.21
+- 2 years: take the square root. || √{1.21} = 1.1
+- 1.1 means up 10%. || 10%
+r: Never add the percentages. Multiply.
+r: 2 years: √     3 years: ∛     4 years: the 4th root
+#
+? $4000 becomes $4499.46 after 3 years at x% per year compound interest. Find x to 1 decimal place.
+- Divide the end by the start. || 4499.46 ÷ 4000 = 1.124865
+- 3 years: take the cube root. || ∛{1.124865} = 1.0400…
+- 1.04 means up 4%. || x = 4.0
+= x = 4.0
+x: up 20%, then down 20%: no change
+v: 1.2 × 0.8 = 0.96: down 4%
+o: A price goes up by 20%, then down by 10%. Find the total percentage change. || 1.2 × 0.9 = 1.08, so 8% increase
+o: 6000 falls to 4860 in 2 years. Find the yearly percentage decrease. || √{0.81} = 0.9, so 10%
+o: A value is multiplied by 0.9 and then by 1.1. Find the total percentage change. || 0.99, so 1% decrease

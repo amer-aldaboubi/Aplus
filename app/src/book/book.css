@@ -115,7 +115,7 @@ h2{font-size:21px;font-weight:800;line-height:1.25;letter-spacing:-.015em}
 .st{display:flex;flex-direction:column;gap:9px;margin-top:10px}
 .st .why{font-size:15px;line-height:1.4;color:var(--soft)}
 .st .pen{font-family:var(--hand);font-weight:700;font-size:26px;line-height:1.35;color:var(--pen);overflow-wrap:anywhere}
-.pen .fr{font-size:.9em}.pen i,.pen em{font-style:normal}
+.pen .fr{font-size:.9em}.pen i,.pen em{font-style:normal}.pen b,.val b{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em}
 .ansline{margin-top:10px;font-size:16px;font-weight:700}
 .ansline .val{display:inline-block;max-width:100%;font-family:var(--hand);font-weight:700;font-size:27px;line-height:1.3;color:var(--pen);border-bottom:4px double var(--pen);padding:0 4px 1px;margin-left:6px}
 .ansline .val .fr{font-size:.85em}
@@ -123,6 +123,10 @@ h2{font-size:21px;font-weight:800;line-height:1.25;letter-spacing:-.015em}
 .eq{background:#fff;border:1.5px solid var(--edge);border-radius:3px;padding:10px 14px}.eq .lnk{padding-bottom:0}.eq .fig{margin-top:8px}
 .ez .steps{gap:12px}.ez .ansline{margin-top:2px}
 .step .pen.end{width:fit-content;max-width:100%;border-bottom:4px double var(--p);padding:0 4px 1px 0}
+/* rules from before: "You need this first" */
+.bef{border:2px dashed var(--hatch);border-radius:8px;padding:9px 13px 11px;background:#fff}.bef h4,.rem.small h4{font-size:15px;margin-bottom:3px}.bef>div+div,.rem.small>div+div{margin-top:7px}
+.bef a,.rem.small a{display:inline-flex;align-items:center;gap:3px;font-size:14px;font-weight:600;color:var(--cover);text-decoration:none;min-height:26px}.bef a:hover,.rem.small a:hover{text-decoration:underline}.bef a i,.rem.small a i{font-style:italic}
+.rem.small{padding:9px 13px 10px}.note.hint{display:flex;flex-direction:column;gap:5px}
 .rem{background:var(--tint);border-left:6px solid var(--cover);border-radius:0 6px 6px 0;padding:10px 14px 12px}.rem .maths+.maths{margin-top:4px}
 .xv p{display:flex;align-items:baseline;gap:10px}.xv .pen{font-family:var(--hand);font-weight:700;font-size:25px;line-height:1.35}.xv .b .pen{color:var(--red)}.xv .g .pen{color:#1C6B46}.xv .yes,.xv .nope{width:20px;height:18px;flex:none}
 .trap{font-family:var(--hand);font-weight:700;font-size:23px;line-height:1.25;color:var(--red)}
@@ -167,6 +171,9 @@ h2{font-size:21px;font-weight:800;line-height:1.25;letter-spacing:-.015em}
 .step p{font-size:16px;line-height:1.5}
 .step .pen{font-family:var(--hand);font-weight:700;font-size:27px;line-height:1.35;color:var(--p);overflow-wrap:anywhere}
 .step .pen+.pen{margin-top:2px}
+/* one "=" on each line, under each other */
+.ch{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.28em;row-gap:3px;align-items:baseline}.ch .l{white-space:nowrap}.ch .r{grid-column:2;padding-left:.95em;text-indent:-.95em}.ch .r>*{text-indent:0}
+.ch.long{display:block}.ch.long .l{display:block;white-space:normal}.ch.long .r{display:block;margin:3px 0 0 14px}
 .mk{margin-top:4px;font-size:14px;color:var(--soft)}
 .marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:8px}
 .marks button{min-height:50px;border:2px solid var(--ink);border-radius:8px;background:#fff;font-size:19px;font-weight:800;padding:0}

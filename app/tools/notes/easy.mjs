@@ -31,11 +31,19 @@ for (const f of fs.readdirSync(SRC).filter((x) => /^(p1|p2|f|s)_.*\.txt$/.test(x
     else err('unknown line');
   });
 }
+/* the rules from before: "ID | rule > idea that teaches it | rule" */
+fs.readFileSync(path.join(SRC, 'before.txt'), 'utf8').split('\n').forEach((l, i) => {
+  if (!l.trim() || l[0] === '#') return;
+  const [id, ...R] = l.split(/ \| (?![A-Z]\))/).map((v) => v.trim()), at = `before.txt:${i + 1}`;
+  if (!all[id]) return bad.push(`${at} no idea ${id}`); if (all[id].before) bad.push(`${at} ${id} twice`);
+  all[id].before = R.map((r) => { const m = /^(.*\S) > ([A-Za-z]{1,2}\d)$/.exec(r); if (m && !all[m[2]]) bad.push(`${at} no idea ${m[2]}`); if (m && m[2] === id) bad.push(`${at} points to itself`); return m ? [m[1], m[2]] : [r]; });
+});
 const J = JSON.stringify, ex = (e) => `{ ${e.t ? `t: ${J(e.t)}, ` : ''}${e.fig ? `fig: () => E.${e.fig}, ` : ''}q: ${J(e.q)}, s: ${J(e.s)}${e.a ? `, a: ${J(e.a)}` : ''} }`;
 for (const [id, x] of Object.entries(all)) {
   if (!x.what) bad.push(id + ' has no w:'); if (!x.easy.length) bad.push(id + ' has no easy example'); if (!x.rule.length) bad.push(id + ' has no r:');
   [...x.easy, ...(x.ex ? [x.ex] : [])].forEach((e, i) => { if (!e.q) bad.push(`${id} example ${i + 1} has no question`); if (!e.s.length) bad.push(`${id} example ${i + 1} has no steps`); });
   if (x.ex && !x.ex.a) bad.push(id + ' exam example has no answer'); if (!!x.bad !== !!x.good) bad.push(id + ' x: and v: belong together');
 }
-fs.writeFileSync(OUT, `/* Written by tools/notes/easy.mjs from content/ideas/*.txt. Change the text there, not here. */\nimport * as E from './efigs.js';\nexport const EASY = {\n${Object.entries(all).map(([id, x]) => `  ${id}: { what: ${J(x.what)}, easy: [${x.easy.map(ex).join(', ')}], rule: ${J(x.rule)}${x.ex ? `, ex: ${ex(x.ex)}` : ''}${x.bad ? `, bad: ${J(x.bad)}, good: ${J(x.good)}` : ''}${x.tip ? `, tip: ${J(x.tip)}` : ''}${x.own ? `, own: ${J(x.own)}` : ''} },`).join('\n')}\n};\n`);
-console.log(Object.keys(all).length, 'ideas,', Object.values(all).reduce((a, x) => a + x.easy.length, 0), 'easy examples'); if (bad.length) { console.log(bad.join('\n')); process.exitCode = 1; }
+fs.writeFileSync(OUT, `/* Written by tools/notes/easy.mjs from content/ideas/*.txt. Change the text there, not here. */\nimport * as E from './efigs.js';\nexport const EASY = {\n${Object.entries(all).map(([id, x]) => `  ${id}: { what: ${J(x.what)}${x.before ? `, before: ${J(x.before)}` : ''}, easy: [${x.easy.map(ex).join(', ')}], rule: ${J(x.rule)}${x.ex ? `, ex: ${ex(x.ex)}` : ''}${x.bad ? `, bad: ${J(x.bad)}, good: ${J(x.good)}` : ''}${x.tip ? `, tip: ${J(x.tip)}` : ''}${x.own ? `, own: ${J(x.own)}` : ''} },`).join('\n')}\n};\n`);
+fs.writeFileSync(path.join(HERE, '../../src/book/rulelines.js'), `/* Written by tools/notes/easy.mjs: the "Remember" lines of every idea. */\nexport const RULELINES = {\n${Object.entries(all).map(([id, x]) => `  ${id}: ${J(x.rule)},`).join('\n')}\n};\n`);
+console.log(Object.keys(all).length, 'ideas,', Object.values(all).reduce((a, x) => a + x.easy.length, 0), 'easy examples,', Object.values(all).filter((x) => x.before).length, 'with rules from before'); if (bad.length) { console.log(bad.join('\n')); process.exitCode = 1; }

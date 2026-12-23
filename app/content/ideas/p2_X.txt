@@ -1,0 +1,152 @@
+@X1
+w: A vector is a move. The top number is left or right. The bottom number is up or down.
+* Read a vector
+fig: move(3, -2)
+? What does col{3//−2} mean?
+- Top: 3 is +, so go right. || 3 right
+- Bottom: 2 is −, so go down. || 2 down
+* Add two vectors
+? Work out col{2//1} + col{3//4}
+- Top + top. Bottom + bottom. || col{2 + 3//1 + 4} = col{5//5}
+* From A to B
+? A is (1, 2) and B is (4, 6). Find vec{AB}.
+- B − A. || col{4 − 1//6 − 2} = col{3//4}
+* The length
+fig: move(3, 4)
+? Find the length of col{3//4}
+- Use Pythagoras. || √{3² + 4²} = √{25} = 5
+r: Top: + right, − left     Bottom: + up, − down
+r: vec{BA} goes back: change both signs of vec{AB}.
+r: “Magnitude” means length.
+#
+? vec{AB} = col{6//−1} and vec{BC} = col{−2//4}. Find the length of AC.
+- Add the two moves. || col{6//−1} + col{−2//4} = col{4//3}
+- Use Pythagoras. || √{4² + 3²} = √{25} = 5
+= 5
+x: vec{AB} = A − B
+v: vec{AB} = B − A
+o: A is (2, 5) and B is (7, 1). Find vec{AB}. || col{5//−4}
+o: Work out 2col{3//1} − col{4//5}. || col{2//−3}
+o: Find the magnitude of col{−5//12}. || 13
+
+@X2
+w: You want to go from one point to another. Use the roads you know.
+* Go through O
+fig: vtri({ red: 'AB' })
+? Write vec{AB} with **a** and **b**.
+- First go from A to O. That is back along **a**. || −**a**
+- Then go from O to B. || +**b**
+- Write it. || vec{AB} = −**a** + **b**
+* Half of the way
+fig: vtri({ m: ['OA', 0.5, 'M'] })
+? M is the middle of OA. Write vec{OM}.
+- Half of **a**. || vec{OM} = [1//2]**a**
+* A ratio
+? P is on OB. OP : PB = 1 : 2. Write vec{OP}.
+- Count the parts. || 1 + 2 = 3
+- OP is 1 part of 3. || vec{OP} = [1//3]**b**
+r: With the arrow: +     Against the arrow: −
+r: 2 : 1 has 3 parts, so it is [2//3] of the way.
+#
+fig: old('vecpath')
+? vec{OA} = **a** and vec{OB} = **b**. P is on AB with AP : PB = 2 : 1. Find vec{OP} in terms of **a** and **b**.
+- From A to B. || vec{AB} = −**a** + **b**
+- P is [2//3] of the way. || vec{AP} = [2//3](−**a** + **b**)
+- From O to P: first to A, then to P. || vec{OP} = **a** + [2//3](−**a** + **b**)
+- Expand. || **a** − [2//3]**a** + [2//3]**b**
+- Put the **a** parts together. || [1//3]**a** + [2//3]**b**
+= [1//3]**a** + [2//3]**b**
+x: 2 : 1 is [1//2] of the way
+v: 2 : 1 is [2//3] of the way
+o: M is the midpoint of AB. Find vec{OM} in terms of **a** and **b**. || [1//2]**a** + [1//2]**b**
+o: vec{PQ} = 3**a** − **b**. Write vec{QP}. || −3**a** + **b**
+
+@X3
+w: Two vectors are parallel when one is a number × the other.
+* Parallel
+? Are **a** + 2**b** and 3**a** + 6**b** parallel?
+- Take out 3. || 3**a** + 6**b** = 3(**a** + 2**b**)
+- One is 3 × the other. || yes, parallel
+* Three points on one line
+? vec{PQ} = **a** + 2**b** and vec{QR} = 3**a** + 6**b**. Are P, Q, R on one straight line?
+- vec{QR} = 3 × vec{PQ}. || they are parallel
+- Q is in both. || yes, one straight line
+* Match the numbers
+? k**a** + 4**b** = 3**a** + m**b**. Find k and m.
+- Match the **a** numbers. || k = 3
+- Match the **b** numbers. || m = 4
+r: Parallel: one vector = a number × the other
+r: One straight line: parallel AND the same point in both
+#
+? OACB is a parallelogram. vec{OA} = **a** and vec{OB} = **b**. M is the midpoint of OB. AM crosses OC at X. Find OX : XC.
+- X is on OC. So vec{OX} is k × vec{OC}. || k(**a** + **b**)
+- X is on AM. Go to A, then t of the way to M. || **a** + t([1//2]**b** − **a**)
+- Match the **a** numbers. || k = 1 − t
+- Match the **b** numbers. || k = [1//2]t
+- Solve them. || 1 − t = [1//2]t \\ t = [2//3] \\ k = [1//3]
+- OX is 1 part of 3. || OX : XC = 1 : 2
+= OX : XC = 1 : 2
+t: For three points on one line, write: “parallel, and Q is in both”.
+o: vec{PQ} = 2**a** + 4**b** and vec{QR} = 3**a** + 6**b**. Are P, Q and R on one straight line? || yes, vec{QR} = 1.5vec{PQ} and Q is in both
+o: 5**a** + k**b** is parallel to **a** + 2**b**. Find k. || 5 × 2 = 10
+
+@X4
+w: Move a shape in four ways. Move one corner at a time.
+* Translate: slide it
+fig: graph({ x: [0, 6], y: [0, 4], u: 22, l: [[1, 2, 4, 2, 1, 1], [4, 2, 4, 3, 1, 1]], p: [[1, 2, 'A', 0, -8, 4], [4, 3, 'B', 1]] })
+? Move (1, 2) by col{3//1}
+- 3 right and 1 up. || (1 + 3, 2 + 1) = (4, 3)
+* Reflect: flip it over a line
+fig: graph({ x: [0, 6], y: [0, 4], u: 22, l: [[3, 0, 3, 4, 0, 1]], p: [[1, 2, 'A', 0, -8, 4], [5, 2, 'B', 1]] })
+? Reflect (1, 2) in the line x = 3
+- Count the squares to the line. || 2 squares
+- Go 2 squares to the other side. || (5, 2)
+* Rotate: turn it
+? Rotate (3, 1) by 180° about (0, 0)
+- 180° about (0, 0): both signs change. || (−3, −1)
+- For 90°, use tracing paper. || turn the paper
+* Enlarge: make it bigger
+fig: graph({ x: [0, 4], y: [0, 5], u: 22, l: [[0, 0, 2, 4, 1, 1]], p: [[1, 2, 'A', 0, -8, 0], [2, 4, 'B', 1]] })
+? Enlarge (1, 2). Scale factor 2, centre (0, 0).
+- From the centre: 1 right, 2 up. Multiply by 2. || 2 right, 4 up
+- Write the point. || (2, 4)
+r: Reflect in y = x: swap the two numbers.
+r: Enlarge: count from the CENTRE, not from (0, 0).
+#
+? Enlarge the point (5, 4) with scale factor 3 and centre (3, 3).
+- From the centre to the point. || 2 right, 1 up
+- Multiply by 3. || 6 right, 3 up
+- Start again at the centre. || (3 + 6, 3 + 3) = (9, 6)
+= (9, 6)
+t: Scale factor [1//2] makes the shape smaller. It is still called an enlargement.
+o: Reflect (3, 5) in the line x = 1. || (−1, 5)
+o: Translate (−2, 4) by col{5//−3}. || (3, 1)
+o: Rotate (4, 1) by 180° about (0, 0). || (−4, −1)
+o: Reflect (2, 7) in the line y = x. || (7, 2)
+
+@X5
+w: Say what happened to the shape. Write the name and all the details.
+* Only moved
+fig: graph({ x: [0, 8], y: [0, 5], u: 19, q: [[[[1, 1], [3, 1], [1, 2]], 0, 'A'], [[[4, 3], [6, 3], [4, 4]], 1, 'B']] })
+? Describe the transformation from A to B.
+- The shape only moved. || translation
+- 3 right and 2 up. || col{3//2}
+* Flipped
+fig: graph({ x: [0, 8], y: [0, 4], u: 19, l: [[4, 0, 4, 4, 0, 1]], q: [[[[1, 1], [3, 1], [1, 3]], 0, 'A'], [[[7, 1], [5, 1], [7, 3]], 1, 'B']] })
+? Describe the transformation from A to B.
+- The shape is flipped. || reflection
+- Find the mirror line. || x = 4
+r: Moved: translation + vector
+r: Flipped: reflection + mirror line
+r: Turned: rotation + angle + direction + centre
+r: New size: enlargement + scale factor + centre
+#
+fig: graph({ x: [0, 10], y: [0, 7], u: 16, l: [[0, 0, 9, 3, 0, 1], [0, 0, 3, 6, 0, 1]], q: [[[[1, 1], [3, 1], [1, 2]], 0], [[[3, 3], [9, 3], [3, 6]], 1, 'B']] })
+? Describe the transformation from the small triangle A to triangle B.
+- The size changed. || enlargement
+- Compare two sides: 2 becomes 6. || 6 ÷ 2 = 3
+- Join the same corners. The lines meet at the centre. || (0, 0)
+= enlargement, scale factor 3, centre (0, 0)
+t: Use only ONE transformation. Two names get no marks.
+o: A shape turns a quarter turn to the right about (2, 1). Describe the transformation. || rotation, 90° clockwise, centre (2, 1)
+o: Every point (x, y) goes to (x, −y). Describe the transformation. || reflection in the x-axis

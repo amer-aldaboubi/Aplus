@@ -1,0 +1,152 @@
+@fa1
+w: √3 does not work out, so we leave it as √3. It is called a surd.
+* Make a surd smaller
+? Simplify √{12}
+- Find a square number inside. || 12 = 4 × 3
+- The root of 4 is 2. || √{12} = √4 × √3 = 2√3
+* One surd on the bottom
+? Rationalise [10//√5]
+- Multiply the top and the bottom by √5. || [10 × √5//√5 × √5]
+- √5 × √5 = 5 || [10√5//5] = 2√5
+* A number and a surd on the bottom
+? Rationalise [2//3 − √7]
+- Change the sign: use 3 + √7. || [2(3 + √7)//(3 − √7)(3 + √7)]
+- The bottom is 3² − 7. || 9 − 7 = 2
+- The 2s cancel. || 3 + √7
+* Match the parts
+? (1 + √2)² = a + b√2. Find a and b.
+- Multiply every part. || 1 + √2 + √2 + 2
+- Put the same parts together. || 3 + 2√2
+- Match. || a = 3     b = 2
+r: Bottom a − √b: multiply by a + √b.
+r: Add only the same surds: 5√3 − 2√3 = 3√3
+#
+? Show that [4//3 − √5] = 3 + √5. Do not use a calculator.
+- Change the sign. Multiply the top and the bottom by 3 + √5. || [4(3 + √5)//(3 − √5)(3 + √5)]
+- Work out the bottom: 3² − 5. || 9 − 5 = 4
+- The 4s cancel. || [4(3 + √5)//4] = 3 + √5
+= 3 + √5
+x: √2 + √3 = √5
+v: √2 + √3 stays √2 + √3
+o: Simplify √{75} − √{27} || 5√3 − 3√3 = 2√3
+o: Rationalise [6//√3] || 2√3
+o: Write [1//√2 + 1] without a surd in the bottom. || √2 − 1
+
+@fa2
+w: The unknown x is in the power. There are three ways to find it.
+* The same base
+? Solve 2^{x} = 32
+- Write 32 with the number 2. || 32 = 2⁵
+- The bases are the same, so the powers are equal. || x = 5
+* Different bases: use logs
+? Solve 3^{x} = 20. Give your answer to 3 significant figures.
+- Take logs of both sides. || log 3^{x} = log 20
+- The power comes to the front. || x log 3 = log 20
+- Divide by log 3. || x = [log 20//log 3] = 2.73
+* You see 2^{2x} and 2^{x}: use y
+? Solve 2^{2x} − 5 × 2^{x} + 4 = 0
+- Write y for 2^{x}. Then 2^{2x} is y². || y² − 5y + 4 = 0
+- Factorise. || (y − 1)(y − 4) = 0
+- Solve for y. || y = 1   or   y = 4
+- Go back to x. || 2^{x} = 1: x = 0 \\ 2^{x} = 4: x = 2
+r: Same base: the powers are equal.
+r: 2^{x} is never 0 and never negative.
+#
+? Solve 3^{2x} − 10 × 3^{x} + 9 = 0
+- Write y for 3^{x}. || y² − 10y + 9 = 0
+- Factorise. || (y − 1)(y − 9) = 0
+- Solve for y. || y = 1   or   y = 9
+- Go back: 3^{x} = 1. || x = 0
+- Go back: 3^{x} = 9. || x = 2
+= x = 0 or x = 2
+x: 3^{x} = −4, so x = …
+v: 3^{x} = −4 has no solution
+o: Solve 4^{x} = 8 || 2^{2x} = 2³, so x = 1.5
+o: Solve 5^{x} = 12. Give your answer to 3 significant figures. || x = 1.54
+o: y = 2^{x}. Write 2^{2x + 1} using y. || 2y²
+
+@fa3
+w: A log asks one question: what is the power?
+* What is a log?
+? Find log_{2} 8
+- 2 to which power makes 8? || 2³ = 8
+- The power is the answer. || log_{2} 8 = 3
+* Add logs: multiply inside
+? Find log_{2} 4 + log_{2} 8
+- Write one log. Multiply 4 and 8. || log_{2} 32
+- 2 to which power makes 32? || 2⁵ = 32, so 5
+* Subtract logs: divide inside
+? Find log_{3} 54 − log_{3} 2
+- Write one log. Divide 54 by 2. || log_{3} 27
+- 3 to which power makes 27? || 3³ = 27, so 3
+* Solve
+? Solve log_{2} x = 5
+- Change the log into a power. || x = 2⁵ = 32
+r: log_{a} x + log_{a} y = log_{a} (xy)
+r: log_{a} x − log_{a} y = log_{a} [x//y]
+r: log_{a} x^{k} = k log_{a} x     log_{a} a = 1     log_{a} 1 = 0
+r: ln is a log with base e.
+#
+? Solve log_{2} (x + 3) + log_{2} (x − 3) = 4
+- Add the logs: multiply inside. || log_{2} (x + 3)(x − 3) = 4
+- Change the log into a power. || (x + 3)(x − 3) = 2⁴
+- Expand. || x² − 9 = 16
+- Solve it. || x² = 25 \\ x = 5   or   x = −5
+- Inside a log must be positive. −5 gives log_{2} (−2). || only x = 5
+= x = 5
+x: log (x + y) = log x + log y
+v: log (xy) = log x + log y
+o: Find log_{3} 81 || 4
+o: Write 2 log_{10} 5 + log_{10} 4 as one log. Find its value. || log_{10} 100 = 2
+o: Solve log_{5} (2x − 1) = 2 || 2x − 1 = 25, so x = 13
+
+@fa5
+w: The logs have different bases. Change them to the same base.
+* Use an easy base
+? Find log_{4} 8
+- 4 and 8 are both powers of 2. Use base 2. || [log_{2} 8//log_{2} 4]
+- Work out each log. || [3//2]
+* With x
+? Write log_{9} x with base 3
+- Use the rule. || log_{9} x = [log_{3} x//log_{3} 9]
+- log_{3} 9 = 2 || log_{9} x = [log_{3} x//2]
+r: log_{a} b = [log_{c} b//log_{c} a]
+r: log_{x} a = [1//log_{a} x]
+#
+? Solve log_{3} x + log_{9} x = 6
+- Change log_{9} x to base 3. || log_{9} x = [log_{3} x//2]
+- Write y for log_{3} x. || y + [y//2] = 6
+- Multiply by 2. || 2y + y = 12
+- Solve it. || 3y = 12 \\ y = 4
+- Go back: log_{3} x = 4. || x = 3⁴ = 81
+= x = 81
+t: A quadratic in y gives two answers for x. Write both.
+o: Write log_{8} x using log_{2} x. || [log_{2} x//3]
+o: Find log_{4} 32 || [5//2]
+o: Solve log_{2} x = 4 log_{x} 2 || y² = 4, so x = 4 or x = [1//4]
+
+@fa6
+w: Two curves. One goes up very fast. The other goes up very slowly.
+* y = 2^{x}
+fig: old('explog')
+? Where does y = 2^{x} cross the y-axis? Which line does it never touch?
+- Put x = 0. || y = 2⁰ = 1: the point (0, 1)
+- On the left it comes near the x-axis. It never touches it. || asymptote y = 0
+* y = log_{2} x
+? Where does y = log_{2} x cross the x-axis? Which line does it never touch?
+- Put y = 0. || x = 2⁰ = 1: the point (1, 0)
+- It comes near the y-axis. It never touches it. || asymptote x = 0
+r: Asymptote: a line that the curve comes near but never touches
+r: To find the crossing points: put x = 0, then put y = 0.
+r: The two curves are reflections in the line y = x.
+#
+? Sketch y = log_{10} (x + 3). Show the asymptote and the points where the curve crosses the axes.
+- Asymptote: the inside is 0. || x + 3 = 0 \\ x = −3
+- Put y = 0: the inside is 1. || x + 3 = 1 \\ x = −2
+- Put x = 0. || y = log_{10} 3 = 0.477
+- Draw it: start near x = −3, then go up slowly. || through (−2, 0) and (0, 0.477)
+= asymptote x = −3, crosses at (−2, 0) and (0, 0.477)
+x: the asymptote is −3
+v: the asymptote is x = −3
+o: Where does y = 2^{x} + 3 cross the y-axis? || (0, 4)
+o: Write down the asymptote of y = 2^{x} + 3. || y = 3

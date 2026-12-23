@@ -1,0 +1,120 @@
+@sc1
+w: Each circle is an event. All the parts add up to 1.
+* Start in the middle
+fig: venn({ A: 'A', B: 'B', a: '0.3', m: '0.2', b: '0.1', o: '0.4' })
+? P(A) = 0.5, P(B) = 0.3 and P(A ∩ B) = 0.2. Fill the diagram.
+- ∩ means both: the middle. || 0.2
+- Only A: take the middle away. || 0.5 − 0.2 = 0.3
+- Only B: take the middle away. || 0.3 − 0.2 = 0.1
+- Outside: 1 − the three parts. || 1 − 0.6 = 0.4
+r: ∩ both     ∪ A or B or both     ′ not
+r: P(A′) = 1 − P(A)
+#
+? P(A) = 0.5, P(B) = 0.4 and P(A ∩ B) = 0.15. Find the probability that neither A nor B happens.
+- Only A. || 0.5 − 0.15 = 0.35
+- Only B. || 0.4 − 0.15 = 0.25
+- Add the three parts. || 0.35 + 0.15 + 0.25 = 0.75
+- Neither means outside. || 1 − 0.75 = 0.25
+= 0.25
+x: only A = P(A) = 0.5
+v: only A = 0.5 − 0.2 = 0.3
+o: P(A) = 0.6 and P(A ∩ B) = 0.25. Find P(A happens and B does not). || 0.35
+o: Only A is 0.35, only B is 0.25 and both is 0.15. Find P(A ∪ B). || 0.75
+
+@sc2
+w: “A or B”: add them. Then take away the part you counted two times.
+* Add, then subtract the middle
+? P(A) = 0.5, P(B) = 0.3 and P(A ∩ B) = 0.2. Find P(A ∪ B).
+- Add A and B. || 0.5 + 0.3 = 0.8
+- The middle was counted two times. Subtract it. || 0.8 − 0.2 = 0.6
+* They cannot happen together
+? A and B are mutually exclusive. P(A) = 0.4 and P(B) = 0.3. Find P(A ∪ B).
+- There is no middle. || P(A ∩ B) = 0
+- Only add. || 0.4 + 0.3 = 0.7
+r: P(A ∪ B) = P(A) + P(B) − P(A ∩ B)
+r: Not A and not B: P(A′ ∩ B′) = 1 − P(A ∪ B)
+r: Not A or not B: P(A′ ∪ B′) = 1 − P(A ∩ B)
+#
+? P(A) = 0.6, P(B) = 0.3 and P(A ∪ B) = 0.72. Find P(A ∩ B).
+- Write the rule with x for the middle. || 0.72 = 0.6 + 0.3 − x
+- Add. || 0.72 = 0.9 − x
+- Solve it. || x = 0.9 − 0.72 = 0.18
+= 0.18
+x: “or” means only one of them
+v: “or” means A, or B, or both
+o: A and B are mutually exclusive. P(A) = 0.5 and P(B) = 0.2. Find P(A ∪ B). || 0.7
+o: P(A ∪ B) = 0.9, P(A) = 0.6 and P(A ∩ B) = 0.1. Find P(B). || 0.4
+
+@sc3
+w: “Given that B happened”: look only at B. Forget the rest.
+* With a diagram
+fig: venn({ A: 'tea', B: 'coffee', a: 3, m: 3, b: 2, o: 2, f: 'A' })
+? Find the probability that a student likes coffee, given that they like tea.
+- Look only at the tea circle. || 3 + 3 = 6
+- How many of them like coffee? || 3
+- Divide. || [3//6] = [1//2]
+* With the formula
+? P(A ∩ B) = 0.12 and P(B) = 0.4. Find P(A | B).
+- Both ÷ the given one. || 0.12 ÷ 0.4 = 0.3
+r: P(A | B) = [P(A ∩ B)//P(B)]     | means “given that”
+r: “Of the people who…” also means given that.
+#
+? 18 students study Physics. 10 of them also study Maths. One of the Physics students is chosen. Find the probability that this student studies Maths.
+- Look only at the Physics students. || 18
+- How many of them study Maths? || 10
+- Divide. || [10//18] = [5//9]
+= [5//9]
+x: divide by everyone
+v: divide by the group that is GIVEN
+o: P(A ∩ B) = 0.2 and P(B) = 0.5. Find P(A | B). || 0.4
+o: P(A | B) = 0.6 and P(B) = 0.5. Find P(A ∩ B). || 0.6 × 0.5 = 0.3
+
+@sc4
+w: Independent: one event does not change the other. Then you multiply.
+* Test it
+? P(A) = 0.5, P(B) = 0.4 and P(A ∩ B) = 0.2. Are A and B independent?
+- Multiply P(A) and P(B). || 0.5 × 0.4 = 0.2
+- Compare with P(A ∩ B). || 0.2 = 0.2
+- They are the same. || yes, independent
+* Use it
+? A and B are independent. P(A) = 0.3 and P(B) = 0.6. Find P(A ∩ B).
+- Multiply. || 0.3 × 0.6 = 0.18
+r: Independent: P(A ∩ B) = P(A) × P(B), and P(A | B) = P(A)
+r: Mutually exclusive: they cannot happen together, so P(A ∩ B) = 0
+#
+? P(A) = 0.4 and P(A ∪ B) = 0.7. A and B are independent. Find P(B).
+- Call P(B) = x. Independent, so multiply. || P(A ∩ B) = 0.4x
+- Put it in the addition rule. || 0.7 = 0.4 + x − 0.4x
+- Subtract 0.4 from both sides. || 0.3 = 0.6x
+- Divide by 0.6. || x = 0.5
+= 0.5
+x: independent: P(A ∩ B) = 0
+v: independent: P(A ∩ B) = P(A) × P(B)
+o: P(A) = 0.2, P(B) = 0.5 and P(A ∩ B) = 0.1. Are A and B independent? || yes, because 0.2 × 0.5 = 0.1
+o: A and B are mutually exclusive. Write down P(A | B). || 0
+
+@sc5
+w: Things happen one after the other. Draw a tree.
+* Along the branches: multiply
+fig: tree({ a: [['red', '3/5'], ['blue', '2/5']], c: [['red', '2/4'], ['blue', '2/4'], ['red', '3/4'], ['blue', '1/4']], hi: [0] })
+? A bag has 3 red and 2 blue balls. Two are taken, and not put back. Find P(both red).
+- First red: 3 of 5. || [3//5]
+- Now 4 are left, and 2 are red. || [2//4]
+- Multiply. || [3//5] × [2//4] = [6//20] = [3//10]
+* Given that
+? P(rain and late) = 0.15 and P(late) = 0.22. He is late. Find the probability that it rained.
+- The path you want ÷ all the late paths. || 0.15 ÷ 0.22 = 0.682
+r: Along the branches: ×     Different paths: +
+r: Not put back: the numbers change.
+r: Given that: the path you want ÷ all the paths that fit
+#
+fig: old('treeb')
+? A bag has 5 red and 3 blue balls. Two are taken without replacement. Find the probability that they are different colours.
+- Red, then blue. || [5//8] × [3//7] = [15//56]
+- Blue, then red. || [3//8] × [5//7] = [15//56]
+- Add the two paths. || [30//56] = [15//28]
+= [15//28]
+x: only red then blue
+v: red then blue AND blue then red
+o: A bag has 5 red and 3 blue balls. Two are taken without replacement. Find the probability that both are red. || [5//8] × [4//7] = [5//14]
+o: It rains with probability 0.3. Sami is late with probability 0.5 if it rains and 0.1 if it does not. Find the probability that he is late. || 0.15 + 0.07 = 0.22

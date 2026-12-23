@@ -3,7 +3,7 @@
   A part label can stand in front of every line of that part ("(a) …", "(a) …", "(a) Marks: M1 A1"),
   so lines with the same label belong to ONE group.
 */
-const PART = /^\(([a-z]{1,3}|[ivx]+)\)(\s*\([ivx]+\))?\s*/i;
+const PART = /^\(([a-z]{1,3}|[ivx]+)\)(\s*\((?:[ivx]+|[a-h])\)(?!\w))?\s*/i;
 const MARKS = /^Marks?:\s*/i;
 
 export function parseSolution(lines) {

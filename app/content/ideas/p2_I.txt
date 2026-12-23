@@ -1,0 +1,81 @@
+@I1
+w: Solve it like an equation. The answer is many numbers, not one.
+* The same as an equation
+? Solve 2x + 1 < 7
+- Subtract 1 from both sides. || 2x < 6
+- Divide both sides by 2. || x < 3
+* Divide by a minus number: turn the sign
+? Solve −2x > 6
+- Divide both sides by −2. Turn > into <. || x < −3
+* Show it on a number line
+fig: nline(-2, 4, -1, 3, 1, 0)
+? Which numbers does this line show?
+- ● means the number is in. || −1 is in
+- ○ means the number is not in. || 3 is not in
+- Write it. || −1 ≤ x < 3
+r: ●: ≤ or ≥     ○: < or >
+r: × or ÷ by a NEGATIVE number: turn the sign.
+r: “Integers” means whole numbers: …, −2, −1, 0, 1, 2, …
+#
+? n is an integer and −7 < 2n − 1 ≤ 5. List the values of n.
+- Add 1 to all three parts. || −6 < 2n ≤ 6
+- Divide all three parts by 2. || −3 < n ≤ 3
+- −3 is not in. 3 is in. || −2, −1, 0, 1, 2, 3
+= −2, −1, 0, 1, 2, 3
+x: −2x > 6, so x > −3
+v: −2x > 6, so x < −3
+o: Solve 5x + 3 < 18. || x < 3
+o: Solve 4 − 3x ≥ 10. || −3x ≥ 6, so x ≤ −2
+o: List the integers with −1 ≤ n < 3. || −1, 0, 1, 2
+
+@I2
+w: A line cuts the graph into two sides. Find which side is right.
+* Test a point
+fig: graph({ x: [-1, 4], y: [-1, 5], u: 20, nox: [-1], noy: [-1], area: [[-1, 0], [4, 5], [4, -1], [-1, -1]], l: [[-1, 0, 4, 5, 0, 1]], p: [[2, 1, 'test', 1]] })
+? Which side of the line is y < x + 1?
+- Choose an easy point, for example (2, 1). || x = 2, y = 1
+- Put it in. Is it true? || 1 < 2 + 1 ✓
+- Yes. So the side with (2, 1) is right. || the blue side
+* Which line do I draw?
+? Draw the line for y < x + 1 and the line for y ≤ x + 1
+- < or >: dashed line. || - - - - -
+- ≤ or ≥: solid line. || ———
+r: < or >: dashed     ≤ or ≥: solid
+r: x = 3 goes up and down     y = 3 goes across
+r: R is the part where ALL the inequalities are true.
+#
+fig: old('region')
+? R is the region x ≥ 1, y ≥ x and x + y ≤ 6. Is (2, 3) in R? Write the corners of R.
+- Test (2, 3) in all three. || 2 ≥ 1 ✓ \\ 3 ≥ 2 ✓ \\ 5 ≤ 6 ✓
+- Find where the lines cross. x = 1 and y = x: || (1, 1)
+- x = 1 and x + y = 6: || (1, 5)
+- y = x and x + y = 6: || 2x = 6: (3, 3)
+= Yes. The corners are (1, 1), (1, 5) and (3, 3)
+t: Test the same point in EVERY inequality, not only in one.
+o: Write the inequality for the region above the solid line y = 2. || y ≥ 2
+o: Is (0, 5) in the region y < 2x + 4? || no, because 5 is not less than 4
+
+@I3
+w: First solve = 0. Then choose: between the two numbers, or outside.
+* < 0: between
+fig: old('quadineq')
+? Solve x² − x − 6 < 0
+- Factorise and solve = 0. || (x − 3)(x + 2) = 0 \\ x = 3   or   x = −2
+- < 0 is under the x-axis: between. || −2 < x < 3
+* > 0: outside
+? Solve x² − x − 6 > 0
+- The same two numbers. || x = 3   or   x = −2
+- > 0 is above the x-axis: outside. || x < −2   or   x > 3
+r: < 0: between, one answer
+r: > 0: outside, two answers
+#
+? Solve x² − 2x − 15 > 0.
+- Factorise. || (x − 5)(x + 3) = 0
+- Solve = 0. || x = 5   or   x = −3
+- > 0: outside. || x < −3   or   x > 5
+= x < −3 or x > 5
+x: −3 > x > 5
+v: x < −3 or x > 5
+o: Solve x² < 49. || −7 < x < 7
+o: Solve x² − 7x + 10 ≤ 0. || 2 ≤ x ≤ 5
+o: Solve 2x² + x − 6 > 0. || x < −2 or x > 1.5

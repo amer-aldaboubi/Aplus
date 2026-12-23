@@ -1,9 +1,9 @@
 /* The contents page, the notes of one idea, and the frame round every screen. */
 import React, { useEffect, useMemo, useState } from 'react';
-import { ALL_IDEAS, BOOKS, EXAM_DATES, daysTo, paperById, questionsFor } from './data';
-import { figOf } from './figs';
+import { ALL_IDEAS, BOOKS, EXAM_DATES, daysTo, paperById, questionsFor, whereIs } from './data';
 import { ideaState, partState, setPaper, useBook } from './store';
 import { APlus, Icon, Squares, T, Tabs, W } from './ui';
+import { useOneLine } from '../data/oneline';
 
 export const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 export const go = (h) => { window.location.hash = h; };
@@ -68,7 +68,16 @@ export const Key = () => <p className="key"><span><Squares cells={[0]} /> Not st
 
 /* ---------- the note of one idea ---------- */
 const PENS = ['var(--pen)', 'var(--pen2)', 'var(--pen3)'];
-export function Pen({ t, end }) { return <T t={t} as="p" className={end ? 'pen end' : 'pen'} />; }
+export function Pen({ t, end }) { return <p ref={useOneLine()} className={end ? 'pen end' : 'pen'}><T t={t} /></p>; }
+/** The rules a student needs from before, each with a link to the idea that teaches it. */
+function Before({ list }) {
+  return (
+    <div className="bef">
+      <h4>You need this first</h4>
+      {list.map(([rule, id], i) => { const w = id && whereIs(id); return <div key={i}><T t={rule} as="p" className="maths" />{w && <a href={`#/${w.paper.id}/${w.part.id}/${id}`}><T t={w.idea.t} /><Icon n="go" size={16} w={2.8} /></a>}</div>; })}
+    </div>
+  );
+}
 /** One step = one short sentence and its maths. Every step has its own colour. */
 function ExSteps({ s, a }) {
   const last = s.length - 1;
@@ -86,21 +95,17 @@ function Easy({ e, seen }) {
   );
 }
 export function Idea({ x, paper, part }) {
-  const s = useBook(), fig = useMemo(() => figOf(x), [x]), seen = useMemo(() => new Set(), [x]);
+  const s = useBook(), seen = useMemo(() => new Set(), [x]);
   const n = questionsFor(x.id).length, done = questionsFor(x.id).filter((k) => s.marks[k]).length;
   return (
     <div className="in idea">
       <W t={x.what} seen={seen} as="p" className="what" />
-      {x.easy ? x.easy.map((e, i) => <Easy key={i} e={e} seen={seen} />) : (
-        <>
-          {fig && <Fig html={fig} />}
-          <div><h4>How to do it</h4><ol className="how">{x.how.map((h, i) => <li key={i} data-n={i + 1} className="maths"><W t={h} seen={seen} /></li>)}</ol></div>
-        </>
-      )}
-      {x.rule && <div className="rem"><h4>Remember</h4>{x.rule.map((h, i) => <T key={i} t={h} as="p" className="maths" />)}</div>}
-      {x.bad ? <div className="xv"><h4>Careful</h4><p className="b"><T t="✗" /><T t={x.bad} className="pen" /></p><p className="g"><T t="✓" /><T t={x.good} className="pen" /></p></div> : null}
-      {x.easy ? x.tip && <p className="trap"><T t={x.tip} /></p> : x.trap && <p className="trap"><T t={x.trap} /></p>}
-      {x.own && x.own.length > 0 && <Own list={x.own} />}
+      {x.before && <Before list={x.before} />}
+      {x.easy.map((e, i) => <Easy key={i} e={e} seen={seen} />)}
+      <div className="rem"><h4>Remember</h4>{x.rule.map((h, i) => <T key={i} t={h} as="p" className="maths" />)}</div>
+      {x.bad && <div className="xv"><h4>Careful</h4><p className="b"><T t="✗" /><T t={x.bad} className="pen" /></p><p className="g"><T t="✓" /><T t={x.good} className="pen" /></p></div>}
+      {x.tip && <p className="trap"><T t={x.tip} /></p>}
+      <Own list={x.own} />
       <Example ex={x.ex} />
       {n > 0 && (
         <a className="go" href={`#/q/${x.id}/${firstOpen(s, x.id)}`}>
@@ -116,7 +121,7 @@ function Example({ ex }) {
   return (
     <section className="ez">
       <h4>Exam example</h4>
-      <div className="eq"><T t={ex.q} as="p" className="maths" />{ex.fig && <Fig html={typeof ex.fig === 'function' ? ex.fig() : ex.fig} />}
+      <div className="eq"><T t={ex.q} as="p" className="maths" />{ex.fig && <Fig html={ex.fig()} />}
         {!all && <button className="lnk" onClick={() => setAll(true)}>Try it first, then see the steps <Icon n="down" size={20} /></button>}</div>
       {all && <><ExSteps s={ex.s} a={ex.a} /><p className="ansline">Answer <T t={ex.a} className="val" /></p></>}
     </section>

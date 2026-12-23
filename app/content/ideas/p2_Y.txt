@@ -1,0 +1,164 @@
+@Y1
+w: Mean, median, mode and range. Four small words, four small jobs.
+* Mean: add, then divide
+? Find the mean of 2, 5, 8
+- Add the numbers. || 2 + 5 + 8 = 15
+- There are 3 numbers. Divide by 3. || 15 ÷ 3 = 5
+* Median: the middle one
+fig: row([2, 7, 9], { 2: 'middle' })
+? Find the median of 7, 2, 9
+- Put them in order first. || 2, 7, 9
+- Take the middle one. || 7
+* Two in the middle
+fig: row([2, 4, 6, 9], { 2: '', 3: '' })
+? Find the median of 2, 4, 6, 9
+- Add the two middle ones. Halve. || (4 + 6) ÷ 2 = 5
+* Mode and range
+? Find the mode and the range of 3, 3, 5, 9
+- Mode: the number you see most. || 3
+- Range: biggest − smallest. || 9 − 3 = 6
+r: Mean: total ÷ how many     Median: the middle one, in order
+r: Mode: the most common     Range: biggest − smallest
+#
+fig: row([3, 3, '?', '?'])
+? Four whole numbers are in order. The mode is 3, the median is 5 and the range is 9. Find the numbers.
+- The mode is 3. So 3 comes two times. || 3, 3, ?, ?
+- The median is 5: (3 + ?) ÷ 2 = 5. || 3, 3, 7, ?
+- The range is 9: ? − 3 = 9. || 3, 3, 7, 12
+= 3, 3, 7, 12
+x: median of 7, 2, 9: it is 2
+v: median of 2, 7, 9: it is 7 (order first)
+o: Find the median of 8, 3, 9, 5. || (5 + 8) ÷ 2 = 6.5
+o: Five numbers have mean 7. Four of them are 4, 6, 9 and 10. Find the fifth. || 35 − 29 = 6
+
+@Y2
+w: Change the mean into a total. Then the question is easy.
+* From the mean to the total
+? The mean of 4 numbers is 5. Find the total.
+- Multiply. || 4 × 5 = 20
+* One more number
+? The mean of 4 numbers is 5. One more number, 10, joins. Find the new mean.
+- Old total. || 4 × 5 = 20
+- New total. || 20 + 10 = 30
+- Now there are 5 numbers. || 30 ÷ 5 = 6
+r: total = mean × how many
+r: Work with totals. Never add two means.
+#
+? 12 boys have a mean mark of 60. 18 girls have a mean mark of 70. Find the mean mark of all 30 students.
+- Total for the boys. || 12 × 60 = 720
+- Total for the girls. || 18 × 70 = 1260
+- Add them. || 720 + 1260 = 1980
+- Divide by all 30 students. || 1980 ÷ 30 = 66
+= 66
+x: (60 + 70) ÷ 2 = 65
+v: (720 + 1260) ÷ 30 = 66
+o: The mean of 5 numbers is 8. One number, 12, is taken out. Find the new mean. || 28 ÷ 4 = 7
+o: The mean age of 9 people is 20. One more person joins and the mean becomes 21. How old is this person? || 210 − 180 = 30
+
+@Y3
+w: Frequency means how many times. So multiply, then add.
+* The mean from a table
+fig: table([['goals', '0', '1', '2'], ['matches', '3', '5', '2']])
+? Find the mean number of goals.
+- Goals × matches. || 0 × 3 = 0 \\ 1 × 5 = 5 \\ 2 × 2 = 4
+- Add the goals. || 0 + 5 + 4 = 9
+- How many matches? || 3 + 5 + 2 = 10
+- Goals ÷ matches. || 9 ÷ 10 = 0.9
+* Groups: use the middle
+? A group is 10 < x ≤ 20. Which number do you use?
+- The middle of 10 and 20. || (10 + 20) ÷ 2 = 15
+r: mean = total of (value × frequency) ÷ total frequency
+r: With groups the answer is an ESTIMATE.
+r: Modal class: the group with the biggest frequency
+#
+fig: table([['t', '0 to 10', '10 to 20', '20 to 40'], ['people', '6', '9', '5']])
+? Work out an estimate for the mean of t.
+- Middle × people. || 5 × 6 = 30 \\ 15 × 9 = 135 \\ 30 × 5 = 150
+- Add them. || 30 + 135 + 150 = 315
+- How many people? || 6 + 9 + 5 = 20
+- Divide. || 315 ÷ 20 = 15.75
+= 15.75
+x: 315 ÷ 3 (three groups)
+v: 315 ÷ 20 (20 people)
+o: 0, 1, 2 and 3 goals have frequencies 4, 3, 2 and 1. Find the mean number of goals. || 10 ÷ 10 = 1
+o: The groups 0 to 10, 10 to 20 and 20 to 40 have frequencies 6, 9 and 5. Write the modal class. || 10 to 20
+
+@Y4
+w: Quartiles cut the numbers into four equal parts.
+* Find the quartiles
+fig: row([2, 4, 5, 8, 9, 11, 14], { 2: 'LQ', 4: 'median', 6: 'UQ' })
+? Find the interquartile range.
+- There are 7 numbers. (7 + 1) ÷ 4 = 2: number 2. || LQ = 4
+- 3 × 2 = 6: number 6. || UQ = 11
+- Subtract. || 11 − 4 = 7
+* Compare two groups
+? Class A has IQR 5. Class B has IQR 12. Which class has marks closer together?
+- The smaller IQR is closer together. || class A
+r: LQ is number [n + 1//4]     UQ is number [3(n + 1)//4]
+r: IQR = UQ − LQ
+r: To compare: one sentence about the median, one about the IQR.
+#
+fig: row([4, 7, 8, 10, 12, 15, 19])
+? Find the interquartile range.
+- 7 numbers: (7 + 1) ÷ 4 = 2. LQ is number 2. || 7
+- UQ is number 3 × 2 = 6. || 15
+- Subtract. || 15 − 7 = 8
+= 8
+t: Put the numbers in order first.
+o: 11 numbers are in order. Which positions are the quartiles? || 3rd and 9th
+o: Class A: median 62, IQR 10. Class B: median 55, IQR 18. Which class is more consistent? Why? || class A, because its IQR is smaller
+
+@Y5
+w: Keep adding. Each new number is the total so far.
+* Make the running total
+fig: table([['time', '0 to 10', '10 to 20', '20 to 30'], ['people', '4', '10', '6'], ['total', '?4', '?14', '?20']])
+? Fill the red row.
+- Start with the first number. || 4
+- Add the next one. || 4 + 10 = 14
+- Add the next one. || 14 + 6 = 20
+* Read the median
+fig: old('cumf')
+? The graph is for 80 people. Find the median.
+- Half of 80. || 80 ÷ 2 = 40
+- Go across from 40 to the curve. Then go down. || 42 minutes
+r: Plot each total at the END of its group: at 10, 20, 30.
+r: Median: half     LQ: one quarter     UQ: three quarters
+#
+fig: old('cumf')
+? The graph is for 80 people. Find (a) the interquartile range, (b) how many people took more than 51 minutes.
+- (a) A quarter of 80 is 20. Read across. || LQ = 34
+- Three quarters of 80 is 60. Read across. || UQ = 51
+- Subtract. || 51 − 34 = 17
+- (b) 60 people took 51 minutes or less. || 80 − 60 = 20
+= (a) 17 minutes   (b) 20 people
+x: plot 4 at time 5 (the middle)
+v: plot 4 at time 10 (the end)
+o: The frequencies are 5, 12 and 8. Write the cumulative frequencies. || 5, 17, 25
+o: 60 people took a test. The graph shows 48 at 70 marks. How many people got more than 70 marks? || 60 − 48 = 12
+
+@Y6
+w: A full circle is 360°. Use it to change people into degrees.
+* From people to degrees
+fig: pies([[90, 'tea', 1], [150, 'water'], [120, 'milk']])
+? 10 of 40 people like tea. Find the angle for tea.
+- Write the fraction. || [10//40] = [1//4]
+- Multiply by 360. || [1//4] × 360 = 90°
+* From degrees to people
+? The angle for milk is 120°. There are 60 people. How many like milk?
+- Write the fraction of the circle. || [120//360] = [1//3]
+- Multiply by all the people. || [1//3] × 60 = 20
+* A pictogram
+? One picture means 4 books. How many books are 2 and a half pictures?
+- Multiply. || 2.5 × 4 = 10
+r: angle = [people//total] × 360     people = [angle//360] × total
+r: All the angles add up to 360°.
+#
+fig: old('pie')
+? A pie chart shows how 90 students travel to school. The angle for “bus” is 140°. How many students travel by bus?
+- Write the fraction of the circle. || [140//360]
+- Multiply by all the students. || [140//360] × 90 = 35
+= 35
+x: 140° means 140 students
+v: 140° means [140//360] of the students
+o: 20 of 72 people like tea. Find the angle for tea in a pie chart. || [20//72] × 360 = 100°
+o: In a pie chart, 60° stands for 15 people. How many people are there in total? || 15 × 6 = 90

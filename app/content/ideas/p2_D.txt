@@ -1,0 +1,82 @@
+@D1
+w: The numbers go up by the same amount each time. Find the rule.
+* Find the rule
+fig: seq([5, 8, 11, 14], '+3')
+? Find the nth term.
+- It goes up by 3. || 3n
+- First term: 3 × 1 = 3. We need 5. || add 2
+- Write the rule. || 3n + 2
+* Use the rule
+? The nth term is 3n + 2. Find the 10th term.
+- Put n = 10. || 3 × 10 + 2 = 32
+* Is it in the sequence?
+? The nth term is 3n + 2. Is 50 in the sequence?
+- Make the rule equal to 50. || 3n + 2 = 50
+- Solve it. || 3n = 48 \\ n = 16
+- 16 is a whole number. || yes, it is the 16th term
+r: Goes up by 3: 3n     Goes down by 3: −3n
+r: n must be a whole number.
+#
+fig: seq([7, 11, 15, 19], '+4')
+? (a) Find the nth term. (b) Is 150 in the sequence?
+- (a) It goes up by 4. || 4n
+- First term: 4 × 1 = 4. We need 7, so add 3. || 4n + 3
+- (b) Make the rule equal to 150. || 4n + 3 = 150
+- Solve it. || 4n = 147 \\ n = 36.75
+- 36.75 is not a whole number. || no
+= (a) 4n + 3   (b) No
+x: goes up by 3: n + 3
+v: goes up by 3: 3n
+o: Find the nth term of 20, 17, 14, 11. || −3n + 23
+o: The nth term is 5n − 2. Find the 10th term. || 48
+
+@D2
+w: Add all the terms of a sequence quickly with a formula.
+* Use a, d and n
+? Find the sum of the first 5 terms of 2 + 5 + 8 + …
+- First number a, difference d, how many n. || a = 2     d = 3     n = 5
+- Put them in the formula. || S = [5//2](2 × 2 + 4 × 3)
+- Do the bracket. || S = 2.5 × 16 = 40
+* You know the first and the last number
+? Find 1 + 2 + 3 + … + 10
+- Half of n × (first + last). || S = [10//2](1 + 10)
+- Work it out. || S = 5 × 11 = 55
+r: S = [n//2](2a + (n − 1)d)
+r: S = [n//2](a + l), where l is the last number
+#
+? Find the sum of the first 20 terms of 5 + 8 + 11 + …
+- Write a, d and n. || a = 5     d = 3     n = 20
+- Put them in the formula. || S = [20//2](2 × 5 + 19 × 3)
+- Do the bracket. || S = 10 × (10 + 57)
+- Multiply. || S = 10 × 67 = 670
+= 670
+x: 2 × 5 + 19 × 3 = 29 × 3
+v: 2 × 5 + 19 × 3 = 10 + 57
+o: Find the sum of the first 30 terms of 2 + 6 + 10 + … || 15 × 120 = 1800
+o: Find 1 + 2 + 3 + … + 100. || 50 × 101 = 5050
+
+@D3
+w: The question gives two facts. Write an equation for each one.
+* A term gives an equation
+? The first term is 2 and the 4th term is 11. Find d.
+- 4th term: start at a and add d three times. || a + 3d = 11
+- Put a = 2. || 2 + 3d = 11
+- Solve it. || 3d = 9 \\ d = 3
+* Only a part of the sum
+? The first 10 terms add up to 100. The first 4 terms add up to 16. Find the sum of terms 5 to 10.
+- All ten, take away the first four. || 100 − 16 = 84
+r: nth term = a + (n − 1)d
+r: Sum of terms 11 to 20 = S₂₀ − S₁₀
+#
+? The 4th term of an arithmetic series is 17. The sum of the first 10 terms is 230. Find a and d.
+- 4th term. || a + 3d = 17
+- Sum of 10 terms. || [10//2](2a + 9d) = 230
+- Divide by 5. || 2a + 9d = 46
+- Multiply the first equation by 2. || 2a + 6d = 34
+- Subtract. || 3d = 12 \\ d = 4
+- Put d = 4 in the first equation. || a + 12 = 17 \\ a = 5
+= a = 5, d = 4
+x: terms 5 to 10: S₁₀ − S₅
+v: terms 5 to 10: S₁₀ − S₄
+o: a = 3 and S₅ = 45. Find d. || d = 3
+o: S₂₀ = 610 and S₁₀ = 155. Find the sum of terms 11 to 20. || 610 − 155 = 455

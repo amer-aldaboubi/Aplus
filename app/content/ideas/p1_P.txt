@@ -20,6 +20,9 @@ r: a⁰ = 1     a¹ = a
 = 16x¹²y⁴
 x: 2⁴ = 2 × 4 = 8
 v: 2⁴ = 2 × 2 × 2 × 2 = 16
+o: Simplify a⁵ × a³ ÷ a² || a⁶
+o: Simplify (3p²)³ || 27p⁶
+o: Simplify [12x⁷y³//4x²y] || 3x⁵y²
 
 @P2
 w: A power can be negative, or a fraction. Each one tells you what to do.
@@ -95,6 +98,9 @@ r: Square numbers to look for: 4, 9, 16, 25, 36, 49
 = 21 − 8√5
 x: (4 − √5)² = 16 − 5
 v: (4 − √5)² = 16 − 8√5 + 5
+o: Write √{50} in the form k√2 || 5√2
+o: Simplify √{27} + √{12} || 3√3 + 2√3 = 5√3
+o: Expand and simplify (2 + √3)(2 − √3) || 4 − 3 = 1
 
 @P5
 w: We do not want a root on the bottom. Change the bottom into a normal number.

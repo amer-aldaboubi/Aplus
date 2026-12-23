@@ -1,0 +1,139 @@
+@sd1
+w: Do two things go together? Put points on a graph and look.
+* Up, down or nothing
+fig: old('scatter')
+? What do the three pictures show?
+- Both go up. || positive correlation
+- One goes up, the other goes down. || negative correlation
+- The points are everywhere. || no correlation
+* Which one is x?
+? You choose how many hours to study. You get a mark. Which is x and which is y?
+- x is what you choose. Its name: explanatory. || x = hours
+- y is what you get. Its name: response. || y = mark
+r: Explanatory (independent): x     Response (dependent): y
+r: A line is a good model only if the points are close to a line.
+#
+? Hana records how many hours each student revised and the mark each one got. Which is the response variable? Give a reason.
+- Which one depends on the other? || the mark depends on the hours
+- Write the answer and the reason. || the mark
+= The mark, because it depends on the hours of revision
+x: correlation: x makes y happen
+v: correlation: x and y only go together
+o: The points are spread all over the graph. What is the correlation? || none (no correlation)
+o: You heat a metal bar to set temperatures and measure its length. Which is the explanatory variable? || temperature
+
+@sd2
+w: r tells you how close the points are to a line. First find three numbers.
+* Find S_{xx}
+? n = 4, Σx = 8 and Σx² = 20. Find S_{xx}.
+- Square Σx, then divide by n. || [8²//4] = 16
+- Subtract it from Σx². || 20 − 16 = 4
+* Find r
+? S_{xx} = 4, S_{yy} = 9 and S_{xy} = 3. Find r.
+- Multiply S_{xx} and S_{yy}. Take the square root. || √{4 × 9} = 6
+- S_{xy} ÷ this number. || 3 ÷ 6 = 0.5
+r: S_{xx} = Σx² − [(Σx)²//n]     S_{xy} = Σxy − [Σx × Σy//n]
+r: r = [S_{xy}//√{S_{xx} × S_{yy}}]
+r: r is always from −1 to 1.
+#
+? n = 5, Σx = 15, Σy = 40, Σx² = 55, Σy² = 354 and Σxy = 138. Find r.
+- S_{xx} || 55 − [15²//5] = 10
+- S_{yy} || 354 − [40²//5] = 34
+- S_{xy} || 138 − [15 × 40//5] = 18
+- Put them in r. || [18//√{10 × 34}] = 0.976
+= r = 0.976
+x: Σx² = (Σx)²
+v: Σx²: square first, then add
+o: S_{xx} = 25, S_{yy} = 16 and S_{xy} = 12. Find r. || 12 ÷ 20 = 0.6
+o: A student gets r = 1.2. Can this be right? || no, r is always from −1 to 1
+
+@sd3
+w: r is a number from −1 to 1. Say it in words.
+* Strong or weak?
+fig: nline(-1, 1, 0.8, 1, 1, 1)
+? What do r = 0.9, r = −0.9 and r = 0.1 tell you?
+- Near 1. || strong positive
+- Near −1. || strong negative
+- Near 0. || almost no correlation
+* Use the story
+? Hours of study and mark: r = 0.9. What does it mean?
+- Say what happens to y when x goes up. || more hours, higher marks
+r: Two parts: strong or weak, positive or negative
+r: Then say it with the words of the story.
+#
+? For the age of a car and its price, r = −0.94. Explain what this tells you.
+- Near −1. || strong negative correlation
+- Use the story. || older cars have lower prices
+= Strong negative correlation: older cars have lower prices
+x: “strong negative”
+v: “strong negative: older cars cost less”
+o: r = 0.08. What does this tell you? || there is almost no linear correlation
+o: Which shows a stronger link: r = 0.6 or r = −0.7? || r = −0.7
+
+@sd4
+w: Find the best line through the points: y = a + bx. First b, then a.
+* b first, then a
+? S_{xy} = 12, S_{xx} = 4, the mean of x is 2 and the mean of y is 10. Find the line.
+- b = S_{xy} ÷ S_{xx}. || b = 12 ÷ 4 = 3
+- a = mean of y − b × mean of x. || a = 10 − 3 × 2 = 4
+- Write the line. || y = 4 + 3x
+* Use the line
+? y = 4 + 3x. Estimate y when x = 5.
+- Put 5 in place of x. || 4 + 3 × 5 = 19
+r: b = [S_{xy}//S_{xx}]     a = (mean of y) − b × (mean of x)
+r: The line goes through (mean of x, mean of y).
+#
+? S_{xy} = 18, S_{xx} = 10, the mean of x is 3 and the mean of y is 8. Find the equation of the regression line of y on x.
+- Find b. || b = 18 ÷ 10 = 1.8
+- Find a. || a = 8 − 1.8 × 3 = 2.6
+- Write the line. || y = 2.6 + 1.8x
+= y = 2.6 + 1.8x
+t: Keep all the digits of b in the calculator. Round only at the end.
+o: For y = 2.6 + 1.8x, find y when x = 4. || 2.6 + 7.2 = 9.8
+o: The line y = a + 2x goes through (5, 13). Find a. || 13 − 10 = 3
+
+@sd5
+w: The line tells a story. Say what a and b mean.
+* What do a and b mean?
+? A taxi costs C = 5 + 2k dirhams for k km. What do 5 and 2 mean?
+- Put k = 0: C = 5. || you pay 5 dirhams at the start
+- k goes up by 1: C goes up by 2. || each km costs 2 dirhams more
+* Can you trust it?
+? The data goes from x = 2 to x = 10. Is the line good for x = 7? For x = 30?
+- 7 is inside the data. || yes, reliable
+- 30 is far outside the data. || no, not reliable
+r: b: for every extra 1 of x, y goes up by b
+r: Inside the data: reliable (interpolation)
+r: Outside the data: not reliable (extrapolation)
+#
+? C = 12 + 0.8d. C is the cost of a taxi in dirhams and d is the distance in km. Explain the meaning of 12 and of 0.8.
+- 12: put d = 0. || you pay 12 dirhams at the start
+- 0.8: d goes up by 1. || each extra km costs 0.8 dirhams
+= 12 dirhams is the fixed cost. Each extra km adds 0.8 dirhams.
+x: “0.8 is the gradient”
+v: “each extra km costs 0.8 dirhams more”
+o: The data has d from 2 to 20. Is an estimate for d = 60 reliable? || no, because 60 is outside the range of the data
+o: C = 12 + 0.8d. How much more does the taxi cost if you go 5 km further? || 5 × 0.8 = 4 dirhams
+
+@sd6
+w: You used a code to make the numbers small. Change the line back.
+* Put the code in the line
+? w = 2x. The line is y = 3 + 4w. Write the line with x.
+- Write 2x in place of w. || y = 3 + 4 × 2x
+- Multiply. || y = 3 + 8x
+* What happens to r?
+? r = 0.8 for x and y. Every x is changed from metres to cm. Find the new r.
+- The picture does not change its shape. || r = 0.8
+r: r does not change.
+r: The line changes: put the code in, then make it simple.
+#
+? x = [s − 50//10]. The regression line of y on x is y = 2 + 3x. Find the regression line of y on s.
+- Write the code in place of x. || y = 2 + 3 × [s − 50//10]
+- 3 ÷ 10 = 0.3 || y = 2 + 0.3(s − 50)
+- Expand. || y = 2 + 0.3s − 15
+- Add the numbers. || y = 0.3s − 13
+= y = 0.3s − 13
+x: w = 2x: S_{ww} = 2S_{xx}
+v: w = 2x: S_{ww} = 2²S_{xx} = 4S_{xx}
+o: y = [p − 10//2] and y = 10 + x. Write p in terms of x. || p = 30 + 2x
+o: w = 5x and S_{xx} = 4. Find S_{ww}. || 25 × 4 = 100

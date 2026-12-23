@@ -57,7 +57,7 @@ function Run({ qs, onDone }) {
             <button onClick={() => setView('ms')} className={'chip ' + (view === 'ms' ? 'chip-on' : '')}>Mark scheme</button>
             {steps && <button onClick={() => setView('sol')} className={'chip ' + (view === 'sol' ? 'chip-on' : '')}>🪄 Step-by-step</button>}
           </div>
-          {view === 'ms' ? <div className="card p-2">{ms.url ? <img src={ms.url} alt="Mark scheme" style={{ width: '100%' }} /> : <div className="p-8 text-center muted">Loading…</div>}</div> : <DictTap><Solution lines={steps} /></DictTap>}
+          {view === 'ms' ? <div className="card p-2">{ms.url ? <img src={ms.url} alt="Mark scheme" style={{ width: '100%' }} /> : <div className="p-8 text-center muted">Loading…</div>}</div> : <DictTap><Solution lines={steps} k={q.k} /></DictTap>}
           <div className="mt-3 font-bold text-center">Mark yourself honestly. How did it go?</div>
           <div className="grid gap-2 mt-2" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
             <button onClick={() => next('ok')} className="btn btn-success btn-lg">✓ Got it</button>

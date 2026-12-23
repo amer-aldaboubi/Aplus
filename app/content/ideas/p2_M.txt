@@ -1,0 +1,172 @@
+@M1
+w: Volume is the space inside. Find the area of the end, then multiply by the length.
+* A box
+fig: cub({ w: '5 cm', d: '3 cm', h: '4 cm' })
+? Find the volume.
+- Multiply the three sides. || 5 × 3 × 4 = 60 cm³
+* A prism
+fig: wedge({ a: '3 cm', b: '4 cm', l: '10 cm' })
+? Find the volume.
+- Area of the triangle at the end. || [1//2] × 4 × 3 = 6
+- Multiply by the length. || 6 × 10 = 60 cm³
+* A cylinder
+fig: cyl({ r: '5 cm', h: '10 cm' })
+? Find the volume, to 3 significant figures.
+- Area of the circle. || π × 5² = 78.53…
+- Multiply by the height. || 78.53… × 10 = 785 cm³
+r: Prism: area of the end × length     Cylinder: πr²h
+r: 1 litre = 1000 cm³     1 m³ = 1 000 000 cm³
+#
+fig: cyl({ r: '5 cm', h: '12 cm' })
+? Water goes into this cylinder at 40 cm³ per second. How long does it take to fill? Give your answer to the nearest second.
+- Find the volume. || π × 5² × 12 = 942.47…
+- 40 cm³ go in each second. Divide. || 942.47… ÷ 40 = 23.56…
+= 24 seconds
+x: diameter 10 cm: π × 10² × 12
+v: diameter 10 cm: π × 5² × 12
+o: A prism has cross-section 14 cm² and length 9 cm. Find the volume. || 126 cm³
+o: A cylinder has volume 500 cm³ and radius 4 cm. Find the height to 1 decimal place. || 500 ÷ 16π = 9.9 cm
+o: Change 2.5 m³ into cm³. || 2 500 000 cm³
+
+@M2
+w: Surface area: find the area of each side. Then add them all.
+* A box has 6 sides
+fig: cub({ w: '5 cm', d: '3 cm', h: '4 cm' })
+? Find the total surface area.
+- Front and back. || 2 × 5 × 4 = 40
+- Top and bottom. || 2 × 5 × 3 = 30
+- Left and right. || 2 × 3 × 4 = 24
+- Add them. || 40 + 30 + 24 = 94 cm²
+* A cylinder: 2 circles and 1 rectangle
+fig: old('cylnet')
+? A cylinder has radius 2 cm and height 5 cm. Find its total surface area in terms of π.
+- Two circles. || 2 × π × 2² = 8π
+- The curved side opens into a rectangle. || 2 × π × 2 × 5 = 20π
+- Add them. || 28π cm²
+r: Cylinder: two circles 2πr² + curved side 2πrh
+r: “Open” box or tin: one side is missing.
+r: Face: a side     Edge: a line     Vertex: a corner
+#
+fig: wedge({ a: '3 cm', b: '4 cm', c: '5 cm', l: '10 cm' })
+? Find the total surface area of this prism.
+- Two triangles. || 2 × [1//2] × 3 × 4 = 12
+- Three rectangles, each 10 cm long. || 3 × 10 = 30 \\ 4 × 10 = 40 \\ 5 × 10 = 50
+- Add them. || 12 + 30 + 40 + 50 = 132
+= 132 cm²
+t: Count the sides first. Then you do not forget one.
+o: Find the surface area of a cube with side 6 cm. || 6 × 36 = 216 cm²
+o: A closed cylinder has radius 3 cm and height 7 cm. Find the total surface area in terms of π. || 18π + 42π = 60π cm²
+
+@M3
+w: These shapes have a point on top, or they are round. Use the formula.
+* Pyramid
+fig: pyr('3 cm', '4 cm')
+? Find the volume.
+- Area of the base. || 3 × 3 = 9
+- One third × base × height. || [1//3] × 9 × 4 = 12 cm³
+* Cone
+fig: cone({ r: '3 cm', h: '4 cm', l: '?l' })
+? Find the volume and the curved surface area in terms of π.
+- Volume: [1//3]πr²h. || [1//3] × π × 3² × 4 = 12π cm³
+- First find the sloping side l. || l = √{3² + 4²} = 5
+- Curved surface: πrl. || π × 3 × 5 = 15π cm²
+* Sphere (a ball)
+fig: ball('6 cm')
+? Find the volume and the surface area in terms of π.
+- Volume: [4//3]πr³. || [4//3] × π × 6³ = 288π cm³
+- Surface: 4πr². || 4 × π × 6² = 144π cm²
+r: The cone and the sphere are on the formula sheet. The pyramid is NOT.
+r: Volume uses the straight height h. The curved surface uses the sloping side l.
+#
+fig: cone({ r: '6 cm', h: '8 cm', l: '?l' })
+? Find the total surface area of this solid cone in terms of π.
+- Find the sloping side. || l = √{6² + 8²} = 10
+- Curved surface: πrl. || π × 6 × 10 = 60π
+- The circle at the bottom. || π × 6² = 36π
+- Add them. || 60π + 36π = 96π
+= 96π cm²
+x: curved surface = π × 3 × 4 (height 4)
+v: curved surface = π × 3 × 5 (sloping side 5)
+o: Find the volume of a sphere with radius 3 cm in terms of π. || 36π cm³
+o: A pyramid has a square base with side 6 cm. Its height is 5 cm. Find the volume. || [1//3] × 36 × 5 = 60 cm³
+o: A sphere has surface area 100π cm². Find its radius. || r² = 25, so r = 5 cm
+
+@M4
+w: Cut the solid into shapes you know. Then add or subtract.
+* Half a ball
+fig: hemi('3 cm')
+? Find the volume in terms of π.
+- A full ball: [4//3]πr³. || [4//3] × π × 3³ = 36π
+- Half of it. || 36π ÷ 2 = 18π cm³
+* A cone with the top cut off
+fig: old('frustum')
+? The big cone has volume 100 cm³. The small red cone has volume 20 cm³. Find what is left.
+- Big − small. || 100 − 20 = 80 cm³
+r: Two parts together: add     A part cut off: subtract
+r: Frustum = big cone − small cone
+r: Surface area: count only the sides you can touch.
+#
+fig: hemi('3 cm', '10 cm')
+? A solid is a hemisphere on top of a cylinder. Find its volume in terms of π.
+- Half a ball. || [2//3] × π × 3³ = 18π
+- The cylinder. || π × 3² × 10 = 90π
+- Add them. || 18π + 90π = 108π
+= 108π cm³
+t: The circle between the two parts is inside. Do not count it in the surface area.
+o: A big cone has volume 240 cm³. A small cone of volume 30 cm³ is cut off the top. Find the volume of the frustum. || 210 cm³
+o: Find the total surface area of a solid hemisphere with radius 4 cm in terms of π. || 32π + 16π = 48π cm²
+
+@M5
+w: Same shape, different size. All the sides are multiplied by one number.
+* Small to big: multiply
+fig: pairtri(['4 cm', '5 cm'], ['8 cm', '?x'])
+? The triangles are similar. Find x.
+- Find the number: big ÷ small. || 8 ÷ 4 = 2
+- Multiply. || 5 × 2 = 10 cm
+* Big to small: divide
+fig: pairtri(['4 cm', '?x'], ['12 cm', '15 cm'])
+? The triangles are similar. Find x.
+- Find the number: big ÷ small. || 12 ÷ 4 = 3
+- Go back: divide. || 15 ÷ 3 = 5 cm
+r: scale factor = big side ÷ small side
+r: Use two sides that are in the same place.
+#
+fig: old('similar')
+? In triangle ABC, D is on AB and E is on AC. DE is parallel to BC. AD = 4 cm, DB = 6 cm and DE = 5 cm. Find BC.
+- The big triangle has side AB. || 4 + 6 = 10
+- Find the number: big ÷ small. || 10 ÷ 4 = 2.5
+- Multiply. || 5 × 2.5 = 12.5
+= 12.5 cm
+x: 6 ÷ 4 (only a part of the side)
+v: 10 ÷ 4 (the whole side)
+o: Two similar triangles have matching sides 6 cm and 9 cm. Another side of the small one is 8 cm. Find the matching side. || 8 × 1.5 = 12 cm
+o: A photo is 10 cm by 15 cm. It is enlarged so that the short side is 24 cm. Find the long side. || 15 × 2.4 = 36 cm
+
+@M6
+w: Lengths × k. Areas × k². Volumes × k³. First find k.
+* You know k
+? k = 2. The small shape has area 5 cm² and volume 3 cm³. Find the area and the volume of the big shape.
+- Area: × k². || 5 × 2² = 20 cm²
+- Volume: × k³. || 3 × 2³ = 24 cm³
+* You know the areas: go back to k
+? Two similar shapes have areas 10 cm² and 90 cm². Find k.
+- Big ÷ small. || 90 ÷ 10 = 9
+- This is k². Take the square root. || k = √9 = 3
+* You know the volumes: go back to k
+? Two similar shapes have volumes 5 cm³ and 40 cm³. Find k.
+- Big ÷ small. || 40 ÷ 5 = 8
+- This is k³. Take the cube root. || k = ∛8 = 2
+r: length × k     area × k²     volume × k³
+r: Always find k first.
+#
+? Two similar bottles have surface areas 80 cm² and 180 cm². The small bottle holds 240 ml. How much does the big bottle hold?
+- Big area ÷ small area. This is k². || 180 ÷ 80 = 2.25
+- Take the square root. || k = √{2.25} = 1.5
+- We want a volume, so find k³. || 1.5³ = 3.375
+- Multiply. || 240 × 3.375 = 810
+= 810 ml
+x: 240 × 2.25 (that is for areas)
+v: 240 × 1.5³
+o: Lengths are in the ratio 2 : 3. Write the ratio of the volumes. || 8 : 27
+o: Two similar jugs have volumes 64 cm³ and 125 cm³. The small one is 20 cm tall. Find the height of the big one. || k = 1.25, so 25 cm
+o: k = 3. The area of the small shape is 7 cm². Find the area of the big shape. || 7 × 9 = 63 cm²

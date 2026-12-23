@@ -1,0 +1,113 @@
+@F1
+w: Break a number into primes that multiply. Primes are 2, 3, 5, 7, 11, 13…
+* Divide by small primes
+fig: ftree(60, [[2, 30], [2, 15], [3, 5]])
+? Write 60 as a product of its prime factors.
+- Divide by 2 until you cannot. || 60 ÷ 2 = 30 \\ 30 ÷ 2 = 15
+- Now divide by 3. || 15 ÷ 3 = 5
+- 5 is prime. Stop. Write all the red numbers. || 2 × 2 × 3 × 5
+- Two 2s: use a power. || 2² × 3 × 5
+r: Start with 2, then 3, then 5, then 7.
+r: “Product” means multiply. Write × between the primes.
+#
+? Write 360 as a product of powers of its prime factors.
+- Divide by 2 until you cannot. || 360 → 180 → 90 → 45
+- Now divide by 3. || 45 → 15 → 5
+- 5 is prime. Write all the primes. || 2 × 2 × 2 × 3 × 3 × 5
+- Use powers. || 2³ × 3² × 5
+= 2³ × 3² × 5
+x: 60 = 1 × 2² × 3 × 5
+v: 60 = 2² × 3 × 5 (1 is not prime)
+o: Write 84 as a product of its prime factors. || 2² × 3 × 7
+o: Write 200 as a product of powers of its prime factors. || 2³ × 5²
+o: Write 3.6 × 10³ as a product of powers of its prime factors. || 2⁴ × 3² × 5²
+
+@F2
+w: HCF is the biggest number that goes into both. LCM is the first number in both times tables.
+* HCF with lists
+? Find the HCF of 12 and 18
+- Write the factors of 12. || 1, 2, 3, 4, 6, 12
+- Write the factors of 18. || 1, 2, 3, 6, 9, 18
+- Take the biggest one in both lists. || 6
+* LCM with lists
+? Find the LCM of 12 and 18
+- Count in 12s. || 12, 24, 36, 48
+- Count in 18s. || 18, 36, 54
+- Take the first one in both lists. || 36
+* With primes
+? A = 2³ × 5 and B = 2² × 5². Find the HCF and the LCM.
+- HCF: primes in both, with the SMALL power. || 2² × 5 = 20
+- LCM: every prime, with the BIG power. || 2³ × 5² = 200
+r: HCF: primes in BOTH, small power
+r: LCM: ALL primes, big power
+r: “When do they meet again?” means LCM.
+#
+? Find the HCF and the LCM of 60 and 72.
+- Break 60 into primes. || 60 = 2² × 3 × 5
+- Break 72 into primes. || 72 = 2³ × 3²
+- HCF: in both, small power. || 2² × 3 = 12
+- LCM: all of them, big power. || 2³ × 3² × 5 = 360
+= HCF = 12, LCM = 360
+t: Check: the HCF is never bigger than the numbers. The LCM is never smaller.
+o: A = 2³ × 5² × 7 and B = 2² × 5³. Find the HCF of A and B. || 2² × 5²
+o: For the same A and B, find the LCM. || 2³ × 5³ × 7
+o: Bus A leaves every 12 minutes. Bus B leaves every 18 minutes. They leave together at 9:00. When do they next leave together? || after 36 minutes: 9:36
+
+@F3
+w: A short way to write very big and very small numbers.
+* A big number
+? Write 47 000 in standard form
+- Put the point after the first digit. || 4.7
+- Count the places the point moved. || 4 places
+- Big number: the power is +. || 4.7 × 10⁴
+* A small number
+? Write 0.0036 in standard form
+- Put the point after the first digit that is not 0. || 3.6
+- Count the places. || 3 places
+- Smaller than 1: the power is −. || 3.6 × 10^{−3}
+* Go back to a normal number
+? Write 2.5 × 10³ as an ordinary number
+- Power 3: move the point 3 places to the right. || 2500
+r: The first number is from 1 up to 10, but not 10.
+r: Big number: + power     Smaller than 1: − power
+r: To compare two numbers, look at the power first.
+#
+? (a) Write 0.000 47 in standard form. (b) Write 3.06 × 10⁵ as an ordinary number.
+- (a) The point moves 4 places. Smaller than 1: −4. || 4.7 × 10^{−4}
+- (b) Move the point 5 places to the right. || 306 000
+= (a) 4.7 × 10^{−4}   (b) 306 000
+x: 47 × 10³
+v: 4.7 × 10⁴ (47 is bigger than 10)
+o: Write 52 000 000 in standard form. || 5.2 × 10⁷
+o: Which is bigger: 9.1 × 10³ or 1.2 × 10⁴? || 1.2 × 10⁴
+o: Write 8 × 10^{−3} as an ordinary number. || 0.008
+
+@F4
+w: Do the numbers first. Then do the powers.
+* Multiply
+? Work out (2 × 10³) × (3 × 10⁴)
+- Multiply the numbers. || 2 × 3 = 6
+- Add the powers. || 3 + 4 = 7
+- Write the answer. || 6 × 10⁷
+* Divide
+? Work out (8 × 10⁶) ÷ (2 × 10²)
+- Divide the numbers. || 8 ÷ 2 = 4
+- Subtract the powers. || 6 − 2 = 4
+- Write the answer. || 4 × 10⁴
+* Add
+? Work out 3 × 10⁴ + 5 × 10³
+- Write them as normal numbers. Add. || 30 000 + 5000 = 35 000
+- Change it back. || 3.5 × 10⁴
+r: ×: add the powers     ÷: subtract the powers
+r: + or −: change to normal numbers first.
+#
+? Work out (6 × 10⁸) × (4 × 10^{−3}). Give your answer in standard form.
+- Multiply the numbers. || 6 × 4 = 24
+- Add the powers. || 8 + (−3) = 5
+- 24 is too big. Write it as 2.4 × 10. || 24 × 10⁵ = 2.4 × 10⁶
+= 2.4 × 10⁶
+x: 24 × 10⁵ is standard form
+v: 24 × 10⁵ = 2.4 × 10⁶
+o: Work out 3.2 × 10⁵ + 4 × 10⁴ || 3.6 × 10⁵
+o: Work out (9 × 10⁶) ÷ (3 × 10^{−2}) || 3 × 10⁸
+o: x = 4 × 10^{n}. Write x² in standard form. || 16 × 10^{2n} = 1.6 × 10^{2n + 1}

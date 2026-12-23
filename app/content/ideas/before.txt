@@ -1,0 +1,215 @@
+# What a student needs from before, for each idea. It stands above the explanation in the box "You need this first".
+# ID | rule > the idea that teaches it | rule > idea        (a rule without > has no link)
+N1 | Multiply top and bottom by the same number: [1//2] = [3//6] | The LCM of 4 and 6 is 12 > N7
+N2 | × 10 moves the point one place: 0.35 × 10 = 3.5 | 9x = 4 gives x = [4//9] > E1
+N3 | ÷ 0.5 is the same as × 2
+N4 | 337 to the nearest 10 is 340 > N3 | Half of 10 is 5. Half of 0.1 is 0.05
+N5 | Lower bound = number − half a unit. Upper bound = number + half a unit > N4
+N6 | 4.6 to 1 decimal place is between 4.55 and 4.65 > N4 | Bounds in a calculation > N5
+N8 | % means out of 100: 7% = [7//100] | [3//4] means 3 ÷ 4
+N9 | 0.5 of an hour is half of 60: 30 minutes
+P1 | 2³ means 2 × 2 × 2 = 8
+P2 | a^{m} × a^{n} = a^{m + n} > P1 | √{9} = 3 because 3 × 3 = 9. ∛{8} = 2 because 2 × 2 × 2 = 8
+P3 | Multiply: add the powers. Divide: subtract the powers > P1 | a^{−n} = [1//a^{n}] > P2
+P4 | Square numbers: 4, 9, 16, 25, 36, 49 | √{25} = 5 because 5 × 5 = 25
+P5 | √{3} × √{3} = 3 > P4 | Multiply top and bottom by the same number: [1//2] = [3//6] > N1
+S1 | Prime numbers: 2, 3, 5, 7, 11, 13 > N7
+S2 | ∩ in both   ∪ in one or both   A′ not in A > S1
+S3 | “In A” means everything inside circle A. The overlap counts too > S2
+S4 | Probability = [how many you want//how many in total] | ∩ in both   ∪ in one or both > S1
+A1 | 3 × (−2) = −6   (−2)² = 4 > N0
+A2 | x × x = x²   2 × 3x = 6x > P1 | −2 × −5 = 10 > N0
+A3 | 3(x + 2) = 3x + 6 > A2 | (x + 2)(x + 3) = x² + 5x + 6 > A2
+A4 | Same bottom first: [1//2] + [1//3] = [3//6] + [2//6] > N1 | 3(x − 2) = 3x − 6 > A2
+A5 | x² + 5x + 6 = (x + 2)(x + 3) > A3 | To divide, flip the second fraction. Then multiply > N1
+A6 | (x + 3)² = x² + 6x + 9 > A2
+E1 | 5(x − 2) = 5x − 10 > A2 | 3 − 7 = −4   −8 ÷ 2 = −4 > N0
+E2 | 5x + 2 = 17 gives 5x = 15, so x = 3 > E1 | Perimeter: add all the sides
+E3 | x² + 5x + 6 = (x + 2)(x + 3) > A3 | A × B = 0 means A = 0 or B = 0
+E4 | (−3)² = 9   −4 × 2 × (−5) = 40 > N0
+E5 | x² + 6x = (x + 3)² − 9 > A6 | x² = 9 gives x = 3 or x = −3
+E6 | Area of a rectangle = length × width > R1 | (x + 2)(x + 3) = x² + 5x + 6 > A2 | x² + 5x + 6 = 0 gives (x + 2)(x + 3) = 0 > E3
+G1 | a² + b² = c² (c is the longest side) > T1 | (3, 5) means 3 across and 5 up
+G2 | Gradient = [change in y//change in x] > G1 | 2y = 6x + 4 gives y = 3x + 2 > E1
+G3 | In y = mx + c, m is the gradient > G2 | Flip 2: it becomes [1//2]. Flip [3//4]: it becomes [4//3]
+G4 | (−2)² = 4   (−2)³ = −8 > N0
+G5 | y = mx + c is a straight line > G2 | x² is never negative
+G6 | sin 0° = 0   sin 90° = 1   cos 0° = 1 > T2 | A full turn is 360°
+G7 | Speed = [distance//time] > C1 | 30 minutes = 0.5 hours > N9
+K1 | A full turn is 360°. Half a turn is 180°
+K2 | Angles on a straight line add up to 180° > K1 | 5x + 20 = 180 gives 5x = 160, so x = 32 > E1
+K3 | Co-interior angles add up to 180° > K1 | Angles in a triangle add up to 180° > K2
+T1 | 5² = 25   √{25} = 5 | The hypotenuse is opposite the right angle
+T2 | [x//5] = 0.6 gives x = 5 × 0.6 > E1 | [3//x] = 0.5 gives x = 3 ÷ 0.5 > E1
+T3 | sin = [opp//hyp]   cos = [adj//hyp]   tan = [opp//adj] > T2 | Alternate (Z) angles are equal > K1
+T4 | Side a is opposite angle A | Angles in a triangle add up to 180° > K2
+T5 | Side a is opposite angle A | Multiply first. Then add and subtract > N0
+T6 | Area of a triangle = [1//2] × base × height > R1 | sin⁻¹ gives the angle > T2
+T7 | a² + b² = c² (c is the longest side) > T1
+T8 | sin = [opp//hyp]   cos = [adj//hyp]   tan = [opp//adj] > T2 | a² + b² = c² > T1
+R1 | [1//2] × 6 × 4 = 12 > A1 | Area is in square units: cm², m²
+R2 | The radius is half of the diameter | r² means r × r
+R3 | Circumference = 2πr   Area = πr² > R2 | 90° is [90//360] of a full turn
+R4 | Area of a sector = [θ//360] × πr² > R3 | Area of a triangle = [1//2]ab sin C > T6
+R5 | 1 cm = 10 mm   1 m = 100 cm   1 km = 1000 m
+C1 | 30 minutes = 0.5 hours. 15 minutes = 0.25 hours > N9
+C2 | 1 km = 1000 m   1 hour = 3600 seconds > N9
+C3 | 1 kg = 1000 g > N9 | Volume of a cuboid = length × width × height > M1
+C4 | Area of a rectangle = length × width > R1 | 1 m² = 10 000 cm² > R5
+H1 | Probability = [how many you want//how many in total]
+H2 | 10 to 15 is 5 wide: 15 − 10 = 5
+H3 | Frequency density = [frequency//class width] > H2
+H4 | A probability is from 0 to 1
+H5 | Probability = [how many you want//how many in total]
+H6 | [1//2] × [1//3] = [1//6] > N1 | Branches from one point add up to 1 > H4
+H7 | P(not A) = 1 − P(A) > H4 | Multiply along the branches > H6
+H8 | Multiply along the branches. Then add the paths > H6
+H9 | [x//10] × [x − 1//9] = [x(x − 1)//90] > A5 | Multiply along the branches > H6 | x² − x − 20 = (x − 5)(x + 4) > E3
+F1 | A prime has only two factors: 1 and itself. 2, 3, 5, 7, 11 > N7
+F2 | 60 = 2² × 3 × 5 > F1
+F3 | 10³ = 1000   10^{−2} = 0.01 > P2
+F4 | 10³ × 10⁴ = 10⁷   10⁷ ÷ 10² = 10⁵ > P1 | Standard form: one digit in front of the point > F3
+V1 | 20% = [20//100] = 0.2 > N8
+V2 | [1//4] = 0.25 = 25% > N8
+V3 | 20% more is × 1.2   20% less is × 0.8 > V1
+V4 | 5% more is × 1.05   5% less is × 0.95 > V1 | 1.05³ = 1.05 × 1.05 × 1.05
+V5 | After 3 years: start × 1.05³ > V4 | x³ = 8 gives x = ∛{8} = 2
+Q1 | 6 : 4 = 3 : 2 (divide both by 2)
+Q2 | 2 : 3 = 4 : 6 (multiply both by 2) > Q1
+Q3 | 2 : 3 means [2//5] and [3//5] > Q1 | 40% = [40//100] = [2//5] > N8
+Q4 | 1 kg = 1000 g   1 litre = 1000 ml   1 m = 100 cm > N9
+Q5 | 12 = k × 3 gives k = 4 > E1
+Q6 | Direct: y = kx > Q5 | 12 = [k//3] gives k = 12 × 3 = 36 > E1
+L1 | (−2)² = 4. Multiply before you add > N0
+L2 | Do the opposite on both sides: x + 3 = 7 gives x = 7 − 3 > E1
+L3 | ax + bx = x(a + b) > A3 | y = 3x + 2 gives x = [y − 2//3] > L2
+L4 | 3(2x + y) = 6x + 3y > A2 | −2 − (−5) = 3 > N0
+L5 | (x + 2)² = x² + 4x + 4 > A2 | (x − 1)(x − 4) = 0 gives x = 1 or x = 4 > E3
+I1 | 2x + 3 = 11 gives x = 4 > E1 | < is less than   > is more than   ≤ is less than or equal to
+I2 | x = 3 stands up. y = 3 lies flat > G2 | In y = 2x + 1, start at 1 and go up 2 for each 1 across > G2
+I3 | x² − 5x + 6 = (x − 2)(x − 3) > A3 | The graph of x² is a U > G5
+D1 | 3n + 2 = 50 gives n = 16 > E1
+D2 | nth term = a + (n − 1)d > D1
+D3 | S_{n} = [n//2](2a + (n − 1)d) > D2 | Two unknowns need two equations > L4
+B1 | (n + 1)² = n² + 2n + 1 > A2 | 4n + 2 = 2(2n + 1) > A3
+B2 | Put x = −2 into 3x + 1: 3 × (−2) + 1 = −5 > A1
+B3 | f(2) means: put 2 in the place of x > B2
+B4 | y = 3x + 2 gives x = [y − 2//3] > L2
+B5 | x² + 6x = (x + 3)² − 9 > A6 | For the inverse, write y = … and find x > B4
+J1 | f(x) is the height of the graph at x > B2 | y = x² has its lowest point at (0, 0) > G5
+J2 | y = 3 lies flat. y = x + 1 goes up > G2
+J3 | Gradient = [change in y//change in x] > G1
+J4 | [1//x²] = x^{−2} > P2
+J5 | x³ → 3x²   5x → 5   7 → 0 > J4 | x² − 4 = 0 gives x = 2 or x = −2 > E3
+J6 | At a turning point [dy//dx] = 0 > J5 | Make one letter the subject > L2
+J7 | t³ → 3t²   5t → 5 > J4
+O1 | Angles on a straight line add up to 180° > K1 | Angles in a triangle add up to 180° > K2
+O2 | Two radii make an isosceles triangle, so two angles are equal > K2
+O3 | The angle at the centre is twice the angle at the circumference > O2
+O4 | 3x = 4 × 6 gives x = 8 > E1
+W1 | Co-interior angles add up to 180° > K1 | A full turn is 360°
+W2 | A scale of 1 cm to 5 km: 3 cm is 15 km > Q4
+M1 | Area of a circle = πr² > R2 | Area of a triangle = [1//2] × base × height > R1
+M2 | Circumference = 2πr   Area = πr² > R2 | Area of a triangle = [1//2] × base × height > R1
+M3 | Volume of a cylinder = πr²h > M1 | a² + b² = c² gives the sloping height > T1
+M4 | Cone: [1//3]πr²h   Sphere: [4//3]πr³ > M3 | Similar shapes: every length has the same scale factor > M5
+M5 | [x//4] = [6//8] gives x = 4 × [6//8] = 3 > E1 | Corresponding (F) angles are equal > K1
+M6 | Scale factor = [new length//old length] > M5 | k² = 9 gives k = 3
+X1 | a² + b² = c² > T1 | −3 + 5 = 2   4 − (−1) = 5 > N0
+X2 | The other way round changes the sign: vec{BA} = −vec{AB} > X1 | [1//2](4**a** + 2**b**) = 2**a** + **b** > A2
+X3 | To go from A to B, go A to O, then O to B > X2 | 2 : 3 means [2//5] and [3//5] > Q1
+X4 | col{3//−2} means 3 right and 2 down > X1 | x = 2 stands up. y = 2 lies flat > G2
+X5 | Reflect is flip. Rotate is turn. Translate is move. Enlarge is bigger or smaller > X4
+Y2 | Mean = [total//how many] > Y1
+Y3 | Mean = [total//how many] > Y1 | The middle of 10 and 20 is 15
+Y4 | The median is the middle number > Y1
+Y5 | LQ is at one quarter. UQ is at three quarters > Y4
+Y6 | A full circle is 360°. A quarter is 90°
+fa1 | √{12} = √{4} × √{3} = 2√{3} > P4 | (a − b)(a + b) = a² − b² > A2
+fa2 | 2^{x} × 2³ = 2^{x + 3}   (2^{x})² = 2^{2x} > P1 | y² − 5y + 4 = (y − 1)(y − 4) > E3
+fa3 | a^{m} × a^{n} = a^{m + n} > P1
+fa5 | log_{a} x^{k} = k log_{a} x > fa3
+fa6 | a⁰ = 1   a^{−1} = [1//a] > P2 | log_{a} 1 = 0   log_{a} a = 1 > fa3
+fb1 | (x + 3)² = x² + 6x + 9 > A2 | A square is never negative
+fb2 | x = [−b ± √{b² − 4ac}//2a] > E4
+fb3 | (x − 2)(x − 3) = 0 has the roots 2 and 3 > E3 | (a + b)² = a² + 2ab + b² > A2
+fb4 | α + β = −[b//a]   αβ = [c//a] > fb3
+fc1 | f(2) means: put 2 in the place of x > B2 | (−1)³ = −1   (−2)² = 4 > N0
+fc2 | f(a) = 0 means (x − a) is a factor > fc1 | x² + 5x + 6 = (x + 2)(x + 3) > A3
+fc3 | (x + 2)² = x² + 4x + 4 > A2 | (x − 1)(x − 4) = 0 gives x = 1 or x = 4 > E3
+fc4 | Multiply or divide by a negative: turn the sign round > I1 | x² − 5x + 6 = (x − 2)(x − 3) > A3
+fc5 | In y = mx + c, m is the gradient and c is on the y-axis > G2 | ≤ includes the line. < does not > I1
+fd1 | You cannot divide by 0 | On the x-axis y = 0. On the y-axis x = 0 > G2
+fd2 | On the x-axis y = 0. On the y-axis x = 0 > G2 | At a turning point [dy//dx] = 0 > fj4
+fd3 | Two graphs cross where they are equal > J2
+fe1 | Put r = 3 into 2r + 1: 2 × 3 + 1 = 7 > A1
+fe2 | 5, 8, 11: the first term is 5 and the difference is 3 > D1 | Two unknowns need two equations > L4
+fe3 | r³ = 8 gives r = ∛{8} = 2 | r⁵ ÷ r² = r³ > P1
+fe4 | nth term = ar^{n − 1}   r = [second term//first term] > fe3
+fe5 | log a^{n} = n log a > fa3 | S_{n} = [a(1 − r^{n})//1 − r] > fe3
+fg1 | (2x)² = 4x²   (−2x)³ = −8x³ > P1
+fg2 | [1//1 + x] = (1 + x)^{−1}   √{1 + x} = (1 + x)^{[1//2]} > P2 | (1 + x)^{n} = 1 + nx + [n(n − 1)//2]x² + … > fg1
+fg3 | (4 × 3)^{2} = 4² × 3² > P1 | 4^{[1//2]} = 2   4^{−1} = [1//4] > P2
+fg4 | (2 + x)(1 + 3x) = 2 + 7x + 3x² > A2
+fg5 | √{1.02} = (1 + 0.02)^{[1//2]} > fg2
+fh2 | Length = √{x² + y²} > X1 | vec{AB} = vec{AO} + vec{OB} > X2
+fh3 | vec{AB} = **b** − **a** > fh2
+fh4 | vec{OX} = vec{OA} + vec{AX} > X2 | Two unknowns need two equations > L4
+fh5 | Parallel: one vector is a number × the other > fh3 | Length = √{x² + y²} > fh2
+fi1 | a² + b² = c² > T1
+fi2 | Gradient = [y_{2} − y_{1}//x_{2} − x_{1}] > fi1
+fi3 | y − y_{1} = m(x − x_{1}) > fi2
+fi4 | 2 : 3 means [2//5] of the way > Q1
+fi5 | Area of a triangle = [1//2] × base × height > R1 | Length = √{(x change)² + (y change)²} > fi1
+fj1 | √{x} = x^{[1//2]}   [1//x²] = x^{−2} > P2
+fj2 | x³ → 3x²   sin x → cos x   e^{x} → e^{x} > fj1
+fj3 | [dy//dx] is the gradient > fj1 | y − y_{1} = m(x − x_{1}) > fi2 | Perpendicular: flip the gradient and change the sign > fi3
+fj4 | [dy//dx] is the gradient > fj1 | x² − 4 = 0 gives x = 2 or x = −2 > E3
+fj5 | At a turning point [dy//dx] = 0 > fj4 | Make one letter the subject > L2
+fj6 | [dV//dr] means: differentiate V with r > fj1 | Sphere: V = [4//3]πr³   A = 4πr² > M3
+fj7 | [dy//dx] is the gradient > fj1
+fj8 | Product: v[du//dx] + u[dv//dx] > fj2
+fk1 | [1//x²] = x^{−2}   √{x} = x^{[1//2]} > P2 | Differentiate sin 2x: 2cos 2x > fj2
+fk2 | ∫x² dx = [x³//3] + c > fk1 | On the x-axis y = 0
+fk3 | Area under a curve = ∫y dx > fk2 | Two graphs meet where they are equal > fc3
+fk4 | ∫x² dx = [x³//3] + c > fk1 | Volume of a cylinder = πr²h > M1
+fk5 | Turn about the x-axis: V = π∫y² dx > fk4 | y = x² + 1 gives x² = y − 1 > L2
+fm1 | t³ → 3t²   5t → 5   7 → 0 > fj1
+fm2 | ∫t² dt = [t³//3] + c > fk1
+fm3 | s → v → a: differentiate > fm1 | a → v → s: integrate > fm2
+fn1 | A full turn is 360° | Arc = [θ//360] × 2πr   Sector = [θ//360] × πr² > R3
+fn2 | π radians = 180° > fn1 | sin = [opp//hyp]   cos = [adj//hyp]   tan = [opp//adj] > T2
+fn3 | Side a is opposite angle A | Angles in a triangle add up to 180° > K2
+fn4 | a² + b² = c² > T1 | tan = [opp//adj] > T2 | a² = b² + c² − 2bc cos A > fn3
+fn5 | y² − 5y + 6 = (y − 2)(y − 3) > A3 | sin²θ means (sin θ)²
+fn6 | sin²θ + cos²θ = 1 > fn5 | sin 30° = [1//2]   cos 60° = [1//2] > fn2
+fn7 | π radians = 180° > fn1 | sin²θ + cos²θ = 1   tan θ = [sin θ//cos θ] > fn5
+sb1 | Σ means add them all | The middle of 10 and 20 is 15
+sb2 | Mean = [Σx//n] > sb1
+sb3 | Mean = [Σx//n] > sb1 | Standard deviation = √{variance} > sb2
+sb4 | The median is the middle value > sb1 | 10 to 20 is 10 wide
+sb5 | Q_{1} at [n//4]   Q_{2} at [n//2]   Q_{3} at [3n//4] > sb4
+sb6 | IQR = Q_{3} − Q_{1} > sb4
+sb7 | Area of a rectangle = width × height > R1
+sb8 | Q_{1}, Q_{2} and Q_{3} are the quartiles. Q_{2} is the median > sb4
+sc1 | ∩ in both   ∪ in one or both   A′ not in A > S1 | All the probabilities add up to 1 > H4
+sc2 | P(A ∩ B) is the part in both circles > sc1
+sc3 | P(A ∩ B) is the part in both circles > sc1
+sc4 | P(A ∪ B) = P(A) + P(B) − P(A ∩ B) > sc2
+sc5 | Branches from one point add up to 1 > H4 | P(A | B) = [P(A ∩ B)//P(B)] > sc3
+sd1 | A point is (x, y): x across and y up
+sd2 | Σx² means: square each one, then add. (Σx)² means: add, then square > sb2
+sd3 | r is always from −1 to 1 > sd2
+sd4 | S_{xx} = Σx² − [(Σx)²//n]   S_{xy} = Σxy − [Σx Σy//n] > sd2 | Mean = [Σx//n] > sb1
+sd5 | y = a + bx: b is the gradient > sd4
+sd6 | y = a + bx > sd4 | Coding changes every value in the same way > sb3
+se1 | All the probabilities add up to 1 > H4
+se2 | P(X = 2) is the probability that X is 2 > se1
+se3 | Mean = [Σfx//Σf] > sb1 | All the probabilities add up to 1 > se1
+se4 | E(X) = Σx P(X = x)   Var(X) = E(X²) − (E(X))² > se3
+se5 | E(X) is the mean. Var(X) is the variance > se3
+se6 | Multiply along the branches. Then add the paths > sc5
+sf1 | Standard deviation = √{variance} > sb2 | The area under the whole curve is 1
+sf2 | z = [x − μ//σ] > sf1
+sf3 | x = μ + zσ > sf2 | Two unknowns need two equations > L4
+sf4 | z = [x − μ//σ] > sf1 | P(A | B) = [P(A ∩ B)//P(B)] > sc3

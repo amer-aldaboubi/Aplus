@@ -1,0 +1,51 @@
+@W1
+w: A bearing is an angle that tells you the direction. Start at North.
+* Start at North, turn right
+fig: bear(60, '?060°')
+? Write the bearing of B from A.
+- “From A”: stand at A and look North. || N
+- Turn right until you look at B. || 60°
+- Write 3 digits. || 060°
+* Go back
+fig: bear(60, '060°', '?240°')
+? The bearing of B from A is 060°. Find the bearing of A from B.
+- It is less than 180. Add 180. || 60 + 180 = 240°
+r: Always start at North. Always turn right (clockwise).
+r: Always 3 digits: 072°, not 72°.
+r: Go back: + 180. If it is more than 180: − 180.
+#
+fig: bear(124, '124°', '?')
+? The bearing of B from A is 124°. Find the bearing of A from B.
+- It is less than 180. Add 180. || 124 + 180 = 304°
+= 304°
+x: 60°
+v: 060°
+o: The bearing of Q from P is 250°. Find the bearing of P from Q. || 250 − 180 = 070°
+o: Write the bearing of south-west. || 225°
+o: Write the bearing of east. || 090°
+
+@W2
+w: Draw with a ruler and compasses. Never rub out the curves.
+* The middle line of AB (the perpendicular bisector)
+fig: old('bisector')
+? How do you draw it? (picture on the left)
+- Open the compasses more than half of AB. || one curve from A
+- Do not change the compasses. || the same curve from B
+- The curves cross at two points. Join them. || the line
+* Cut an angle in half (the angle bisector)
+? How do you draw it? (picture on the right)
+- One curve from the corner. It cuts both sides. || two points
+- The same curve from each of these points. || they cross
+- Join the corner to the cross. || the line
+r: Same distance from A and B: perpendicular bisector
+r: Same distance from two lines: angle bisector
+r: 4 cm from a point: a circle with radius 4 cm
+#
+? A goat is less than 4 m from a post P. It is nearer to gate A than to gate B. How do you draw the region where it can be?
+- Less than 4 m from P. || a circle, centre P
+- The same distance from A and B. || the middle line of AB
+- Nearer to A. || the side of the line with A
+= inside the circle, on A’s side of the line
+t: Do not rub out the curves. They give you the marks.
+o: Which construction gives all the points that are the same distance from A and from B? || the perpendicular bisector of AB
+o: Which construction gives all the points that are the same distance from two lines? || the angle bisector

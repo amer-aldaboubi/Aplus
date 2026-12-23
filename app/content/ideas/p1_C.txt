@@ -1,0 +1,104 @@
+@C1
+w: Cover the letter you want in the triangle. It shows you what to do.
+* Find the speed
+fig: cover('D', 'S', 'T')
+? A car goes 120 km in 2 hours. Find its speed.
+- Cover S: you see D over T. || S = D ÷ T
+- Put the numbers in. || 120 ÷ 2 = 60 km/h
+* Find the distance
+? A car goes at 60 km/h for 3 hours. How far does it go?
+- Cover D: you see S and T side by side. || D = S × T
+- Put the numbers in. || 60 × 3 = 180 km
+* Find the time
+? How long does it take to go 100 km at 50 km/h?
+- Cover T: you see D over S. || T = D ÷ S
+- Put the numbers in. || 100 ÷ 50 = 2 hours
+r: D distance     S speed     T time
+r: km/h needs the time in hours: minutes ÷ 60.
+r: Average speed = total distance ÷ total time
+#
+? A train travels 210 km in 2 hours 20 minutes. Work out its average speed in km/h.
+- Change the time to hours. || 2 + [20//60] = [7//3] hours
+- Speed = distance ÷ time. || 210 ÷ [7//3] = 90
+= 90 km/h
+x: 2 hours 20 minutes = 2.2 hours
+v: 2 hours 20 minutes = 2[1//3] hours
+o: A car travels at 72 km/h for 1 hour 45 minutes. How far does it go? || 72 × 1.75 = 126 km
+o: How many minutes does it take to travel 45 km at 60 km/h? || 0.75 hours = 45 minutes
+o: Sara runs 400 m in 50 s. Find her speed in m/s. || 8 m/s
+
+@C2
+w: Change km/h to m/s. Do it in two small steps.
+* km/h to m/s
+? Change 36 km/h to m/s
+- Change km to m: × 1000. || 36 × 1000 = 36 000 m in 1 hour
+- 1 hour is 3600 seconds. Divide. || 36 000 ÷ 3600 = 10 m/s
+* m/s to km/h
+? Change 5 m/s to km/h
+- How many metres in 1 hour? × 3600. || 5 × 3600 = 18 000 m
+- Change m to km: ÷ 1000. || 18 000 ÷ 1000 = 18 km/h
+r: 1 km = 1000 m     1 hour = 60 × 60 = 3600 seconds
+r: Check: the km/h number is always bigger than the m/s number.
+#
+? Change 54 kilometres per hour to metres per second.
+- Change km to m. || 54 × 1000 = 54 000 m in 1 hour
+- Divide by 3600 seconds. || 54 000 ÷ 3600 = 15
+= 15 m/s
+t: Write both steps. Each one can get a mark.
+o: Change 20 m/s to km/h. || 72 km/h
+o: Change 90 km/h to m/s. || 25 m/s
+
+@C3
+w: Density tells you how heavy 1 cm³ is.
+* Find the density
+fig: cover('M', 'D', 'V')
+? A stone has mass 60 g and volume 20 cm³. Find its density.
+- Cover D: you see M over V. || D = M ÷ V
+- Put the numbers in. || 60 ÷ 20 = 3 g/cm³
+* Find the mass
+? The density is 3 g/cm³ and the volume is 10 cm³. Find the mass.
+- Cover M: you see D and V side by side. || M = D × V
+- Put the numbers in. || 3 × 10 = 30 g
+* Find the volume
+? The mass is 40 g and the density is 8 g/cm³. Find the volume.
+- Cover V: you see M over D. || V = M ÷ D
+- Put the numbers in. || 40 ÷ 8 = 5 cm³
+r: M mass     D density     V volume
+r: The unit helps you: g/cm³ means g ÷ cm³.
+r: Two things mixed: total mass ÷ total volume
+#
+? A gold bar has mass 965 g. The density of gold is 19.3 g/cm³. Work out the volume of the bar.
+- We want V. || V = M ÷ D
+- Put the numbers in. || 965 ÷ 19.3 = 50
+= 50 cm³
+t: Look at the units. kg with g/cm³? Change kg to g first.
+o: A block has volume 40 cm³ and density 2.7 g/cm³. Work out its mass. || 108 g
+o: A liquid has mass 1.2 kg and volume 1500 cm³. Work out its density in g/cm³. || 1200 ÷ 1500 = 0.8 g/cm³
+o: 60 g of metal A (density 8 g/cm³) is mixed with 50 g of metal B (density 5 g/cm³). Find the density of the mixture, to 3 significant figures. || 110 ÷ 17.5 = 6.29 g/cm³
+
+@C4
+w: Pressure tells you how much force is on 1 m².
+* Find the pressure
+fig: cover('F', 'P', 'A')
+? A force of 100 newtons pushes on 2 m². Find the pressure.
+- Cover P: you see F over A. || P = F ÷ A
+- Put the numbers in. || 100 ÷ 2 = 50 newtons/m²
+* Find the force
+? The pressure is 50 newtons/m² and the area is 3 m². Find the force.
+- Cover F: you see P and A side by side. || F = P × A
+- Put the numbers in. || 50 × 3 = 150 newtons
+* Find the area
+? The force is 200 newtons and the pressure is 40 newtons/m². Find the area.
+- Cover A: you see F over P. || A = F ÷ P
+- Put the numbers in. || 200 ÷ 40 = 5 m²
+r: F force     P pressure     A area
+r: Use the area of the side that touches the floor.
+#
+? A box pushes on the floor with a force of 540 newtons. Its base is 1.2 m by 0.9 m. Work out the pressure on the floor.
+- Find the area of the base. || 1.2 × 0.9 = 1.08 m²
+- P = F ÷ A || 540 ÷ 1.08 = 500
+= 500 newtons/m²
+t: The area is only the first step. Do not stop there.
+o: A force of 300 newtons acts on an area of 0.75 m². Work out the pressure. || 400 newtons/m²
+o: The pressure is 65 newtons/m² and the area is 4 m². Work out the force. || 260 newtons
+o: A square base has side 0.5 m. The pressure under it is 800 newtons/m². Work out the force. || 0.25 × 800 = 200 newtons

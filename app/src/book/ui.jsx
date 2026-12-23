@@ -29,7 +29,7 @@ export const Tick = ({ size = 64 }) => <svg className="tick" role="img" aria-lab
 export const Squares = ({ cells, big, light }) => <span className={'sq' + (big ? ' big' : '') + (light ? ' light' : '')} aria-hidden="true">{cells.map((v, i) => <i key={i} data-v={v} />)}</span>;
 
 /** Our own markup (fractions, powers, roots) as HTML. The text is written by us. */
-export const T = ({ t, as: As = 'span', className }) => <As className={className} dangerouslySetInnerHTML={{ __html: tex(t) }} />;
+export const T = ({ t, as: As = 'span', className, style }) => <As className={className} style={style} dangerouslySetInnerHTML={{ __html: tex(t) }} />;
 
 /* ---------- Words with a meaning card ---------- */
 const SKIP = new Set(['plan', 'net', 'range of values', 'base']);

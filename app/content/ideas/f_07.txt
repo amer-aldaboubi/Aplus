@@ -1,0 +1,106 @@
+@fh2
+w: **i** is one step to the right. **j** is one step up.
+* From A to B: end − start
+fig: move(3, 4)
+? vec{OA} = **i** + 2**j** and vec{OB} = 4**i** + 6**j**. Find vec{AB}.
+- End − start. || vec{AB} = vec{OB} − vec{OA}
+- The **i** parts and the **j** parts. || (4 − 1)**i** + (6 − 2)**j**
+- Work it out. || 3**i** + 4**j**
+* The length
+? Find the length of 3**i** + 4**j**
+- Use Pythagoras. || √{3² + 4²} = √{25} = 5
+* A unit vector: length 1
+? Find a unit vector in the direction of 3**i** + 4**j**
+- Its length is 5. Divide by 5. || [1//5](3**i** + 4**j**)
+r: vec{AB} = vec{OB} − vec{OA}
+r: |vec{AB}| means the length of vec{AB}.
+r: Unit vector = vector ÷ its length
+#
+? vec{OA} = 2**i** + **j** and vec{OB} = 5**i** − 3**j**. Find a unit vector in the direction of vec{AB}.
+- End − start. || (5 − 2)**i** + (−3 − 1)**j**
+- Work it out. || vec{AB} = 3**i** − 4**j**
+- Find the length. || √{3² + 4²} = 5
+- Divide by the length. || [1//5](3**i** − 4**j**)
+= [1//5](3**i** − 4**j**)
+x: vec{AB} = vec{OA} − vec{OB}
+v: vec{AB} = vec{OB} − vec{OA}
+o: Find the length of 6**i** + 8**j**. || √{100} = 10
+o: |5**i** + k**j**| = 13 and k > 0. Find k. || 169 − 25 = 144, so k = 12
+
+@fh3
+w: Two vectors are parallel when one is a number × the other.
+* Are they parallel?
+? Is 6**i** + 9**j** parallel to 2**i** + 3**j** ?
+- Compare the **i** parts. || 6 = 3 × 2
+- Compare the **j** parts. || 9 = 3 × 3
+- The same number, 3. || yes, parallel
+* Three points on one line
+? vec{AB} = 2**i** + **j** and vec{BC} = 4**i** + 2**j**. Are A, B and C on one line?
+- vec{BC} = 2 × vec{AB}. || parallel
+- B is in both. || yes, one line
+r: Parallel: the SAME number for **i** and for **j**. It can be negative.
+r: One line (collinear): parallel AND a shared point
+#
+? (p + 1)**i** + 6**j** is parallel to 2**i** + 3**j**. Find p.
+- Compare the **j** parts: 3 becomes 6. || × 2
+- The **i** parts need the same number. || p + 1 = 2 × 2
+- Solve it. || p = 3
+= p = 3
+x: parallel, so one line
+v: parallel and B is in both, so one line
+o: Is 4**i** − 6**j** parallel to −2**i** + 3**j**? || yes, × −2
+o: vec{AB} = 2**a** + **b** and vec{AC} = 6**a** + 3**b**. What does this tell you about A, B and C? || vec{AC} = 3vec{AB} and both start at A, so they are on one line
+
+@fh4
+w: X is on two lines. Go to X in two ways. The two answers are equal.
+* One way to X
+fig: vtri({ m: ['AB', 0.55, 'X'] })
+? X is on AB. Write vec{OX} with a letter λ.
+- First go to A. || **a**
+- From A to B is −**a** + **b**. Take λ of it. || **a** + λ(−**a** + **b**)
+* Match the numbers
+? k**a** + 3**b** = 2**a** + m**b**. Find k and m.
+- Match the **a** numbers. || k = 2
+- Match the **b** numbers. || m = 3
+r: Way 1 with λ. Way 2 with a different letter, μ.
+r: Then match **a** with **a**, and **b** with **b**.
+#
+fig: old('veccross')
+? In triangle OAB, vec{OA} = **a** and vec{OB} = **b**. P is on OA with vec{OP} = [2//3]**a**. M is the midpoint of OB. AM and BP cross at X. Find vec{OX} in terms of **a** and **b**.
+- Way 1: go to A, then along AM. || **a** + λ([1//2]**b** − **a**)
+- Way 2: go to B, then along BP. || **b** + μ([2//3]**a** − **b**)
+- Match the **a** numbers. || 1 − λ = [2//3]μ
+- Match the **b** numbers. || [1//2]λ = 1 − μ
+- Solve them. || λ = [1//2]     μ = [3//4]
+- Put λ = [1//2] in way 1. || **a** + [1//4]**b** − [1//2]**a**
+- Put the same parts together. || [1//2]**a** + [1//4]**b**
+= vec{OX} = [1//2]**a** + [1//4]**b**
+t: Never use the same letter for both ways.
+o: vec{AX} = [3//5]vec{AB}. Write down the ratio AX : XB. || 3 : 2
+o: (2 − λ)**a** = λ**a**. Find λ. || 2 = 2λ, so λ = 1
+
+@fh5
+w: Write the sides as vectors. Then you can say the name of the shape.
+* The same vector: parallelogram
+fig: quad('para', { n: 'ABCD', arr: 1 })
+? vec{AB} = 3**i** + 2**j** and vec{DC} = 3**i** + 2**j**. What shape is ABCD?
+- AB and DC are the same vector. || equal and parallel
+- Name the shape. || parallelogram
+* Parallel but not equal: trapezium
+fig: quad('trap', { n: 'ABCD', arr: 1 })
+? vec{AB} = 4**i** and vec{DC} = 2**i**. What shape is ABCD?
+- 4**i** = 2 × 2**i**. || parallel, but not equal
+- Name the shape. || trapezium
+r: Side = end − start
+r: Rhombus: a parallelogram with two equal sides next to each other
+#
+? A, B, C and D have position vectors **i**, 4**i** + 2**j**, 5**i** + 5**j** and 2**i** + 3**j**. Show that ABCD is a parallelogram.
+- Side AB: end − start. || (4 − 1)**i** + 2**j** = 3**i** + 2**j**
+- The opposite side DC: end − start. || (5 − 2)**i** + (5 − 3)**j** = 3**i** + 2**j**
+- They are the same. || vec{AB} = vec{DC}
+- Write the reason. || equal and parallel
+= ABCD is a parallelogram
+x: compare vec{AB} with vec{CD}
+v: compare vec{AB} with vec{DC}
+o: vec{AB} = 2**a** and vec{DC} = 3**a**. What shape is ABCD? || trapezium
+o: vec{PQ} = vec{SR}. What shape is PQRS? || parallelogram

@@ -1,0 +1,119 @@
+@fg1
+w: Take the brackets away quickly with a formula.
+* Use the formula
+? Expand (1 + x)⁴
+- n = 4. Write the formula. || 1 + 4x + [4 × 3//2]x² \\ + [4 × 3 × 2//6]x³ + x⁴
+- Work out the numbers. || 1 + 4x + 6x² + 4x³ + x⁴
+* A number with x
+? Expand (1 + 2x)⁴ up to the term in x²
+- n = 4. The x part is (2x). || 1 + 4(2x) + [4 × 3//2](2x)²
+- Work out the bracket. || (2x)² = 4x²
+- Multiply. || 1 + 8x + 24x²
+r: (1 + x)^{n} = 1 + nx + [n(n − 1)//2]x² + [n(n − 1)(n − 2)//6]x³ + …
+r: Put the whole x part in a bracket, with its sign.
+r: The number in front of x² is called the coefficient of x².
+#
+? Expand (1 − 2x)⁶ in ascending powers of x, up to the term in x³.
+- n = 6. The x part is (−2x). || 1 + 6(−2x) + [6 × 5//2](−2x)² \\ + [6 × 5 × 4//6](−2x)³
+- Work out the brackets. || (−2x)² = 4x² \\ (−2x)³ = −8x³
+- Work out the numbers in front. || [6 × 5//2] = 15 \\ [6 × 5 × 4//6] = 20
+- Multiply. || 1 − 12x + 60x² − 160x³
+= 1 − 12x + 60x² − 160x³
+x: (−2x)² = −2x²
+v: (−2x)² = 4x²
+o: Find the term in x² in (1 + 3x)⁵. || 10 × 9x² = 90x²
+o: Expand (1 + x)³ fully. || 1 + 3x + 3x² + x³
+
+@fg2
+w: n is negative or a fraction. Use the same formula. It never ends.
+* n is negative
+? Expand [1//1 + x] up to the term in x²
+- Write it with a power. || (1 + x)^{−1}
+- n = −1, and n − 1 = −2. || 1 + (−1)x + [(−1)(−2)//2]x²
+- Work it out. || 1 − x + x²
+* When is it true?
+? For which x is the expansion of (1 + 2x)^{1/2} valid?
+- The x part must be between −1 and 1. || |2x| < 1
+- Divide by 2. || |x| < [1//2]
+r: Use the same formula. Take care with n − 1.
+r: Valid when the x part is between −1 and 1.
+#
+? Expand (1 − 4x)^{−1/2} up to the term in x². State the values of x for which it is valid.
+- n = −[1//2], and n − 1 = −[3//2]. || the x part is (−4x)
+- Second term. || −[1//2] × (−4x) = 2x
+- Number in front of the third term. || [−[1//2] × −[3//2]//2] = [3//8]
+- Third term. || [3//8] × (−4x)² = [3//8] × 16x² = 6x²
+- Valid: |4x| < 1. || |x| < [1//4]
+= 1 + 2x + 6x², valid for |x| < [1//4]
+x: n = −[1//2]: n − 1 = −[1//2]
+v: n = −[1//2]: n − 1 = −[3//2]
+o: Expand [1//(1 + x)²] up to the term in x². || 1 − 2x + 3x²
+o: For which values of x is the expansion of (1 + 5x)^{1/3} valid? || |x| < [1//5]
+
+@fg3
+w: The formula needs 1 at the front. If it is not 1, take the number out.
+* Take the number out
+? Expand (4 + x)^{1/2} up to the term in x
+- Take 4 out. The power goes on 4 too. || 4^{1/2}(1 + [x//4])^{1/2}
+- 4^{1/2} = √4 = 2 || 2(1 + [x//4])^{1/2}
+- Expand the bracket. || 1 + [1//2] × [x//4] = 1 + [x//8]
+- Multiply everything by 2. || 2 + [x//4]
+r: (a + bx)^{n} = a^{n}(1 + [bx//a])^{n}
+r: At the end multiply EVERY term by a^{n}.
+#
+? Expand √{9 + 6x} up to the term in x².
+- Take 9 out. √9 = 3. || 3(1 + [6x//9])^{1/2} = 3(1 + [2x//3])^{1/2}
+- Second term. || [1//2] × [2x//3] = [x//3]
+- Number in front of the third term. || [[1//2] × −[1//2]//2] = −[1//8]
+- Third term. || −[1//8] × [4x²//9] = −[x²//18]
+- Multiply everything by 3. || 3 + x − [x²//6]
+= 3 + x − [x²//6]
+x: √{9 + 6x} = 9(1 + [6x//9])^{1/2}
+v: √{9 + 6x} = 3(1 + [6x//9])^{1/2}
+o: Write (8 + x)^{1/3} in the form a(1 + bx)^{1/3}. || 2(1 + [x//8])^{1/3}
+o: Write (2 − x)^{−3} in the form a(1 + bx)^{−3}. || [1//8](1 − [x//2])^{−3}
+
+@fg4
+w: Expand each part. Then multiply. Keep only the powers you need.
+* Multiply two parts
+? Expand (1 + x)(1 + 2x + 3x²) up to the term in x²
+- 1 × everything. || 1 + 2x + 3x²
+- x × everything. Stop at x². || x + 2x²
+- Add the same powers. || 1 + 3x + 5x²
+* A division
+? Write [2 + x//(1 + x)²] as a multiplication
+- The bottom goes up. Its power becomes −2. || (2 + x)(1 + x)^{−2}
+r: 1 over a bracket: write it with a negative power.
+r: Stop at the power the question asks for.
+#
+? Expand [2 + x//(1 + x)²] up to the term in x².
+- Write it with a negative power. || (2 + x)(1 + x)^{−2}
+- Expand the second bracket. || 1 − 2x + 3x²
+- 2 × everything. || 2 − 4x + 6x²
+- x × everything. Stop at x². || x − 2x²
+- Add the same powers. || 2 − 3x + 4x²
+= 2 − 3x + 4x²
+t: x² can come from two places. Do not forget one of them.
+o: Find the term in x² in (1 + 2x)(1 + 3x + 5x²). || 5x² + 6x² = 11x²
+o: A is valid for |x| < [1//2] and B is valid for |x| < [1//4]. When is A × B valid? || |x| < [1//4]
+
+@fg5
+w: Put a small number in your expansion. You get a power without a calculator.
+* Find x, then put it in
+? (1 + x)⁴ = 1 + 4x + 6x² + …     Use it to find 1.02⁴ to 4 decimal places.
+- What is x? || 1 + x = 1.02 \\ x = 0.02
+- Put x = 0.02 in each term. || 1 + 4 × 0.02 + 6 × 0.02²
+- Work out each term. || 1 + 0.08 + 0.0024
+- Add. || 1.0824
+r: First find x: make the bracket equal to your number.
+r: Write the line with the numbers. It gets the marks.
+#
+? √{1 + 2x} = 1 + x − [x²//2] + …   Use x = 0.02 to find an approximate value of √{1.04}. Give your answer to 4 decimal places.
+- Check the inside. || 1 + 2 × 0.02 = 1.04 ✓
+- Put x = 0.02 in each term. || 1 + 0.02 − [0.02²//2]
+- Work out each term. || 1 + 0.02 − 0.0002
+- Add and subtract. || 1.0198
+= 1.0198
+t: The calculator answer alone gets no marks.
+o: What value of x makes (1 − 4x) equal to 0.96? || 4x = 0.04, so x = 0.01
+o: (1 + x)³ = 1 + 3x + 3x² + …   Use it to find 1.01³ to 4 decimal places. || 1 + 0.03 + 0.0003 = 1.0303

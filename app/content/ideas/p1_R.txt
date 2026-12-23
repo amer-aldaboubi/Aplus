@@ -1,0 +1,135 @@
+@R1
+w: Area is the space inside a flat shape. Learn three rules.
+* Triangle
+fig: tri({ ang: [55, 50], c: '8 cm', h: '5 cm' })
+? Find the area.
+- Half × base × height. || [1//2] × 8 × 5 = 20 cm²
+* Parallelogram
+fig: quad('para', { ab: '7 cm', bc: '5 cm', h: '4 cm' })
+? Find the area.
+- Base × height. Do not use the sloping side 5. || 7 × 4 = 28 cm²
+* Trapezium
+fig: quad('trap', { ab: '10 cm', cd: '6 cm', h: '4 cm' })
+? Find the area.
+- Add the two parallel sides. || 10 + 6 = 16
+- Multiply by the height. || 16 × 4 = 64
+- Halve it. || 64 ÷ 2 = 32 cm²
+r: Triangle: [1//2]bh     Parallelogram: bh     Trapezium: [1//2](a + b)h
+r: The height is always at 90° to the base.
+#
+fig: quad('trap', { ab: '12 cm', cd: '7 cm', h: '6 cm' })
+? Work out the area of this trapezium.
+- Add the parallel sides. || 12 + 7 = 19
+- Half × 19 × height. || [1//2] × 19 × 6 = 57
+= 57 cm²
+x: parallelogram: 7 × 5
+v: parallelogram: 7 × 4 (straight up)
+o: A triangle has base 9 cm and height 4 cm. Find its area. || 18 cm²
+o: A parallelogram has base 8 cm and height 5 cm. Find its area. || 40 cm²
+o: A trapezium has area 45 cm². Its parallel sides are 6 cm and 9 cm. Find its height. || [1//2] × 15 × h = 45, so h = 6 cm
+
+@R2
+w: Find the area of a circle, or the distance round it.
+* Area
+fig: circ({ r: '5 cm' })
+? Find the area, to 3 significant figures.
+- Square the radius. || 5² = 25
+- Multiply by π. || π × 25 = 78.5 cm²
+* Distance round the circle
+fig: circ({ d: '10 cm' })
+? Find the circumference, to 3 significant figures.
+- Multiply the diameter by π. || π × 10 = 31.4 cm
+* Half a circle
+fig: semi('10 cm')
+? Find the perimeter, to 3 significant figures.
+- The curve is half of the circle. || π × 10 ÷ 2 = 15.70…
+- Add the straight side. || 15.70… + 10 = 25.7 cm
+r: Area = πr²     Circumference = πd = 2πr
+r: The radius is half of the diameter.
+#
+fig: bullet('10 cm', '6 cm')
+? A shape is a 10 cm by 6 cm rectangle with a semicircle joined to one 6 cm side. Work out its perimeter. Give your answer to 3 significant figures.
+- The curve is half a circle with diameter 6. || π × 6 ÷ 2 = 9.424…
+- Three straight sides are on the outside. || 10 + 10 + 6 = 26
+- Add them. || 26 + 9.424… = 35.42…
+= 35.4 cm
+x: diameter 10 cm: area = π × 10²
+v: diameter 10 cm: area = π × 5²
+o: A circle has radius 4 cm. Find its area, to 3 significant figures. || 50.3 cm²
+o: A semicircle has diameter 12 cm. Find its perimeter, to 3 significant figures. || 30.8 cm
+o: A circle has circumference 20 cm. Find its radius, to 3 significant figures. || 20 ÷ 2π = 3.18 cm
+
+@R3
+w: A sector is a slice of a circle. First find what part of the circle it is.
+* Area of the slice
+fig: sect(90, { a: '90°', r: '6 cm' })
+? Find the area, to 3 significant figures.
+- What part of the circle is it? || [90//360] = [1//4]
+- Part × πr². || [1//4] × π × 6² = 28.3 cm²
+* Length of the curve (the arc)
+fig: sect(90, { a: '90°', r: '6 cm', arc: '?arc' })
+? Find the length of the arc, to 3 significant figures.
+- Part × 2πr. || [1//4] × 2 × π × 6 = 9.42 cm
+* All the way round
+? Find the perimeter of the same slice.
+- Add the arc and the two straight sides. || 9.42 + 6 + 6 = 21.4 cm
+r: part = [angle//360]
+r: Area = part × πr²     Arc = part × 2πr
+#
+fig: sect(80, { a: '80°', r: '9 cm' })
+? Work out (a) the area of this sector, (b) its perimeter. Give your answers to 3 significant figures.
+- (a) Part × πr². || [80//360] × π × 9² = 56.54…
+- (b) First the arc: part × 2πr. || [80//360] × 2 × π × 9 = 12.56…
+- Add the two straight sides. || 12.56… + 9 + 9 = 30.56…
+= (a) 56.5 cm²   (b) 30.6 cm
+x: perimeter = arc
+v: perimeter = arc + radius + radius
+o: A sector has radius 6 cm and angle 150°. Find its area, to 3 significant figures. || 47.1 cm²
+o: A sector has radius 5 cm and arc length 4 cm. Find its angle, to 1 decimal place. || 45.8°
+
+@R4
+w: A segment is the small piece between the curve and a straight line.
+* Slice − triangle
+fig: sect(90, { a: '90°', r: '6 cm', seg: 1 })
+? Find the area of the red part, to 3 significant figures.
+- Area of the slice. || [90//360] × π × 6² = 28.27…
+- Area of the triangle. || [1//2] × 6 × 6 × sin 90° = 18
+- Subtract. || 28.27… − 18 = 10.3 cm²
+r: Segment = sector − triangle
+r: Triangle = [1//2]r² sin(angle)
+#
+fig: sect(110, { a: '110°', r: '8 cm', seg: 1 })
+? A circle has radius 8 cm. A chord makes an angle of 110° at the centre. Work out the area of the smaller segment. Give your answer to 3 significant figures.
+- Area of the slice. || [110//360] × π × 8² = 61.43…
+- Area of the triangle. || [1//2] × 8 × 8 × sin 110° = 30.07…
+- Subtract. || 61.43… − 30.07… = 31.36…
+= 31.4 cm²
+t: Keep all the numbers in the calculator. Round only the last answer.
+o: A circle has radius 10 cm. A chord makes an angle of 60° at the centre. Find the area of the smaller segment, to 3 significant figures. || 9.06 cm²
+o: A circle has radius 8 cm. Its smaller segment has area 31.4 cm². Find the area of the bigger segment, to 3 significant figures. || π × 8² − 31.4 = 170 cm²
+
+@R5
+w: Change cm to m. For area, use the number two times.
+* Length
+? Change 2.5 m to cm
+- 1 m = 100 cm. Big to small: multiply. || 2.5 × 100 = 250 cm
+* Area, big to small
+fig: rect('1 m = 100 cm', '1 m = 100 cm', '1 m²')
+? Change 2 m² to cm²
+- 1 m² is a square, 100 cm by 100 cm. || 100 × 100 = 10 000 cm²
+- Multiply. || 2 × 10 000 = 20 000 cm²
+* Area, small to big
+? Change 30 000 cm² to m²
+- Small to big: divide. || 30 000 ÷ 10 000 = 3 m²
+r: 1 m² = 100 × 100 cm²     1 cm² = 10 × 10 mm²     1 km² = 1000 × 1000 m²
+r: Big to small: ×     Small to big: ÷
+#
+? Change 3.2 m² to cm²
+- 1 m² in cm². || 100 × 100 = 10 000
+- Big to small: multiply. || 3.2 × 10 000 = 32 000
+= 32 000 cm²
+x: 1 m² = 100 cm²
+v: 1 m² = 10 000 cm²
+o: Change 45 000 cm² to m² || 4.5 m²
+o: Change 7 cm² to mm² || 700 mm²
+o: Change 0.6 km² to m² || 600 000 m²

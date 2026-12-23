@@ -1,0 +1,226 @@
+@H1
+w: Every row and every column adds up to its total.
+* Find a row with one gap
+fig: table([['', 'Bus', 'Walk', 'Total'], ['Boys', '5', '?7', '12'], ['Girls', '6', '?2', '8'], ['Total', '11', '9', '20']])
+? Fill the red gaps.
+- Boys: 12 in total, 5 by bus. || 12 − 5 = 7
+- Girls: 8 in total, 6 by bus. || 8 − 6 = 2
+- Check the column. || 7 + 2 = 9 ✓
+* Find a probability
+? One of the 20 students is chosen. Find the probability that it is a girl who walks.
+- How many girls walk? || 2
+- How many students are there? || 20
+- Write the fraction. || [2//20] = [1//10]
+r: Look for a row or a column with ONE gap. Subtract.
+r: “One of the girls is chosen”: use the girls’ total, not 20.
+#
+fig: old('twoway')
+? 60 students: 25 are in Year 10 and 35 are in Year 11. 33 students come by bus. 14 of the Year 10 students come by bus. The others walk. How many Year 11 students walk?
+- Year 11 by bus. || 33 − 14 = 19
+- Year 11 who walk. || 35 − 19 = 16
+= 16 students
+t: Check the last box two ways: the row and the column.
+o: In the exam example, one of the 60 students is chosen. Find the probability that it is a Year 10 student who walks. || [11//60]
+o: In the exam example, one of the students who walk is chosen. Find the probability that the student is in Year 11. || [16//27]
+o: 50 people: 28 are adults. 17 people like fish. 9 of the adults like fish. How many children do not like fish? || 22 − 8 = 14
+
+@H2
+w: The bars have different widths. So the height is not the frequency.
+* Height = frequency ÷ width
+fig: histo([[0, 10, 2, '20'], [10, 15, 3, '15']], { from: 0, xn: 'time (min)' })
+? The class 0 to 10 has frequency 20. The class 10 to 15 has frequency 15. Find the height of each bar.
+- First bar: the width is 10. || 20 ÷ 10 = 2
+- Second bar: the width is 5. || 15 ÷ 5 = 3
+r: Height = frequency ÷ width. Its name is frequency density.
+r: No gaps between the bars.
+r: The AREA of a bar is the frequency.
+#
+? 0 < t ≤ 10 has frequency 8, 10 < t ≤ 15 has frequency 12 and 15 < t ≤ 30 has frequency 18. Work out the height of each bar.
+- The width is 10. || 8 ÷ 10 = 0.8
+- The width is 5. || 12 ÷ 5 = 2.4
+- The width is 15. || 18 ÷ 15 = 1.2
+= 0.8, 2.4 and 1.2
+x: height = 20 (the frequency)
+v: height = 20 ÷ 10 = 2
+o: The class 20 < t ≤ 50 has frequency 45. Find the frequency density. || 45 ÷ 30 = 1.5
+o: The class 5 < t ≤ 9 has frequency density 2.5. Find the frequency. || 4 × 2.5 = 10
+
+@H3
+w: The area of a bar tells you how many.
+* How many in the bar?
+fig: histo([[0, 10, 2], [10, 15, 4, '?', 1]], { from: 0, xn: 'time (min)' })
+? How many people are in the red bar?
+- Find the width. || 15 − 10 = 5
+- Multiply by the height. || 5 × 4 = 20
+* Only a part of the bar
+? How many people are between 10 and 12?
+- Find the width of this part. || 12 − 10 = 2
+- Multiply by the height. || 2 × 4 = 8
+r: frequency = width × height
+r: No numbers on the side? Use a bar that you know.
+#
+fig: histo([[20, 35, 1.6]], { from: 10, xn: 'time (min)' })
+? A bar goes from 20 to 35 minutes with frequency density 1.6. Work out an estimate for the number of people who took between 20 and 26 minutes.
+- Find the width of this part. || 26 − 20 = 6
+- Multiply by the height. || 6 × 1.6 = 9.6
+- People are whole numbers. || about 10
+= about 10 people
+t: Read the question again at the end. It may ask for a fraction.
+o: In the exam example, how many people took between 20 and 35 minutes? || 15 × 1.6 = 24
+o: A bar goes from 10 to 20 with frequency density 3. Estimate how many values are between 14 and 20. || 6 × 3 = 18
+
+@H4
+w: All the probabilities add up to 1. Use this to find a missing one.
+* One is missing
+fig: table([['red', 'blue', 'green'], ['0.2', '0.5', '?0.3']], { nocol: 1 })
+? Find the probability of green.
+- Add the ones you know. || 0.2 + 0.5 = 0.7
+- Subtract from 1. || 1 − 0.7 = 0.3
+* How many times?
+? The probability of green is 0.3. The spinner is spun 200 times. How many greens do you expect?
+- Multiply. || 0.3 × 200 = 60
+* Two are missing
+fig: table([['red', 'blue', 'green'], ['0.4', '?x', '?2x']], { nocol: 1 })
+? Find x.
+- Add them all. Make it 1. || 0.4 + x + 2x = 1
+- Solve it. || 3x = 0.6 \\ x = 0.2
+r: All the probabilities add up to 1.
+r: Number of times you expect = probability × number of tries
+#
+fig: table([['red', 'blue', 'green', 'yellow'], ['0.2', '0.35', 'x', '2x']], { nocol: 1 })
+? The spinner is spun 300 times. Work out an estimate for the number of times it lands on yellow.
+- Add them all. Make it 1. || 0.2 + 0.35 + x + 2x = 1
+- Solve it. || 3x = 0.45 \\ x = 0.15
+- Yellow is 2x. || 2 × 0.15 = 0.3
+- Multiply by 300. || 0.3 × 300 = 90
+= 90 times
+t: The probability is not the answer here. The question asks HOW MANY times.
+o: The probability of winning is 0.35. Find the probability of not winning. || 0.65
+o: A fair dice is thrown 240 times. How many sixes do you expect? || [1//6] × 240 = 40
+
+@H5
+w: Write every result in order. Then count.
+* Make a list
+? You throw a coin and spin a spinner with 1, 2, 3. Find the probability of a head and 2.
+- Write the heads first, then the tails. || H1  H2  H3 \\ T1  T2  T3
+- Count them all. || 6
+- Count the ones you want. || only H2: 1
+- Write the fraction. || [1//6]
+* Two dice: make a table
+fig: dice([4])
+? Two dice are thrown. Find the probability that the total is 4.
+- Count all the boxes. || 6 × 6 = 36
+- Count the boxes with 4. || 3
+- Write the fraction. || [3//36] = [1//12]
+r: probability = [how many you want//how many there are]
+r: Two dice: 36 results, not 12.
+#
+? A fair coin is thrown and a fair spinner numbered 1 to 4 is spun. Find the probability of a head and an even number.
+- List them in order. || H1  H2  H3  H4 \\ T1  T2  T3  T4
+- Choose the ones you want. || H2 and H4
+- Write the fraction. || [2//8] = [1//4]
+= [1//4]
+x: Two dice: 6 + 6 = 12 results
+v: Two dice: 6 × 6 = 36 results
+o: Two fair dice are thrown. Find the probability that the total is 10. || [3//36] = [1//12]
+o: A fair coin is thrown three times. How many results are there? || 2 × 2 × 2 = 8
+o: Cards 1, 2, 3 are in a bag. One is taken and put back, then another is taken. Find the probability that both are the same. || [3//9] = [1//3]
+
+@H6
+w: Two things happen, one after the other. Draw branches.
+* Along the branches: multiply
+fig: tree({ a: [['win', '0.6'], ['lose', '0.4']], c: [['win', '0.6'], ['lose', '0.4'], ['win', '0.6'], ['lose', '0.4']], hi: [0] })
+? A team plays two games. Find the probability that it wins both.
+- Follow win, then win. Multiply. || 0.6 × 0.6 = 0.36
+* Two different paths: add
+fig: tree({ a: [['win', '0.6'], ['lose', '0.4']], c: [['win', '0.6'], ['lose', '0.4'], ['win', '0.6'], ['lose', '0.4']], hi: [1, 2] })
+? Find the probability that it wins only one game.
+- Win, then lose. || 0.6 × 0.4 = 0.24
+- Lose, then win. || 0.4 × 0.6 = 0.24
+- Add the two paths. || 0.24 + 0.24 = 0.48
+r: Along the branches: ×     Two paths: +
+r: Each pair of branches adds up to 1.
+#
+fig: old('tree')
+? The probability of rain is 0.3 on Saturday and 0.4 on Sunday. The days are independent. Work out the probability that it rains on exactly one day.
+- Rain, then dry. || 0.3 × 0.6 = 0.18
+- Dry, then rain. || 0.7 × 0.4 = 0.28
+- Add the two paths. || 0.18 + 0.28 = 0.46
+= 0.46
+x: win and win: 0.6 + 0.6
+v: win and win: 0.6 × 0.6
+o: In the rain question, find the probability that it rains on both days. || 0.3 × 0.4 = 0.12
+o: In the rain question, find the probability that it rains on neither day. || 0.7 × 0.6 = 0.42
+
+@H7
+w: “At least one” means one or more. The quick way: 1 − none.
+* Find none, then subtract
+? A spinner lands on red with probability 0.5. It is spun 2 times. Find the probability of at least one red.
+- Find “not red”. || 1 − 0.5 = 0.5
+- No red in 2 spins. || 0.5 × 0.5 = 0.25
+- Subtract from 1. || 1 − 0.25 = 0.75
+r: P(at least one) = 1 − P(none)
+#
+? A coin has probability 0.4 of landing on heads. It is thrown 3 times. Work out the probability of at least one head.
+- Find “not a head”. || 1 − 0.4 = 0.6
+- No head in 3 throws. || 0.6 × 0.6 × 0.6 = 0.216
+- Subtract from 1. || 1 − 0.216 = 0.784
+= 0.784
+x: 3 throws: 1 − 0.6
+v: 3 throws: 1 − 0.6 × 0.6 × 0.6
+o: A bus is late with probability 0.2 each day. Find the probability that it is late at least once in 2 days. || 1 − 0.8 × 0.8 = 0.36
+o: A fair dice is thrown twice. Find the probability of at least one six. || 1 − [5//6] × [5//6] = [11//36]
+
+@H8
+w: You take one and do not put it back. Then the numbers change.
+* The bottom goes down by 1
+fig: bag(3, 2)
+? Two counters are taken. Find the probability that both are red.
+- First red: 3 out of 5. || [3//5]
+- Now 4 are left, and 2 of them are red. || [2//4]
+- Multiply. || [3//5] × [2//4] = [6//20] = [3//10]
+* Two orders: add them
+fig: bag(3, 2)
+? Two counters are taken. Find the probability of one red and one blue.
+- Red, then blue. || [3//5] × [2//4] = [6//20]
+- Blue, then red. || [2//5] × [3//4] = [6//20]
+- Add. || [6//20] + [6//20] = [12//20] = [3//5]
+r: Second time: the bottom is 1 less.
+r: Different colours: write both orders.
+#
+? A bag has 5 red and 4 blue counters. Two are taken at random. Work out the probability that they are the same colour.
+- Both red. || [5//9] × [4//8] = [20//72]
+- Both blue. || [4//9] × [3//8] = [12//72]
+- Add them. || [20//72] + [12//72] = [32//72] = [4//9]
+= [4//9]
+x: [3//5] × [3//5]
+v: [3//5] × [2//4], because one red is gone
+o: A bag has 5 red and 4 blue counters. Two are taken. Find the probability that they are different colours. || 1 − [4//9] = [5//9]
+o: A box has 6 good pens and 2 broken pens. Two are taken. Find the probability that both are good. || [6//8] × [5//7] = [15//28]
+
+@H9
+w: You do not know how many are in the bag. Call it n and make an equation.
+* Write the probability with n
+? A bag has n counters. 2 of them are red. Two are taken. Write the probability that both are red.
+- First red: 2 out of n. || [2//n]
+- Now 1 red is left, out of n − 1. || [1//n − 1]
+- Multiply. || [2//n] × [1//n − 1] = [2//n(n − 1)]
+* Solve the equation
+? n(n − 1) = 30. Find n.
+- Expand. Make one side 0. || n² − n − 30 = 0
+- Factorise. || (n − 6)(n + 5) = 0
+- n cannot be negative. || n = 6
+r: Write the probability. Make it equal to the number in the question.
+r: Then solve the quadratic. n must be a positive whole number.
+#
+? A bag has n counters. 4 of them are red. Two are taken at random. The probability that both are red is [1//11]. Find n.
+- Write the probability. || [4//n] × [3//n − 1] = [1//11]
+- Multiply the tops and the bottoms. || [12//n(n − 1)] = [1//11]
+- Cross multiply. || n(n − 1) = 12 × 11 = 132
+- Expand. Make one side 0. || n² − n − 132 = 0
+- Factorise. || (n − 12)(n + 11) = 0
+- n cannot be negative. || n = 12
+= n = 12
+t: Show all the algebra. A guess gets very few marks.
+o: A bag has n balls and 3 of them are green. Two are taken. The probability that both are green is [1//5]. Find n. || n(n − 1) = 30, so n = 6
+o: n(n − 1) = 90 and n is positive. Find n. || n = 10

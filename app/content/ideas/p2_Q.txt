@@ -1,0 +1,154 @@
+@Q1
+w: A ratio shares something into equal parts. First find ONE part.
+* You know the total
+fig: boxes([['Ali', 2], ['Sara', 3]], '4')
+? Ali and Sara share $20 in the ratio 2 : 3. How much does each one get?
+- Count the parts. || 2 + 3 = 5
+- Find one part. || 20 ÷ 5 = 4
+- Multiply. || Ali: 2 × 4 = $8 \\ Sara: 3 × 4 = $12
+* You know the difference
+fig: boxes([['A', 2], ['B', 5]], '4')
+? A : B = 2 : 5. B gets $12 more than A. How much does A get?
+- How many parts more? || 5 − 2 = 3 parts
+- Find one part. || 12 ÷ 3 = 4
+- A has 2 parts. || 2 × 4 = $8
+r: First find ONE part. Then multiply.
+r: Look at the number: is it the total, the difference, or one share?
+#
+? Ali, Ben and Cara share some money in the ratio 2 : 3 : 7. Cara gets $60 more than Ben. How much money do they share?
+- How many parts more does Cara have? || 7 − 3 = 4 parts
+- Find one part. || 60 ÷ 4 = 15
+- Count all the parts. || 2 + 3 + 7 = 12
+- Find the total. || 12 × 15 = 180
+= $180
+x: $12 more: 12 ÷ 7
+v: $12 more: 12 ÷ 3
+o: Share $84 in the ratio 3 : 4. || $36 and $48
+o: The angles of a triangle are in the ratio 2 : 3 : 4. Find the biggest angle. || 180 ÷ 9 = 20, so 80°
+o: a : b = 5 : 2 and a = 35. Find b. || 14
+
+@Q2
+w: Two ratios have the same letter. Make that letter the same number.
+* Make b the same
+? a : b = 1 : 2 and b : c = 3 : 5. Find a : b : c.
+- b is 2 and 3. Both go into 6. || b = 6
+- Multiply the first ratio by 3. || a : b = 3 : 6
+- Multiply the second ratio by 2. || b : c = 6 : 10
+- Join them. || a : b : c = 3 : 6 : 10
+r: Make the shared letter the same. Then join.
+#
+? a : b = 3 : 4 and b : c = 6 : 5. Find a : b : c.
+- b is 4 and 6. Both go into 12. || b = 12
+- Multiply the first ratio by 3. || a : b = 9 : 12
+- Multiply the second ratio by 2. || b : c = 12 : 10
+- Join them. || a : b : c = 9 : 12 : 10
+= 9 : 12 : 10
+t: Multiply BOTH numbers of a ratio, not only one.
+o: x : y = 2 : 5 and y : z = 3 : 4. Find x : z. || 6 : 15 : 20, so x : z = 3 : 10
+o: p : q = 1 : 3 and q : r = 2 : 7. Find p : q : r. || 2 : 6 : 21
+
+@Q3
+w: A ratio and a fraction in one question. Do one small step at a time.
+* From a ratio to a fraction
+fig: boxes([['cats', 3], ['dogs', 5]])
+? cats : dogs = 3 : 5. What fraction are dogs?
+- Count all the parts. || 3 + 5 = 8
+- Dogs have 5 of them. || [5//8]
+* First the ratio, then the percentage
+? There are 20 pens. red : blue = 2 : 3. 50% of the blue pens are broken. How many blue pens are broken?
+- Find one part. || 20 ÷ 5 = 4
+- Find the blue pens. || 3 × 4 = 12
+- Find 50% of 12. || 0.5 × 12 = 6
+r: Step 1: use the ratio to find each group.
+r: Step 2: find the fraction or the percentage of THAT group.
+r: No total in the question? Choose 100.
+#
+? 240 people are at a party. men : women = 5 : 7. 40% of the men and [1//4] of the women wear glasses. How many people wear glasses?
+- Find one part. || 240 ÷ 12 = 20
+- Find the men and the women. || 5 × 20 = 100 men \\ 7 × 20 = 140 women
+- 40% of the men. || 0.4 × 100 = 40
+- [1//4] of the women. || 140 ÷ 4 = 35
+- Add them. || 40 + 35 = 75
+= 75
+t: Do not add 40% and [1//4]. They are parts of different groups.
+o: In a class, boys : girls = 2 : 3. What fraction of the class are girls? || [3//5]
+o: Red : blue = 3 : 7 in a box of 50 pens. 20% of the blue pens do not work. How many blue pens do not work? || 20% of 35 = 7
+
+@Q4
+w: Find the value for ONE. Then multiply.
+* A recipe
+? You need 100 g of rice for 2 people. How much for 5 people?
+- Find the rice for 1 person. || 100 ÷ 2 = 50 g
+- Multiply by 5. || 50 × 5 = 250 g
+* The best price
+? 500 g costs 200 cents. 800 g costs 280 cents. Which is cheaper for 1 g?
+- Price of 1 g in the first box. || 200 ÷ 500 = 0.4 cents
+- Price of 1 g in the second box. || 280 ÷ 800 = 0.35 cents
+- Compare. || 800 g is cheaper
+* A map
+? The scale is 1 : 1000. A road is 5 cm on the map. How long is it really, in metres?
+- 1 cm on the map is 1000 cm in real life. || 5 × 1000 = 5000 cm
+- Change cm to m. || 5000 ÷ 100 = 50 m
+r: First find ONE. Then multiply.
+r: 1 m = 100 cm     1 km = 1000 m
+#
+? The scale of a map is 1 : 50 000. Two towns are 7.4 cm apart on the map. Find the real distance in km.
+- Multiply by the scale. || 7.4 × 50 000 = 370 000 cm
+- Change cm to m. || 370 000 ÷ 100 = 3700 m
+- Change m to km. || 3700 ÷ 1000 = 3.7 km
+= 3.7 km
+t: Change the units at the end, one step at a time.
+o: A recipe for 4 people uses 300 g of rice. How much rice for 10 people? || 75 × 10 = 750 g
+o: $1 = 3.67 dirhams. Change 550.50 dirhams to dollars. || 550.50 ÷ 3.67 = $150
+o: 500 g costs $3.20 and 800 g costs $4.96. Which is better value? || 800 g: 0.62 cents for 1 g, not 0.64
+
+@Q5
+w: When x gets bigger, y gets bigger in the same way.
+* Find k first
+? y is directly proportional to x. y = 10 when x = 2. Find y when x = 7.
+- Write the rule. || y = kx
+- Put in the numbers you know. || 10 = k × 2
+- Divide by 2. || k = 5
+- Write the rule with 5. || y = 5x
+- Put x = 7. || y = 5 × 7 = 35
+r: y ∝ x: y = kx     “square of x”: y = kx²
+r: “cube of x”: y = kx³     “square root of x”: y = k√x
+r: First find k. Then use the rule.
+#
+? y is directly proportional to the square of x. y = 45 when x = 3. Find y when x = 5.
+- Write the rule. || y = kx²
+- Put in the numbers you know. || 45 = k × 3² = 9k
+- Divide by 9. || k = 5
+- Write the rule with 5. || y = 5x²
+- Put x = 5. || y = 5 × 25 = 125
+= 125
+x: “the square of x”: y = 2kx
+v: “the square of x”: y = kx²
+o: y is directly proportional to x. y = 12 when x = 8. Find a formula for y. || y = 1.5x
+o: P is directly proportional to √{q}. P = 10 when q = 4. Find P when q = 49. || k = 5, so P = 5 × 7 = 35
+
+@Q6
+w: When x gets bigger, y gets smaller.
+* k is on the top
+? y is inversely proportional to x. y = 6 when x = 2. Find y when x = 4.
+- Write the rule. || y = [k//x]
+- Put in the numbers you know. || 6 = [k//2]
+- Multiply by 2. || k = 12
+- Write the rule with 12. || y = [12//x]
+- Put x = 4. || y = [12//4] = 3
+r: “inversely proportional to x”: y = [k//x]
+r: “inversely proportional to the square of x”: y = [k//x²]
+r: x doubles: y halves.
+#
+? F is inversely proportional to the square of d. F = 4 when d = 3. Find d when F = 9, where d > 0.
+- Write the rule. || F = [k//d²]
+- Put in the numbers you know. || 4 = [k//9]
+- Multiply by 9. || k = 36
+- Put F = 9 in the rule. || 9 = [36//d²]
+- Swap 9 and d². || d² = [36//9] = 4
+- Take the square root. || d = 2
+= d = 2
+x: “inversely”: y = kx
+v: “inversely”: y = [k//x]
+o: y is inversely proportional to x. y = 6 when x = 5. Find y when x = 10. || k = 30, so y = 3
+o: T is inversely proportional to √{n}. T = 8 when n = 9. Find T when n = 16. || k = 24, so T = 6

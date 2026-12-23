@@ -1,0 +1,99 @@
+@K1
+w: Find a missing angle. Then write the reason in words.
+* Straight line: 180°
+fig: online([['110°', 110], ['?x', 70]])
+? Find x.
+- A straight line is 180°. Subtract. || 180 − 110 = 70°
+* Crossing lines: equal
+fig: crossing('48°', '?x')
+? Find x.
+- Vertically opposite angles are equal. || x = 48°
+* Parallel lines, Z shape: equal
+fig: par('alt', '68°', '?x')
+? Find x.
+- Alternate angles are equal. || x = 68°
+* Parallel lines, F shape: equal
+fig: par('cor', '68°', '?x')
+? Find x.
+- Corresponding angles are equal. || x = 68°
+* Parallel lines, C shape: add up to 180°
+fig: par('co', '112°', '?x')
+? Find x.
+- Co-interior angles add up to 180°. || 180 − 112 = 68°
+r: Round a point: 360°     Straight line: 180°
+r: Acute: less than 90°     Obtuse: 90° to 180°     Reflex: more than 180°
+#
+fig: par('co', '?x', '68°')
+? The two lines are parallel. Find the size of angle x. Give a reason.
+- It is a C shape. The two angles add up to 180°. || 180 − 68 = 112°
+- Write the reason in words. || “Co-interior angles add up to 180°”
+= 112°
+x: “Z angles are equal”
+v: “Alternate angles are equal”
+o: Two straight lines cross. One angle is 47°. Write down the vertically opposite angle. || 47°
+o: Three angles round a point are 140°, 95° and x. Find x. || 360 − 235 = 125°
+o: Two angles on a straight line are 2x and 3x + 30. Find x. || 5x + 30 = 180, so x = 30
+
+@K2
+w: The three angles of a triangle add up to 180°.
+* Subtract from 180°
+fig: tri({ ang: [70, 60], A: '70°', B: '60°', C: '?x' })
+? Find x.
+- Add the two angles. || 70 + 60 = 130
+- Subtract from 180. || 180 − 130 = 50°
+* Two equal sides, two equal angles
+fig: tri({ ang: [70, 70], A: '70°', C: '?x', eq: 'ab' })
+? Find x.
+- The two bottom angles are equal. || 70° and 70°
+- Subtract both from 180. || 180 − 70 − 70 = 40°
+* Angles with letters
+fig: tri({ ang: [80, 40], A: '2x', B: 'x', C: '60°' })
+? Find x.
+- Add the angles. They make 180. || 2x + x + 60 = 180
+- Solve it. || 3x = 120 \\ x = 40
+r: Three equal sides: every angle is 60°.
+r: Outside angle = the two far angles added together.
+#
+fig: tri({ ang: [49, 49], w: 190, n: 'QRP', A: '(3x + 10)°', B: '(5x − 16)°', eq: 'ab' })
+? In triangle PQR, PQ = PR. Find angle QPR.
+- Equal sides give equal angles. || 3x + 10 = 5x − 16
+- Solve it. || 26 = 2x \\ x = 13
+- Find each bottom angle. || 3 × 13 + 10 = 49°
+- Subtract both from 180. || 180 − 49 − 49 = 82°
+= 82°
+t: The equal angles are opposite the equal sides.
+o: The angles of a triangle are x, 2x and 3x. Find the biggest angle. || 6x = 180, x = 30, so 90°
+o: An isosceles triangle has an angle of 40° between the equal sides. Find the other two angles. || 70° and 70°
+o: The outside angle of a triangle is 125°. One of the far inside angles is 60°. Find the other one. || 65°
+
+@K3
+w: The four angles of a shape with four sides add up to 360°.
+* Subtract from 360°
+fig: quad('any', { A: '80°', B: '75°', C: '?x', D: '95°' })
+? Find x.
+- Add the three angles. || 80 + 75 + 95 = 250
+- Subtract from 360. || 360 − 250 = 110°
+* Parallelogram
+fig: quad('para', { A: '70°', B: '?y', C: '?x', arr: 1 })
+? Find x and y.
+- Opposite angles are equal. || x = 70°
+- Angles next to each other make 180°. || y = 180 − 70 = 110°
+* Know the names
+fig: old('quads')
+? Which shape has only one pair of parallel sides?
+- One pair of parallel sides. || trapezium
+r: Parallelogram: 2 pairs of parallel sides     Trapezium: 1 pair
+r: Rhombus: 4 equal sides. Its diagonals cross at 90°.
+r: Kite: 2 pairs of equal sides that are next to each other
+#
+fig: quad('para', { A: '(2x + 20)°', B: '(3x − 10)°', n: 'ABCD', arr: 1 })
+? ABCD is a parallelogram. Find angle A.
+- Angles next to each other make 180. || 2x + 20 + 3x − 10 = 180
+- Put the same parts together. || 5x + 10 = 180
+- Solve it. || 5x = 170 \\ x = 34
+- Put 34 in 2x + 20. || 2 × 34 + 20 = 88°
+= 88°
+t: x = 34 is not the answer. The question asks for angle A.
+o: Three angles of a quadrilateral are 85°, 110° and 70°. Find the fourth angle. || 360 − 265 = 95°
+o: A rhombus has one angle of 65°. Write down the other three angles. || 65°, 115°, 115°
+o: Name the quadrilateral with four equal sides and no right angle. || rhombus

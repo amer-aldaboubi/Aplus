@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { tex, TEX_CSS } from '../../src/book/markup.js';
-import { figOf } from '../../src/book/figs.js';
+import { EASY } from '../../src/book/easy.js';
 import * as p1 from '../../src/book/paper1.js';
 import * as p2 from '../../src/book/paper2.js';
 import * as fpm from '../../src/book/fpm.js';
@@ -35,28 +35,38 @@ export const BOOKS = [
 const paperName = (k) => { const m = /^[mfs]\d\d-([A-Za-z]+)(\d{4})-(Paper)?(\w+)-(\d+)$/.exec(k); return m ? `${m[1].slice(0, 3)} ${m[2]}${m[4].startsWith('WST') ? '' : ' ' + (m[3] ? (/^\d$/.test(m[4]) ? 'P' : '') : '') + m[4]} Q${m[5]}` : 'Extra Q' + k.split('-').pop(); };
 const pick = (id, n) => { const L = LINKS[id] || []; if (L.length <= n) return L; const o = []; for (let i = 0; i < n; i++) o.push(L[Math.round((i * (L.length - 1)) / (n - 1))]); return [...new Set(o)]; };
 
-function idea(x, n, B) {
-  const fig = figOf(x), pp = pick(x.id, 5);
-  return `<section class="idea">
-  <div class="keep"><h2><b class="no">${n}</b><span>${tex(x.t)}</span>${B.id === 'p1' && x.f ? `<em>in ${x.f} of the 4 real papers we checked</em>` : ''}</h2>
-  <p class="what">${tex(x.what)}</p>
-  <div class="how${fig ? ' two' : ''}"><div><h3>How to do it</h3><ol>${x.how.map((h) => `<li>${tex(h)}</li>`).join('')}</ol></div>${fig ? `<div class="pic">${fig}</div>` : ''}</div></div>
-  <div class="ex"><h3>Example</h3><p class="q">${tex(x.ex.q)}</p>
-    <div class="steps">${x.ex.s.map(([w, m]) => `<div class="w">${tex(w)}</div><div class="m">${tex(m)}</div>`).join('')}</div>
-    <p class="ans"><span class="lab">Answer</span> <b>${tex(x.ex.a)}</b></p></div>
-  <div class="tail"><p class="trap"><span class="lab">Common mistake</span> ${tex(x.trap)}</p>
+/* a few ideas are printed a little smaller, so that one line does not go to an empty page */
+const SMALL = { sf1: 0.88 };
+const PENS = ['#1D3FA0', '#1C6B46', '#6A2C91'];
+/** One step = its number, one short sentence and one line of maths. The last line is underlined when it is the answer. */
+const steps = (L, answer) => `<ol class="steps">${L.map(([say, m], i) => { const rows = m ? m.split('\n') : []; return `<li style="--p:${PENS[i % 3]}"><b class="n">${i + 1}</b><div>${say ? `<p>${tex(say)}</p>` : ''}${rows.map((r, k) => `<p class="pen${!answer && i === L.length - 1 && k === rows.length - 1 ? ' end' : ''}">${tex(r)}</p>`).join('')}</div></li>`; }).join('')}</ol>`;
+const box = (e) => `<div class="eq"><p>${tex(e.q)}</p>${e.fig ? `<div class="fig">${e.fig()}</div>` : ''}</div>`;
+const answer = (a) => (a ? `<p class="ans"><b>Answer</b> <span class="pen end">${tex(a)}</span></p>` : '');
+const T = {}; for (const [k, L] of [['p1', p1.IDEAS], ['p2', p2.IDEAS2], ['f', fpm.IDEASF], ['s', s1.IDEASS]]) for (const x of L) T[x.id] = x.t;
+
+function idea(x0, n, B) {
+  const x = { ...x0, ...EASY[x0.id] }, pp = pick(x.id, 5);
+  return `<section class="idea"${SMALL[x.id] ? ` style="zoom:${SMALL[x.id]}"` : ''}>
+  <div class="keep"><h2><b class="no">${n}</b><span>${tex(x.t)}</span></h2>
+  <div class="top${x.before ? ' two' : ''}"><p class="what">${tex(x.what)}</p>${x.before ? `<div class="bef"><h3>You need this first</h3>${x.before.map(([r]) => `<p>${tex(r)}</p>`).join('')}</div>` : ''}</div></div>
+  <div class="cols">
+  ${x.easy.map((e) => `<div class="card"><h3>${tex(e.t)}</h3>${box(e)}${steps(e.s, e.a)}${answer(e.a)}</div>`).join('\n  ')}
+  <div class="rem"><h3>Remember</h3>${x.rule.map((r) => `<p>${tex(r)}</p>`).join('')}</div>
+  ${x.bad ? `<div class="xv"><h3>Careful</h3><p class="b">${tex('✗')} <span class="pen">${tex(x.bad)}</span></p><p class="g">${tex('✓')} <span class="pen">${tex(x.good)}</span></p></div>` : ''}${x.tip ? `<p class="tip">${tex(x.tip)}</p>` : ''}
   <div class="try"><h3>Your turn</h3><ol type="a">${(x.own || []).map(([q]) => `<li>${tex(q)}</li>`).join('')}</ol></div>
-  ${pp.length ? `<p class="pp"><b>Past papers on the Hub:</b> ${pp.map((k) => `<a href="${SITE}#c=${k}">${paperName(k)}</a>`).join(' · ')}</p>` : ''}</div>
+  <div class="card exam"><h3>Exam example</h3>${box(x.ex)}${steps(x.ex.s, x.ex.a)}${answer(x.ex.a)}</div>
+  </div>
+  ${pp.length ? `<p class="pp"><b>Past papers on the Hub:</b> ${pp.map((k) => `<a href="${SITE}#c=${k}">${paperName(k)}</a>`).join(' · ')}</p>` : ''}
 </section>`;
 }
-const answers = (list) => `<section class="answers"><h2>Answers to “Your turn”</h2><div>${list.map((x, i) => `<p><b class="no">${i + 1}</b> ${(x.own || []).map(([, a], j) => `<span class="a1"><i class="l">${'abcdef'[j]}</i> ${tex(a)}</span>`).join(' ')}</p>`).join('')}</div></section>`;
+const answers = (list) => `<section class="answers"><h2>Answers to “Your turn”</h2><div>${list.map((x, i) => `<p><b class="no">${i + 1}</b> ${(EASY[x.id].own || []).map(([, a], j) => `<span class="a1"><i class="l">${'abcdef'[j]}</i> ${tex(a)}</span>`).join(' ')}</p>`).join('')}</div></section>`;
 
 const CSS = (t) => `${FONT_CSS}
 @page{size:A4;margin:12mm 13mm 15mm}
 *{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;font-family:Lexend,sans-serif;font-size:10.3pt;line-height:1.5;color:#16235A;--cov:${t[0]};--dark:${t[1]};--ff:${t[2]};--fa:#C81E2B;--fi:#16235A}
 ${TEX_CSS}
-i{font-style:italic}.idea i,.answers i,.ex i{font-family:'STIX Two Text',serif}
+i{font-style:italic}.idea i,.answers i{font-family:'STIX Two Text',serif}
 h1,h2,h3,p,ol{margin:0;padding:0}
 header{display:flex;align-items:center;gap:5mm;border-bottom:2.4pt solid var(--cov);padding-bottom:3.5mm;margin-bottom:1mm}
 .ap{width:15mm;height:15mm;border:1.5pt solid #C81E2B;border-radius:52% 48% 55% 45%/50% 55% 45% 50%;display:grid;place-items:center;font:700 21pt/1 Caveat;color:#C81E2B;transform:rotate(-7deg);flex:none}
@@ -67,22 +77,23 @@ header .r{margin-left:auto;text-align:right;white-space:nowrap;font-size:8.6pt;c
 .idea h2{display:flex;align-items:center;gap:2.6mm;font-size:13.2pt;font-weight:700;line-height:1.25;color:var(--dark);break-after:avoid}
 .idea h2 em{margin-left:auto;font-size:7.8pt;font-weight:500;font-style:normal;color:#4C5985;white-space:nowrap}
 .no{display:inline-grid;place-items:center;min-width:7mm;height:7mm;border-radius:2mm;background:var(--cov);color:#fff;font:700 10.4pt/1 Lexend;flex:none}
-.what{margin-top:1.6mm}
-h3{font:700 9.2pt/1.3 Lexend;color:var(--cov);margin-bottom:.6mm}
-.how{margin-top:1.8mm}.how.two{display:grid;grid-template-columns:1fr 62mm;gap:5mm;align-items:center}.pic svg{width:100%;height:auto;display:block;max-height:46mm}
-ol{padding-left:5mm}.how li{margin:.35mm 0}.how li::marker{color:var(--cov);font-weight:700}
-.ex{margin-top:2.4mm;border:.8pt solid #C9D6EA;border-radius:2.4mm;padding:2.2mm 4mm 2.4mm 11mm;position:relative;break-inside:avoid;background:#fff linear-gradient(90deg,#fff 7.6mm,#EFA3A9 7.6mm,#EFA3A9 7.95mm,#fff 7.95mm)}
-.ex h3{font:700 15pt/1 Caveat;color:#C81E2B;margin:0 0 .6mm}
-.ex .q{font-weight:500}
-.steps{display:grid;grid-template-columns:minmax(0,41%) minmax(0,1fr);margin-top:1.4mm}
-.steps>div{padding:1mm 0;border-top:.5pt solid #DCE6F3}.steps .w{color:#4C5985;font-size:9.6pt;padding-right:4mm;align-self:stretch;display:flex;align-items:center}.steps .w{display:block;padding-top:1.35mm}
-.steps .m{font:400 12.6pt/1.42 'STIX Two Text','STIX Two Math',serif;color:#1D3FA0}
-.what,.how,.q,.trap,.try,.steps .w{--x:0}
-.what sup,.how sup{line-height:0}
-.ans{margin-top:1.2mm;border-top:.5pt solid #DCE6F3;padding-top:1.4mm;font:700 12pt/1.4 'STIX Two Text','STIX Two Math',serif;color:#16235A}.ans .lab{font:700 9.2pt/1 Lexend;color:#C81E2B;margin-right:1.6mm}.ans b{display:inline-block;vertical-align:middle;border-bottom:1.2pt solid #C81E2B;padding-bottom:.5mm}.tail{break-inside:avoid}
-.trap{margin-top:2.2mm;padding-left:4mm;border-left:2.2pt solid #C81E2B;break-inside:avoid}.trap .lab{font:700 13.5pt/1 Caveat;color:#C81E2B;margin-right:1mm}
-.try{margin-top:2.2mm;break-inside:avoid}.try li{margin:.5mm 0}.try li::marker{color:var(--cov);font-weight:700}
-.pp{margin-top:1.6mm;font-size:8.3pt;color:#4C5985;break-inside:avoid}.pp b{color:var(--cov)}.pp a{color:#1D3FA0;text-decoration:none;white-space:nowrap}
+h3{font:700 10.4pt/1.3 Lexend;color:var(--dark);margin-bottom:.8mm;break-after:avoid}
+.top{margin-top:1.6mm}.top.two{display:grid;grid-template-columns:1fr 1.15fr;gap:5mm;align-items:start}.what{font-size:10.8pt}
+.bef,.rem p,.eq p,.try li{font-family:'STIX Two Text','STIX Two Math',serif;font-size:12pt;line-height:1.45;color:#0E1638}
+.bef{border:1.2pt dashed var(--cov);border-radius:2mm;padding:1.4mm 3mm 1.8mm}.bef h3{font-size:9pt;margin:0 0 .3mm}.bef p+p{margin-top:.6mm}
+.cols{columns:2;column-gap:7mm;column-rule:.5pt solid #DCE6F3;margin-top:2.6mm}
+.card,.rem,.xv,.try,.tip{break-inside:avoid;margin-bottom:4mm}.card.exam{break-inside:auto}.card.exam .eq,.steps li{break-inside:avoid}
+.eq{border:.9pt solid #7F93BF;border-radius:1mm;padding:1.4mm 3mm 1.6mm}.fig{margin-top:1.2mm}.fig svg{display:block;max-width:100%;max-height:48mm;height:auto}
+.steps{list-style:none;padding:0;margin-top:2mm;display:block}.steps li{display:grid;grid-template-columns:5.6mm minmax(0,1fr);column-gap:2.4mm;margin-bottom:1.7mm}
+.steps .n{width:5.6mm;height:5.6mm;border:1.1pt solid var(--p);border-radius:9mm;display:grid;place-items:center;font:700 8.4pt/1 Lexend;color:var(--p);margin-top:.1mm}
+.steps p{font-size:9.6pt;line-height:1.4}.pen,.steps p.pen{font:700 15.6pt/1.32 Caveat,'STIX Two Text','STIX Two Math',serif;color:var(--p,#1D3FA0)}.pen i{font-style:normal;font-family:inherit!important}.pen b{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em}
+.end{width:fit-content;border-bottom:2.6pt double var(--p,#1D3FA0);padding:0 1mm .2mm 0}
+.ans{margin:1mm 0 0 8mm;font:700 9.6pt/1.4 Lexend}.ans .pen{display:inline-block;margin-left:1mm;vertical-align:middle}
+.rem{background:var(--ff);border-left:2.6pt solid var(--cov);border-radius:0 1.4mm 1.4mm 0;padding:1.6mm 3.4mm 2mm}.rem p+p{margin-top:.6mm}
+.xv p{display:flex;gap:2mm;align-items:baseline}.xv .b .pen{color:#C81E2B}.xv .g .pen{color:#1C6B46}.xv svg{flex:none;width:4.4mm;height:4mm}
+.tip{font:700 14pt/1.25 Caveat,'STIX Two Text','STIX Two Math',serif;color:#C81E2B}.tip i{font-style:normal;font-family:inherit!important}
+.try li{margin:.5mm 0}.try li::marker{color:var(--cov);font:700 9pt Lexend}.try ol{padding-left:5.6mm}
+.pp{margin-top:.4mm;font-size:8.3pt;color:#4C5985;break-inside:avoid}.pp b{color:var(--cov)}.pp a{color:#1D3FA0;text-decoration:none;white-space:nowrap}
 .answers{break-inside:avoid;margin-top:7mm;padding-top:3mm;border-top:2.4pt solid var(--cov)}.answers h2{font-size:12pt;color:var(--dark);margin-bottom:1.4mm}.answers p{break-inside:avoid;padding:1mm 0;border-top:.5pt solid #DCE6F3}.answers .no{min-width:5.6mm;height:5.6mm;font-size:8.6pt;border-radius:1.6mm;margin-right:1.5mm}.a1{margin-right:5mm;font-family:'STIX Two Text','STIX Two Math',serif;font-size:11.4pt}.a1 .l{font:700 9pt Lexend;color:var(--cov);margin-right:.6mm;font-style:normal}
 `;
 function page(B, part, list) {
@@ -91,6 +102,19 @@ function page(B, part, list) {
 <header><div class="ap">A+</div><div><h1>${part.t}</h1><p>${B.book} · part ${part.n} of ${B.parts.length} · simple notes</p></div><div class="r">${B.code}<br>Exam: ${B.when}<br>${list.length} ideas</div></header>
 ${list.map((x, i) => idea(x, i + 1, B)).join('\n')}
 ${answers(list)}
+<script>
+/* an idea never starts at the foot of a page: its title stays with its first example */
+window.paginate = async () => {
+  await document.fonts.ready; const mm = 96 / 25.4, P = 268 * mm; document.body.style.width = '184mm'; let y = document.querySelector('header').getBoundingClientRect().height, n = 1;
+  for (const e of document.querySelectorAll('.idea')) {
+    const H = e.getBoundingClientRect().height + 4.2 * mm, c = e.querySelector('.card'), need = e.querySelector('.keep').getBoundingClientRect().height + c.getBoundingClientRect().height + 16 * mm, left = P - y;
+    if (y > 20 * mm && H > left && (need > left || left < 0.3 * P)) { e.style.breakBefore = 'page'; e.classList.add('first'); y = 0; n++; }
+    const room = P - y; let h = H; if (H > room && H * 0.88 <= room) { e.style.zoom = ((room / H) * 0.975).toFixed(3); h = room; }        // one or two lines too long: a little smaller, so they do not go to an empty page
+    y += h; while (y > P) { y -= P - 12 * mm; n++; }        // boxes are not cut, so some room is lost where an idea goes on over the page
+  }
+  document.body.style.width = ''; return n;
+};
+</script>
 </body></html>`;
 }
 fs.mkdirSync(OUT, { recursive: true });

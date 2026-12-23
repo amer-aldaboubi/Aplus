@@ -46,7 +46,7 @@ export function HelpPanel({ q, got }) {
       {qh && (
         <>
           <H>Step-by-step explanation of this question</H>
-          <DictTap><Solution lines={qh.e} /></DictTap>
+          <DictTap><Solution lines={qh.e} k={q.k} /></DictTap>
           {qh.s && (
             <>
           <H>Now try a similar question</H>

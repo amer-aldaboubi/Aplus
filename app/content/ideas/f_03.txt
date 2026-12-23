@@ -1,0 +1,138 @@
+@fc1
+w: Put one number in place of x. It tells you the remainder.
+* Find the remainder
+? Find the remainder when x² + 3x + 5 is divided by (x − 2)
+- Make the bracket 0. || x − 2 = 0, so x = 2
+- Put x = 2. || 4 + 6 + 5 = 15
+* Is it a factor?
+? Is (x − 1) a factor of x³ − 3x + 2 ?
+- Put x = 1. || 1 − 3 + 2 = 0
+- The remainder is 0. || yes, it is a factor
+* Find a missing number
+? (x − 2) is a factor of x² + kx − 10. Find k.
+- Put x = 2. The answer must be 0. || 4 + 2k − 10 = 0
+- Solve it. || 2k = 6 \\ k = 3
+r: Divide by (x − a): put x = a. The answer is the remainder.
+r: Remainder 0 means it is a factor.
+r: For (2x − 1) use x = [1//2].
+#
+? f(x) = x³ + px² + qx + 6. (x − 1) is a factor of f(x). When f(x) is divided by (x + 1) the remainder is 8. Find p and q.
+- Factor: put x = 1. The answer is 0. || 1 + p + q + 6 = 0
+- Make it shorter. || p + q = −7
+- Remainder: put x = −1. The answer is 8. || −1 + p − q + 6 = 8
+- Make it shorter. || p − q = 3
+- Add the two equations. || 2p = −4 \\ p = −2
+- Put p = −2 in the first one. || −2 + q = −7 \\ q = −5
+= p = −2, q = −5
+x: (x + 1): use x = 1
+v: (x + 1): use x = −1
+o: Find the remainder when x³ − 2x + 5 is divided by (x − 2). || 8 − 4 + 5 = 9
+o: Is (x + 3) a factor of x³ + 2x² − 5x − 6? || −27 + 18 + 15 − 6 = 0, so yes
+o: (2x − 1) is a factor of 4x² + kx − 3. Find k. || 1 + [k//2] − 3 = 0, so k = 4
+
+@fc2
+w: Find one bracket. Divide by it. Then factorise what is left.
+* Find one bracket
+? Find a factor of x³ − 6x² + 11x − 6
+- Try easy numbers: 1, −1, 2, −2. Put x = 1. || 1 − 6 + 11 − 6 = 0 ✓
+- It is 0, so (x − 1) is a factor. || (x − 1)
+* Divide by it
+? x³ − 6x² + 11x − 6 = (x − 1)( ? )
+- First part: x × x² = x³. || x²
+- Last part: −1 × 6 = −6. || 6
+- Middle part bx: −1 + b must be −6. || b = −5
+- Write it. || (x − 1)(x² − 5x + 6)
+- Factorise the second bracket. || (x − 1)(x − 2)(x − 3)
+r: 1. find a factor   2. divide   3. factorise the quadratic
+r: A power is missing? Write it with 0: x³ + 0x² − 7x + 6
+#
+? Solve x³ − 4x² + x + 6 = 0
+- Try x = −1. || −1 − 4 − 1 + 6 = 0 ✓
+- So (x + 1) is a factor. Divide. || (x + 1)(x² − 5x + 6) = 0
+- Factorise the second bracket. || (x + 1)(x − 2)(x − 3) = 0
+- One bracket must be 0. || x = −1, x = 2 or x = 3
+= x = −1, x = 2 or x = 3
+t: “Only one real root”: show that b² − 4ac < 0 for the quadratic.
+o: Factorise x³ − x || x(x − 1)(x + 1)
+o: How many real roots does (x − 1)(x² + x + 4) = 0 have? || 1 − 16 < 0, so only one
+o: Divide x³ − 7x + 6 by (x − 1). || x² + x − 6
+
+@fc3
+w: One line and one curve. Put the line into the curve.
+* Two points
+? Solve y = x + 1 and xy = 6
+- Write x + 1 in place of y. || x(x + 1) = 6
+- Expand. Make one side 0. || x² + x − 6 = 0
+- Factorise. || (x + 3)(x − 2) = 0
+- Solve it. || x = −3   or   x = 2
+- Put each one in y = x + 1. || x = −3: y = −2 \\ x = 2: y = 3
+r: Make x or y alone in the LINE. Put it into the curve.
+r: Write the answers in pairs.
+#
+? Solve x + y = 5 and x² + 2y² = 22
+- Make x alone in the line. || x = 5 − y
+- Put it into the curve. || (5 − y)² + 2y² = 22
+- Expand. || 25 − 10y + y² + 2y² = 22
+- Make one side 0. || 3y² − 10y + 3 = 0
+- Factorise. || (3y − 1)(y − 3) = 0
+- Solve it. || y = [1//3]   or   y = 3
+- Put each one in x = 5 − y. || y = [1//3]: x = [14//3] \\ y = 3: x = 2
+= x = 2, y = 3 and x = [14//3], y = [1//3]
+x: (5 − y)² = 25 + y²
+v: (5 − y)² = 25 − 10y + y²
+o: Solve y = x + 2 and xy = 15 || (3, 5) and (−5, −3)
+o: Solve y = 2x − 1 and y = x² − 4 || (3, 5) and (−1, −3)
+
+@fc4
+w: Find all the numbers that work. First solve = 0, then look at the curve.
+* < 0: between
+fig: graph({ x: [0, 5], y: [-3, 4], u: 20, noy: [-3], f: [[(x) => x * x - 5 * x + 4, 0, 1], [(x) => x * x - 5 * x + 4, 1, 4, 1], [(x) => x * x - 5 * x + 4, 4, 5]], p: [[1, 0, ''], [4, 0, '']] })
+? Solve x² − 5x + 4 < 0
+- Factorise and solve = 0. || (x − 1)(x − 4) = 0 \\ x = 1   or   x = 4
+- < 0 is under the x-axis: between. || 1 < x < 4
+* > 0: outside
+? Solve x² − 5x + 4 > 0
+- > 0 is above the x-axis: outside. || x < 1   or   x > 4
+* Both must be true
+fig: nline(0, 6, 2, 5, 0, 0)
+? Find x when x > 2 and x < 5
+- Take the part where the two answers are the same. || 2 < x < 5
+r: < 0: between, one part     > 0: outside, two parts
+r: × or ÷ by a negative number: turn the sign.
+#
+? Find the values of x for which BOTH 3x − 2 < 10 and x² − x − 6 > 0
+- Solve the first one. || 3x < 12 \\ x < 4
+- Solve the second one = 0. || (x − 3)(x + 2) = 0 \\ x = 3   or   x = −2
+- > 0: outside. || x < −2   or   x > 3
+- x must be less than 4 too. || x < −2   or   3 < x < 4
+= x < −2 or 3 < x < 4
+x: 4 < x < 1
+v: x < 1 or x > 4
+o: Solve 2x² − 5x − 3 ≤ 0 || −[1//2] ≤ x ≤ 3
+o: Solve x² < 5x || 0 < x < 5
+
+@fc5
+w: Draw the lines. Find the corners. Try each corner.
+* Try each corner
+fig: graph({ x: [0, 4], y: [0, 4], u: 24, area: [[0, 0], [3, 0], [0, 3]], l: [[0, 3, 3, 0]], p: [[0, 0, '', 1], [3, 0, '', 1], [0, 3, '', 1]] })
+? The region is x ≥ 0, y ≥ 0, x + y ≤ 3. Find the greatest value of P = 2x + y.
+- Write the corners. || (0, 0)   (3, 0)   (0, 3)
+- Put (0, 0) in P. || 0 + 0 = 0
+- Put (3, 0) in P. || 6 + 0 = 6
+- Put (0, 3) in P. || 0 + 3 = 3
+- Take the greatest. || 6
+r: The greatest and the least value are at a corner.
+r: ≤ or ≥: solid line     < or >: dashed line
+r: Test a point to see which side is right.
+#
+fig: old('linprog')
+? R is the region x ≥ 0, y ≥ 1, x + y ≤ 5. P = 3x − 2y. Find the greatest value of P in R.
+- Write the corners. || (0, 1)   (0, 5)   (4, 1)
+- Put (0, 1) in P. || 0 − 2 = −2
+- Put (0, 5) in P. || 0 − 10 = −10
+- Put (4, 1) in P. || 12 − 2 = 10
+- Take the greatest. || 10
+= 10
+t: Must x and y be whole numbers? Then check the whole-number points near the corner.
+o: For the same R, find the least value of P. || −10
+o: Where does the line 3x + 4y = 24 cross the axes? || (8, 0) and (0, 6)

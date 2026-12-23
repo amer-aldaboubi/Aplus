@@ -1,0 +1,135 @@
+@fk1
+w: Integrate means go back. It is the opposite of differentiate.
+* Powers: add 1, then divide
+? Find ∫ (6x² + 4x) dx
+- 6x²: the power becomes 3. Divide by 3. || [6x³//3] = 2x³
+- 4x: the power becomes 2. Divide by 2. || [4x²//2] = 2x²
+- Add + c. || 2x³ + 2x² + c
+* With numbers on the sign
+? Work out int{0//2} 3x² dx
+- Integrate. || x³
+- Put in the top number, 2. || 2³ = 8
+- Subtract the bottom number, 0. || 8 − 0 = 8
+* sin, cos and e: divide by the number
+? Integrate cos 2x, sin 2x and e^{2x}
+- cos becomes sin. || [1//2] sin 2x + c
+- sin becomes MINUS cos. || −[1//2] cos 2x + c
+- e stays the same. || [1//2]e^{2x} + c
+r: x^{n} → [x^{n + 1}//n + 1]     e^{ax} → [1//a]e^{ax}
+r: sin ax → −[1//a] cos ax     cos ax → [1//a] sin ax
+r: No numbers on ∫: write + c.
+#
+? f′(x) = 6x² − 4x + 1 and f(1) = 5. Find f(x).
+- Integrate each part. || f(x) = 2x³ − 2x² + x + c
+- Put x = 1. The answer is 5. || 2 − 2 + 1 + c = 5
+- Solve it. || c = 4
+- Write f(x). || 2x³ − 2x² + x + 4
+= f(x) = 2x³ − 2x² + x + 4
+x: ∫ sin x dx = cos x + c
+v: ∫ sin x dx = −cos x + c
+o: Find ∫ (8x³ + 2) dx || 2x⁴ + 2x + c
+o: Work out int{0//1} e^{2x} dx || [1//2](e² − 1)
+o: Find ∫ sin 3x dx || −[1//3] cos 3x + c
+
+@fk2
+w: The integral tells you the area between the curve and the x-axis.
+* Area under a line
+fig: graph({ x: [0, 4], y: [0, 7], u: 18, area: [[0, 0], [3, 0], [3, 6]], l: [[0, 0, 3.4, 6.8]] })
+? Find the area under y = 2x from x = 0 to x = 3.
+- Write the integral. || int{0//3} 2x dx
+- Integrate. || x²
+- Put in 3, then subtract 0. || 9 − 0 = 9
+* Under the axis
+? An integral is −4. What is the area?
+- Under the x-axis the integral is negative. An area is positive. || 4
+r: Area = int{a//b} y dx
+r: No limits in the question? Solve y = 0.
+r: The curve crosses the axis? Do two integrals.
+#
+fig: old('areacurve')
+? Find the area between the curve y = 6x − x² and the x-axis.
+- Find where y = 0. || 6x − x² = 0 \\ x(6 − x) = 0 \\ x = 0   or   x = 6
+- Write the integral. || int{0//6} (6x − x²) dx
+- Integrate. || 3x² − [x³//3]
+- Put in 6. || 108 − 72 = 36
+- Subtract the value at 0. || 36 − 0 = 36
+= 36 square units
+x: one part is 5, the other is −3: area 2
+v: one part is 5, the other is −3: area 8
+o: Find the area under y = x² from x = 0 to x = 3. || [27//3] = 9
+o: Find the area under y = cos x from x = 0 to x = [π//2]. || 1
+
+@fk3
+w: Find where the two graphs meet. Then integrate top − bottom.
+* A line and a curve
+fig: graph({ x: [0, 3], y: [0, 5], u: 24, f: [[(x) => x * x, 0, 2.2]], l: [[0, 0, 2.45, 4.9]], p: [[0, 0, '', 1], [2, 4, '', 1]] })
+? Find the area between y = 2x and y = x².
+- Where do they meet? || x² = 2x \\ x = 0   or   x = 2
+- The line is on top. Top − bottom. || int{0//2} (2x − x²) dx
+- Integrate. || x² − [x³//3]
+- Put in 2. || 4 − [8//3] = [4//3]
+- Subtract the value at 0. || [4//3]
+r: Area = int{a//b} (top − bottom) dx
+r: The points where they meet give you the limits.
+#
+fig: old('areabetween')
+? Find the area between the curve y = x² and the line y = 2x + 3.
+- Where do they meet? || x² = 2x + 3 \\ x² − 2x − 3 = 0
+- Factorise and solve. || (x − 3)(x + 1) = 0 \\ x = 3   or   x = −1
+- The line is on top. || int{−1//3} (2x + 3 − x²) dx
+- Integrate. || x² + 3x − [x³//3]
+- Put in 3. || 9 + 9 − 9 = 9
+- Put in −1. || 1 − 3 + [1//3] = −[5//3]
+- Subtract. Minus a minus is plus. || 9 + [5//3] = [32//3]
+= [32//3] square units
+x: 9 − (−[5//3]) = 9 − [5//3]
+v: 9 − (−[5//3]) = 9 + [5//3]
+o: Find the area between y = x and y = x². || [1//2] − [1//3] = [1//6]
+o: Where do y = sin x and y = cos x meet, for 0 ≤ x ≤ [π//2]? || x = [π//4]
+
+@fk4
+w: Turn the area round the x-axis. It makes a solid. Square y, then integrate.
+* A straight line makes a cone
+? The area under y = x from x = 0 to x = 3 turns round the x-axis. Find the volume.
+- Square y. || y² = x²
+- Write the integral. π goes in front. || π int{0//3} x² dx
+- Integrate. || π × [x³//3]
+- Put in 3, then subtract 0. || π × 9 − 0 = 9π
+r: Volume = π int{a//b} y² dx
+r: Between two graphs: square each one first, then subtract.
+#
+? The area under y = 3x from x = 0 to x = 2 is rotated through 360° about the x-axis. Find the volume.
+- Square y. || (3x)² = 9x²
+- Write the integral. || π int{0//2} 9x² dx
+- Integrate. || π × 3x³
+- Put in 2. || π × 24 = 24π
+- Subtract the value at 0. || 24π − 0 = 24π
+= 24π cubic units
+x: (3x)² = 3x²
+v: (3x)² = 9x²
+o: The area under y = √x from x = 0 to x = 4 is rotated about the x-axis. Find the volume. || π × [16//2] = 8π
+o: The area under y = e^{x} from x = 0 to x = 1 is rotated about the x-axis. Find the volume. || [π//2](e² − 1)
+
+@fk5
+w: Now turn it round the y-axis. Use x² and the y numbers.
+* Make x² alone
+? The area between y = x², the y-axis and y = 2 turns round the y-axis. Find the volume.
+- Make x² alone. || x² = y
+- Use the y numbers: from 0 to 2. || π int{0//2} y dy
+- Integrate. || π × [y²//2]
+- Put in 2, then subtract 0. || π × 2 − 0 = 2π
+r: Volume = π int{c//d} x² dy
+r: c and d are y values.
+#
+? The area between y = x² + 1, the y-axis and the line y = 5 is rotated through 360° about the y-axis. Find the volume.
+- Make x² alone. || x² = y − 1
+- It starts at x = 0, so y = 1. It stops at y = 5. || from 1 to 5
+- Write the integral. || π int{1//5} (y − 1) dy
+- Integrate. || π([y²//2] − y)
+- Put in 5. || π(12.5 − 5) = 7.5π
+- Put in 1. || π(0.5 − 1) = −0.5π
+- Subtract. || 7.5π + 0.5π = 8π
+= 8π cubic units
+t: Do not use the x numbers as limits.
+o: y = 4 − x². Make x² the subject. || x² = 4 − y
+o: The area between y = 4 − x² and the positive axes is rotated about the y-axis. Find the volume. || 8π
