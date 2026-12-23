@@ -183,7 +183,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .txt{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:8px;background:#fff;padding:8px 14px;font-size:17px}
 .chk{display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px;cursor:pointer}
 .chk input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid var(--ink);background:#fff;cursor:pointer}
-.chk input:checked{background:repeating-linear-gradient(135deg,var(--cover) 0 2.5px,var(--hatch) 2.5px 4.5px)}
+.chk input:checked{background:var(--cover) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 12.500l4.300 4.300L18.500 7.500'/%3E%3C/svg%3E") center/88% no-repeat;border-color:var(--cover)}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:8px}
 .seg button{min-height:48px;border:2px solid var(--ink);border-radius:8px;background:#fff;font-weight:700;padding:4px 8px}
 .seg button[aria-pressed='true']{background:var(--ink);color:#fff}
