@@ -8,7 +8,8 @@ import { levelOf } from '../rewards/rewards';
 import { Medal } from '../rewards/Medal';
 import { GlobalSearch } from '../features/search/GlobalSearch';
 import { LINKS } from './links';
-import { IconHome, IconGrid, IconSearch, IconChart, IconGame, IconDown, IconDoc, IconSlides, IconCalendar, IconTarget, IconChat, IconExam, IconLogout, IconTeacher, IconUser, IconPrint, IconLock, IconMenu, IconClose, IconSpark } from '../ui/Icons';
+import { insideApp } from './InstallApp';
+import { IconHome, IconGrid, IconSearch, IconChart, IconGame, IconDown, IconDoc, IconSlides, IconCalendar, IconTarget, IconChat, IconExam, IconLogout, IconTeacher, IconUser, IconPrint, IconLock, IconMenu, IconClose, IconSpark, IconDownload } from '../ui/Icons';
 
 
 function useOutside(ref, onOut) {
@@ -121,6 +122,7 @@ export function Header({ onSearch }) {
                 <MenuItem key={k} href={l.href} icon={l.icon}>{l.label}</MenuItem>
               ))}
               <MenuItem href="pworksheets.html" icon={IconPrint}>Printable worksheets</MenuItem>
+              {!insideApp() && <MenuItem href="install.html" icon={IconDownload}>Get the app</MenuItem>}
               {hub.isTeacher && <MenuItem onClick={() => go('teacher')} icon={IconTeacher} colour="#2F6FE4">Teacher dashboard</MenuItem>}
             </Dropdown>
           </nav>
@@ -191,6 +193,7 @@ export function Header({ onSearch }) {
                 <MenuItem key={k} href={l.href} icon={l.icon}>{l.label}</MenuItem>
               ))}
               <MenuItem href="pworksheets.html" icon={IconPrint}>Printable worksheets</MenuItem>
+              {!insideApp() && <MenuItem href="install.html" icon={IconDownload}>Get the app</MenuItem>}
               {hub.isTeacher && <MenuItem onClick={() => go('teacher')} icon={IconTeacher} colour="#2F6FE4">Teacher dashboard</MenuItem>}
               <div className="border-t my-2" style={{ borderColor: 'var(--color-line)' }} />
               <MenuItem onClick={hub.signOut} icon={guest ? IconUser : IconLogout}>{guest ? 'Sign in' : 'Sign out'}</MenuItem>

@@ -18,6 +18,7 @@ import { Reviews } from './Reviews';
 import { SiteStats } from '../auth/SignIn';
 import { IconChevron, IconBook, IconPrint, IconGame, IconChart, IconTeacher, IconFire, IconSpark } from '../../ui/Icons';
 import { ProgressBar } from '../../ui/primitives';
+import { InstallStrip } from '../../app/InstallApp';
 
 function greeting() {
   const h = new Date().getHours();
@@ -562,6 +563,7 @@ export function HomePage() {
           </div>
         ) : null}
       </div>
+      <InstallStrip />
       {sid ? <SubjectHome key={sid} sid={sid} onBack={back} /> : <SubjectPicker onPick={pick} />}
       <div className="grid gap-4 mt-8" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px,100%), 1fr))' }}>
         <Noticeboard />

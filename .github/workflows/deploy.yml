@@ -42,6 +42,10 @@ jobs:
           cp manifest.webmanifest *.png *.jpg theme.css site/ 2>/dev/null || true
           cp episode1.mp4 site/ 2>/dev/null || true
           for f in worksheets pworksheets slides recommend feedback daily exam analytics welcome revision; do cp "$f.html" site/; done
+          # The Hub as an app on the phone: the start script, the install page, the no-internet page, the PDF page and its reader
+          cp appmode.js install.html offline.html pdf.html site/
+          cp -r pdfjs site/pdfjs
+          cp -r appshots site/appshots
           [ -d slides ] && cp -r slides site/slides || true
           [ -d revision ] && cp -r revision site/revision || true
           [ -d notes ] && cp -r notes site/notes || true

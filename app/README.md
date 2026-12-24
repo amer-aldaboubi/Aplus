@@ -20,3 +20,11 @@ Layout:
 - `src/rewards/` — levels, badges, medals, popups, certificates
 - `src/games/` — Game Zone and the five mini-games
 - `src/ui/` — icons and small primitives; `src/index.css` holds the design tokens
+
+The app on the phone (link for students: https://amer-aldaboubi.github.io/Aplus/install.html):
+
+- `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png` at the repository root: name, colours, icon
+- `install.html` — the steps for iPhone, Android and computer; `app-card.jpg` is the picture WhatsApp shows with the link, `appshots/` the pictures Android shows before installing
+- `appmode.js` — runs first on every page: knows when the Hub was opened from its icon, keeps the browser's install question for the button, watches the Google sign-in inside the app, and sends PDFs to `pdf.html` inside the iPhone app (a PDF opened there by itself has no way back). `src/app/InstallApp.jsx` uses it
+- `sw.js` + `offline.html` — network first, so updates always arrive; the cached copy only without internet
+- New files at the repository root must be added to the copy list in `.github/workflows/deploy.yml`

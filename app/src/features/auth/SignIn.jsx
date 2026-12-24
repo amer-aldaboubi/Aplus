@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { useHub, suggestedName } from '../../app/HubContext';
 import { IconUser } from '../../ui/Icons';
+import { InstallLink, SignInHelp, insideApp } from '../../app/InstallApp';
 
 export function LoadingScreen() {
   return (
@@ -44,9 +45,18 @@ export function SignInScreen() {
   const hub = useHub();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  const [fails, setFails] = useState(0); // inside the installed app: how many times Google did not finish
   async function signIn(asTeacher) {
-    setBusy(true);
     setErr('');
+    if (insideApp() && hub.mode === 'firebase') {
+      // The installed app: the Google window can close without an answer, so appmode.js watches it.
+      window.APPMODE.google(() => hub.backend.signIn(asTeacher), (e, n) => {
+        setFails(n);
+        setErr(navigator.onLine === false ? 'No internet. Check your connection and try again.' : 'Sign-in did not finish. Tap the button and try again.');
+      });
+      return;
+    }
+    setBusy(true);
     try {
       await hub.backend.signIn(asTeacher);
     } catch {
@@ -76,9 +86,11 @@ export function SignInScreen() {
           <button onClick={hub.continueAsGuest} className="btn btn-secondary btn-lg w-full mt-2"><IconUser size={18} /> Use as guest</button>
           <div className="faint text-[12px] mt-2">Guests can practise everything. Progress is saved only when you sign in.</div>
           {(hub.error || err) && <div className="text-[14px] mt-3 font-semibold" style={{ color: 'var(--color-bad-500)' }}>{hub.error || err}</div>}
+          {fails > 1 && <SignInHelp />}
           {hub.config.domain && hub.mode === 'firebase' && <div className="faint text-[12px] mt-3">School accounts: only @{hub.config.domain} can sign in.</div>}
         </div>
 
+        {!insideApp() && <InstallLink className="btn btn-secondary mt-4 no-underline">Get the app on your phone</InstallLink>}
         <div className="mt-5"><SiteStats /></div>
       </div>
     </div>

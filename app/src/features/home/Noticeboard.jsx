@@ -13,6 +13,7 @@ import { IconPencil } from '../../ui/Icons';
 import { Empty } from '../../ui/primitives';
 
 export const WHATS_NEW = [
+  { d: '25 Dec', t: '\u{1F4F1} New: the Hub is an app', x: 'Put the A+ icon on your iPhone or Android screen and open the Hub with one tap. Free, no app store.', u: 'install.html' },
   { d: '24 Dec', t: '\u{1F3AE} New: a game for every topic', x: 'Maths A, Further Pure and Statistics 1. Every topic has its own short missions, and the last two are real past paper questions. Open a topic and tap Game.', u: 'play/' },
   { d: '23 Dec', t: '\u{1F4DA} New: simple notes for every exam idea', x: 'Maths A Paper 1 and Paper 2, Further Pure and Statistics 1. Each idea has a short rule, one example and one common mistake. Each part has its own worksheet with answers.', u: 'notes.html' },
   { d: '15 Nov', t: '\u{1F4DA} New: Notes for every topic', x: 'Open any Maths A, Further Pure or Statistics 1 topic and tap the green Notes button: a worksheet and a homework (PDF) covering every exam idea, with worked examples and extra Hub questions.', u: 'notes.html' },

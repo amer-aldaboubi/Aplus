@@ -18,6 +18,8 @@ export function RouterProvider({ initial, children }) {
   }, []);
   useEffect(() => {
     if (route.name !== 'home') history.pushState({ r: route.name }, '');
+    // The installed app opens fresh after a long sleep, but never in the middle of a test.
+    if (window.APPMODE) window.APPMODE.busy = () => route.name === 'test';
   }, [route]);
   return <RouterContext.Provider value={{ route, go }}>{children}</RouterContext.Provider>;
 }

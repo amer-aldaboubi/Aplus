@@ -1,1 +1,105 @@
-{"name":"aplus","short_name":"aplus","start_url":"./","scope":"./","display":"standalone","background_color":"#F6F8FC","theme_color":"#1A4FB8","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+{
+ "id": "/Aplus/",
+ "name": "A+ Maths Hub",
+ "short_name": "A+ Maths",
+ "description": "Past-paper questions with mark schemes, simple notes, worksheets and a game for every topic. Edexcel IGCSE Maths A, Further Pure Maths and Statistics 1.",
+ "lang": "en",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#1b2f5e",
+ "theme_color": "#1b2f5e",
+ "categories": [
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Simple notes",
+   "url": "./notes.html",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Topic games",
+   "url": "./play/",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Printable worksheets",
+   "url": "./pworksheets.html",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "appshots/1.jpg",
+   "sizes": "780x1560",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Choose your subject"
+  },
+  {
+   "src": "appshots/2.jpg",
+   "sizes": "780x1560",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Past-paper questions by chapter"
+  },
+  {
+   "src": "appshots/3.jpg",
+   "sizes": "780x1560",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Maths dictionary"
+  },
+  {
+   "src": "appshots/4.jpg",
+   "sizes": "780x1560",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "A game for every topic"
+  }
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://amer-aldaboubi.github.io/Aplus/manifest.webmanifest"
+  }
+ ]
+}
