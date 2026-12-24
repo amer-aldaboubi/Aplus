@@ -1,7 +1,7 @@
 /* Home, part, sheets, words and "me" screens. */
 import React, { useEffect, useMemo, useState } from 'react';
 import { ALL_TERMS } from '../data/glossary';
-import { ALL_IDEAS, BOOKS, paperById, questionsFor, whereIs } from './data';
+import { gamesOf, ALL_IDEAS, BOOKS, paperById, questionsFor, whereIs } from './data';
 import { Bar, Contents, Idea, PaperTabs, Spread, firstOpen, plural, totals } from './parts';
 import { clearAll, ideaState, mistakes, nextStep, partState, setLast, setName, setPaper, setRead, useBook } from './store';
 import { APlus, Fold, Icon, Line, State, T, Tabs } from './ui';
@@ -56,6 +56,7 @@ const File = ({ href, icon, name, sub, out }) => <a className="file" href={href}
 const More = ({ paper }) => (
   <>
     <File href="#/test" icon="test" name="Test yourself" sub="Pick the parts and how many questions. You mark it yourself" />
+    <File href="play/" icon="game" name="Topic games" sub="One game for every topic, with real exam questions" />
     <File href="#/sheets" icon="sheet" name="Notes and worksheets to print" sub="For every part, with answers" />
     <File href="#/find" icon="book" name="Maths words" sub={`${ALL_TERMS.length} words in simple English`} />
     <File href={paper.all} out icon="sheet" name="The whole book" sub={`All ${paper.parts.length} parts of simple notes in one PDF`} />
@@ -88,6 +89,7 @@ export function PartView({ paper, part, open }) {
                 <a key={x.id} className="row" href={`#/q/${x.id}/${firstOpen(s, x.id)}`}><span className="no">{i + 1}</span><span className="tx"><span className="nm"><T t={x.t} /></span><span className="sub"><span>{d ? `${d} of ${plural(q.length, 'question')} done` : plural(q.length, 'question')}</span></span></span></a>
               ) : null; })}
               <div className="in" style={{ paddingTop: 16, paddingBottom: 24 }}><a className="btn2" href={`#/test/${paper.id}/${part.id}`}>Test me on this part</a></div>
+              <div className="in" style={{ paddingBottom: 24 }}>{gamesOf(part).map((g) => <File key={g.id} href={'play/#' + g.id} icon="game" name={'Game: ' + g.name} sub="Short missions, then real past paper questions" />)}</div>
             </>
           )}
           {tab === 'print' && (

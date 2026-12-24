@@ -20,6 +20,7 @@ main{max-width:960px;margin:0 auto;padding:16px}
 .files a{background:#fff;border:1px solid #b9cad4;border-radius:10px;padding:9px 13px;color:var(--ink);text-decoration:none;font-size:14.5px;flex:1 1 200px;max-width:320px}
 .files a:hover,.files a:focus-visible{border-color:var(--navy)}.files a b{display:block;color:var(--navy)}
 .files a.main{background:#e6f2f7;border-color:var(--navy)}
+.files a.gm{background:#fdeee2;border-color:#c2410c}.files a.gm b{color:#9a3209}
 h2.sec{font-size:17px;margin:24px 0 4px}
 @media(max-width:480px){.files a{max-width:none}}
 </style></head><body>
@@ -33,6 +34,10 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function get(L,k){return L.filter(function(x){return x.k===k})[0]}
 function file(u,t,d,main){return '<a'+(main?' class="main"':'')+' href="'+esc(u)+'" target="_blank" rel="noopener"><b>'+t+'</b><span class="mut">'+d+'</span></a>'}
 function oldFiles(t){return (t.f.ws?file(t.f.ws,'📄 Long worksheet','Rules, examples and past-paper questions'):'')+(t.f.hw?file(t.f.hw,'🏠 Homework','Past-paper questions to do at home'):'')}
+var GN={"m01":"HCF, LCM, primes and fractions","m02":"Powers, surds and standard form","m03":"Bounds and accuracy","m04":"Percentages","m05":"Ratio and proportion","m06":"Units and compound measures","m07":"Algebra: expand and factorise","m08":"Formulae","m09":"Linear and simultaneous equations","m10":"Quadratic equations","m11":"Inequalities","m12":"Sequences","m13":"Functions","m14":"Graphs and coordinates","m15":"Calculus","m16":"Sets and Venn diagrams","m17":"Angles, polygons and circle theorems","m18":"Pythagoras and trigonometry","m19":"Area, perimeter and volume","m20":"Similarity and congruence","m21":"Transformations","m22":"Vectors","m23":"Bearings, constructions and loci","m24":"Statistics","m25":"Probability","m26":"Quadrilaterals"},GP={"p1":[["m01","m03"],["m02"],["m16"],["m07"],["m09","m10"],["m14"],["m17","m26"],["m18"],["m19"],["m06"],["m25","m24"]],"p2":[["m01","m02"],["m04"],["m05"],["m08","m09"],["m11"],["m12"],["m13"],["m15","m14"],["m17"],["m23"],["m19","m20"],["m22","m21"],["m24"]]};
+/* the topic games (play/): the best result is kept on this device */
+function best(id){try{var g=(JSON.parse(localStorage.play_games||'{}')||{})[id];return g&&g.best?'Your best: '+g.best+' of '+g.of+' stars':''}catch(e){return ''}}
+function game(id,name){return '<a class="gm" href="play/#'+id+'"><b>🎮 Game'+(name?': '+esc(name):'')+'</b><span class="mut">'+(best(id)||'Short missions, then real past-paper questions')+'</span></a>'}
 var TABS=NEW.map(function(x){return [x.k,x.name]}).concat([['m','Maths A by topic']]);
 function show(k,focus){
  if(!TABS.some(function(t){return t[0]===k}))k=TABS[0][0];
@@ -42,7 +47,7 @@ function show(k,focus){
   S.parts.forEach(function(p){
    var c=(p.n<10?'0':'')+p.n,o=O&&O.topics.filter(function(t){return t.c===c})[0];
    h+='<div class="topic" id="'+k+c+'"><h2>'+p.n+'. '+esc(p.t)+'</h2><div class="mut">'+p.i.map(esc).join(' · ')+'</div><div class="files">'+
-    file(p.f,'📘 Simple notes',p.i.length+' ideas, each with one example',1)+(p.w?file(p.w,'📝 Worksheet',p.q+' past-paper questions, '+p.m+' marks, with answers',1):'')+(o?oldFiles(o):'')+'</div></div>';
+    file(p.f,'📘 Simple notes',p.i.length+' ideas, each with one example',1)+(p.w?file(p.w,'📝 Worksheet',p.q+' past-paper questions, '+p.m+' marks, with answers',1):'')+(GP[k]?GP[k][p.n-1].map(function(g){return game(g,GN[g])}).join(''):game(k+c))+(o?oldFiles(o):'')+'</div></div>';
   });
   if(O){var rest=O.topics.filter(function(t){return !S.parts.some(function(p){return +t.c===p.n})});
    if(rest.length)h+='<h2 class="sec">More</h2>'+rest.map(function(t){return '<div class="topic" id="'+k+t.c+'"><h2>'+esc(t.n)+'</h2><div class="files">'+oldFiles(t)+'</div></div>'}).join('');}
@@ -50,7 +55,7 @@ function show(k,focus){
   h+='<p class="mut">The same chapters as the Practice page. Each one has a long worksheet and a homework.</p>';
   O.topics.forEach(function(t){
    var L=(MAP[k+t.c]||[]).map(function(m){var b=get(NEW,m[0]),p=b.parts[m[1]-1];return file(p.f,'📘 '+esc(p.t),'Simple notes · Paper '+m[0].slice(1),1)}).join('');
-   h+='<div class="topic" id="'+k+t.c+'"><h2>'+(+t.c)+'. '+esc(t.n)+'</h2><div class="files">'+L+oldFiles(t)+'</div></div>';
+   h+='<div class="topic" id="'+k+t.c+'"><h2>'+(+t.c)+'. '+esc(t.n)+'</h2><div class="files">'+L+game(k+t.c)+oldFiles(t)+'</div></div>';
   });
  }
  app.innerHTML=h;

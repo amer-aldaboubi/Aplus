@@ -262,6 +262,7 @@ function QuickLinks() {
         ))}
         <Item icon={IconPrint} label="Printable worksheets" href="pworksheets.html" colour="#64748B" />
         <Item icon={IconBook} label="Notes (worksheets & homework)" href="notes.html" colour="#2E7D4F" />
+        <Item icon={IconGame} label="Topic games" href="play/" colour="#C2410C" />
         {!guest && <Item icon={IconGame} label="Game Zone" onClick={() => emit(EV.OPEN_GAMES)} colour="#D4A62A" />}
         {hub.isTeacher && <Item icon={IconTeacher} label="Teacher dashboard" onClick={() => go('teacher')} colour="#1B2F5E" />}
       </div>
@@ -517,6 +518,7 @@ function SubjectHome({ sid, onBack }) {
           ))}
           <a href="pworksheets.html" className="nh-tool" style={{ background: '#8B4DFF' }}>Printable worksheets</a>
           <a href="notes.html" className="nh-tool" style={{ background: '#00A884' }}>Notes</a>
+          <a href="play/" className="nh-tool" style={{ background: '#C2410C' }}>Topic games</a>
           {!hub.isGuest && <button className="nh-tool" style={{ background: '#E6A800' }} onClick={() => emit(EV.OPEN_GAMES)}>Game Zone</button>}
           {hub.isTeacher && <button className="nh-tool" style={{ background: '#1B2F5E' }} onClick={() => go('teacher')}>Teacher dashboard</button>}
         </div>

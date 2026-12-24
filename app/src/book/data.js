@@ -14,6 +14,11 @@ const paper = (id, name, file, exams, parts, ideas, inPart) => ({
     return { id: p.id, n: p.n, t: p.t, paper: id, pdf: base + '.pdf', sheet: base + '_Worksheet.pdf', ideas: ideas.filter((x) => inPart(x, p)).map((x) => ({ ...x, ...EASY[x.id] })) };
   }),
 });
+/** The topic games (play/) that belong to each part. */
+const GAMES = { p1: [['m01', 'm03'], ['m02'], ['m16'], ['m07'], ['m09', 'm10'], ['m14'], ['m17', 'm26'], ['m18'], ['m19'], ['m06'], ['m25', 'm24']], p2: [['m01', 'm02'], ['m04'], ['m05'], ['m08', 'm09'], ['m11'], ['m12'], ['m13'], ['m15', 'm14'], ['m17'], ['m23'], ['m19', 'm20'], ['m22', 'm21'], ['m24']] };
+const GAME_NAMES = {'m01': 'HCF, LCM, primes and fractions', 'm02': 'Powers, surds and standard form', 'm03': 'Bounds and accuracy', 'm04': 'Percentages', 'm05': 'Ratio and proportion', 'm06': 'Units and compound measures', 'm07': 'Algebra: expand and factorise', 'm08': 'Formulae', 'm09': 'Linear and simultaneous equations', 'm10': 'Quadratic equations', 'm11': 'Inequalities', 'm12': 'Sequences', 'm13': 'Functions', 'm14': 'Graphs and coordinates', 'm15': 'Calculus', 'm16': 'Sets and Venn diagrams', 'm17': 'Angles, polygons and circle theorems', 'm18': 'Pythagoras and trigonometry', 'm19': 'Area, perimeter and volume', 'm20': 'Similarity and congruence', 'm21': 'Transformations', 'm22': 'Vectors', 'm23': 'Bearings, constructions and loci', 'm24': 'Statistics', 'm25': 'Probability', 'm26': 'Quadrilaterals'};
+export const gamesOf = (part) => (GAMES[part.paper] ? GAMES[part.paper][part.n - 1].map((id) => ({ id, name: GAME_NAMES[id] })) : [{ id: part.paper + String(part.n).padStart(2, '0'), name: part.t }]);
+
 const first = (x, p) => x.id[0] === p.id;
 const chap = (x, p) => x.c === p.id;
 
