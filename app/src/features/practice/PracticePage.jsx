@@ -14,7 +14,7 @@ import { DictTap } from '../glossary/DictTap';
 import { QuestionBar } from './QuestionBar';
 import { ActivityBar, TrayButtons, useRelease } from './teacherTools';
 import { SimilarQuestions } from './SimilarQuestions';
-import { ChapterSidebar, TaskSidebar } from './Sidebar';
+import { ChapterSidebar, ChapterQuestions, TaskSidebar } from './Sidebar';
 import { IconMenu, IconHome, IconZoomIn, IconZoomOut, IconCalc, IconLock, IconChevron, IconBack } from '../../ui/Icons';
 
 const MOTIVATION = ['You can do this!', 'Every mistake is a step forward', 'Practice makes progress', 'Aim high – go for the A*', 'Think. Try. Check. Improve.', 'Believe in your brain', 'Small steps every day', 'Hard work beats talent'];
@@ -93,6 +93,20 @@ function Welcome({ S, topic, wide, onOpen }) {
         {!wide && <button onClick={onOpen} className="btn btn-lg mt-2" style={{ background: S.accent, color: S.ink }}><IconMenu size={18} /> Open chapters</button>}
         <div className="faint text-[13px] mt-6">Created by Dr. Amer Al-Daboubi</div>
       </div>
+    </div>
+  );
+}
+
+/** Small screens: the chosen chapter opens on the page itself, so no question list is hidden behind the Chapters button. */
+function ChapterPage({ sid, topic, chaps, list, level, onPick, onReset, S }) {
+  return (
+    <div className="card anim-fade-up p-3" style={{ borderTop: '4px solid ' + S.accent }}>
+      <div className="font-bold text-[15px] mb-2.5">{list.length ? 'Pick a question to start' : 'No questions match your filters'}</div>
+      {list.length ? (
+        <ChapterQuestions roomy sid={sid} tc={topic} ti={chaps.findIndex((c) => c.c === topic)} list={list} level={level} current={null} onPick={onPick} ordered={list} />
+      ) : (
+        <button onClick={onReset} className="btn btn-lg w-full" style={{ background: S.accent, color: S.ink }}>Show all questions</button>
+      )}
     </div>
   );
 }
@@ -217,7 +231,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
     <ChapterSidebar sid={sid} setSid={changeSubject} chapters={chaps} questions={all} paper={paper} setPaper={(p) => { setPaper(p); setCur(null); }} source={source} setSource={(v) => { setSource(v); setCur(null); }} level={level} setLevel={(l) => { setLevel(l); setCur(null); }} topic={topic} setTopic={(t) => { setTopic(t); setCur(null); }} current={cur} onPick={pick} ordered={list} S={S} />
   );
 
-  const title = q ? (task ? (task.title || (task.ch ? 'Challenge' : 'Class task')) : topic + '. ' + chapterName(sid, topic)) : S.title;
+  const title = q ? (task ? (task.title || (task.ch ? 'Challenge' : 'Class task')) : topic + '. ' + chapterName(sid, topic)) : !wide && topic && !task ? topic + '. ' + chapterName(sid, topic) : S.title;
   const tool = (st && st.tool) || 'type';
   const Tab = ({ on, children, onClick, disabled }) => (
     <button onClick={onClick} disabled={disabled} className="btn btn-sm" style={{ background: on ? S.accent : '#fff', color: on ? S.ink : 'var(--color-ink)', border: '1px solid ' + (on ? S.accent : 'var(--color-line-strong)'), opacity: disabled ? 0.4 : 1 }}>{children}</button>
@@ -247,7 +261,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
         </div>
       )}
 
-      <main className="flex-1 min-w-0 pb-tabbar" style={{ padding: wide ? '18px 24px 24px' : '12px 12px 24px' }}>
+      <main className="flex-1 min-w-0 pb-tabbar" style={wide ? { padding: '18px 24px 24px' } : { paddingTop: 12, paddingLeft: 12, paddingRight: 12 }}>
         <div className="mx-auto" style={{ maxWidth: 980 }}>
           <ActivityBar tray={tray} onHome={home} />
 
@@ -273,7 +287,9 @@ export function PracticePage({ sid0, tc0, key0 }) {
             )}
           </div>
 
-          {!q && <Welcome S={S} topic={topic} wide={wide} onOpen={() => setDrawer(true)} />}
+          {!q && (!wide && topic && !task
+            ? <ChapterPage sid={sid} topic={topic} chaps={chaps} list={list} level={level} onPick={pick} onReset={() => { setPaper('all'); setSource('all'); setLevel(-1); }} S={S} />
+            : <Welcome S={S} topic={topic} wide={wide} onOpen={() => setDrawer(true)} />)}
 
           {q && (
             <div key={q.k} className="anim-fade-up">
@@ -282,7 +298,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
                 <Tab on={st.view === 'ms'} onClick={() => patch({ view: 'ms' })} disabled={book || !(st.shown && !classTask)}>Mark scheme</Tab>
                 {solSteps && <Tab on={st.view === 'sol'} onClick={() => patch({ view: 'sol' })} disabled={!(st.shown && !classTask)}>🪄 Step-by-step solution <span style={{ background: '#dc2626', color: '#fff', fontSize: 10, fontWeight: 800, borderRadius: 6, padding: '1px 5px', marginLeft: 4 }}>NEW</span></Tab>}
               </div>
-              <div ref={box} className="card" style={{ border: '3px solid ' + S.accent, height: wide ? 'calc(100vh - 300px)' : '68vh', minHeight: 320, overflow: 'auto', WebkitOverflowScrolling: 'touch', padding: 4 }}>
+              <div ref={box} className="card" style={{ border: '3px solid ' + S.accent, maxHeight: wide ? 'max(320px, calc(100vh - 300px))' : 'max(320px, 68vh)', minHeight: 120, overflow: 'auto', scrollbarGutter: 'stable', WebkitOverflowScrolling: 'touch', padding: 4 }}>
                 {st.view === 'q' ? (
                   qImg.url ? <PageImage src={qImg.url} zoom={zq} boxW={boxW} /> : <div className="p-12 text-center muted">{qImg.err ? 'Could not load this question. Check your connection and try again.' : <><div className="spinner mb-3" />Loading question…</>}</div>
                 ) : st.view === 'sol' ? (

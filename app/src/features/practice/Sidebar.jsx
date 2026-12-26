@@ -1,5 +1,5 @@
 /* Left panel: subject switcher, paper + level filters, chapters with grouped questions — or the task list in task mode. */
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { SUBJECTS, SUBJECT_IDS, LEVELS, CHAPTER_COLOURS, shortSeries, paperNumber, groupQuestions, isBook } from '../../data/subjects';
 import { doneState } from '../../data/local';
 import { IconGame, IconBook, IconDown, IconPrint, IconCheck } from '../../ui/Icons';
@@ -42,8 +42,56 @@ export function TaskSidebar({ task, questions, states, current, onPick, S, teach
   );
 }
 
+/** One chapter's links (worksheets, notes, game) and its grouped questions. Used in the side panel and, on small screens, on the chapter page itself (roomy). */
+export function ChapterQuestions({ sid, tc, ti, list, level, current, onPick, ordered, roomy }) {
+  return (
+    <>
+      <div className="flex flex-wrap gap-1.5 mb-2">
+        <a href={'pworksheets.html#' + sid + '/' + ti} className="btn btn-sm btn-navy no-underline"><IconPrint size={14} /> Printable worksheets</a>
+        {typeof window !== 'undefined' && window.APNOTES && window.APNOTES[sid + tc] && (
+          <a href={'notes.html#' + sid + tc} className="btn btn-sm no-underline" style={{ background: '#2E7D4F', color: '#fff' }}><IconBook size={14} /> Notes</a>
+        )}
+        {['m', 'f', 's'].includes(sid) && (
+          <a href={'play/#' + sid + tc} className="btn btn-sm no-underline" style={{ background: '#C2410C', color: '#fff' }}><IconGame size={14} /> Game</a>
+        )}
+      </div>
+      {groupQuestions(list, sid, tc, level).map((g) =>
+        g.items.length ? (
+          <div key={g.label} className="mb-2">
+            <div className="label flex items-center gap-1.5 px-1 pb-1" style={{ color: g.id === 1 ? '#9A7B05' : g.c }}>
+              <span className="w-2.5 h-2.5 rounded-sm" style={{ background: g.c }} /> {g.label} <span className="opacity-60">{g.items.length}</span>
+            </div>
+            <div className="grid gap-[3px]">
+              {g.items.map((q) => {
+                const lv = g.sub ? LEVELS[q.d] : g;
+                const on = current === q.k;
+                const st = doneState(q.k);
+                return (
+                  <button key={q.k} onClick={() => onPick(q.k)} className={'flex items-center gap-2 text-left rounded-lg px-2 ' + (roomy ? 'py-3 text-[14px]' : 'py-1.5 text-[13px]')} style={{ background: on ? lv.c : lv.tint || '#fff', color: on ? lv.fg || '#fff' : 'var(--color-ink)', borderLeft: '4px solid ' + lv.c }}>
+                    <span className="w-[9px] h-[9px] rounded-full shrink-0" style={{ border: '1.5px solid ' + (on ? lv.fg || '#fff' : lv.c), background: dotColour(st) }} />
+                    <span className="font-extrabold tnum" style={{ minWidth: 30 }}>{ordered.findIndex((x) => x.k === q.k) + 1}.</span>
+                    <span className="flex-1">{isBook(q) ? 'Book ' + q.p.replace('Ch', 'Ch ').replace('p', ' p') : shortSeries(q.s) + ' · ' + q.p.replace('Paper ', 'P')} · Q{q.n} <span className="tnum font-bold" style={{ opacity: 0.6, fontSize: 11 }}>{q.code}</span></span>
+                    {!isBook(q) && <span className="opacity-75 tnum">{q.m}m</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : null,
+      )}
+    </>
+  );
+}
+
 export function ChapterSidebar({ sid, setSid, chapters, questions, paper, setPaper, source, setSource, level, setLevel, topic, setTopic, current, onPick, ordered, S }) {
   const [subjOpen, setSubjOpen] = useState(false);
+  const scroller = useRef(null);
+  useEffect(() => {
+    // Arriving from the home page (or opening the panel) with a chapter already chosen: bring that chapter into view.
+    const box = scroller.current;
+    const el = box && box.querySelector('[data-open-chapter]');
+    if (el) box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top;
+  }, []);
   const hasBook = questions.some((q) => isBook(q));
   const filt = (q) => (paper === 'all' || paperNumber(q.p) === paper) && (source === 'all' || (source === 'book') === isBook(q)) && (level < 0 || q.d === level);
   return (
@@ -88,14 +136,14 @@ export function ChapterSidebar({ sid, setSid, chapters, questions, paper, setPap
         ))}
       </div>
       <div className="label px-4 pt-1 pb-1.5">Chapters</div>
-      <div className="flex-1 overflow-y-auto px-2 pb-5">
+      <div ref={scroller} className="flex-1 overflow-y-auto px-2 pb-5">
         {chapters.map((t, ti) => {
           const colour = CHAPTER_COLOURS[ti % CHAPTER_COLOURS.length];
           const open = topic === t.c;
           const list = questions.filter((q) => q.tc === t.c && filt(q));
           const marked = list.filter((q) => doneState(q.k)).length;
           return (
-            <div key={t.c} className="mb-1">
+            <div key={t.c} className="mb-1" data-open-chapter={open ? '' : undefined}>
               <button onClick={() => setTopic(open ? null : t.c)} disabled={!list.length} className="w-full flex items-center gap-2 text-left rounded-lg px-2.5 py-2" style={{ background: open ? '#fff' : 'transparent', border: '1px solid ' + (open ? colour : 'transparent'), opacity: list.length ? 1 : 0.35 }}>
                 <span className="w-2 h-2 rounded-full shrink-0" style={{ background: colour }} />
                 <span className="flex-1 text-[13.5px] font-semibold">{t.c}. {t.n}</span>
@@ -103,39 +151,7 @@ export function ChapterSidebar({ sid, setSid, chapters, questions, paper, setPap
               </button>
               {open && (
                 <div className="pl-2.5 pt-1.5 pb-1.5">
-                  <div className="flex flex-wrap gap-1.5 mb-2">
-                    <a href={'pworksheets.html#' + sid + '/' + ti} className="btn btn-sm btn-navy no-underline"><IconPrint size={14} /> Printable worksheets</a>
-                    {typeof window !== 'undefined' && window.APNOTES && window.APNOTES[sid + t.c] && (
-                      <a href={'notes.html#' + sid + t.c} className="btn btn-sm no-underline" style={{ background: '#2E7D4F', color: '#fff' }}><IconBook size={14} /> Notes</a>
-                    )}
-                    {['m', 'f', 's'].includes(sid) && (
-                      <a href={'play/#' + sid + t.c} className="btn btn-sm no-underline" style={{ background: '#C2410C', color: '#fff' }}><IconGame size={14} /> Game</a>
-                    )}
-                  </div>
-                  {groupQuestions(list, sid, t.c, level).map((g) =>
-                    g.items.length ? (
-                      <div key={g.label} className="mb-2">
-                        <div className="label flex items-center gap-1.5 px-1 pb-1" style={{ color: g.id === 1 ? '#9A7B05' : g.c }}>
-                          <span className="w-2.5 h-2.5 rounded-sm" style={{ background: g.c }} /> {g.label} <span className="opacity-60">{g.items.length}</span>
-                        </div>
-                        <div className="grid gap-[3px]">
-                          {g.items.map((q) => {
-                            const lv = g.sub ? LEVELS[q.d] : g;
-                            const on = current === q.k;
-                            const st = doneState(q.k);
-                            return (
-                              <button key={q.k} onClick={() => onPick(q.k)} className="flex items-center gap-2 text-left rounded-lg px-2 py-1.5 text-[13px]" style={{ background: on ? lv.c : lv.tint || '#fff', color: on ? lv.fg || '#fff' : 'var(--color-ink)', borderLeft: '4px solid ' + lv.c }}>
-                                <span className="w-[9px] h-[9px] rounded-full shrink-0" style={{ border: '1.5px solid ' + (on ? lv.fg || '#fff' : lv.c), background: dotColour(st) }} />
-                                <span className="font-extrabold tnum" style={{ minWidth: 30 }}>{ordered.findIndex((x) => x.k === q.k) + 1}.</span>
-                                <span className="flex-1">{isBook(q) ? 'Book ' + q.p.replace('Ch', 'Ch ').replace('p', ' p') : shortSeries(q.s) + ' · ' + q.p.replace('Paper ', 'P')} · Q{q.n} <span className="tnum font-bold" style={{ opacity: 0.6, fontSize: 11 }}>{q.code}</span></span>
-                                {!isBook(q) && <span className="opacity-75 tnum">{q.m}m</span>}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    ) : null,
-                  )}
+                  <ChapterQuestions sid={sid} tc={t.c} ti={ti} list={list} level={level} current={current} onPick={onPick} ordered={ordered} />
                 </div>
               )}
             </div>
