@@ -5,7 +5,7 @@
   Parsed once at start-up, exactly like the old inline scripts in index.html.
 */
 import { ssGet, ssSet, ssRemove } from './local';
-import { findQuestion, subjectOfKey, questionByCode } from './subjects';
+import { findQuestion, subjectOfKey, questionByCode, chapters } from './subjects';
 
 let current = null;
 
@@ -21,6 +21,15 @@ export function parseOpenFromUrl() {
     }
   } catch {}
   return openQuestion;
+}
+let openChapter = null;
+/** A #ch=m10 link opens that chapter (the moving lessons use it to come back). */
+export function parseChapterFromUrl() {
+  try {
+    const m = /[#&]ch=([mfs])(\d\d)/.exec(location.hash);
+    if (m) { history.replaceState(null, '', location.pathname + location.search); if (chapters(m[1]).some((c) => c.c === m[2])) openChapter = { name: 'chapter', sid: m[1], tc: m[2] }; }
+  } catch {}
+  return openChapter;
 }
 export function questionLink(q) {
   return location.origin + location.pathname + '#q=' + q.code;

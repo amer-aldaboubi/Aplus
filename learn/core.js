@@ -103,6 +103,6 @@ function startLessons() {
   fig.addEventListener('pointerdown', (e) => { const h = e.target.closest('.h'); if (!h) return; e.preventDefault(); held = +h.dataset.h; try { fig.setPointerCapture(e.pointerId); } catch {} });
   fig.addEventListener('pointermove', (e) => { if (held < 0) return; const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(fig.getScreenCTM().inverse()), s = { ...st }; if (R().hs[held].set(s, p.x, p.y) === false) return; st = s; paint(keys(), [], 1); vals(); live(); });
   ['pointerup', 'pointercancel'].forEach((k) => fig.addEventListener(k, () => { held = -1; }));
-  function lesson() { const h = decodeURIComponent(location.hash.slice(1)); L = LESSONS[h] || LESSONS[Object.keys(LESSONS)[0]]; $('h1').textContent = tr(L.t); document.title = tr(L.t) + ' · ' + U.site; const bk = $('#bk'); if (bk) bk.href = AR && LESSONS[h] ? '../#n-' + h : '../'; open(0); }
+  function lesson() { const h = decodeURIComponent(location.hash.slice(1)); L = LESSONS[h] || LESSONS[Object.keys(LESSONS)[0]]; $('h1').textContent = tr(L.t); document.title = tr(L.t) + ' · ' + U.site; const bk = $('#bk'); if (bk) bk.href = LESSONS[h] ? (AR ? '../#n-' : '../#ch=') + h : '../'; open(0); }
   addEventListener('hashchange', lesson); lesson();
 }

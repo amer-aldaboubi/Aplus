@@ -2,34 +2,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { SUBJECTS, SUBJECT_IDS, LEVELS, CHAPTER_COLOURS, shortSeries, paperNumber, groupQuestions, isBook } from '../../data/subjects';
 import { doneState } from '../../data/local';
-import { IconGame, IconPlay, IconBook, IconDown, IconPrint, IconCheck } from '../../ui/Icons';
-
-/** Chapters that have moving lessons: chapter -> [name on the button, page in learn/]. The rules each chapter shows are in learn/lessons.js. */
-const go = (c, t) => [t, 'lesson.html#' + c];
-const LEARN = {
-  m09: [go('m09', 'simultaneous equations')],
-  m10: [go('m10', 'quadratic graphs')],
-  m11: [go('m11', 'inequalities')],
-  m14: [go('m14', 'straight lines')],
-  m15: [go('m15', 'differentiation')],
-  m17: [['circle theorems', 'index.html'], go('m17', 'angles')],
-  m18: [go('m18', 'Pythagoras and trigonometry')],
-  m19: [go('m19', 'arcs and sectors')],
-  m20: [go('m20', 'similar shapes')],
-  m21: [go('m21', 'transformations')],
-  m22: [go('m22', 'vectors')],
-  m24: [go('m24', 'histograms and cumulative frequency')],
-  f01: [go('f01', 'exponentials and logs')],
-  f02: [go('f02', 'quadratic graphs')],
-  f07: [go('f07', 'vectors')],
-  f08: [go('f08', 'straight lines')],
-  f09: [go('f09', 'differentiation')],
-  f10: [go('f10', 'area under a curve')],
-  f12: [go('f12', 'the sine graph')],
-  s01: [go('s01', 'histograms')],
-  s03: [go('s03', 'correlation and regression')],
-  s05: [go('s05', 'the normal distribution')],
-};
+import { useRouter } from '../../app/router';
+import { IconBook, IconDown } from '../../ui/Icons';
 
 const dotColour = (st) => (st === 'full' ? '#16a34a' : st === 'part' ? '#d97706' : st === 'zero' ? '#dc2626' : 'transparent');
 
@@ -70,21 +44,13 @@ export function TaskSidebar({ task, questions, states, current, onPick, S, teach
 }
 
 /** One chapter's links (worksheets, notes, game) and its grouped questions. Used in the side panel and, on small screens, on the chapter page itself (roomy). */
-export function ChapterQuestions({ sid, tc, ti, list, level, current, onPick, ordered, roomy }) {
+export function ChapterQuestions({ sid, tc, ti, list, level, current, onPick, ordered, roomy, plain }) {
+  const { go } = useRouter();
   return (
     <>
-      <div className="flex flex-wrap gap-1.5 mb-2">
-        {(LEARN[sid + tc] || []).map(([t, page]) => (
-          <a key={page} href={'learn/' + page} className="btn btn-sm no-underline" style={{ background: '#1D56B0', color: '#fff' }}><IconPlay size={14} /> Learn: {t}</a>
-        ))}
-        <a href={'pworksheets.html#' + sid + '/' + ti} className="btn btn-sm btn-navy no-underline"><IconPrint size={14} /> Printable worksheets</a>
-        {typeof window !== 'undefined' && window.APNOTES && window.APNOTES[sid + tc] && (
-          <a href={'notes.html#' + sid + tc} className="btn btn-sm no-underline" style={{ background: '#2E7D4F', color: '#fff' }}><IconBook size={14} /> Notes</a>
-        )}
-        {['m', 'f', 's'].includes(sid) && (
-          <a href={'play/#' + sid + tc} className="btn btn-sm no-underline" style={{ background: '#C2410C', color: '#fff' }}><IconGame size={14} /> Game</a>
-        )}
-      </div>
+      {!plain && (
+        <button onClick={() => go({ name: 'chapter', sid, tc })} className="btn btn-sm btn-navy mb-2"><IconBook size={14} /> Learn this chapter</button>
+      )}
       {groupQuestions(list, sid, tc, level).map((g) =>
         g.items.length ? (
           <div key={g.label} className="mb-2">

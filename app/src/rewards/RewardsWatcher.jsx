@@ -109,7 +109,7 @@ export function RewardsWatcher() {
       if (first) {
         const shown = ssGet('ap-welcome-' + uid) === '1';
         ssSet('ap-welcome-' + uid, '1');
-        if (!shown) {
+        if (!shown && (newB.length || lvUp || !seen)) {
           setPop({ kind: 'welcome', c, newB, lvUp, firstEver: !seen });
           return;
         }

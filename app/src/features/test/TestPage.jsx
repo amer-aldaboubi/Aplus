@@ -29,7 +29,7 @@ function Setup({ onStart }) {
   );
 }
 
-function Run({ qs, onDone }) {
+export function Run({ qs, onDone }) {
   const [i, setI] = useState(0);
   const [shown, setShown] = useState(false);
   const [view, setView] = useState('ms');
@@ -70,7 +70,7 @@ function Run({ qs, onDone }) {
   );
 }
 
-function Result({ qs, rate, onAgain, onRetry }) {
+export function Result({ qs, rate, onAgain, onRetry }) {
   const c = (v) => qs.filter((q) => rate[q.k] === v).length;
   const weak = qs.filter((q) => rate[q.k] !== 'ok');
   return (

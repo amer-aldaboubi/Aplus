@@ -267,6 +267,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
 
           <div className="flex items-center gap-2.5 flex-wrap mb-3">
             {!wide && <button onClick={() => setDrawer(true)} className="btn" style={{ background: S.accent, color: S.ink }}><IconMenu size={18} /> {task ? 'Questions' : 'Chapters'}</button>}
+            {topic && !task && <button onClick={() => go({ name: 'chapter', sid, tc: topic })} className="btn btn-secondary"><IconBack size={15} /> Chapter page</button>}
             {!wide && task && <button onClick={home} className="btn btn-secondary btn-sm"><IconBack size={15} /> Home</button>}
             <div className="min-w-0" style={{ flex: wide ? 1 : '1 1 100%' }}>
               <div className="font-bold" style={{ fontSize: wide ? 21 : 16, color: S.dark }}>{title}</div>

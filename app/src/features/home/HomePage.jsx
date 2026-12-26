@@ -352,12 +352,11 @@ export function BreakingNewsCard() {
 
 /* ---------- New home: pick a subject first, then a colourful chapter path ---------- */
 const NH = {
-  m: { col: '#2F6BFF', grad: 'linear-gradient(145deg,#2f6bff,#5b9bff)', title: 'Maths A', d: 'Edexcel IGCSE · Year 10 and Year 11', glyph: 'π' },
-  f: { col: '#8B4DFF', grad: 'linear-gradient(145deg,#8b4dff,#d05bff)', title: 'Further Pure Maths', d: 'Edexcel 4PM1', glyph: '∫' },
-  s: { col: '#00A884', grad: 'linear-gradient(145deg,#00a884,#4bd6a6)', title: 'Statistics 1', d: 'Edexcel IAL WST01', glyph: 'σ' },
+  m: { col: '#1D56B0', grad: '#1D56B0', title: 'Maths A', d: 'Edexcel IGCSE · Year 10 and Year 11', glyph: 'π' },
+  f: { col: '#A3213A', grad: '#A3213A', title: 'Further Pure Maths', d: 'Edexcel 4PM1', glyph: '∫' },
+  s: { col: '#1C6B46', grad: '#1C6B46', title: 'Statistics 1', d: 'Edexcel IAL WST01', glyph: 'σ' },
 };
 const NH_IDS = ['m', 'f', 's'].filter((x) => SUBJECT_IDS.includes(x));
-const TILE_COLS = ['#2F6BFF', '#8B4DFF', '#00A884', '#FF7A2F', '#FF4F7B', '#E6A800'];
 const NH_CSS = `
 .nh-up{animation:nhup .55s both}
 .nh-pop{animation:nhpop .55s both}
@@ -375,6 +374,12 @@ const NH_CSS = `
 .nh-b.s{background:rgba(255,255,255,.2);color:#fff}
 .nh-tile{--c:#2F6BFF;text-align:left;border:2px solid var(--color-line,#dfe4f7);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
 .nh-tile:hover{transform:translateY(-6px) scale(1.02);border-color:var(--c);box-shadow:0 16px 26px -14px var(--c)}
+.chl{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--color-line);border-radius:16px;overflow:hidden}
+.chl li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px 14px}.chl li+li{border-top:1px solid var(--color-line)}
+.chn{flex:1 1 300px;min-width:0;display:flex;gap:14px;align-items:center;text-align:left;background:none;border:0;padding:6px 0;font-weight:700;font-size:16.5px;line-height:1.3}
+.chn b{flex:none;width:36px;font-size:22px;color:var(--c);text-align:center}.chn small{display:block;font-weight:500;font-size:13.5px;color:var(--color-ink-muted)}.chn:hover span{text-decoration:underline;text-underline-offset:3px}.chn:hover small{text-decoration:none}
+.cha{display:flex;gap:6px;flex:0 0 auto}.cha button{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--c);background:#fff;color:var(--c);font-weight:700;font-size:15px}.cha button.on{background:var(--c);color:#fff}.cha button:hover{filter:brightness(1.1)}
+@media(max-width:640px){.chl li{padding:10px 12px 12px}.cha{flex:1 1 100%}.cha button{flex:1;padding:0 6px}}
 .nh-num{width:38px;height:38px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}
 .nh-bar{height:10px;border-radius:99px;background:rgba(120,130,170,.25);overflow:hidden}
 .nh-bar i{display:block;height:100%;border-radius:99px;background:var(--c);transform-origin:left;animation:nhgrow 1.1s .3s cubic-bezier(.2,.8,.2,1) both}
@@ -457,7 +462,6 @@ function SubjectHome({ sid, onBack }) {
     else setErr('No question with that code. A code is 7 digits, like 1001001.');
   };
   const links = Object.entries(LINKS).filter(([, l]) => (l.teacher ? hub.isTeacher : hub.isGuest ? l.guest : true));
-  const toolCols = ['#FF4F7B', '#FF7A2F', '#8B4DFF', '#00A884', '#2F6BFF', '#E6A800', '#DC2626'];
   const total = all.length;
   const marked = all.filter((q) => done[q.k]).length;
   return (
@@ -474,7 +478,7 @@ function SubjectHome({ sid, onBack }) {
         )}
       </div>
 
-      <section className="nh-hero" style={{ background: `linear-gradient(120deg, ${N.col}, #ff4f7b, ${N.col})` }}>
+      <section className="nh-hero" style={{ background: N.col }}>
         <span className="nh-lab">{w ? 'This week' : lastTopic ? 'Keep going' : 'Start here'}</span>
         <h2 className="m-0 font-extrabold" style={{ fontSize: 'clamp(24px,4.5vw,32px)', lineHeight: 1.1 }}>{w ? w.title : lastTopic ? lastTopic.n : N.title}</h2>
         <p className="m-0" style={{ maxWidth: '56ch', fontWeight: 700, opacity: 0.95 }}>
@@ -491,37 +495,31 @@ function SubjectHome({ sid, onBack }) {
       <section>
         <h2 className="m-0 font-extrabold" style={{ fontSize: 24 }}>Choose a chapter</h2>
         <p className="muted mt-1 mb-3" style={{ fontWeight: 700 }}>{chs.length} chapters · {marked} of {total.toLocaleString()} questions marked{sid === 'm' && year === '10' ? ' · Year 10 questions only' : ''}</p>
-        <div className="grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(210px,100%), 1fr))' }}>
-          {chs.map((t, i) => {
+        <ol className="chl" style={{ '--c': N.col }}>
+          {chs.map((t) => {
             const st = byCh[t.c] || { n: t.q.length, d: 0 };
-            const frac = st.n ? st.d / st.n : 0;
-            const isDone = st.n > 0 && st.d >= st.n;
+            const open = (tab) => go({ name: 'chapter', sid, tc: t.c, tab });
             return (
-              <button key={t.c} className={'card nh-tile nh-pop ' + (isDone ? 'done' : '')} style={{ '--c': TILE_COLS[i % TILE_COLS.length], animationDelay: Math.min(i, 20) * 40 + 'ms' }} onClick={() => go({ name: 'practice', sid, tc: t.c })}>
-                <span className="flex items-center justify-between gap-2">
-                  <span className="nh-num">{isDone ? '✓' : t.c}</span>
-                  {isDone && <span className="label" style={{ color: '#00A884' }}>Done</span>}
-                </span>
-                <span className="font-bold" style={{ fontSize: 16, lineHeight: 1.2 }}>{t.n}</span>
-                <span className="muted" style={{ fontSize: 13, fontWeight: 700 }}>{st.n} questions{st.d ? ' · ' + st.d + ' marked' : ''}</span>
-                <span className="nh-bar" aria-hidden="true"><i style={{ width: Math.round(frac * 100) + '%' }} /></span>
-              </button>
+              <li key={t.c}>
+                <button className="chn" onClick={() => open('learn')}><b>{+t.c}</b><span>{t.n}<small>{st.n} questions{st.d ? ' · ' + st.d + ' marked' : ''}</small></span></button>
+                <span className="cha"><button className="on" onClick={() => open('learn')} aria-label={'Learn ' + t.n}>Learn</button><button onClick={() => open('practise')} aria-label={'Practise ' + t.n}>Practise</button><button onClick={() => open('test')} aria-label={'Test ' + t.n}>Test</button></span>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </section>
 
       <section>
         <h2 className="m-0 font-extrabold" style={{ fontSize: 24 }}>Quick tools</h2>
         <div className="flex flex-wrap gap-2 mt-3">
           {links.map(([k, l], i) => (
-            <a key={k} href={l.href} className="nh-tool" style={{ background: toolCols[i % toolCols.length] }}>{l.label}</a>
+            <a key={k} href={l.href} className="nh-tool" style={{ background: '#fff', color: N.col, border: '1.5px solid ' + N.col }}>{l.label}</a>
           ))}
-          <a href="pworksheets.html" className="nh-tool" style={{ background: '#8B4DFF' }}>Printable worksheets</a>
-          <a href="notes.html" className="nh-tool" style={{ background: '#00A884' }}>Notes</a>
-          <a href="play/" className="nh-tool" style={{ background: '#C2410C' }}>Topic games</a>
-          {!hub.isGuest && <button className="nh-tool" style={{ background: '#E6A800' }} onClick={() => emit(EV.OPEN_GAMES)}>Game Zone</button>}
-          {hub.isTeacher && <button className="nh-tool" style={{ background: '#1B2F5E' }} onClick={() => go('teacher')}>Teacher dashboard</button>}
+          <a href="pworksheets.html" className="nh-tool" style={{ background: '#fff', color: N.col, border: '1.5px solid ' + N.col }}>Printable worksheets</a>
+          <a href="notes.html" className="nh-tool" style={{ background: '#fff', color: N.col, border: '1.5px solid ' + N.col }}>Notes</a>
+          <a href="play/" className="nh-tool" style={{ background: '#fff', color: N.col, border: '1.5px solid ' + N.col }}>Topic games</a>
+          {!hub.isGuest && <button className="nh-tool" style={{ background: '#fff', color: N.col, border: '1.5px solid ' + N.col }} onClick={() => emit(EV.OPEN_GAMES)}>Game Zone</button>}
+          {hub.isTeacher && <button className="nh-tool" style={{ background: '#fff', color: N.col, border: '1.5px solid ' + N.col }} onClick={() => go('teacher')}>Teacher dashboard</button>}
         </div>
         <form onSubmit={find} className="flex flex-wrap items-center gap-2 mt-4">
           <label htmlFor="codebox" className="font-bold">Find a question by code</label>
