@@ -1,7 +1,8 @@
 /* One chapter on one page: 1 Learn (I do, We do, You do for every idea), 2 Practise, 3 Test, and the extras. */
 import React, { useEffect, useMemo, useState } from 'react';
 import { useRouter } from '../../app/router';
-import { chapters, chapterName, questionsOf, orderedQuestions, isBook, SUBJECTS } from '../../data/subjects';
+import { chapters, chapterName, questionsOf, orderedQuestions, isBook, getYear, SUBJECTS } from '../../data/subjects';
+import { Y11_KEYS } from '../../data/years';
 import { doneStore, lsJson, lsSet } from '../../data/local';
 import { loadOrdering } from '../../data/lazy';
 import { lineHTML } from '../../data/lines';
@@ -140,9 +141,10 @@ export default function ChapterPage({ sid, tc, tab0, idea0 }) {
   const live = questionsOf(sid);
   const pool = useMemo(() => live.filter((q) => q.tc === tc), [sid, tc]);
   const ideas = useMemo(() => {
-    // "My year": an idea is left out when every one of its questions belongs to the other year.
-    const on = new Set(live.map((q) => q.k)), all = ideasOf(sid, tc);
-    const f = all.filter((x) => { const k = questionsFor(x.id); return !k.length || k.some((y) => on.has(y)); });
+    // "My year": in Year 10 an idea is left out when most of its questions are Year 11.
+    const all = ideasOf(sid, tc);
+    if (sid !== 'm' || getYear() !== '10') return all;
+    const f = all.filter((x) => { const k = questionsFor(x.id); return !k.length || k.filter((y) => Y11_KEYS.has(y)).length <= k.length / 2; });
     return f.length ? f : all;
   }, [sid, tc]);
   const [at, setAt] = useState(typeof idea0 === 'number' && idea0 < ideas.length ? idea0 : -1);
