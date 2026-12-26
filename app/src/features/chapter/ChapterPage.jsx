@@ -141,10 +141,10 @@ export default function ChapterPage({ sid, tc, tab0, idea0 }) {
   const live = questionsOf(sid);
   const pool = useMemo(() => live.filter((q) => q.tc === tc), [sid, tc]);
   const ideas = useMemo(() => {
-    // "My year": in Year 10 an idea is left out when most of its questions are Year 11.
+    // "My year": in Year 10 an idea is left out when most of its questions are Year 11 (histograms, H2, are taught in Year 10).
     const all = ideasOf(sid, tc);
     if (sid !== 'm' || getYear() !== '10') return all;
-    const f = all.filter((x) => { const k = questionsFor(x.id); return !k.length || k.filter((y) => Y11_KEYS.has(y)).length <= k.length / 2; });
+    const f = all.filter((x) => { const k = questionsFor(x.id); return !k.length || x.id === 'H2' || k.filter((y) => Y11_KEYS.has(y)).length <= k.length / 2; });
     return f.length ? f : all;
   }, [sid, tc]);
   const [at, setAt] = useState(typeof idea0 === 'number' && idea0 < ideas.length ? idea0 : -1);
