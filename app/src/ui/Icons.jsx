@@ -6,6 +6,7 @@ export const IconHome = (p) => (<svg {...base(p)}><path d="M3 11l9-8 9 8" /><pat
 export const IconGrid = (p) => (<svg {...base(p)}><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>);
 export const IconSearch = (p) => (<svg {...base(p)}><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>);
 export const IconChart = (p) => (<svg {...base(p)}><path d="M4 20V10" /><path d="M10 20V4" /><path d="M16 20v-7" /><path d="M22 20H2" /></svg>);
+export const IconPlay = (p) => (<svg {...base(p)}><path d="M8 5.5v13l10-6.5z" fill="currentColor" /></svg>);
 export const IconGame = (p) => (<svg {...base(p)}><rect x="2" y="7" width="20" height="11" rx="4" /><path d="M7 11v3M5.5 12.5h3" /><circle cx="16" cy="11.5" r="1" fill="currentColor" /><circle cx="18.5" cy="14" r="1" fill="currentColor" /></svg>);
 export const IconMenu = (p) => (<svg {...base(p)}><path d="M4 7h16M4 12h16M4 17h16" /></svg>);
 export const IconClose = (p) => (<svg {...base(p)}><path d="M6 6l12 12M18 6L6 18" /></svg>);

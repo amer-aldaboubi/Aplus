@@ -2,7 +2,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { SUBJECTS, SUBJECT_IDS, LEVELS, CHAPTER_COLOURS, shortSeries, paperNumber, groupQuestions, isBook } from '../../data/subjects';
 import { doneState } from '../../data/local';
-import { IconGame, IconBook, IconDown, IconPrint, IconCheck } from '../../ui/Icons';
+import { IconGame, IconPlay, IconBook, IconDown, IconPrint, IconCheck } from '../../ui/Icons';
+
+/** Chapters that have a moving lesson in learn/ (chapter -> its name on the button). */
+const LEARN = { m17: 'circle theorems' };
 
 const dotColour = (st) => (st === 'full' ? '#16a34a' : st === 'part' ? '#d97706' : st === 'zero' ? '#dc2626' : 'transparent');
 
@@ -47,6 +50,9 @@ export function ChapterQuestions({ sid, tc, ti, list, level, current, onPick, or
   return (
     <>
       <div className="flex flex-wrap gap-1.5 mb-2">
+        {LEARN[sid + tc] && (
+          <a href="learn/index.html" className="btn btn-sm no-underline" style={{ background: '#1D56B0', color: '#fff' }}><IconPlay size={14} /> Learn: {LEARN[sid + tc]}</a>
+        )}
         <a href={'pworksheets.html#' + sid + '/' + ti} className="btn btn-sm btn-navy no-underline"><IconPrint size={14} /> Printable worksheets</a>
         {typeof window !== 'undefined' && window.APNOTES && window.APNOTES[sid + tc] && (
           <a href={'notes.html#' + sid + tc} className="btn btn-sm no-underline" style={{ background: '#2E7D4F', color: '#fff' }}><IconBook size={14} /> Notes</a>
