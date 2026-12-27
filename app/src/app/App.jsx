@@ -20,7 +20,7 @@ function Screen() {
   const [search, setSearch] = useState(false);
   useEffect(() => {
     const f = (e) => {
-      if (e.key === '/' && !/input|textarea|select/i.test((e.target.tagName || '')) && !e.metaKey && !e.ctrlKey) {
+      if (e.key === '/' && !/input|textarea|select|math-field/i.test((e.target.tagName || '')) && !e.metaKey && !e.ctrlKey) {
         e.preventDefault();
         setSearch(true);
       }
