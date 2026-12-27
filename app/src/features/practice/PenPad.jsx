@@ -6,6 +6,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { getStroke } from 'perfect-freehand';
 import { loadInk, saveInk } from '../../data/ink';
+import { fitPad } from '../../data/fitpad';
 
 const W = 1000, SPACE = 900, MORE = 700, STEP = 44;
 const INKS = [['#1D3FA0', 'Blue'], ['#111827', 'Black'], ['#1C7C46', 'Green'], ['#C81E2B', 'Red']];
@@ -53,7 +54,13 @@ export function PenPad({ uid, qkey, img, ms, title, colour, onClose }) {
   const keep = (v) => { setInk(v); saveInk(uid, qkey, v).catch(() => setNote('This device could not save your writing. Save a picture before you leave.')); };
   const change = (s) => { setUndo((u) => [...u.slice(-60), S.current.ink.s]); setRedo([]); keep({ ...S.current.ink, s }); };
   const close = () => onClose(S.current.ink ? S.current.ink.s.length : 0);
-  if (!ink || !pic) return <div className="pp" style={{ '--c': colour }}><style>{CSS}</style><div className="p-12"><div className="spinner" /></div></div>;
+  const root = useRef(null), leave = useRef(close); leave.current = close;
+  useEffect(() => fitPad(root.current, () => leave.current()), []);
+  useEffect(() => { // the first time on a touch screen: how to write and how to move the page
+    let t; try { if (navigator.maxTouchPoints > 1 && !localStorage.getItem('aplus-pen2')) { localStorage.setItem('aplus-pen2', '1'); const say = 'One finger writes. Two fingers move the page. Your writing is kept when you go back.'; setNote(say); t = setTimeout(() => setNote((n) => (n === say ? '' : n)), 7000); } } catch { /* ignore */ }
+    return () => clearTimeout(t);
+  }, []);
+  if (!ink || !pic) return <div ref={root} className="pp" style={{ '--c': colour }}><style>{CSS}</style><div className="p-12"><div className="spinner" /></div></div>;
 
   const qh = (pic.h / pic.w) * W, H = qh + SPACE + ink.x;
   const at = (e) => { const r = svg.current.getBoundingClientRect(), z = W / r.width; return [N((e.clientX - r.left) * z), N((e.clientY - r.top) * z), e.pressure ? Math.round(e.pressure * 100) / 100 : 0.5]; };
@@ -100,10 +107,10 @@ export function PenPad({ uid, qkey, img, ms, title, colour, onClose }) {
   };
   const B = ({ on, label, onClick, disabled, children, text }) => <button type="button" className={'ppb' + (on ? ' on' : '')} aria-label={label} title={label} aria-pressed={on === undefined ? undefined : !!on} disabled={disabled} onClick={onClick}>{children}{text && <span>{text}</span>}</button>;
   return (
-    <div className="pp" style={{ '--c': colour }} role="dialog" aria-modal="true" aria-label={'Write on ' + title}>
+    <div ref={root} className="pp" style={{ '--c': colour }} role="dialog" aria-modal="true" aria-label={'Write on ' + title}>
       <style>{CSS}</style>
       <header>
-        <div className="ppl"><button type="button" className="ppdone" onClick={close}>Done</button><b>{title}</b></div>
+        <div className="ppl"><button type="button" className="ppdone" onClick={close}>Back</button><b>{title}</b></div>
         <div className="ppt" role="toolbar" aria-label="Pen tools">
           {INKS.map(([v, n], i) => <button type="button" key={v} className={'ppc' + (tool === 'pen' && c === i ? ' on' : '')} aria-label={n + ' pen'} aria-pressed={tool === 'pen' && c === i} onClick={() => { setTool('pen'); setC(i); }}><i style={{ background: v }} /></button>)}
           <B label={w ? 'Thick pen. Tap for thin' : 'Thin pen. Tap for thick'} onClick={() => setW(1 - w)}><i className="ppw" style={{ height: w ? 8 : 3 }} /></B>
@@ -140,6 +147,7 @@ export function PenPad({ uid, qkey, img, ms, title, colour, onClose }) {
   );
 }
 const CSS = `
+.pp,.pp *{touch-action:pan-x pan-y}
 .pp{position:fixed;inset:0;z-index:950;background:#DfE5EF;display:flex;flex-direction:column;color:#16235A;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pp header{background:#fff;border-bottom:1px solid #C9D3E8;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .ppl{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 220px}.ppl b{font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -149,7 +157,7 @@ const CSS = `
 .ppb:disabled{opacity:.35}.ppb.on{background:#E3EAF8;border-color:#7F93BF}.ppc i{width:24px;height:24px;border-radius:50%}.ppc.on{border-color:#16235A}.ppw{width:22px;border-radius:9px;background:#16235A}
 .ppn{margin:0;background:#FEF3C7;padding:8px 14px;font-size:14.5px}
 .ppm{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr)}.ppm.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.pps{overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}.pppage{max-width:1050px;margin:0 auto}.pppage svg:first-child{display:block;width:100%;height:auto;touch-action:none;border-radius:4px;box-shadow:0 1px 4px rgba(15,30,61,.25)}
+.pps{overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}.pppage{max-width:1050px;margin:0 auto}.pp .pppage svg:first-child,.pp .pppage svg:first-child *{touch-action:none}.pppage svg:first-child{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 1px 4px rgba(15,30,61,.25)}
 .ppmore{display:block;margin:12px auto 24px;min-height:46px;padding:0 22px;border:2px dashed #7F93BF;border-radius:10px;background:#fff;color:#16235A;font-weight:600;font-size:15.5px}
 .ppms{overflow:auto;background:#fff;border-left:2px solid #7F93BF;padding:8px}.ppms img{width:100%;display:block}
 @media(max-width:760px) and (orientation:portrait){.ppm.two{grid-template-columns:minmax(0,1fr);grid-template-rows:3fr 2fr}.ppms{border-left:0;border-top:2px solid #7F93BF}}

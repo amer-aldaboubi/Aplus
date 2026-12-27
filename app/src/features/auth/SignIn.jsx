@@ -65,12 +65,12 @@ export function SignInScreen() {
     setBusy(false);
   }
   return (
-    <div className="min-h-screen" style={{ background: 'linear-gradient(180deg, var(--color-navy-800) 0, var(--color-navy-800) 260px, var(--color-page) 260px)' }}>
+    <div className="min-h-screen" style={{ background: 'linear-gradient(180deg, var(--color-navy-800) 0, var(--color-navy-800) 340px, var(--color-page) 340px)' }}>
       <div className="mx-auto px-4 pt-12 pb-16 text-center" style={{ maxWidth: 440 }}>
         <div className="mx-auto flex items-center justify-center rounded-[22px] font-extrabold text-white" style={{ width: 84, height: 84, background: 'var(--color-brand-500)', fontSize: 40, boxShadow: '0 10px 28px rgba(0,0,0,.25)' }}>A+</div>
         <div className="label mt-4" style={{ color: 'rgba(255,255,255,.7)' }}>Pearson Edexcel · IGCSE &amp; IAL</div>
         <h1 className="text-white text-[30px] font-extrabold m-0 mt-1">A+ Maths Hub</h1>
-        <div className="text-[14px] mt-1" style={{ color: 'rgba(255,255,255,.8)' }}>Past-paper practice with mark schemes · Created by Dr. Amer Al-Daboubi</div>
+        <div className="text-[14px] mt-1" style={{ color: 'rgba(255,255,255,.8)' }}>Past-paper practice with mark schemes<br />Created by Dr. Amer Al-Daboubi</div>
 
         <div className="card p-5 mt-8 text-left">
           <div className="font-bold text-[17px]">Sign in to save your progress</div>

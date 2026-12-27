@@ -405,7 +405,7 @@ function SubjectPicker({ onPick }) {
   const lastTopic = last && SUBJECTS[last.sid] ? chapters(last.sid).find((t) => t.c === last.tc) : null;
   return (
     <div>
-      <h2 className="m-0 font-extrabold nh-up" style={{ fontSize: 30, lineHeight: 1.1 }}>What are you studying?</h2>
+      <h1 className="m-0 font-extrabold nh-up" style={{ fontSize: 30, lineHeight: 1.1 }}>What are you studying?</h1>
       <p className="muted mt-1 mb-4 nh-up" style={{ animationDelay: '.08s', fontWeight: 700 }}>Tap your subject to start.</p>
       <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px,100%), 1fr))' }}>
         {NH_IDS.map((id, i) => (
@@ -556,6 +556,37 @@ function SubjectHome({ sid, onBack }) {
   );
 }
 
+/* One solved question, opened a line at a time, so a new student sees how the Hub works before choosing a subject. */
+const X = <i>x</i>;
+const STEPS = [
+  ['Find two numbers that multiply to 6 and add to −5.', <>−2 and −3</>, ''],
+  ['Write the two brackets.', <>({X} − 2)({X} − 3) = 0</>, 'M1 A1'],
+  ['Each bracket can be zero.', <>{X} = 2 or {X} = 3</>, 'A1'],
+];
+function Sample() {
+  const [n, setN] = useState(1);
+  const total = NH_IDS.reduce((a, s) => a + questionCount(s), 0);
+  const maths = { fontFamily: 'Georgia, "Times New Roman", serif', fontSize: 21, whiteSpace: 'nowrap' };
+  return (
+    <section className="card p-5">
+      <h2 className="m-0 font-extrabold" style={{ fontSize: 20 }}>See how it works</h2>
+      <div className="flex items-baseline justify-between gap-3 mt-3" style={{ fontSize: 16 }}>
+        <span>Solve <span style={maths}>{X}² − 5{X} + 6 = 0</span></span><b className="shrink-0">(3)</b>
+      </div>
+      <ol className="m-0 p-0 mt-2" style={{ listStyle: 'none' }} aria-live="polite">
+        {STEPS.slice(0, n).map(([say, m, mk]) => (
+          <li key={say} className="flex items-end justify-between gap-3 py-2.5" style={{ borderTop: '1px solid var(--color-line)' }}>
+            <span><span className="muted block" style={{ fontSize: 15 }}>{say}</span><span style={{ ...maths, color: '#1C6B46' }}>{m}</span></span>
+            {mk && <b className="shrink-0" style={{ fontSize: 14 }}>{mk}</b>}
+          </li>
+        ))}
+      </ol>
+      <button className="btn btn-navy mt-1" style={{ minHeight: 44 }} onClick={() => setN(n < STEPS.length ? n + 1 : 1)}>{n < STEPS.length ? 'Show the next step' : 'Start again'}</button>
+      <p className="muted m-0 mt-4" style={{ fontSize: 15, lineHeight: 1.55 }}>{total > 0 && <><b style={{ color: 'var(--color-ink)' }}>{total.toLocaleString('en-GB')} questions</b> across the {NH_IDS.length} subjects. </>}Write your working with a pen, check it on the calculator, then compare it with the mark scheme.</p>
+    </section>
+  );
+}
+
 export function HomePage() {
   const hub = useHub();
   const { go } = useRouter();
@@ -570,16 +601,11 @@ export function HomePage() {
     <div className="mx-auto px-4 pt-5 pb-tabbar" style={{ maxWidth: 1000 }}>
       <style>{NH_CSS}</style>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <div className="flex items-center gap-3">
-          <span className="grid place-items-center font-extrabold text-white" style={{ width: 44, height: 44, borderRadius: 14, background: 'linear-gradient(135deg,#2f6bff,#8b4dff)', fontSize: 20 }}>A+</span>
-          <div>
-            <div className="font-extrabold" style={{ fontSize: 22, lineHeight: 1.1 }}>{greeting()}{first ? ', ' + first : ''}</div>
-            <div className="muted" style={{ fontSize: 13, fontWeight: 700 }}>A+ Maths Hub</div>
-          </div>
+        <div>
+          <div className="font-extrabold" style={{ fontSize: 22, lineHeight: 1.1 }}>{greeting()}{first ? ', ' + first : ''}</div>
+          {hub.isGuest && <div className="muted" style={{ fontSize: 14, marginTop: 4 }}>You are a guest. Sign in to save your progress.</div>}
         </div>
-        {hub.isGuest ? (
-          <button onClick={hub.signOut} className="btn btn-navy">Sign in to save progress</button>
-        ) : c ? (
+        {!hub.isGuest && c ? (
           <div className="flex items-center gap-2 rounded-full px-3 py-1.5" style={{ border: '2px solid #FFC933', fontWeight: 800 }}>
             <Medal b={L.cur} size={26} shape="hex" /> {L.cur.n} · {c.an.pts} pts · <IconFire size={15} /> {c.an.streak}
           </div>
@@ -588,15 +614,17 @@ export function HomePage() {
       <InstallStrip />
       {sid ? <SubjectHome key={sid} sid={sid} onBack={back} /> : <SubjectPicker onPick={pick} />}
       <div className="grid gap-4 mt-8" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px,100%), 1fr))' }}>
-        <Noticeboard />
-        <div className="flex flex-col gap-4">
-          {!hub.isGuest && <Reviews />}
-          <div className="card p-3">
-            <div className="label mb-2">A+ Maths Hub</div>
-            <SiteStats compact />
-            <div className="faint text-[12px] mt-3">Created by Dr. Amer Al-Daboubi · Pearson Edexcel IGCSE &amp; IAL</div>
+        {(!sid || !hub.isGuest) && (
+          <div className="flex flex-col gap-4 min-w-0">
+            {!sid && <Sample />}
+            {!hub.isGuest && <Reviews />}
           </div>
-        </div>
+        )}
+        <Noticeboard />
+      </div>
+      <div className="mt-6">
+        <SiteStats compact />
+        <div className="faint text-[13px] mt-3">Created by Dr. Amer Al-Daboubi · Pearson Edexcel IGCSE &amp; IAL</div>
       </div>
     </div>
   );

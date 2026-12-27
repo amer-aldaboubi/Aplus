@@ -13,15 +13,18 @@ import { IconPencil } from '../../ui/Icons';
 import { Empty } from '../../ui/primitives';
 
 export const WHATS_NEW = [
-  { d: '25 Dec', t: '\u{1F4F1} New: the Hub is an app', x: 'Put the A+ icon on your iPhone or Android screen and open the Hub with one tap. Free, no app store.', u: 'install.html' },
-  { d: '24 Dec', t: '\u{1F3AE} New: a game for every topic', x: 'Maths A, Further Pure and Statistics 1. Every topic has its own short missions, and the last two are real past paper questions. Open a topic and tap Game.', u: 'play/' },
-  { d: '23 Dec', t: '\u{1F4DA} New: simple notes for every exam idea', x: 'Maths A Paper 1 and Paper 2, Further Pure and Statistics 1. Each idea has a short rule, one example and one common mistake. Each part has its own worksheet with answers.', u: 'notes.html' },
-  { d: '15 Nov', t: '\u{1F4DA} New: Notes for every topic', x: 'Open any Maths A, Further Pure or Statistics 1 topic and tap the green Notes button: a worksheet and a homework (PDF) covering every exam idea, with worked examples and extra Hub questions.', u: 'notes.html' },
-  { d: 'Oct 2026', t: 'New look', x: 'A cleaner, faster Hub with a search box across every subject and a mobile tab bar.' },
-  { d: '10 Oct', t: 'Medals and levels', x: 'Earn 12 medals and climb 7 levels as you practise. Tap your level on the home screen to see them.' },
-  { d: '10 Oct', t: 'Game Zone', x: 'Every new badge gives you a token to spend on maths mini-games.' },
-  { d: '10 Oct', t: 'Certificates', x: 'Print a certificate for every level you reach, signed by your teacher.' },
+  { d: '27 Dec', on: '2026-12-27', t: 'Pen, maths keys and a new calculator', x: 'Write your working with a pen or finger, type answers with maths keys, and check them on the new calculator. Open any question to try.' },
+  { d: '25 Dec', on: '2026-12-25', t: 'The Hub is an app', x: 'Put the A+ icon on your iPhone or Android screen and open the Hub with one tap. Free, no app store.', u: 'install.html' },
+  { d: '24 Dec', on: '2026-12-24', t: 'A game for every topic', x: 'Maths A, Further Pure and Statistics 1. Every topic has its own short missions, and the last two are real past paper questions. Open a topic and tap Game.', u: 'play/' },
+  { d: '23 Dec', on: '2026-12-23', t: 'Simple notes for every exam idea', x: 'Maths A Paper 1 and Paper 2, Further Pure and Statistics 1. Each idea has a short rule, one example and one common mistake. Each part has its own worksheet with answers.', u: 'notes.html' },
+  { d: '15 Nov', on: '2026-11-15', t: 'Notes for every topic', x: 'Open any Maths A, Further Pure or Statistics 1 topic and tap the green Notes button: a worksheet and a homework (PDF) covering every exam idea, with worked examples and extra Hub questions.', u: 'notes.html' },
+  { d: 'Oct 2026', on: '2026-10-01', t: 'New look', x: 'A cleaner, faster Hub with a search box across every subject and a mobile tab bar.' },
+  { d: '10 Oct', on: '2026-10-10', t: 'Medals and levels', x: 'Earn 12 medals and climb 7 levels as you practise. Tap your level on the home screen to see them.' },
+  { d: '10 Oct', on: '2026-10-10', t: 'Game Zone', x: 'Every new badge gives you a token to spend on maths mini-games.' },
+  { d: '10 Oct', on: '2026-10-10', t: 'Certificates', x: 'Print a certificate for every level you reach, signed by your teacher.' },
 ];
+
+const isNew = (w) => Date.now() - Date.parse(w.on) < 14 * 864e5;
 
 function Chip({ children, bg, fg }) {
   return <span className="shrink-0 rounded-md px-2 py-0.5 text-[10px] font-extrabold tracking-wider mt-0.5" style={{ background: bg, color: fg }}>{children}</span>;
@@ -34,6 +37,7 @@ export function Noticeboard() {
   const guest = hub.isGuest;
   const [news, setNews] = useState(null);
   const [tab, setTab] = useState(null);
+  const [older, setOlder] = useState(false);
   const [seen, setSeen] = useState(() => +lsGet('ap-news-seen', 0) || 0);
 
   useEffect(() => {
@@ -143,16 +147,22 @@ export function Noticeboard() {
     );
     body = <ClassActivity news={news} setNews={setNews} feed={feedEl} />;
   } else {
-    body = WHATS_NEW.map((w) => (
+    const list = (older ? WHATS_NEW : WHATS_NEW.slice(0, 3)).map((w) => (
       <div key={w.t} style={row}>
-        <Chip bg="var(--color-gold-100)" fg="#7E620E">NEW</Chip>
+        {isNew(w) && <Chip bg="var(--color-gold-100)" fg="#7E620E">NEW</Chip>}
         <div className="flex-1">
           {w.u ? <a href={w.u} className="text-[14px] font-bold no-underline" style={{ color: '#2E7D4F', display: 'block' }}>{w.t} →</a> : <div className="text-[14px] font-bold">{w.t}</div>}
           <div className="muted text-[13px] leading-snug">{w.x}</div>
         </div>
-        <span className="faint text-[11px] shrink-0">{w.d}</span>
+        <span className="faint text-[12px] shrink-0">{w.d}</span>
       </div>
     ));
+    body = (
+      <>
+        {list}
+        <button onClick={() => setOlder(!older)} aria-expanded={older} className="btn btn-sm mt-2" style={{ minHeight: 44 }}>{older ? 'Show less' : 'Older news'}</button>
+      </>
+    );
   }
 
   return (
