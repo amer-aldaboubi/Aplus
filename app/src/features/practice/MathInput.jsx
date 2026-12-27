@@ -43,11 +43,12 @@ export function MathInput({ value, colour, onChange, onFail }) {
       Object.assign(mf.style, { display: 'block', width: '100%', maxWidth: '100%', overflowX: 'auto', boxSizing: 'border-box', fontSize: '24px', padding: '8px 10px', borderRadius: '10px', border: '2px solid ' + colour, background: '#fff', minHeight: '56px' });
       if (value) mf.setValue(value.replace(/√(\w+)/g, '\\sqrt{$1}').replace(/√\(([^()]*)\)/g, '\\sqrt{$1}').replace(/([\w.]+)\/([\w.]+)/g, '\\frac{$1}{$2}').replace(/ or /g, '\\text{ or }'), { silenceNotifications: true });
       mf.addEventListener('input', () => out.current(plainMaths(mf.getValue('latex-expanded'))));
-      mf.addEventListener('focusin', () => window.mathVirtualKeyboard.show());
-      mf.addEventListener('focusout', () => window.mathVirtualKeyboard.hide());
+      // the keyboard must not cover the box
+      mf.addEventListener('focusin', () => { window.mathVirtualKeyboard.show(); setTimeout(() => { const h = window.mathVirtualKeyboard.boundingRect.height || 300, d = mf.getBoundingClientRect().bottom + 24 - (window.innerHeight - h); if (d > 0) { document.body.style.paddingBottom = h + 'px'; window.scrollBy({ top: d, behavior: 'smooth' }); } }, 260); });
+      mf.addEventListener('focusout', () => { window.mathVirtualKeyboard.hide(); document.body.style.paddingBottom = ''; });
       setReady(true); mf.focus();
     }).catch(() => { if (alive) onFail(); });
-    return () => { alive = false; if (window.mathVirtualKeyboard) window.mathVirtualKeyboard.hide(); if (mf) mf.remove(); };
+    return () => { alive = false; document.body.style.paddingBottom = ''; if (window.mathVirtualKeyboard) window.mathVirtualKeyboard.hide(); if (mf) mf.remove(); };
   }, []);
   return <div style={{ minWidth: 0, overflow: 'hidden' }}><style>{'math-field::part(virtual-keyboard-toggle),math-field::part(menu-toggle){display:none}'}</style>{!ready && <div className="muted text-[14px] py-3">Opening the maths keys…</div>}<div ref={box} /></div>;
 }
