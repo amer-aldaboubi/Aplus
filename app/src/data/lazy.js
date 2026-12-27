@@ -34,5 +34,5 @@ export function loadOrdering() {
 
 /** Scientific calculator (calc.js). Returns the UI controller. */
 export function loadCalculator() {
-  return loadScript('calc.js?v=3').then(() => window.APCalcUI);
+  return loadScript('calc.js?v=4').then(() => window.APCalcUI);
 }
