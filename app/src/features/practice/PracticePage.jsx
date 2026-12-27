@@ -409,7 +409,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
                 {!task && <HelpPanel q={q} got={st.got} />}
               </div>
 
-              <SimilarQuestions qk={q.k} S={S} />
+              <SimilarQuestions qk={q.k} S={S} steps={solSteps} />
 
               <QuestionBar q={q} />
 
