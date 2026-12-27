@@ -54,6 +54,9 @@ function useBoxWidth(ref) {
 const WATERMARK = 'url("data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="420" height="260"><g transform="rotate(-28 210 130)" font-family="Arial,Helvetica,sans-serif" font-weight="700" fill="#1B2A4A" fill-opacity="0.15" text-anchor="middle"><text x="210" y="125" font-size="34">A+ Maths Hub</text><text x="210" y="155" font-size="17">amer-aldaboubi.github.io/Aplus</text></g></svg>') + '")';
 
 /** The question / mark-scheme image, sized to the box and the zoom level. */
+/** x^2 becomes x² while he types (only at the end of the text, so the cursor never jumps). */
+const powers = (i) => { const v = i.value, end = i.selectionStart === v.length; return end ? v.replace(/\^([2-9])$/, (m, d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).replace(/\^(-?\d+)(?=[^\d]$)/, (m, d) => [...d].map((c) => (c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c])).join('')).replace(/sqrt$/, '√') : v; };
+
 function PageImage({ src, zoom, boxW, alt }) {
   const [nat, setNat] = useState(0);
   const w = nat && boxW ? Math.round(Math.min((boxW - 8) * zoom, nat * 2 * zoom)) : 0;
@@ -347,9 +350,9 @@ export function PracticePage({ sid0, tc0, key0 }) {
                     (keys && !st.shown ? (
                       <MathInput key={q.k} value={st.txt} colour={S.accent} onChange={(txt) => patch({ txt })} onFail={() => setKeys(false)} />
                     ) : q.a ? (
-                      <input value={st.txt} readOnly={st.shown} onChange={(e) => patch({ txt: e.target.value })} placeholder="Type your final answer" className="input" style={{ fontSize: 18, borderColor: S.accent, borderWidth: 2 }} />
+                      <input value={st.txt} readOnly={st.shown} onChange={(e) => patch({ txt: powers(e.target) })} placeholder="Type your final answer" className="input" style={{ fontSize: 18, borderColor: S.accent, borderWidth: 2 }} />
                     ) : (
-                      <textarea value={st.txt} readOnly={st.shown} onChange={(e) => patch({ txt: e.target.value })} rows={3} placeholder="Type your answer, or the key steps and final answers." className="input" style={{ borderColor: S.accent, borderWidth: 2, resize: 'vertical' }} />
+                      <textarea value={st.txt} readOnly={st.shown} onChange={(e) => patch({ txt: powers(e.target) })} rows={3} placeholder="Type your answer, or the key steps and final answers." className="input" style={{ borderColor: S.accent, borderWidth: 2, resize: 'vertical' }} />
                     ))}
                   {!st.shown && (
                     <label className="flex items-center gap-2 mt-2.5 text-[13px]">

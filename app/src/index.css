@@ -105,4 +105,5 @@
   .btn, .btn-sm, .chip { min-height: 44px; }
   .chip { font-size: 13px; padding-inline: 10px; }
   .qz { min-width: 44px; }
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { font-size: max(16px, 1em) !important; } /* an iPhone zooms the page into a smaller box */
 }

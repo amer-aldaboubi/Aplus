@@ -65,10 +65,11 @@ function Yours({ list }) {
 
 const Band = ({ k, big, small, children }) => <section className={'band ' + k}><header><b>{big}</b><span>{small}</span></header><div className="in">{children}</div></section>;
 
-function Start({ sid, tc, ideas, open }) {
-  const w = WORD[sid + tc];
+function Start({ sid, tc, ideas, known, open }) {
+  const w = WORD[sid + tc], n = ideas.findIndex((x) => !known[x.id]), i = n < 0 ? 0 : n; // the first idea he has not ticked yet
   return (
     <div>
+      <button type="button" className="big first" onClick={() => open(i)}><span>{n < 0 ? 'Read again from' : i ? 'Continue with' : 'Start with'} idea {i + 1}<small><T t={ideas[i].t} /></small></span><i aria-hidden="true">→</i></button>
       {w && (
         <section className="word">
           <h2>Remember one word: {w[0]}</h2>
@@ -76,12 +77,11 @@ function Start({ sid, tc, ideas, open }) {
         </section>
       )}
       {(MOVING[sid + tc] || []).map(([t, page]) => <a key={page} className="moveb" href={'learn/' + page}><span><b>See it move: {t}</b><small>Watch the rule, then move it yourself</small></span><i aria-hidden="true">→</i></a>)}
-      <button type="button" className="big" onClick={() => open(0)}>Start with idea 1: <T t={ideas[0].t} /></button>
     </div>
   );
 }
 
-function Idea({ x, sid, tc, last, known, onKnow, onNext, onPick }) {
+function Idea({ x, sid, tc, last, after, known, onKnow, onNext, onPick }) {
   const live = useMemo(() => new Map(questionsOf(sid).map((q) => [q.k, q])), [sid]);
   const gi = window.APQS && window.APQG ? (window.APQS[sid + tc] || []).indexOf(x.t) : -1;
   const group = gi < 0 ? [] : orderedQuestions([...live.values()].filter((q) => q.tc === tc && window.APQG[q.k] === gi && !isBook(q)), -1).map((q) => q.k);
@@ -102,7 +102,7 @@ function Idea({ x, sid, tc, last, known, onKnow, onNext, onPick }) {
       </Band>
       <div className="foot">
         <button type="button" className={'know' + (known ? ' on' : '')} aria-pressed={known} onClick={onKnow}>{known ? '✓ I understand this' : 'I understand this'}</button>
-        <button type="button" className="big" onClick={onNext}>{last ? 'Go to Practise' : 'Next idea'} →</button>
+        <button type="button" className="big" onClick={onNext}><span>{last ? 'Go to Practise' : 'Next idea'}{after && <small><T t={after} /></small>}</span><i aria-hidden="true">→</i></button>
       </div>
     </article>
   );
@@ -180,8 +180,8 @@ export default function ChapterPage({ sid, tc, tab0, idea0 }) {
               </ol>
             </aside>
             <div className="sheet"><DictTap>
-              {at < 0 ? <Start sid={sid} tc={tc} ideas={ideas} open={show} />
-                : <Idea key={ideas[at].id} x={ideas[at]} sid={sid} tc={tc} last={at === ideas.length - 1} known={!!known[ideas[at].id]} onKnow={() => know(ideas[at].id)} onNext={() => (at === ideas.length - 1 ? turn('practise') : show(at + 1))} onPick={pick} />}
+              {at < 0 ? <Start sid={sid} tc={tc} ideas={ideas} known={known} open={show} />
+                : <Idea key={ideas[at].id} x={ideas[at]} sid={sid} tc={tc} last={at === ideas.length - 1} after={at < ideas.length - 1 ? ideas[at + 1].t : ''} known={!!known[ideas[at].id]} onKnow={() => know(ideas[at].id)} onNext={() => (at === ideas.length - 1 ? turn('practise') : show(at + 1))} onPick={pick} />}
             </DictTap></div>
           </div>
         )}
