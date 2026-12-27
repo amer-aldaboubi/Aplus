@@ -1,11 +1,12 @@
 /* Bento home: welcome card, noticeboard, subjects, quick links, reviews, site stats. */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useHub } from '../../app/HubContext';
 import { useRouter } from '../../app/router';
 import { LINKS } from '../../app/links';
 import { SUBJECTS, SUBJECT_IDS, questionCount, questionsOf, getYear, setYear } from '../../data/subjects';
 import { doneCount, doneStore, lsGet, lsSet, lsJson } from '../../data/local';
-import { emit, EV } from '../../data/bus';
+import { emit, on, EV } from '../../data/bus';
+import { waiting, dayName, DAILY_MAX } from '../../data/review';
 import { levelOf, LEVELS as RLEVELS } from '../../rewards/rewards';
 import { Medal } from '../../rewards/Medal';
 import { REVISIONS } from '../../data/revision';
@@ -425,6 +426,27 @@ function SubjectPicker({ onPick }) {
   );
 }
 
+/** Questions the student got wrong before, on the day they are due. */
+function AgainCard({ sid, all, colour }) {
+  const { go } = useRouter();
+  const [, bump] = useState(0);
+  useEffect(() => on(EV.REVIEW, () => bump((n) => n + 1)), []);
+  const live = new Set(all.map((q) => q.k));
+  const w = waiting((k) => live.has(k));
+  if (!w.total) return null;
+  const now = w.due.slice(0, DAILY_MAX), many = (n) => n + (n === 1 ? ' question' : ' questions');
+  const start = () => { startRevision({ id: 'again', title: 'Try again' }, now, ''); go({ name: 'practice', sid, task: true }); };
+  return (
+    <section className="card p-4 flex items-center gap-4 flex-wrap" style={{ borderColor: colour, borderWidth: 2 }}>
+      <div className="min-w-0 flex-1" style={{ flexBasis: 240 }}>
+        <h2 className="m-0 font-extrabold" style={{ fontSize: 20 }}>Try these again</h2>
+        <p className="muted m-0 mt-1" style={{ fontSize: 15 }}>{now.length ? many(now.length) + ' you did not get fully right ' + (now.length === 1 ? 'is' : 'are') + ' ready for you today.' + (w.due.length > now.length ? ' ' + (w.due.length - now.length) + ' more will follow.' : '') : 'Nothing to do today. ' + many(w.next.n) + (w.next.n === 1 ? ' comes' : ' come') + ' back on ' + dayName(w.next.d) + '.'}</p>
+      </div>
+      {now.length > 0 && <button className="btn btn-lg" style={{ background: colour, color: '#fff' }} onClick={start}>Start</button>}
+    </section>
+  );
+}
+
 function SubjectHome({ sid, onBack }) {
   const hub = useHub();
   const { go } = useRouter();
@@ -491,6 +513,8 @@ function SubjectHome({ sid, onBack }) {
           {!hub.isGuest && <button className="nh-b s" onClick={() => go('progress')}>My progress</button>}
         </div>
       </section>
+
+      <AgainCard sid={sid} all={all} colour={N.col} />
 
       <section>
         <h2 className="m-0 font-extrabold" style={{ fontSize: 24 }}>Choose a chapter</h2>

@@ -67,7 +67,7 @@ export function createFirebaseBackend(config) {
         uid: user.uid,
         ch: { [r.key]: { a: increment(1), [r.res]: increment(1) } },
         ...(r.qid
-          ? { qs: { [String(r.qid).replace(/[.\/\[\]*`~]/g, '_')]: { a: increment(1), w: increment(r.res === 'g' ? 0 : 1), l: r.res, t: Date.now() } } }
+          ? { qs: { [String(r.qid).replace(/[.\/\[\]*`~]/g, '_')]: { a: increment(1), w: increment(r.res === 'g' ? 0 : 1), l: r.res, t: Date.now(), ...(r.card !== undefined ? { c: r.card } : {}) } } }
           : {}),
         ...(r.rev && r.qid ? { rv: { [String(r.rev).replace(/[.\/\[\]*`~]/g, '_')]: { [String(r.qid).replace(/[.\/\[\]*`~]/g, '_')]: { r: r.res, t: Date.now() } } } } : {}),
         days: { [dayKey()]: increment(1) },

@@ -71,7 +71,7 @@ export function startTask(keys, meta) {
 /** Teacher-made revision set: mark schemes available straight away. */
 export function startRevision(set, keys, label) {
   const ks = keys || set.keys;
-  current = { keys: ks.slice(), sid: subjectOfKey(ks[0]), ch: true, rev: set.id, title: (label ? set.title + ' · ' + label : set.title) + ' (' + ks.length + ' questions)' };
+  current = { keys: ks.slice(), sid: subjectOfKey(ks[0]), ch: true, rev: set.id, title: (label ? set.title + ' · ' + label : set.title) + ' (' + ks.length + (ks.length === 1 ? ' question)' : ' questions)') };
   return current;
 }
 

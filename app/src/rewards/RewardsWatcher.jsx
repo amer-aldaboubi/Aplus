@@ -5,7 +5,8 @@
 */
 import React, { useEffect, useRef, useState } from 'react';
 import { useHub } from '../app/HubContext';
-import { on, EV } from '../data/bus';
+import { on, emit, EV } from '../data/bus';
+import { openReview } from '../data/review';
 import { lsJson, lsSet, ssGet, ssSet } from '../data/local';
 import { computeRewards, LEVELS } from './rewards';
 import { Medal } from './Medal';
@@ -92,6 +93,8 @@ export function RewardsWatcher() {
       if (first) boardRef.current = await hub.backend.getBoard().catch(() => []);
       if (!alive) return;
       const c = computeRewards(prog, boardRef.current, uid, hub.profile.cls);
+      openReview(uid, (prog || {}).qs);
+      if (first) emit(EV.REVIEW);
       hub.setRewards({ c, board: boardRef.current, liked: (prog || {}).liked || {} });
       if (!first && passRef.current >= 0 && c.pass > passRef.current) {
         setToast(true);
@@ -123,6 +126,8 @@ export function RewardsWatcher() {
       offs.forEach((f) => f());
     };
   }, [uid]);
+
+  useEffect(() => { if (hub.isGuest) { openReview('guest'); emit(EV.REVIEW); } }, [hub.isGuest]);
 
   // Guests: still allow the games button to do something sensible (it is hidden, but the event may fire).
   useEffect(() => {

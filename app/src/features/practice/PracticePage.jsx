@@ -1,5 +1,5 @@
 /* Practice screen: chapter list, question / mark-scheme viewer, answer tools, self-marking, help, likes and challenges. */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useHub } from '../../app/HubContext';
 import { useRouter } from '../../app/router';
 import { SUBJECTS, LEVELS, chapters, questionsOf, chapterName, paperNumber, orderedQuestions, checkAnswer, isBook, bookLabel } from '../../data/subjects';
@@ -13,10 +13,14 @@ import { Solution } from './Solution';
 import { DictTap } from '../glossary/DictTap';
 import { QuestionBar } from './QuestionBar';
 import { ActivityBar, TrayButtons, useRelease } from './teacherTools';
+import { reviewMark, dayName } from '../../data/review';
+import { MathInput } from './MathInput';
+import { loadInk } from '../../data/ink';
 import { SimilarQuestions } from './SimilarQuestions';
 import { ChapterSidebar, ChapterQuestions, TaskSidebar } from './Sidebar';
 import { IconMenu, IconHome, IconZoomIn, IconZoomOut, IconCalc, IconLock, IconChevron, IconBack } from '../../ui/Icons';
 
+const PenPad = lazy(() => import('./PenPad').then((m) => ({ default: m.PenPad })));
 const MOTIVATION = ['You can do this!', 'Every mistake is a step forward', 'Practice makes progress', 'Aim high – go for the A*', 'Think. Try. Check. Improve.', 'Believe in your brain', 'Small steps every day', 'Hard work beats talent'];
 const EMPTY = { txt: '', paper: false, shown: false, view: 'q', got: null };
 
@@ -138,6 +142,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
     return Array.isArray(t) ? t.slice(0, 10) : [];
   });
   const [calcReady, setCalcReady] = useState(false);
+  const [keys, setKeys] = useState(() => lsGet('aplus-mkeys', '0') === '1');
   const box = useRef(null);
   const boxW = useBoxWidth(box);
   const wide = useWidth() >= 900;
@@ -187,6 +192,14 @@ export function PracticePage({ sid0, tc0, key0 }) {
     q && list[idx + 1] && loadImage(list[idx + 1], 'q').catch(() => {});
   }, [cur]);
 
+  const [pen, setPen] = useState(false);
+  const uid = (hub.user && hub.user.uid) || 'guest';
+  useEffect(() => {
+    // Writing saved earlier on this device counts as an answer.
+    setPen(false);
+    if (cur) loadInk(uid, cur).then((v) => v && v.s.length && setStates((s) => ({ ...s, [cur]: { ...(s[cur] || EMPTY), ink: v.s.length } })));
+  }, [cur, uid]);
+
   const changeSubject = (s) => {
     setSid(s);
     setTopic(null);
@@ -211,18 +224,19 @@ export function PracticePage({ sid0, tc0, key0 }) {
     });
   };
 
-  const hasAnswer = st && (st.txt.trim().length > 0 || st.paper || hasWorking(st));
+  const hasAnswer = st && (st.txt.trim().length > 0 || st.paper || st.ink > 0 || hasWorking(st));
   const match = q && q.a && st ? checkAnswer(q.a, st.txt) : null;
   const classTask = task && !released; // "mark as done" mode: mark scheme locked
 
   const mark = (marks) => {
     if (st.got !== null) return;
-    patch({ got: marks });
     const frac = q.m ? marks / q.m : 0;
     const res = frac >= 0.75 ? 'g' : frac >= 0.4 ? 'p' : 's';
+    const card = reviewMark(q.k, res);
+    patch({ got: marks, back: card === undefined ? '' : card ? 'This question comes back on ' + dayName(card.d) + '.' : 'You have learned this one. It will not come back.' });
     setDone(q.k, { g: marks, m: q.m, t: Date.now() });
     bump((x) => x + 1);
-    hub.record({ key: q.sid + ':' + q.tc, qid: q.k, res, d: q.d, rev: task && task.rev ? task.rev : undefined });
+    hub.record({ key: q.sid + ':' + q.tc, qid: q.k, res, card, d: q.d, rev: task && task.rev ? task.rev : undefined });
   };
 
   const sidebar = task ? (
@@ -292,10 +306,14 @@ export function PracticePage({ sid0, tc0, key0 }) {
             ? <ChapterPage sid={sid} topic={topic} chaps={chaps} list={list} level={level} onPick={pick} onReset={() => { setPaper('all'); setSource('all'); setLevel(-1); }} S={S} />
             : <Welcome S={S} topic={topic} wide={wide} onOpen={() => setDrawer(true)} />)}
 
+          {q && pen && qImg.url && (
+            <Suspense fallback={null}><PenPad uid={uid} qkey={q.k} img={qImg.url} ms={st.shown && !classTask && !book ? msImg.url : null} colour={S.accent} title={(book ? 'Book question ' : q.s + ' ' + q.p + ' Q') + q.n} onClose={(n) => { patch({ ink: n }); setPen(false); }} /></Suspense>
+          )}
           {q && (
             <div key={q.k} className="anim-fade-up">
               <div className="flex flex-wrap gap-2 mb-2.5">
                 <Tab on={st.view === 'q'} onClick={() => patch({ view: 'q' })}>Question</Tab>
+                {qImg.url && <button onClick={() => setPen(true)} className="btn btn-sm" style={{ background: '#fff', color: S.accent, border: '2px solid ' + S.accent, fontWeight: 700 }}>✍️ {st.ink ? 'My writing' : 'Write with a pen'}</button>}
                 <Tab on={st.view === 'ms'} onClick={() => patch({ view: 'ms' })} disabled={book || !(st.shown && !classTask)}>Mark scheme</Tab>
                 {solSteps && <Tab on={st.view === 'sol'} onClick={() => patch({ view: 'sol' })} disabled={!(st.shown && !classTask)}>🪄 Step-by-step solution <span style={{ background: '#dc2626', color: '#fff', fontSize: 10, fontWeight: 800, borderRadius: 6, padding: '1px 5px', marginLeft: 4 }}>NEW</span></Tab>}
               </div>
@@ -318,12 +336,15 @@ export function PracticePage({ sid0, tc0, key0 }) {
                     {[['type', '⌨️ Type'], ['graph', '📈 Graph / sketch'], ['table', '▦ Table']].map(([k, l]) => (
                       <button key={k} onClick={() => patch({ tool: k })} className={'chip ' + (tool === k ? '' : '')} style={tool === k ? { background: S.accent, color: S.ink, borderColor: S.accent } : undefined}>{l}</button>
                     ))}
+                    {tool === 'type' && !st.shown && <button onClick={() => { lsSet('aplus-mkeys', keys ? '0' : '1'); setKeys(!keys); }} aria-pressed={keys} className="chip" style={keys ? { background: S.accent, color: S.ink, borderColor: S.accent } : undefined}>√ Maths keys</button>}
                     <button onClick={openCalc} className="chip chip-on"><IconCalc size={14} /> Calculator</button>
                   </div>
                   {tool === 'graph' && <GraphTool value={st.g} onChange={(g) => patch({ g })} locked={st.shown} />}
                   {tool === 'table' && <TableTool value={st.tb} onChange={(tb) => patch({ tb })} locked={st.shown} />}
                   {tool === 'type' &&
-                    (q.a ? (
+                    (keys && !st.shown ? (
+                      <MathInput key={q.k} value={st.txt} colour={S.accent} onChange={(txt) => patch({ txt })} onFail={() => setKeys(false)} />
+                    ) : q.a ? (
                       <input value={st.txt} readOnly={st.shown} onChange={(e) => patch({ txt: e.target.value })} placeholder="Type your final answer" className="input" style={{ fontSize: 18, borderColor: S.accent, borderWidth: 2 }} />
                     ) : (
                       <textarea value={st.txt} readOnly={st.shown} onChange={(e) => patch({ txt: e.target.value })} rows={3} placeholder="Type your answer, or the key steps and final answers." className="input" style={{ borderColor: S.accent, borderWidth: 2, resize: 'vertical' }} />
@@ -360,7 +381,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
                         return <button key={v} onClick={() => mark(v)} className={on ? 'anim-pop' : ''} style={{ minWidth: 92, padding: '11px 14px', borderRadius: 11, fontWeight: 800, fontSize: 15, border: '2px solid ' + c, background: on ? c : '#fff', color: on ? '#fff' : 'var(--color-ink)', opacity: st.got !== null && !on ? 0.35 : 1 }}>{l}</button>;
                       })}
                     </div>
-                    {st.got !== null && <div className="anim-fade-up text-[13px] mt-2.5 font-semibold" style={{ color: 'var(--color-ok-500)' }}>✓ Saved{hub.mode === 'off' ? '' : ' (added to your progress)'}</div>}
+                    {st.got !== null && <div className="anim-fade-up text-[13px] mt-2.5 font-semibold" style={{ color: 'var(--color-ok-500)' }}>✓ Saved{hub.mode === 'off' ? '' : ' (added to your progress)'}{st.back && <div className="mt-1" style={{ color: 'var(--color-ink)' }}>{st.back}</div>}</div>}
                   </div>
                 )}
                 {!classTask && !book && (
@@ -376,7 +397,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
                         );
                       })}
                     </div>
-                    {st.got !== null && <div className="anim-fade-up text-[13px] mt-2.5 font-semibold" style={{ color: 'var(--color-ok-500)' }}>✓ Saved: {st.got}/{q.m}{hub.mode === 'off' ? '' : ' (added to your progress)'}</div>}
+                    {st.got !== null && <div className="anim-fade-up text-[13px] mt-2.5 font-semibold" style={{ color: 'var(--color-ok-500)' }}>✓ Saved: {st.got}/{q.m}{hub.mode === 'off' ? '' : ' (added to your progress)'}{st.back && <div className="mt-1" style={{ color: 'var(--color-ink)' }}>{st.back}</div>}</div>}
                   </div>
                 )}
 
