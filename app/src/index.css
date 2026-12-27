@@ -70,7 +70,7 @@
   .btn-pill { border-radius: 999px; }
   .chip { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; border: 1px solid var(--color-line); background: #fff; color: var(--color-ink); }
   .chip.chip-on { background: var(--color-navy-800); color: #fff; border-color: var(--color-navy-800); }
-  .label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-ink-muted); }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-ink-muted); }
   .input { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--color-line-strong); background: #fff; color: var(--color-ink); font-size: 15px; }
   .input:focus { border-color: var(--color-brand-500); outline: none; box-shadow: 0 0 0 3px rgba(47, 111, 228, 0.18); }
   .muted { color: var(--color-ink-muted); }
@@ -101,8 +101,8 @@
 }
 
 /* Phones: bigger tap targets */
-@media (max-width: 640px) {
-  .btn { min-height: 44px; }
-  .btn-sm { min-height: 40px; }
-  .chip { min-height: 38px; }
+@media (max-width: 640px), (pointer: coarse) { /* fingers need 44px, on phones and on an iPad */
+  .btn, .btn-sm, .chip { min-height: 44px; }
+  .chip { font-size: 13px; padding-inline: 10px; }
+  .qz { min-width: 44px; }
 }

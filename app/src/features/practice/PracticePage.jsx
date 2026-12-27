@@ -54,12 +54,12 @@ function useBoxWidth(ref) {
 const WATERMARK = 'url("data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="420" height="260"><g transform="rotate(-28 210 130)" font-family="Arial,Helvetica,sans-serif" font-weight="700" fill="#1B2A4A" fill-opacity="0.15" text-anchor="middle"><text x="210" y="125" font-size="34">A+ Maths Hub</text><text x="210" y="155" font-size="17">amer-aldaboubi.github.io/Aplus</text></g></svg>') + '")';
 
 /** The question / mark-scheme image, sized to the box and the zoom level. */
-function PageImage({ src, zoom, boxW }) {
+function PageImage({ src, zoom, boxW, alt }) {
   const [nat, setNat] = useState(0);
   const w = nat && boxW ? Math.round(Math.min((boxW - 8) * zoom, nat * 2 * zoom)) : 0;
   return (
     <div style={{ position: 'relative', width: w ? w + 'px' : 'auto', margin: '0 auto' }}>
-      <img key={src} className="anim-fade-in" src={src} alt="" loading="lazy" decoding="async" draggable={false} onLoad={(e) => setNat(e.target.naturalWidth)} style={{ display: 'block', maxWidth: 'none', height: 'auto', width: w ? w + 'px' : 'auto', visibility: w ? 'visible' : 'hidden' }} />
+      <img key={src} className="anim-fade-in" src={src} alt={alt || ''} loading="lazy" decoding="async" draggable={false} onLoad={(e) => setNat(e.target.naturalWidth)} style={{ display: 'block', maxWidth: 'none', height: 'auto', width: w ? w + 'px' : 'auto', visibility: w ? 'visible' : 'hidden' }} />
       <div aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', userSelect: 'none', backgroundImage: WATERMARK, backgroundRepeat: 'repeat', backgroundSize: '420px 260px' }} />
     </div>
   );
@@ -145,7 +145,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
   const [keys, setKeys] = useState(() => lsGet('aplus-mkeys', '0') === '1');
   const box = useRef(null);
   const boxW = useBoxWidth(box);
-  const wide = useWidth() >= 900;
+  const width = useWidth(), wide = width >= 900, phone = width < 640;
 
   const S = SUBJECTS[sid];
   const chaps = chapters(sid);
@@ -227,6 +227,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
   const hasAnswer = st && (st.txt.trim().length > 0 || st.paper || st.ink > 0 || hasWorking(st));
   const match = q && q.a && st ? checkAnswer(q.a, st.txt) : null;
   const classTask = task && !released; // "mark as done" mode: mark scheme locked
+  const unlocked = !!(st && st.shown && !classTask && !book); // the other views appear only when they can be opened
 
   const mark = (marks) => {
     if (st.got !== null) return;
@@ -284,7 +285,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
             {topic && !task && <button onClick={() => go({ name: 'chapter', sid, tc: topic })} className="btn btn-secondary"><IconBack size={15} /> Chapter page</button>}
             {!wide && task && <button onClick={home} className="btn btn-secondary btn-sm"><IconBack size={15} /> Home</button>}
             <div className="min-w-0" style={{ flex: wide ? 1 : '1 1 100%' }}>
-              <div className="font-bold" style={{ fontSize: wide ? 21 : 16, color: S.dark }}>{title}</div>
+              <h1 className={'m-0 font-bold' + (phone && q ? ' truncate' : '')} style={{ fontSize: wide ? 21 : 17, lineHeight: 1.35, color: S.dark }}>{title}</h1>
               {q && (
                 <div className="muted text-[13px] flex flex-wrap items-center gap-x-1.5">
                   <span>{book ? bookLabel(q) + ' • Question ' + q.n : q.s + ' • ' + q.p + ' • Question ' + q.n + ' • ' + q.m + ' mark' + (q.m === 1 ? '' : 's')} • {idx + 1} of {list.length}</span>
@@ -294,12 +295,6 @@ export function PracticePage({ sid0, tc0, key0 }) {
               )}
             </div>
             {q && hub.isTeacher && !task && <TrayButtons q={q} tray={tray} setTray={setTray} release={release} />}
-            {q && (
-              <div className="flex gap-1.5">
-                <button onClick={() => setZ(-0.25)} className="btn btn-secondary btn-sm" aria-label="Smaller"><IconZoomOut size={16} /></button>
-                <button onClick={() => setZ(0.25)} className="btn btn-secondary btn-sm" aria-label="Larger"><IconZoomIn size={16} /></button>
-              </div>
-            )}
           </div>
 
           {!q && (!wide && topic && !task
@@ -312,27 +307,34 @@ export function PracticePage({ sid0, tc0, key0 }) {
           {q && (
             <div key={q.k} className="anim-fade-up">
               <div className="flex flex-wrap gap-2 mb-2.5">
-                <Tab on={st.view === 'q'} onClick={() => patch({ view: 'q' })}>Question</Tab>
+                {unlocked && <Tab on={st.view === 'q'} onClick={() => patch({ view: 'q' })}>Question</Tab>}
                 {qImg.url && <button onClick={() => setPen(true)} className="btn btn-sm" style={{ background: '#fff', color: S.accent, border: '2px solid ' + S.accent, fontWeight: 700 }}>✍️ {st.ink ? 'My writing' : 'Write with a pen'}</button>}
-                <Tab on={st.view === 'ms'} onClick={() => patch({ view: 'ms' })} disabled={book || !(st.shown && !classTask)}>Mark scheme</Tab>
-                {solSteps && <Tab on={st.view === 'sol'} onClick={() => patch({ view: 'sol' })} disabled={!(st.shown && !classTask)}>🪄 Step-by-step solution <span style={{ background: '#dc2626', color: '#fff', fontSize: 10, fontWeight: 800, borderRadius: 6, padding: '1px 5px', marginLeft: 4 }}>NEW</span></Tab>}
+                {unlocked && <Tab on={st.view === 'ms'} onClick={() => patch({ view: 'ms' })}>Mark scheme</Tab>}
+                {solSteps && unlocked && <Tab on={st.view === 'sol'} onClick={() => patch({ view: 'sol' })}>Step-by-step solution</Tab>}
+                {st.view !== 'sol' && (
+                  <div className="flex gap-1.5" style={{ marginLeft: 'auto' }}>
+                    <button onClick={() => setZ(-0.25)} className="btn btn-secondary btn-sm qz" aria-label="Smaller"><IconZoomOut size={18} /></button>
+                    <button onClick={() => setZ(0.25)} className="btn btn-secondary btn-sm qz" aria-label="Larger"><IconZoomIn size={18} /></button>
+                  </div>
+                )}
               </div>
-              <div ref={box} className="card" style={{ border: '3px solid ' + S.accent, maxHeight: wide ? 'max(320px, calc(100vh - 300px))' : 'max(320px, 68vh)', minHeight: 120, overflow: 'auto', scrollbarGutter: 'stable', WebkitOverflowScrolling: 'touch', padding: 4 }}>
+              <div ref={box} className="card" style={{ border: '3px solid ' + S.accent, maxHeight: wide ? 'max(320px, calc(100vh - 300px))' : st.view === 'q' && zq <= 1 ? 'none' : 'max(320px, 68vh)', minHeight: 120, overflow: 'auto', scrollbarGutter: phone ? 'auto' : 'stable', WebkitOverflowScrolling: 'touch', padding: phone ? '0 4px' : 4, ...(phone ? { margin: '0 -12px', borderWidth: '3px 0', borderRadius: 0 } : null) }}>
                 {st.view === 'q' ? (
-                  qImg.url ? <PageImage src={qImg.url} zoom={zq} boxW={boxW} /> : <div className="p-12 text-center muted">{qImg.err ? 'Could not load this question. Check your connection and try again.' : <><div className="spinner mb-3" />Loading question…</>}</div>
+                  qImg.url ? <PageImage src={qImg.url} zoom={zq} boxW={boxW} alt={'Exam question ' + q.n + ', ' + q.s + ' ' + (q.p || '')} /> : <div className="p-12 text-center muted">{qImg.err ? 'Could not load this question. Check your connection and try again.' : <><div className="spinner mb-3" />Loading question…</>}</div>
                 ) : st.view === 'sol' ? (
                   <div className="p-3"><DictTap><Solution lines={solSteps || []} k={q.k} /></DictTap></div>
                 ) : msImg.url ? (
-                  <PageImage src={msImg.url} zoom={zms} boxW={boxW} />
+                  <PageImage src={msImg.url} zoom={zms} boxW={boxW} alt="Mark scheme for this question" />
                 ) : (
                   <div className="p-12 text-center muted">{msImg.err ? 'Could not load the mark scheme.' : <><div className="spinner mb-3" />Loading mark scheme…</>}</div>
                 )}
               </div>
 
+              {phone && st.view === 'ms' && msImg.url && zms > 1 && <p className="muted m-0 mt-2" style={{ fontSize: 14 }}>Swipe sideways to see the marks and notes.</p>}
               <div className="grid gap-3 mt-3.5" style={{ gridTemplateColumns: wide ? '1fr 1fr' : '1fr' }}>
                 <div className="card p-3.5" style={{ gridColumn: wide && tool !== 'type' ? '1 / -1' : undefined }}>
                   <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
-                    <span className="label mr-1">Your answer</span>
+                    <span className="label mr-1" style={phone ? { flex: "1 1 100%" } : undefined}>Your answer</span>
                     {[['type', '⌨️ Type'], ['graph', '📈 Graph / sketch'], ['table', '▦ Table']].map(([k, l]) => (
                       <button key={k} onClick={() => patch({ tool: k })} className={'chip ' + (tool === k ? '' : '')} style={tool === k ? { background: S.accent, color: S.ink, borderColor: S.accent } : undefined}>{l}</button>
                     ))}
