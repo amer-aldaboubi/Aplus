@@ -2,6 +2,7 @@
   Session provider: config, backend, signed-in user, profile, teacher flag, and the
   shared rewards snapshot (level, badges, tokens, class board) used across screens.
 */
+import { countSolved } from '../data/counter';
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react';
 import { createFirebaseBackend } from '../backend/firebase';
 import { createDemoBackend } from '../backend/demo';
@@ -99,6 +100,7 @@ export function HubProvider({ children, renderSignIn, renderSetup, renderLoading
     (r) => {
       if (!backend || !session.user || !session.profile) return;
       backend.bump('solved').catch(() => {});
+      if (r.res !== 's') countSolved();
       if (session.user.guest) return;
       backend
         .record(session.user, session.profile, r)

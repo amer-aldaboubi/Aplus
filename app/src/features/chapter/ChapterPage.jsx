@@ -14,10 +14,11 @@ import { ChapterQuestions } from '../practice/Sidebar';
 import { Run, Result } from '../test/TestPage';
 import { DictTap } from '../glossary/DictTap';
 import { ideasOf, WORD, MOVING } from './map';
+import { MindMap } from './MindMap';
 import './chapter.css';
 
 const COVER = { m: ['#1D56B0', '#DCE8F8'], f: ['#A3213A', '#F8E3E6'], s: ['#1C6B46', '#DDF0E5'] };
-const TABS = [['learn', 'Learn'], ['practise', 'Practise'], ['test', 'Test'], ['more', 'More']];
+const TABS = [['learn', 'Learn'], ['practise', 'Practise'], ['test', 'Test'], ['map', 'Map'], ['more', 'More']];
 
 function Pen({ t, end }) { return <p ref={useOneLine()} className={'pen' + (end ? ' end' : '')}><span dangerouslySetInnerHTML={{ __html: lineHTML(t) }} /></p>; }
 const Lines = ({ m, end }) => m.split('\n').map((l, j, L) => <Pen key={j} t={l} end={end && j === L.length - 1} />);
@@ -166,7 +167,7 @@ export default function ChapterPage({ sid, tc, tab0, idea0 }) {
         <div className="wrap">
           <button type="button" className="crumb" onClick={() => go('home')}>← {SUBJECTS[sid].short} chapters</button>
           <h1><span>{+tc}</span>{chapterName(sid, tc)}</h1>
-          <nav aria-label="Chapter steps">{TABS.map(([id, n], i) => <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => turn(id)}>{i < 3 && <i>{i + 1}</i>}{n}</button>)}</nav>
+          <nav aria-label="Chapter steps">{TABS.filter(([id]) => id !== 'map' || ideas.length).map(([id, n], i) => <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => turn(id)}>{i < 3 && <i>{i + 1}</i>}{n}</button>)}</nav>
         </div>
       </header>
       <div className="wrap body">
@@ -187,6 +188,7 @@ export default function ChapterPage({ sid, tc, tab0, idea0 }) {
         )}
         {tab === 'practise' && <div className="sheet"><h2 className="ih">Practise</h2><p className="what">{pool.length} questions, idea by idea. The easier ones come first.</p><ChapterQuestions plain roomy sid={sid} tc={tc} ti={ti} list={pool} level={-1} current={null} onPick={pick} ordered={list} /></div>}
         {tab === 'test' && <div className="sheet"><Test sid={sid} tc={tc} pool={pool} /></div>}
+        {tab === 'map' && ideas.length > 0 && <MindMap key={sid + tc} n={+tc} name={chapterName(sid, tc)} subject={SUBJECTS[sid].short} ideas={ideas} onOpen={(i) => { setTab('learn'); show(i); }} />}
         {tab === 'more' && (
           <div className="sheet"><h2 className="ih">More for this chapter</h2>
             <div className="moreg">

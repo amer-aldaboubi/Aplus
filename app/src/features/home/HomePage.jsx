@@ -613,6 +613,7 @@ export function HomePage() {
       </div>
       <InstallStrip />
       {sid ? <SubjectHome key={sid} sid={sid} onBack={back} /> : <SubjectPicker onPick={pick} />}
+      <div className="mt-7"><SiteStats /></div>
       <div className="grid gap-4 mt-8" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px,100%), 1fr))' }}>
         {(!sid || !hub.isGuest) && (
           <div className="flex flex-col gap-4 min-w-0">
@@ -623,7 +624,6 @@ export function HomePage() {
         <Noticeboard />
       </div>
       <div className="mt-6">
-        <SiteStats compact />
         <div className="faint text-[13px] mt-3">Created by Dr. Amer Al-Daboubi · Pearson Edexcel IGCSE &amp; IAL</div>
       </div>
     </div>

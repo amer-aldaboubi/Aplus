@@ -1,5 +1,8 @@
 /* "Want similar questions?" — 5 generated variants under a question, each with an auto-marked typed answer. */
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { T } from '../../book/ui';
+import { TEX_CSS } from '../../book/markup';
+import { countSolved } from '../../data/counter';
 import { loadOrdering } from '../../data/lazy';
 import { maker, mark } from '../../data/newnum';
 
@@ -18,14 +21,20 @@ function isRight(v, text) {
   return false;
 }
 
+const ASK = { v: ['Your answer', 'Type your answer first, like 12 or 3/4.'], set: ['All the answers, with commas', 'Type the answers with commas, like 2, -5'], pt: ['In order, with commas', 'Type the numbers in order with commas, like 3, -1'], ex: ['Your answer', 'I cannot read that. Example: 2x^2 - 3x'], iq: ['For example x > 3', 'Type an inequality, like x > 3'], ch: ['', 'Choose an answer.'] };
+const KEYS = { ex: ['x²', 'xⁿ', '√', '( )', '/', 'π'], v: ['√', '/', 'π'], pt: ['√', '/', '-', ','], set: ['√', '/', '-', ','], iq: ['<', '>', '≤', '≥', '-'] };
+const PUT = { 'x²': ['x^2', 3], 'xⁿ': ['x^', 2], '√': ['√()', 2], '( )': ['()', 1], ',': [', ', 2] };
+
 /** Exam questions: a new question on the same skill, with new numbers every time. */
-function NewNumbers({ make, S }) {
-  const [x, setX] = useState(null), [txt, setTxt] = useState(''), [r, setR] = useState(null), [sol, setSol] = useState(false), [row, setRow] = useState([0, 0]);
-  const next = () => { setX(make()); setTxt(''); setR(null); setSol(false); };
-  const check = () => { const m = mark(x, txt); if (!m) { setR({ empty: true }); return; } if (m.ok && !(r && r.ok)) setRow(([a, b]) => [a + (sol ? 0 : 1), b + 1]); setR(m); };
+function NewNumbers({ src, S }) {
+  const [x, setX] = useState(null), [txt, setTxt] = useState(''), [r, setR] = useState(null), [sol, setSol] = useState(false), [row, setRow] = useState([0, 0]); const inp = useRef(null);
+  const next = () => { setX(src.make()); setTxt(''); setR(null); setSol(false); };
+  const check = (v) => { const m = src.mark(x, v); if (!m) { setR({ empty: true }); return; } if (m.ok && !(r && r.ok)) { setRow(([a, b]) => [a + (sol ? 0 : 1), b + 1]); countSolved(); } setR(m); };
+  const type = (k) => { const e = inp.current, a = e.selectionStart ?? txt.length, z = e.selectionEnd ?? a, [t, c] = PUT[k] || [k, k.length]; setTxt(txt.slice(0, a) + t + txt.slice(z)); setR(null); setTimeout(() => { e.focus(); e.setSelectionRange(a + c, a + c); }, 0); };
   const btn = { minHeight: 48, fontSize: 15.5 };
   return (
     <section className="card p-4 mt-3.5" aria-label="Similar question">
+      <style>{TEX_CSS}</style>
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div style={{ flex: '1 1 210px' }}>
           <h2 className="m-0 font-extrabold" style={{ fontSize: 18 }}>Try one like this</h2>
@@ -35,17 +44,26 @@ function NewNumbers({ make, S }) {
       </div>
       {x && (
         <div className="mt-3">
-          <p className="m-0" style={{ fontSize: 17, lineHeight: 1.55 }}>{x.q}</p>
-          <div className="flex gap-2 mt-3">
-            <input className="input" style={{ flex: 1, minWidth: 0, fontSize: 18, borderWidth: 2, borderColor: S.accent }} value={txt} inputMode="decimal" autoComplete="off" aria-label="Your answer" placeholder="Your answer" onChange={(e) => { setTxt(e.target.value); setR(null); }} onKeyDown={(e) => e.key === 'Enter' && check()} />
-            <button className="btn btn-navy" style={btn} onClick={check}>Check</button>
-          </div>
+          <T as="p" className="m-0" style={{ fontSize: 17, lineHeight: 1.6 }} t={x.T} />
+          {x.ask === 'ch' ? (
+            <div className="grid gap-2 mt-3" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(230px, 100%), 1fr))' }}>
+              {x.O.map((o, k) => <button key={k} aria-pressed={txt === String(k)} onClick={() => { if (r && r.ok) return; setTxt(String(k)); check(k); }} style={{ minHeight: 52, padding: '10px 14px', textAlign: 'left', fontSize: 17, borderRadius: 10, cursor: 'pointer', background: '#fff', border: '2px solid ' + (txt === String(k) ? S.accent : 'var(--color-line-strong)') }}><T t={o} /></button>)}
+            </div>
+          ) : (
+            <>
+              <div className="flex gap-1.5 flex-wrap mt-3">{KEYS[x.ask].map((k) => <button key={k} onPointerDown={(e) => e.preventDefault()} onClick={() => type(k)} style={{ minWidth: 46, minHeight: 44, padding: '0 10px', borderRadius: 9, fontSize: 17, cursor: 'pointer', background: '#fff', border: '1.5px solid var(--color-line-strong)' }}>{k}</button>)}</div>
+              <div className="flex gap-2 mt-2">
+                <input ref={inp} className="input" style={{ flex: 1, minWidth: 0, fontSize: 18, borderWidth: 2, borderColor: S.accent }} value={txt} autoComplete="off" autoCapitalize="off" spellCheck={false} aria-label="Your answer" placeholder={ASK[x.ask][0]} onChange={(e) => { setTxt(e.target.value); setR(null); }} onKeyDown={(e) => e.key === 'Enter' && check(txt)} />
+                <button className="btn btn-navy" style={btn} onClick={() => check(txt)}>Check</button>
+              </div>
+            </>
+          )}
           <div role="status">
-            {r && r.empty && <p className="m-0 mt-2" style={{ fontSize: 15.5 }}>Type a number first.</p>}
-            {r && r.ok && <p className="m-0 mt-2 font-bold" style={{ fontSize: 16, color: '#1C6B46' }}>✓ Correct: {x.a}</p>}
-            {r && r.ok === false && <p className="m-0 mt-2" style={{ fontSize: 16, lineHeight: 1.5 }}><b style={{ color: '#A3182A' }}>Not yet.</b> {r.why || 'Check each step, then try again.'}</p>}
+            {r && r.empty && <p className="m-0 mt-2" style={{ fontSize: 15.5 }}>{ASK[x.ask][1]}</p>}
+            {r && r.ok && <p className="m-0 mt-2 font-bold" style={{ fontSize: 16, color: '#1C6B46' }}>✓ Correct: <T t={x.A} /></p>}
+            {r && r.ok === false && <p className="m-0 mt-2" style={{ fontSize: 16, lineHeight: 1.5 }}><b style={{ color: '#A3182A' }}>Not yet.</b> <T t={r.why || 'Check each step, then try again.'} /></p>}
           </div>
-          {sol && <ol className="m-0 p-0 mt-3" style={{ listStyle: 'none' }}>{x.st.map(([why, w], i) => <li key={i} className="py-2" style={{ borderTop: '1px solid var(--color-line)', fontSize: 16 }}><span className="muted">{why}</span><br /><b>{w}</b></li>)}<li className="py-2 font-extrabold" style={{ borderTop: '1px solid var(--color-line)', fontSize: 16 }}>Answer: {x.a}</li></ol>}
+          {sol && <ol className="m-0 p-0 mt-3" style={{ listStyle: 'none' }}>{x.P.map(([why, w], i) => <li key={i} className="py-2" style={{ borderTop: '1px solid var(--color-line)', fontSize: 16, overflowX: 'auto' }}><T className="muted" t={why} />{w && <T as="div" style={{ fontWeight: 600, lineHeight: 2.1 }} t={w} />}</li>)}<li className="py-2 font-extrabold" style={{ borderTop: '1px solid var(--color-line)', fontSize: 16 }}>Answer: <T t={x.A} /></li></ol>}
           <div className="flex gap-2 mt-3 flex-wrap">
             <button className="btn" style={{ ...btn, background: r && r.ok ? S.accent : '#fff', color: r && r.ok ? S.ink : 'var(--color-ink)', border: '1px solid ' + (r && r.ok ? S.accent : 'var(--color-line-strong)') }} onClick={next}>Another question</button>
             {!sol && <button className="btn btn-secondary" style={btn} onClick={() => setSol(true)}>Show the steps</button>}
@@ -56,11 +74,21 @@ function NewNumbers({ make, S }) {
   );
 }
 
+/** Where new questions come from: the percentages (newnum.js), or the bank for every other skill (bank.js, loaded when it is needed). */
+let bankJs = null;
+async function source(idea, steps) {
+  const old = maker(idea, steps);
+  if (old) return { mark, make: () => { const x = old(); return { ...x, ask: 'v', T: x.q, A: x.a, P: x.st }; } };
+  const b = await (bankJs = bankJs || import('../../data/bank').catch((e) => { bankJs = null; throw e; })), mk = b.maker(b.IDEA[idea], 'en'), t = b.hubText;
+  return mk && { mark: (x, v) => { const m = b.mark(x, v); return m && { ok: m.ok, why: m.why ? t(m.why[0]) : '' }; }, make: () => { const x = mk(); return { ...x, T: t(x.text), A: t(x.ans), O: (x.opts || []).map(t), P: x.steps.map((p) => p.map(t)) }; } };
+}
+
 export function SimilarQuestions({ qk, S, steps }) {
   const [order, setOrder] = useState(!!window.APQG);
   useEffect(() => { let on = true; loadOrdering().then(() => on && setOrder(true)).catch(() => {}); return () => { on = false; }; }, []);
   const gi = order && window.APQG ? window.APQG[qk] : null, idea = gi == null ? '' : ((window.APQS || {})[qk.slice(0, 3)] || [])[gi];
-  const make = useMemo(() => (idea ? maker(idea, steps) : null), [idea, qk, steps]);
+  const [src, setSrc] = useState(null);
+  useEffect(() => { let on = true; setSrc(null); if (idea) source(idea, steps).then((v) => on && setSrc(v || null)).catch(() => {}); return () => { on = false; }; }, [idea, qk, steps]);
   const [vars, setVars] = useState(null);
   const [open, setOpen] = useState(false);
   const [ans, setAns] = useState({});
@@ -73,7 +101,7 @@ export function SimilarQuestions({ qk, S, steps }) {
     return () => { alive = false; };
   }, [qk]);
   if (!vars) return null;
-  if (!vars.length) return make ? <NewNumbers key={qk} make={make} S={S} /> : null;
+  if (!vars.length) return src ? <NewNumbers key={qk} src={src} S={S} /> : null;
   const right = Object.values(res).filter((x) => x === true).length;
   return (
     <div className="card p-3.5 mt-3.5" style={{ borderLeft: '5px solid ' + S.accent }}>

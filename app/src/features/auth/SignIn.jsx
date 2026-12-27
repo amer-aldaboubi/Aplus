@@ -2,6 +2,8 @@
 import React, { useEffect, useState } from 'react';
 import { useHub, suggestedName } from '../../app/HubContext';
 import { IconUser } from '../../ui/Icons';
+import { onCount } from '../../data/counter';
+import { SUBJECT_IDS, questionCount } from '../../data/subjects';
 import { InstallLink, SignInHelp, insideApp } from '../../app/InstallApp';
 
 export function LoadingScreen() {
@@ -15,29 +17,21 @@ export function LoadingScreen() {
   );
 }
 
-/** Live counters shown under the sign-in button and on the home page. */
-export function SiteStats({ compact }) {
-  const hub = useHub();
-  const [x, setX] = useState(null);
-  useEffect(() => {
-    let ok = true;
-    hub.backend && hub.backend.getStats && hub.backend.getStats().then((v) => ok && setX(v || {})).catch(() => {});
-    return () => {
-      ok = false;
-    };
-  }, []);
-  if (!x) return null;
-  const f = (v) => (v || 0).toLocaleString();
-  const rows = [[x.visits, 'Visitors'], [x.solved, 'Questions solved']];
+/** The counter of the site: visits, solved questions, and how many questions there are. Real numbers only (data/counter.js). */
+export function SiteStats() {
+  const [x, setX] = useState({});
+  useEffect(() => onCount(setX), []);
+  const total = SUBJECT_IDS.reduce((n, id) => n + questionCount(id), 0), f = (v) => (v == null ? '…' : v.toLocaleString('en-GB'));
+  const rows = [[x.visits, 'Visits'], [x.solved, 'Solved'], [total || null, 'Questions']].filter(([v]) => v != null || !x.done).map(([v, l]) => [f(v), l]); // no internet to the counter: its numbers are left out
   return (
-    <div className={'flex gap-2 flex-wrap ' + (compact ? '' : 'justify-center')}>
-      {rows.map(([v, l]) => (
-        <div key={l} className="card px-3 py-2" style={{ minWidth: 96 }}>
-          <div className="text-[18px] font-extrabold tnum">{f(v)}</div>
-          <div className="label">{l}</div>
-        </div>
+    <ul className="m-0 p-0 grid" aria-label="Site counter" style={{ listStyle: 'none', gridTemplateColumns: `repeat(${rows.length}, 1fr)`, borderTop: '2px solid var(--color-ink)', borderBottom: '2px solid var(--color-ink)' }}>
+      {rows.map(([v, l], i) => (
+        <li key={l} className="text-center" style={{ padding: '12px 6px', borderLeft: i ? '1px solid var(--color-line-strong)' : 0 }}>
+          <b className="tnum block" style={{ fontSize: 'clamp(23px, 6.4vw, 34px)', lineHeight: 1.2 }}>{v}</b>
+          <span className="muted" style={{ fontSize: 14.5 }}>{l}</span>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
