@@ -624,7 +624,7 @@ export function HomePage() {
         <Noticeboard />
       </div>
       <div className="mt-6">
-        <div className="faint text-[13px] mt-3">Created by Dr. Amer Al-Daboubi · Pearson Edexcel IGCSE &amp; IAL</div>
+        <div className="faint text-[13px] mt-3">Created by Dr. Amer Al-Daboubi · Pearson Edexcel IGCSE &amp; IAL · <a href="privacy.html" className="underline" style={{ color: 'inherit' }}>Your data and privacy</a></div>
       </div>
     </div>
   );

@@ -107,6 +107,39 @@ function GiveTokens({ name, gifted, onGive }) {
   );
 }
 
+/** Deletes everything the Hub keeps about one student (when the student, a parent or the school asks). Two taps. */
+function DeleteStudent({ name, onDelete }) {
+  const [st, setSt] = useState(0);
+  const [err, setErr] = useState('');
+  const run = async () => {
+    setSt(2);
+    setErr('');
+    try {
+      await onDelete();
+    } catch {
+      setErr('Couldn’t delete everything. Check the internet, republish the Firestore rules, then try again.');
+      setSt(0);
+    }
+  };
+  return (
+    <div className="rounded-xl px-3 py-2.5 mt-4" style={{ border: '1px solid var(--color-line-strong)' }}>
+      <div className="label">Student data</div>
+      {st === 0 ? (
+        <button onClick={() => setSt(1)} className="btn btn-secondary btn-sm mt-1.5" style={{ color: 'var(--color-bad-500)' }}>Delete this student’s data</button>
+      ) : (
+        <div>
+          <div className="text-[13.5px] my-1.5">This deletes the profile, answers, points, review and messages of <b>{name}</b> for ever. Export the CSV first if the school needs a record.</div>
+          <div className="flex gap-2 flex-wrap">
+            <button disabled={st === 2} onClick={run} className="btn btn-danger btn-sm">{st === 2 ? 'Deleting…' : 'Delete for ever'}</button>
+            <button disabled={st === 2} onClick={() => setSt(0)} className="btn btn-secondary btn-sm">Keep</button>
+          </div>
+        </div>
+      )}
+      {err && <div className="text-[13px] mt-2" style={{ color: 'var(--color-bad-500)' }}>{err}</div>}
+    </div>
+  );
+}
+
 function GiveAll({ count, onGive }) {
   const [st, setSt] = useState(0);
   const [msg, setMsg] = useState('');
@@ -177,6 +210,7 @@ export function TeacherPage() {
   const [cls, setCls] = useState('all');
   const [sort, setSort] = useState('name');
   const [open, setOpen] = useState(null);
+  const [gone, setGone] = useState(null);
   useEffect(() => {
     hub.backend.getAll().then(setAll).catch(() => setAll([]));
   }, []);
@@ -261,6 +295,7 @@ export function TeacherPage() {
       </div>
       <RevisionCounters students={d} />
       <SectionTitle>Students</SectionTitle>
+      {gone && <div role="status" className="rounded-xl px-3 py-2.5 mb-2 text-[13.5px]" style={{ background: 'var(--color-ok-100)', border: '1px solid var(--color-line)' }}>The data of <b>{gone.name}</b> is deleted. One record is left: open Firebase console › Authentication and delete <b>{gone.email}</b>.</div>}
       <Card className="p-2">
         <div className="grid gap-1.5 px-3 pb-1.5" style={{ gridTemplateColumns: '2fr 1fr 1fr 1.2fr' }}>
           <Head k="name">Name</Head><Head k="qs">Qs</Head><Head k="score">Score</Head><Head k="last">Last active</Head>
@@ -291,6 +326,7 @@ export function TeacherPage() {
                   <ChapterBars rows={s.an.rows} />
                   <SectionTitle>Last 14 days</SectionTitle>
                   <DaysChart days={s.an.days14} />
+                  {hub.backend.deleteStudent && s.profile.uid !== (hub.user || {}).uid && <DeleteStudent name={s.profile.name} onDelete={async () => { await hub.backend.deleteStudent(s.profile.uid); setOpen(null); setGone(s.profile); setAll((L) => L.filter((o) => o.profile.uid !== s.profile.uid)); }} />}
                 </div>
               )}
             </div>

@@ -120,6 +120,16 @@ export function createDemoBackend(config) {
       const s = read();
       return fake.concat(s.profile ? [{ profile: s.profile, progress: s.progress || {} }] : []);
     },
+    async getLevel(uid) { return (read().levels || {})[uid] || null; },
+    async getLevels() { return read().levels || {}; },
+    async setLevel(uid, v) {
+      const s = read(), o = (s.levels = s.levels || {})[uid] || {};
+      s.levels[uid] = { ...o, ...v, g: { ...(o.g || {}), ...(v.g || {}) } };
+      write(s);
+    },
+    async putWaiting(g) { const s = read(); (s.levels = s.levels || {})._waiting = { g }; write(s); },
+    async clearGroups(classes) { const s = read(); classes.forEach((c) => delete s.news.acts[c].asg); write(s); },
+    async deleteStudent(uid) { const i = fake.findIndex((f) => f.profile.uid === uid); if (i >= 0) fake.splice(i, 1); },
     async getStats() {
       return read().stats || { users: 12, guests: 3, solved: 240 };
     },

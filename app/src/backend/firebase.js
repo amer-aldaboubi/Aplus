@@ -6,7 +6,8 @@
     progress/{uid}   { ch:{"m:01":{a,g,p,s}}, qs:{...}, days:{YYYY-MM-DD:n}, pts, pc, pcUsed,
                        tokSpent, tokGift, liked:{fk:bool}, gm:{game:{n,s}}, last }
     board/{uid}      { uid, name, cls, pts, wk:{YYYY-Www:n}, lastB:{id,at}, chal:{k,d,ck,at} }
-    news/current     { items:[...], rel:{tid:ts}, acts:{cls:{keys,groups,asg,at}}, updated }
+    news/current     { items:[...], rel:{tid:ts}, acts:{cls:{keys,groups,at}}, updated }
+    levels/{uid}     { c: class, g: {cls:"S"|"C"|"H"} }   only the student and the teacher
     stats/global     { users, guests, solved, visits }
     stats/tug        { "YYYY-Www|10A": n }
     stats/likes      { fk: n }
@@ -14,7 +15,7 @@
 */
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut as fbSignOut } from 'firebase/auth';
-import { getFirestore, doc, collection, getDoc, getDocs, setDoc, increment } from 'firebase/firestore';
+import { getFirestore, doc, collection, getDoc, getDocs, setDoc, deleteDoc, deleteField, query, where, increment } from 'firebase/firestore';
 import { dayKey, weekKey } from '../data/dates';
 
 const PASS_CREDIT = [3, 5, 15, 15]; // play-pass credit by difficulty (easy, medium, hard, challenge)
@@ -111,6 +112,31 @@ export function createFirebaseBackend(config) {
     },
     async setActivity(cls, value) {
       await merge(d('news', 'current'), { acts: { [cls]: value } });
+    },
+
+    async getLevel(uid) {
+      const s = await getDoc(d('levels', uid));
+      return s.exists() ? s.data() : null;
+    },
+    async getLevels() {
+      return Object.fromEntries((await getDocs(collection(db, 'levels'))).docs.map((x) => [x.id, x.data()]));
+    },
+    async setLevel(uid, v) {
+      await merge(d('levels', uid), v);
+    },
+    async putWaiting(g) {
+      await setDoc(d('levels', '_waiting'), { g });
+    },
+    /** The old shared place of the groups is emptied. */
+    async clearGroups(classes) {
+      await merge(d('news', 'current'), { acts: Object.fromEntries(classes.map((c) => [c, { asg: deleteField() }])) });
+    },
+    /** Teacher: everything the Hub keeps about one student. The profile goes last, so a stopped delete can be repeated. */
+    async deleteStudent(uid) {
+      const fb = await getDocs(query(collection(db, 'feedback'), where('uid', '==', uid)));
+      for (const x of fb.docs) await deleteDoc(x.ref);
+      await deleteDoc(d('levels', uid)).catch(() => {});
+      for (const c of ['reviews', 'board', 'progress', 'profiles']) await deleteDoc(d(c, uid));
     },
 
     async saveBadge(user, badge) {

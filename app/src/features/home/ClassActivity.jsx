@@ -2,7 +2,7 @@
   Class activity: the teacher picks questions per class, optionally split into
   Support / Core / Challenge groups, places each student in a group, and releases
   the mark schemes when ready. Students see only their group's questions.
-  Data: news/current.acts[cls] = { keys, groups:{S,C,H}, asg:{uid:"S"|"C"|"H"}, at }
+  Data: news/current.acts[cls] = { keys, groups:{S,C,H}, at }; each student's group is private: levels/{uid} (data/levels.js)
         news/current.rel[taskId] = timestamp | 0
 */
 import React, { useEffect, useState } from 'react';
@@ -14,6 +14,8 @@ import { questionLabel, subjectOfKey } from '../../data/subjects';
 import { IconLock, IconUnlock, IconBack, IconSpark } from '../../ui/Icons';
 import { INSPECTION } from '../../data/inspection';
 import { YEAR10 } from '../../data/roster';
+import { emailKey } from '../../data/emailkey';
+import { levelOf, privateClass, putLevel, useLevels } from '../../data/levels';
 
 export const GROUPS = [
   ['S', 'Support', '#3FAE5A', '#fff'],
@@ -26,28 +28,15 @@ export function uidOf(p) {
   return (p && (p.uid || p.email || p.name)) || '';
 }
 
-/** Short one-way key for an email, so a class list can be prepared before students sign in without exposing emails. */
-export function emailKey(e) {
-  const s = String(e || '').trim().toLowerCase();
-  if (!s) return '';
-  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
-  for (let i = 0; i < s.length; i++) {
-    const ch = s.charCodeAt(i);
-    h1 = Math.imul(h1 ^ ch, 2654435761);
-    h2 = Math.imul(h2 ^ ch, 1597334677);
-  }
-  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-  return 'e' + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
-}
-
 /** The class used for class activities: the Year 10 class list wins over the class a student picked. */
 export function classOf(p) {
-  return YEAR10[emailKey(p && p.email)] || (p && p.cls) || '';
+  return privateClass(uidOf(p)) || YEAR10[emailKey(p && p.email)] || (p && p.cls) || '';
 }
 
-/** A student's group: set by the teacher by hand (uid) first, then the prepared list (email key), else Core. */
-export function groupOf(a, p) {
+/** A student's group: the private record first, then the old shared list (until it is moved), else Core. */
+export function groupOf(a, p, cls) {
+  const own = levelOf(uidOf(p), cls);
+  if (own) return own;
   const asg = (a && a.asg) || {};
   return asg[uidOf(p)] || asg[emailKey(p && p.email)] || 'C';
 }
@@ -87,6 +76,10 @@ export function ClassActivity({ news, setNews, feed }) {
   const [students, setStudents] = useState([]);
   const acts = (news || {}).acts || {};
   const rel = (news || {}).rel || {};
+  const moved = useLevels(hub, news ? acts : null);
+  useEffect(() => { // the groups now stand in the private place, so this page forgets the old list too
+    if (moved && hub.isTeacher) setNews((n) => ({ ...(n || {}), acts: Object.fromEntries(Object.entries((n || {}).acts || {}).map(([c, v]) => { if (!v) return [c, v]; const { asg, ...rest } = v; return [c, rest]; })) }));
+  }, [moved]);
 
   const save = async (c, v) => {
     try {
@@ -192,7 +185,10 @@ export function ClassActivity({ news, setNews, feed }) {
         setMsg(FAIL);
       }
     };
-    const assign = (u, g) => {
+    const assign = async (u, g) => {
+      if (hub.backend.setLevel) {
+        try { await hub.backend.setLevel(u, { g: { [sel]: g } }); putLevel(u, sel, g); setMsg('Saved. Only you and this student can see the group.'); return; } catch { /* rules not published yet: the old place */ }
+      }
       const o = acts[sel] || {};
       save(sel, { keys: a.gr.C || [], at: o.at || Date.now(), title: o.title, extra: o.extra || [], groups: a.gr, asg: { ...a.asg, [u]: g } });
     };
@@ -203,7 +199,7 @@ export function ClassActivity({ news, setNews, feed }) {
         <div className="muted text-[12.5px]">Choose different questions for each group, then put each student in a group. Students not placed are in Core.</div>
         {GROUPS.map(([id, nm, col]) => {
           const q = a.gr[id] || [];
-          const cnt = students.filter((x) => groupOf(acts[sel], x) === id).length;
+          const cnt = students.filter((x) => groupOf(acts[sel], x, sel) === id).length;
           return (
             <div key={id} className="rounded-xl px-4 py-3 mt-2" style={{ border: '1px solid var(--color-line)', borderLeft: '5px solid ' + col }}>
               <div className="flex justify-between gap-2 flex-wrap">
@@ -225,7 +221,7 @@ export function ClassActivity({ news, setNews, feed }) {
               <span className="text-[13.5px]">{x.name || x.email}</span>
               <span className="flex gap-1">
                 {GROUPS.map(([id, nm, col, fg]) => {
-                  const cur = groupOf(acts[sel], x) === id;
+                  const cur = groupOf(acts[sel], x, sel) === id;
                   return (
                     <button key={id} onClick={() => assign(uidOf(x), id)} className="rounded-lg px-2.5 py-1 text-[12px] font-extrabold" style={{ background: cur ? col : 'var(--color-page)', color: cur ? fg : 'var(--color-ink)', border: '1px solid ' + (cur ? col : 'var(--color-line)') }}>{nm}</button>
                   );
@@ -252,7 +248,7 @@ export function ClassActivity({ news, setNews, feed }) {
 
   // Student view
   const a = !guest && acts[classOf(p)];
-  const gm = a && a.groups ? groupOf(a, p) : '';
+  const gm = a && a.groups ? groupOf(a, p, classOf(p)) : '';
   const keys = a ? (a.groups ? a.groups[gm] || [] : a.keys || []) : [];
   const released = !!(keys.length && rel[taskId(keys)]);
   return (
@@ -275,6 +271,7 @@ export function ActivityHomeCard() {
   const hub = useHub();
   const [news, setNews] = useState(null);
   const p = hub.profile || {};
+  useLevels(hub, null);
   useEffect(() => {
     if (!hub.isGuest && hub.profile && !hub.isTeacher && hub.backend && hub.backend.getNews) hub.backend.getNews().then((v) => setNews(v || {})).catch(() => {});
   }, [hub.profile]);
@@ -296,7 +293,7 @@ function ActCard({ news, p, cls, tag }) {
   const [lv, setLv] = useState('');
   const a = (news.acts || {})[cls];
   if (!a) return null;
-  const own = a.groups ? groupOf(a, p) : '';
+  const own = a.groups ? groupOf(a, p, cls) : '';
   const levels = a.groups ? ['S', 'C', 'H'].filter((g) => (a.groups[g] || []).length) : [];
   const gm = a.groups ? (levels.includes(lv) ? lv : levels.includes(own) ? own : levels[0]) : '';
   const keys = a.groups ? a.groups[gm] || [] : a.keys || [];

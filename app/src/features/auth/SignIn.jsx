@@ -78,7 +78,7 @@ export function SignInScreen() {
             </div>
           )}
           <button onClick={hub.continueAsGuest} className="btn btn-secondary btn-lg w-full mt-2"><IconUser size={18} /> Use as guest</button>
-          <div className="faint text-[12px] mt-2">Guests can practise everything. Progress is saved only when you sign in.</div>
+          <div className="muted text-[13px] mt-3">When you sign in, we save your name, school email, class and answers. Your teacher sees them. Classmates see your name, class and points. Guests give no name. <a href="privacy.html" className="font-bold underline">Your data and privacy</a></div>
           {(hub.error || err) && <div className="text-[14px] mt-3 font-semibold" style={{ color: 'var(--color-bad-500)' }}>{hub.error || err}</div>}
           {fails > 1 && <SignInHelp />}
           {hub.config.domain && hub.mode === 'firebase' && <div className="faint text-[12px] mt-3">School accounts: only @{hub.config.domain} can sign in.</div>}
@@ -102,7 +102,7 @@ export function ProfileSetup() {
       <div className="mx-auto px-4 pt-14" style={{ maxWidth: 440 }}>
         <div className="card p-5">
           <h1 className="text-[24px] font-extrabold m-0">Set up your profile</h1>
-          <div className="muted text-[14px] mt-1">Your teacher can see your progress. Classmates only see your name on the leaderboard.</div>
+          <div className="muted text-[14px] mt-1">Your teacher can see your progress. Classmates see your name, class and points on the leaderboard.</div>
           <div className="label mt-5 mb-1">Name (first name and last initial)</div>
           <input value={name} onChange={(e) => setName(e.target.value)} maxLength={24} placeholder="e.g. Ali K." className="input" />
           <div className="label mt-4 mb-2">Your class</div>

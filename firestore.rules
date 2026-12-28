@@ -61,6 +61,12 @@ service cloud.firestore {
         && changed().hasOnly(['uid', 'name', 'cls', 'pts', 'wk', 'lastB', 'chal']));
     }
 
+    // the class-activity group of a student: only he and the teacher see it (the list of waiting students: only the teacher)
+    match /levels/{uid} {
+      allow get: if mine(uid) || teacher();
+      allow list, write: if teacher();
+    }
+
     // tasks, news and class activities: the teacher writes, school accounts read
     match /news/{id} {
       allow read: if school();
