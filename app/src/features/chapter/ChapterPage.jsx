@@ -15,6 +15,8 @@ import { Run, Result } from '../test/TestPage';
 import { DictTap } from '../glossary/DictTap';
 import { ideasOf, WORD, MOVING } from './map';
 import { MindMap } from './MindMap';
+import { ChapterCheck } from './Check';
+import { CHECKS } from '../../data/checks';
 import './chapter.css';
 
 const COVER = { m: ['#1D56B0', '#DCE8F8'], f: ['#A3213A', '#F8E3E6'], s: ['#1C6B46', '#DDF0E5'] };
@@ -66,11 +68,12 @@ function Yours({ list }) {
 
 const Band = ({ k, big, small, children }) => <section className={'band ' + k}><header><b>{big}</b><span>{small}</span></header><div className="in">{children}</div></section>;
 
-function Start({ sid, tc, ideas, known, open }) {
+function Start({ sid, tc, ideas, known, open, onCheck }) {
   const w = WORD[sid + tc], n = ideas.findIndex((x) => !known[x.id]), i = n < 0 ? 0 : n; // the first idea he has not ticked yet
   return (
     <div>
       <button type="button" className="big first" onClick={() => open(i)}><span>{n < 0 ? 'Read again from' : i ? 'Continue with' : 'Start with'} idea {i + 1}<small><T t={ideas[i].t} /></small></span><i aria-hidden="true">→</i></button>
+      {onCheck && <button type="button" className="moveb" onClick={onCheck}><span><b>Check what you know first</b><small>Six short questions, marked for you. They show where to start</small></span><i aria-hidden="true">→</i></button>}
       {w && (
         <section className="word">
           <h2>Remember one word: {w[0]}</h2>
@@ -152,10 +155,11 @@ export default function ChapterPage({ sid, tc, tab0, idea0 }) {
   const [, bump] = useState(0);
   const [known, setKnown] = useState(() => lsJson('aplus-ideas', {}));
   const [menu, setMenu] = useState(false);
+  const [busy, setBusy] = useState(false); // a chapter check is running
   useEffect(() => { loadOrdering().then(() => bump((n) => n + 1)).catch(() => {}); }, []);
   const [cover, tint] = COVER[sid] || COVER.m;
   const show = (i) => { setAt(i); setMenu(false); window.scrollTo(0, 0); };
-  const turn = (t) => { setTab(t); window.scrollTo(0, 0); };
+  const turn = (t) => { setBusy(false); setTab(t); window.scrollTo(0, 0); };
   const pick = (k) => { try { history.replaceState({ r: { name: 'chapter', sid, tc, tab, idea: at } }, ''); } catch (e) { /* ignore */ } go({ name: 'practice', sid, tc: (live.find((q) => q.k === k) || { tc }).tc, key: k }); };
   const know = (id) => { const n = { ...known }; if (n[id]) delete n[id]; else n[id] = 1; setKnown(n); lsSet('aplus-ideas', JSON.stringify(n)); };
   const list = orderedQuestions(pool, -1), chs = chapters(sid), ti = chs.findIndex((c) => c.c === tc);
@@ -181,13 +185,13 @@ export default function ChapterPage({ sid, tc, tab0, idea0 }) {
               </ol>
             </aside>
             <div className="sheet"><DictTap>
-              {at < 0 ? <Start sid={sid} tc={tc} ideas={ideas} known={known} open={show} />
+              {at < 0 ? <Start sid={sid} tc={tc} ideas={ideas} known={known} open={show} onCheck={CHECKS[sid + tc] ? () => turn('test') : null} />
                 : <Idea key={ideas[at].id} x={ideas[at]} sid={sid} tc={tc} last={at === ideas.length - 1} after={at < ideas.length - 1 ? ideas[at + 1].t : ''} known={!!known[ideas[at].id]} onKnow={() => know(ideas[at].id)} onNext={() => (at === ideas.length - 1 ? turn('practise') : show(at + 1))} onPick={pick} />}
             </DictTap></div>
           </div>
         )}
         {tab === 'practise' && <div className="sheet"><h2 className="ih">Practise</h2><p className="what">{pool.length} questions, idea by idea. The easier ones come first.</p><ChapterQuestions plain roomy sid={sid} tc={tc} ti={ti} list={pool} level={-1} current={null} onPick={pick} ordered={list} /></div>}
-        {tab === 'test' && <div className="sheet"><Test sid={sid} tc={tc} pool={pool} /></div>}
+        {tab === 'test' && <div className="sheet">{CHECKS[sid + tc] && <ChapterCheck key={sid + tc} id={sid + tc} ideas={ideas} onIdea={(i) => { setTab('learn'); show(i); }} onBusy={setBusy} />}{!busy && <Test sid={sid} tc={tc} pool={pool} />}</div>}
         {tab === 'map' && ideas.length > 0 && <MindMap key={sid + tc} n={+tc} name={chapterName(sid, tc)} subject={SUBJECTS[sid].short} ideas={ideas} onOpen={(i) => { setTab('learn'); show(i); }} />}
         {tab === 'more' && (
           <div className="sheet"><h2 className="ih">More for this chapter</h2>

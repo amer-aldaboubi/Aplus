@@ -77,6 +77,11 @@ export function createFirebaseBackend(config) {
       });
       await merge(d('board', user.uid), { uid: user.uid, name: profile.name, cls: profile.cls, pts: increment(pts), wk: { [weekKey()]: increment(pts) } });
     },
+    /** A chapter check (data/checks.js), marked by the site: rv["ck_m10_b"] = { maker: { r, t } }. */
+    async saveCheck(uid, id, r) {
+      const t = Date.now();
+      await merge(d('progress', uid), { uid, rv: { [id]: Object.fromEntries(Object.entries(r).map(([k, v]) => [k, { r: v, t }])) }, last: t });
+    },
     async getProgress(uid) {
       const s = await getDoc(d('progress', uid));
       return s.exists() ? s.data() : {};

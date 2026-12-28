@@ -6,6 +6,8 @@ import { analyse, scoreColour } from '../../data/analytics';
 import { csvCell } from '../../backend/clean';
 import { dayKey } from '../../data/dates';
 import { REVISIONS } from '../../data/revision';
+import { CHECKS, classChecks, fromAccount, score } from '../../data/checks';
+import { chapterName } from '../../data/subjects';
 import { RevisionCard, BreakingNewsCard } from '../home/HomePage';
 import { ChapterBars, DaysChart, NeedsWork } from '../progress/ProgressPage';
 import { Card, SectionTitle, StatTile, Empty } from '../../ui/primitives';
@@ -203,6 +205,40 @@ function RevisionCounters({ students }) {
   );
 }
 
+/** Before and after each chapter. The site marks these, not the student. Growth counts only students who did both checks. */
+function BeforeAfter({ students }) {
+  const rows = classChecks(students), any = rows.some((r) => r.n);
+  const save = () => {
+    const day = (x) => (x ? dayKey(new Date(x.t)) : ''), out = [['Name', 'Class', 'Chapter', 'Check', 'Date', 'Right', 'Out of', 'Skill 1', 'Skill 2', 'Skill 3', 'Skill 4', 'Skill 5', 'Skill 6']];
+    students.forEach((s) => Object.entries(fromAccount((s.progress || {}).rv)).forEach(([ch, o]) => [['b', 'Before'], ['a', 'After'], ['w', 'One week later'], ['l', 'Latest']].forEach(([k, t]) => o[k] && out.push([s.profile.name, s.profile.cls, chapterName(ch[0], ch.slice(1)), t, day(o[k]), score(o[k]), CHECKS[ch].length].concat(CHECKS[ch].map(([id, , n]) => n + ': ' + ({ g: 'right', s: 'wrong', x: 'did not know' }[o[k].r[id]] || '')))))));
+    const url = URL.createObjectURL(new Blob(['\ufeff' + out.map((r) => r.map(csvCell).join(',')).join('\n')], { type: 'text/csv' })), a = document.createElement('a');
+    a.href = url; a.download = 'aplus-before-after-' + dayKey() + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  return (
+    <div>
+      <SectionTitle>Before and after a chapter</SectionTitle>
+      <Card className="p-4 mb-3">
+        <div className="muted text-[13px]">Six questions on the same skills with new numbers, marked by the site. Students find them in the Test tab of the chapter.</div>
+        {rows.map((r) => (
+          <div key={r.ch} className="py-3" style={{ borderTop: '1px solid var(--color-line)', marginTop: 10 }}>
+            <div className="font-bold text-[15px]">{chapterName(r.ch[0], r.ch.slice(1))}</div>
+            {!r.n ? <div className="muted text-[13px]">Nobody has done this check yet.</div> : (
+              <div className="text-[14px]">
+                <div>Before: <b className="tnum">{r.before}%</b> <span className="muted">({r.n} student{r.n === 1 ? '' : 's'})</span></div>
+                <div>{r.after.n ? <>Did both: <b className="tnum">{r.after.from}% → {r.after.to}%</b> <span className="muted">({r.after.n} student{r.after.n === 1 ? '' : 's'})</span></> : <span className="muted">Nobody has done the second check yet.</span>}</div>
+                {r.week.n > 0 && <div>One week later: <b className="tnum">{r.week.from}% → {r.week.to}%</b> <span className="muted">({r.week.n} student{r.week.n === 1 ? '' : 's'})</span></div>}
+                <div className="muted text-[13px] mt-1">Teach first: {r.items.slice().sort((a, b) => a.right - b.right).slice(0, 2).map((i) => i.t + ' (' + i.right + '% right before)').join(', ')}</div>
+              </div>
+            )}
+          </div>
+        ))}
+        {any && <button onClick={save} className="btn btn-secondary btn-sm mt-2"><IconDownload size={15} /> Export before and after</button>}
+        <div className="faint text-[12px] mt-2">With fewer than about 15 students, one lucky or unlucky answer moves these numbers a lot.</div>
+      </Card>
+    </div>
+  );
+}
+
 export function TeacherPage() {
   const hub = useHub();
   const { go } = useRouter();
@@ -293,6 +329,7 @@ export function TeacherPage() {
           <BreakingNewsCard />
         </div>
       </div>
+      <BeforeAfter students={d} />
       <RevisionCounters students={d} />
       <SectionTitle>Students</SectionTitle>
       {gone && <div role="status" className="rounded-xl px-3 py-2.5 mb-2 text-[13.5px]" style={{ background: 'var(--color-ok-100)', border: '1px solid var(--color-line)' }}>The data of <b>{gone.name}</b> is deleted. One record is left: open Firebase console › Authentication and delete <b>{gone.email}</b>.</div>}

@@ -21,9 +21,9 @@ function isRight(v, text) {
   return false;
 }
 
-const ASK = { v: ['Your answer', 'Type your answer first, like 12 or 3/4.'], set: ['All the answers, with commas', 'Type the answers with commas, like 2, -5'], pt: ['In order, with commas', 'Type the numbers in order with commas, like 3, -1'], ex: ['Your answer', 'I cannot read that. Example: 2x^2 - 3x'], iq: ['For example x > 3', 'Type an inequality, like x > 3'], ch: ['', 'Choose an answer.'] };
-const KEYS = { ex: ['x²', 'xⁿ', '√', '( )', '/', 'π'], v: ['√', '/', 'π'], pt: ['√', '/', '-', ','], set: ['√', '/', '-', ','], iq: ['<', '>', '≤', '≥', '-'] };
-const PUT = { 'x²': ['x^2', 3], 'xⁿ': ['x^', 2], '√': ['√()', 2], '( )': ['()', 1], ',': [', ', 2] };
+export const ASK = { v: ['Your answer', 'Type your answer first, like 12 or 3/4.'], set: ['All the answers, with commas', 'Type the answers with commas, like 2, -5'], pt: ['In order, with commas', 'Type the numbers in order with commas, like 3, -1'], ex: ['Your answer', 'I cannot read that. Example: 2x^2 - 3x'], iq: ['For example x > 3', 'Type an inequality, like x > 3'], ch: ['', 'Choose an answer.'] };
+export const KEYS = { ex: ['x²', 'xⁿ', '√', '( )', '/', 'π'], v: ['√', '/', 'π'], pt: ['√', '/', '-', ','], set: ['√', '/', '-', ','], iq: ['<', '>', '≤', '≥', '-'] };
+export const PUT = { 'x²': ['x^2', 3], 'xⁿ': ['x^', 2], '√': ['√()', 2], '( )': ['()', 1], ',': [', ', 2] };
 
 /** Exam questions: a new question on the same skill, with new numbers every time. */
 function NewNumbers({ src, S }) {

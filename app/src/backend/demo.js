@@ -100,6 +100,7 @@ export function createDemoBackend(config) {
       P.last = Date.now();
       write(s);
     },
+    async saveCheck(uid, id, r) { const s = read(), P = prog(s), t = Date.now(); P.rv = { ...(P.rv || {}), [id]: Object.fromEntries(Object.entries(r).map(([k, v]) => [k, { r: v, t }])) }; write(s); },
     async getProgress() {
       return read().progress || {};
     },
