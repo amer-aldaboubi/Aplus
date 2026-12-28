@@ -54,8 +54,8 @@ export function ChapterQuestions({ sid, tc, ti, list, level, current, onPick, or
       {groupQuestions(list, sid, tc, level).map((g) =>
         g.items.length ? (
           <div key={g.label} className="mb-2">
-            <div className="label flex items-center gap-1.5 px-1 pb-1" style={{ color: g.id === 1 ? '#9A7B05' : g.c }}>
-              <span className="w-2.5 h-2.5 rounded-sm" style={{ background: g.c }} /> {g.label} <span className="opacity-60">{g.items.length}</span>
+            <div className="label flex items-center gap-1.5 px-1 pb-1" style={{ color: ['#1F7A3A', '#7A6104', '#B3312C', '#1D5FCB'][g.id] || g.c }}>
+              <span className="w-2.5 h-2.5 rounded-sm" style={{ background: g.c }} /> {g.label} <span>{g.items.length}</span>
             </div>
             <div className="grid gap-[3px]">
               {g.items.map((q) => {
@@ -66,8 +66,8 @@ export function ChapterQuestions({ sid, tc, ti, list, level, current, onPick, or
                   <button key={q.k} onClick={() => onPick(q.k)} className={'flex items-center gap-2 text-left rounded-lg px-2 ' + (roomy ? 'py-3 text-[14px]' : 'py-1.5 text-[13px]')} style={{ background: on ? lv.c : lv.tint || '#fff', color: on ? lv.fg || '#fff' : 'var(--color-ink)', borderLeft: '4px solid ' + lv.c }}>
                     <span className="w-[9px] h-[9px] rounded-full shrink-0" style={{ border: '1.5px solid ' + (on ? lv.fg || '#fff' : lv.c), background: dotColour(st) }} />
                     <span className="font-extrabold tnum" style={{ minWidth: 30 }}>{ordered.findIndex((x) => x.k === q.k) + 1}.</span>
-                    <span className="flex-1">{isBook(q) ? 'Book ' + q.p.replace('Ch', 'Ch ').replace('p', ' p') : shortSeries(q.s) + ' · ' + q.p.replace('Paper ', 'P')} · Q{q.n} <span className="tnum font-bold" style={{ opacity: 0.6, fontSize: 11 }}>{q.code}</span></span>
-                    {!isBook(q) && <span className="opacity-75 tnum">{q.m}m</span>}
+                    <span className="flex-1">{isBook(q) ? 'Book ' + q.p.replace('Ch', 'Ch ').replace('p', ' p') : shortSeries(q.s) + ' · ' + q.p.replace('Paper ', 'P')} · Q{q.n} <span className="tnum font-bold" style={{ opacity: 0.85, fontSize: 12 }}>{q.code}</span></span>
+                    {!isBook(q) && <span className="tnum">{q.m}m</span>}
                   </button>
                 );
               })}

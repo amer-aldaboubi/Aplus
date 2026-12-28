@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="appmode.js?v=20261224d"></script>
-<title>A+ Printable Worksheets</title>
+<title>Printable Edexcel maths worksheets by topic | A+ Maths Hub</title><meta name="description" content="Printable maths worksheets by topic from Edexcel past papers: Maths A (4MA1), Further Pure Maths (4PM1) and Statistics 1 (WST01).">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--navy:#0E5A78;--ink:#14202b;--mut:#5b6b78;--bg:#f4f7f9;--card:#fff;--line:#d9e2e8;--acc:#D4AF37}
@@ -71,7 +71,7 @@ function sheetsOf(sub,ti){
 var DL=['Foundation','Standard','Challenge','Challenge+'];
 function lvl(qs){var a=qs.reduce(function(x,q){return x+q[8]},0)/qs.length;return a<.75?'Foundation':a<1.6?'Standard':'Challenge'}
 function marks(qs){return qs.reduce(function(x,q){return x+q[7]},0)}
-function sizeChips(){var c=getSize();return '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center"><span class="mut">Sheet size:</span>'+Object.keys(SIZES).map(function(k){var z=SIZES[k];return '<button data-z="'+k+'" style="padding:8px 14px;border-radius:12px;border:1px solid #888;cursor:pointer;color:inherit;background:'+(c===k?'#f5b700':'transparent')+'"><b>'+z[0]+'</b> '+z[1]+' questions <span class="mut">('+z[2]+')</span></button>'}).join('')+'</div>'}
+function sizeChips(){var c=getSize();return '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center"><span class="mut">Sheet size:</span>'+Object.keys(SIZES).map(function(k){var z=SIZES[k];return '<button data-z="'+k+'" style="padding:8px 14px;border-radius:12px;border:1px solid #888;cursor:pointer;color:'+(c===k?'#1f2430':'inherit')+';background:'+(c===k?'#f5b700':'transparent')+'"><b>'+z[0]+'</b> '+z[1]+' questions <span'+(c===k?'':' class="mut"')+'>('+z[2]+')</span></button>'}).join('')+'</div>'}
 function home(sub){
  sub=sub||ORDER[0];
  var h='<div class="tabs">'+ORDER.map(function(k){return '<button data-k="'+k+'" class="'+(k===sub?'on':'')+'">'+NAMES[k]+'</button>'}).join('')+'</div>';
