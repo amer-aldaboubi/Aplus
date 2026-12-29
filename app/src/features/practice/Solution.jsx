@@ -53,9 +53,9 @@ export function Solution({ lines, k = '' }) {
       <style>{CSS}</style>
       {/* 1. Hint */}
       {!hint ? (
-        <button onClick={() => setHint(true)} className="btn w-full" style={{ background: '#fde68a', border: '2px dashed #d4a62a', padding: 12 }}><span style={{ ...hand, fontSize: 24, fontWeight: 700 }}>💡 Stuck? Show me a hint</span></button>
+        <button onClick={() => setHint(true)} className="btn w-full" style={{ background: '#fde68a', border: '2px dashed #d4a62a', padding: 12 }}><span style={{ ...hand, fontSize: 24, fontWeight: 700 }}>Stuck? Show me a hint</span></button>
       ) : (
-        <div style={{ ...paper, borderColor: '#d4a62a' }}><div style={{ ...hand, fontSize: 24, fontWeight: 700 }}>💡 Hint</div><div className="sx">{hintLines.map((x, i) => <p key={i}><Maths t={x} /></p>)}</div></div>
+        <div style={{ ...paper, borderColor: '#d4a62a' }}><div style={{ ...hand, fontSize: 24, fontWeight: 700 }}>Hint</div><div className="sx">{hintLines.map((x, i) => <p key={i}><Maths t={x} /></p>)}</div></div>
       )}
 
       {/* 2. Part tabs */}
@@ -69,7 +69,7 @@ export function Solution({ lines, k = '' }) {
 
       {/* the rule to remember, before the steps */}
       {(hint || n > 0) && rules.length > 0 && (
-        <div className="sxr mt-3"><b style={hand}>📌 Remember</b>{rules.map((r, i) => <p key={i} dangerouslySetInnerHTML={{ __html: tex(r) }} />)}</div>
+        <div className="sxr mt-3"><b style={hand}>Remember</b>{rules.map((r, i) => <p key={i} dangerouslySetInnerHTML={{ __html: tex(r) }} />)}</div>
       )}
 
       {/* 3. Steps one at a time */}
@@ -85,17 +85,17 @@ export function Solution({ lines, k = '' }) {
         })}
       </div>
       {!done ? (
-        <button onClick={() => setShown((s) => ({ ...s, [gi]: n + 1 }))} className="btn btn-secondary w-full mt-3" style={{ padding: 12 }}><span style={{ ...hand, fontSize: 24, fontWeight: 700 }}>{n === 0 ? 'Show the first step' : 'Show the next step'} ➜</span></button>
+        <button onClick={() => setShown((s) => ({ ...s, [gi]: n + 1 }))} className="btn btn-secondary w-full mt-3" style={{ padding: 12 }}><span style={{ ...hand, fontSize: 24, fontWeight: 700 }}>{n === 0 ? 'Show the first step' : 'Show the next step'} →</span></button>
       ) : (
         <div className="mt-3 flex flex-wrap items-center gap-2">
           
-          {gi < d.groups.length - 1 && <button onClick={() => setGi(gi + 1)} className="btn btn-secondary btn-sm" style={{ marginLeft: 'auto' }}><span style={{ ...hand, fontSize: 20, fontWeight: 700 }}>Next part ➜</span></button>}
+          {gi < d.groups.length - 1 && <button onClick={() => setGi(gi + 1)} className="btn btn-secondary btn-sm" style={{ marginLeft: 'auto' }}><span style={{ ...hand, fontSize: 20, fontWeight: 700 }}>Next part →</span></button>}
         </div>
       )}
 
       {/* Answer */}
       {d.answer && ((ans || (done && gi === d.groups.length - 1)) ? (
-        <div className="mt-3 anim-fade-up" style={{ background: '#dcfce7', border: '2px solid #16a34a', borderRadius: 14, padding: '10px 14px' }}><div style={{ ...hand, fontSize: 28, lineHeight: '38px', fontWeight: 700, color: '#166534' }}>✅ {parts.length > 1 ? 'Answers' : 'Answer:'} {parts.length > 1 ? parts.map((x, i) => <div key={i} className="sx"><Maths t={x} /></div>) : <span className="sx"><Maths t={d.answer} /></span>}</div></div>
+        <div className="mt-3 anim-fade-up" style={{ background: '#dcfce7', border: '2px solid #16a34a', borderRadius: 14, padding: '10px 14px' }}><div style={{ ...hand, fontSize: 28, lineHeight: '38px', fontWeight: 700, color: '#166534' }}>{parts.length > 1 ? 'Answers' : 'Answer:'} {parts.length > 1 ? parts.map((x, i) => <div key={i} className="sx"><Maths t={x} /></div>) : <span className="sx"><Maths t={d.answer} /></span>}</div></div>
       ) : null)}
 
       {/* a note about the official mark scheme picture (missing, or it starts in the middle) */}

@@ -122,7 +122,7 @@ export function SimilarQuestions({ qk, S, steps }) {
                 <input value={ans[i] || ''} onChange={(e) => setAns({ ...ans, [i]: e.target.value })} onKeyDown={(e) => e.key === 'Enter' && setRes({ ...res, [i]: isRight(v, ans[i]) })} placeholder="Type your answer" className="input flex-1" style={{ minWidth: 160 }} />
                 <button onClick={() => setRes({ ...res, [i]: isRight(v, ans[i]) })} disabled={!(ans[i] || '').trim()} className="btn btn-navy btn-sm">Check</button>
               </div>
-              {res[i] === true && <div className="text-[13.5px] font-bold mt-2" style={{ color: 'var(--color-ok-500)' }}>✅ Correct</div>}
+              {res[i] === true && <div className="text-[13.5px] font-bold mt-2" style={{ color: 'var(--color-ok-500)' }}>✓ Correct</div>}
               {res[i] === false && (
                 <div className="mt-2">
                   <div className="text-[13.5px] font-bold" style={{ color: 'var(--color-bad-500)' }}>Not quite. Check your working and try again.</div>

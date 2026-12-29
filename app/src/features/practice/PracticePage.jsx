@@ -18,7 +18,7 @@ import { MathInput } from './MathInput';
 import { loadInk } from '../../data/ink';
 import { SimilarQuestions } from './SimilarQuestions';
 import { ChapterSidebar, ChapterQuestions, TaskSidebar } from './Sidebar';
-import { IconMenu, IconHome, IconZoomIn, IconZoomOut, IconCalc, IconLock, IconChevron, IconBack } from '../../ui/Icons';
+import { IconMenu, IconHome, IconZoomIn, IconZoomOut, IconCalc, IconLock, IconChevron, IconBack, IconPencil, IconKeys, IconCurve, IconTable, IconCheck, IconInfo } from '../../ui/Icons';
 
 const PenPad = lazy(() => import('./PenPad').then((m) => ({ default: m.PenPad })));
 const MOTIVATION = ['You can do this!', 'Every mistake is a step forward', 'Practice makes progress', 'Aim high – go for the A*', 'Think. Try. Check. Improve.', 'Believe in your brain', 'Small steps every day', 'Hard work beats talent'];
@@ -311,7 +311,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
             <div key={q.k} className="anim-fade-up">
               <div className="flex flex-wrap gap-2 mb-2.5">
                 {unlocked && <Tab on={st.view === 'q'} onClick={() => patch({ view: 'q' })}>Question</Tab>}
-                {qImg.url && <button onClick={() => setPen(true)} className="btn btn-sm" style={{ background: '#fff', color: S.accent, border: '2px solid ' + S.accent, fontWeight: 700 }}>✍️ {st.ink ? 'My writing' : 'Write with a pen'}</button>}
+                {qImg.url && <button onClick={() => setPen(true)} className="btn btn-sm" style={{ background: '#fff', color: S.accent, border: '2px solid ' + S.accent, fontWeight: 700 }}><IconPencil size={16} /> {st.ink ? 'My writing' : 'Write with a pen'}</button>}
                 {unlocked && <Tab on={st.view === 'ms'} onClick={() => patch({ view: 'ms' })}>Mark scheme</Tab>}
                 {solSteps && unlocked && <Tab on={st.view === 'sol'} onClick={() => patch({ view: 'sol' })}>Step-by-step solution</Tab>}
                 {st.view !== 'sol' && (
@@ -338,8 +338,8 @@ export function PracticePage({ sid0, tc0, key0 }) {
                 <div className="card p-3.5" style={{ gridColumn: wide && tool !== 'type' ? '1 / -1' : undefined }}>
                   <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
                     <span className="label mr-1" style={phone ? { flex: "1 1 100%" } : undefined}>Your answer</span>
-                    {[['type', '⌨️ Type'], ['graph', '📈 Graph / sketch'], ['table', '▦ Table']].map(([k, l]) => (
-                      <button key={k} onClick={() => patch({ tool: k })} className={'chip ' + (tool === k ? '' : '')} style={tool === k ? { background: S.accent, color: S.ink, borderColor: S.accent } : undefined}>{l}</button>
+                    {[['type', 'Type', IconKeys], ['graph', 'Graph or sketch', IconCurve], ['table', 'Table', IconTable]].map(([k, l, I]) => (
+                      <button key={k} onClick={() => patch({ tool: k })} className={'chip ' + (tool === k ? '' : '')} style={tool === k ? { background: S.accent, color: S.ink, borderColor: S.accent } : undefined}><I size={15} /> {l}</button>
                     ))}
                     {tool === 'type' && !st.shown && <button onClick={() => { lsSet('aplus-mkeys', keys ? '0' : '1'); setKeys(!keys); }} aria-pressed={keys} className="chip" style={keys ? { background: S.accent, color: S.ink, borderColor: S.accent } : undefined}>√ Maths keys</button>}
                     <button onClick={openCalc} className="chip chip-on"><IconCalc size={14} /> Calculator</button>
@@ -371,7 +371,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
                   {classTask && <div className="muted text-[13px] font-semibold mt-2 text-center flex items-center justify-center gap-1"><IconLock size={14} /> The mark scheme unlocks when your teacher releases it.</div>}
                   {st.shown && q.a && match !== null && (
                     <div className="anim-fade-up rounded-xl px-3 py-2.5 mt-3 text-[14px] font-semibold" style={{ background: match ? 'var(--color-ok-100)' : 'var(--color-warn-100)', border: '1px solid ' + (match ? 'var(--color-ok-500)' : 'var(--color-warn-500)') }}>
-                      {match ? '✅ Your answer matches the printed answer.' : 'ℹ️ Your answer doesn’t match the printed answer. Check the scheme: other forms may be accepted.'}
+                      <span style={{ display: 'inline-flex', verticalAlign: '-3px', marginRight: 6 }}>{match ? <IconCheck size={16} /> : <IconInfo size={16} />}</span>{match ? 'Your answer matches the printed answer.' : 'Your answer doesn’t match the printed answer. Check the scheme: other forms may be accepted.'}
                     </div>
                   )}
                 </div>

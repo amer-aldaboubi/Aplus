@@ -43,3 +43,9 @@ export const IconTeacher = (p) => (<svg {...base(p)}><path d="M3 7l9-4 9 4-9 4z"
 export const IconBell = (p) => (<svg {...base(p)}><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z" /><path d="M10 21h4" /></svg>);
 export const IconSpark = (p) => (<svg {...base(p)}><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" /></svg>);
 export const IconTrophy = (p) => (<svg {...base(p)}><path d="M8 4h8v5a4 4 0 0 1-8 0z" /><path d="M8 6H5v2a3 3 0 0 0 3 3" /><path d="M16 6h3v2a3 3 0 0 1-3 3" /><path d="M12 13v4M9 21h6M10 17h4" /></svg>);
+export const IconWarn = (p) => (<svg {...base(p)}><path d="M12 4L2.5 20h19z" /><path d="M12 10v4.5M12 17.4v.1" /></svg>);
+export const IconInfo = (p) => (<svg {...base(p)}><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.9v.1" /></svg>);
+export const IconKeys = (p) => (<svg {...base(p)}><rect x="2" y="6" width="20" height="12" rx="2" /><path d="M6 10h.1M10 10h.1M14 10h.1M18 10h.1M8 14h8" /></svg>);
+export const IconTable = (p) => (<svg {...base(p)}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M3 15h18M10 4v16" /></svg>);
+export const IconCurve = (p) => (<svg {...base(p)}><path d="M4 3v17h17" /><path d="M7 7c2 10 9 10 12 0" /></svg>);
+export const IconLine = (p) => (<svg {...base(p)}><path d="M6 18L18 6" /><circle cx="5" cy="19" r="1.6" /><circle cx="19" cy="5" r="1.6" /></svg>);

@@ -8,7 +8,7 @@ export function GlossaryPage() {
   const list = ALL_TERMS.filter((t) => !s || t.term.includes(s) || t.en.toLowerCase().includes(s));
   return (
     <main className="mx-auto px-4 pb-24" style={{ maxWidth: 820 }}>
-      <h1 className="font-extrabold mt-5 mb-1" style={{ fontSize: 28 }}>📖 Maths Dictionary</h1>
+      <h1 className="font-extrabold mt-5 mb-1" style={{ fontSize: 28 }}>Maths dictionary</h1>
       <p className="muted m-0 mb-3">Type a word or describe it (like “Z shape” or “put back”). Tip: double-tap any word in a step-by-step solution to see its meaning.</p>
       <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search…" className="w-full rounded-lg px-3 py-3 text-[16px]" style={{ border: '1px solid var(--color-line-strong)' }} />
       <div className="grid gap-2 mt-4">

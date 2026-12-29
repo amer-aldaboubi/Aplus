@@ -361,20 +361,19 @@ const NH_IDS = ['m', 'f', 's'].filter((x) => SUBJECT_IDS.includes(x));
 const NH_CSS = `
 .nh-up{animation:nhup .55s both}
 .nh-pop{animation:nhpop .55s both}
-.nh-subj{position:relative;overflow:hidden;color:#fff;border:0;border-radius:24px;padding:24px;min-height:200px;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left;transition:transform .25s,box-shadow .25s}
-.nh-subj:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 22px 34px -16px rgba(30,40,120,.55)}
-.nh-subj:active{transform:scale(.97)}
-.nh-glyph{position:absolute;right:10px;bottom:2px;font:700 122px/1 Georgia,serif;opacity:.25;animation:nhfloat 5s ease-in-out infinite;pointer-events:none}
+.nh-subj{position:relative;overflow:hidden;color:#fff;border:0;border-radius:24px;padding:24px;min-height:200px;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left;transition:filter .2s,transform .12s}
+.nh-subj:hover{filter:brightness(1.08)}
+.nh-subj:active{transform:scale(.985)}
+.nh-glyph{position:absolute;right:10px;bottom:2px;font:700 122px/1 Georgia,serif;opacity:.25;pointer-events:none}
 .nh-go{margin-top:auto;align-self:flex-start;background:rgba(0,0,0,.24);padding:8px 16px;border-radius:999px;font-weight:800;font-size:14px}
-.nh-hero{position:relative;overflow:hidden;color:#fff;border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:12px;background-size:240% 240%;animation:nhshift 9s ease infinite,nhup .6s both}
-.nh-lab{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;background:rgba(0,0,0,.22);padding:5px 14px;border-radius:999px;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.nh-lab::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;animation:nhpulse 1.6s infinite}
-.nh-b{font-weight:800;font-size:16px;padding:12px 22px;border-radius:14px;border:0;cursor:pointer;transition:transform .2s}
-.nh-b:hover{transform:translateY(-3px)}
+.nh-hero{position:relative;overflow:hidden;color:#fff;border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:12px;animation:nhup .4s both}
+.nh-lab{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;background:rgba(0,0,0,.22);padding:5px 14px;border-radius:999px;font-weight:700;font-size:13px}
+.nh-b{font-weight:800;font-size:16px;padding:12px 22px;border-radius:14px;border:0;cursor:pointer;transition:filter .2s}
+.nh-b:hover{filter:brightness(.95)}
 .nh-b.p{background:#fff;color:#1c2340;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
 .nh-b.s{background:rgba(255,255,255,.2);color:#fff}
-.nh-tile{--c:#2F6BFF;text-align:left;border:2px solid var(--color-line,#dfe4f7);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
-.nh-tile:hover{transform:translateY(-6px) scale(1.02);border-color:var(--c);box-shadow:0 16px 26px -14px var(--c)}
+.nh-tile{--c:#2F6BFF;text-align:left;border:2px solid var(--color-line,#dfe4f7);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0;cursor:pointer;transition:border-color .2s}
+.nh-tile:hover{border-color:var(--c)}
 .chl{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--color-line);border-radius:16px;overflow:hidden}
 .chl li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px 14px}.chl li+li{border-top:1px solid var(--color-line)}
 .chn{flex:1 1 300px;min-width:0;display:flex;gap:14px;align-items:center;text-align:left;background:none;border:0;padding:6px 0;font-weight:700;font-size:16.5px;line-height:1.3}
@@ -387,16 +386,13 @@ const NH_CSS = `
 .nh-tile.done{border-color:#00A884;background:rgba(0,168,132,.1)}
 .nh-tile.done .nh-num{background:#00A884;animation:nhtick .6s .4s both}
 .nh-tile.done .nh-bar i{background:#00A884}
-.nh-tool{color:#fff;padding:11px 16px;border-radius:14px;font-weight:800;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s}
-.nh-tool:hover{transform:translateY(-4px) rotate(-2deg)}
+.nh-tool{color:#fff;padding:11px 16px;border-radius:14px;font-weight:800;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:filter .2s}
+.nh-tool:hover{filter:brightness(.95)}
 @keyframes nhup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes nhpop{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes nhpop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes nhgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes nhshift{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
-@keyframes nhpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
-@keyframes nhfloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(10px) rotate(6deg)}}
 @keyframes nhtick{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.nh-up,.nh-pop,.nh-hero,.nh-glyph,.nh-bar i,.nh-tile,.nh-lab::before{animation:none!important}.nh-subj,.nh-tile,.nh-b,.nh-tool{transition:none}}
+@media (prefers-reduced-motion:reduce){.nh-up,.nh-pop,.nh-hero,.nh-glyph,.nh-bar i,.nh-tile{animation:none!important}.nh-subj,.nh-tile,.nh-b,.nh-tool{transition:none}}
 `;
 
 function SubjectPicker({ onPick }) {
@@ -602,7 +598,7 @@ export function HomePage() {
       <style>{NH_CSS}</style>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div>
-          <div className="font-extrabold" style={{ fontSize: 22, lineHeight: 1.1 }}>{greeting()}{first ? ', ' + first : ''}</div>
+          <div className="muted font-semibold" style={{ fontSize: 16, lineHeight: 1.3 }}>{greeting()}{first ? ', ' + first : ''}</div>
           {hub.isGuest && <div className="muted" style={{ fontSize: 14, marginTop: 4 }}>You are a guest. Sign in to save your progress.</div>}
         </div>
         {!hub.isGuest && c ? (

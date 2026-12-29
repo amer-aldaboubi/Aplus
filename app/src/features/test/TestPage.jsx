@@ -55,7 +55,7 @@ export function Run({ qs, onDone }) {
         <div className="mt-3">
           <div className="flex gap-2 mb-2">
             <button onClick={() => setView('ms')} className={'chip ' + (view === 'ms' ? 'chip-on' : '')}>Mark scheme</button>
-            {steps && <button onClick={() => setView('sol')} className={'chip ' + (view === 'sol' ? 'chip-on' : '')}>🪄 Step-by-step</button>}
+            {steps && <button onClick={() => setView('sol')} className={'chip ' + (view === 'sol' ? 'chip-on' : '')}>Step by step</button>}
           </div>
           {view === 'ms' ? <div className="card p-2">{ms.url ? <img src={ms.url} alt="Mark scheme" style={{ width: '100%' }} /> : <div className="p-8 text-center muted">Loading…</div>}</div> : <DictTap><Solution lines={steps} k={q.k} /></DictTap>}
           <div className="mt-3 font-bold text-center">Mark yourself honestly. How did it go?</div>
@@ -75,7 +75,7 @@ export function Result({ qs, rate, onAgain, onRetry }) {
   const weak = qs.filter((q) => rate[q.k] !== 'ok');
   return (
     <div className="grid gap-3 text-center">
-      <h2 className="m-0 font-extrabold" style={{ fontSize: 26 }}>Test finished 🎉</h2>
+      <h2 className="m-0 font-extrabold" style={{ fontSize: 26 }}>Test finished</h2>
       <div className="grid gap-2" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
         <div className="card p-3"><div style={{ fontSize: 28, fontWeight: 800, color: '#16A34A' }}>{c('ok')}</div><div className="label">Got it</div></div>
         <div className="card p-3"><div style={{ fontSize: 28, fontWeight: 800, color: '#B8860B' }}>{c('part')}</div><div className="label">Part</div></div>
@@ -93,7 +93,7 @@ export function TestPage() {
   const [rate, setRate] = useState(null);
   return (
     <main className="mx-auto px-4 pb-24" style={{ maxWidth: 760 }}>
-      <h1 className="font-extrabold mt-5 mb-3" style={{ fontSize: 28 }}>📝 Make my own test</h1>
+      <h1 className="font-extrabold mt-5 mb-3" style={{ fontSize: 28 }}>Make my own test</h1>
       {!qs ? <Setup onStart={(x) => { setQs(x); setRate(null); }} /> : !rate ? <Run key={qs.map((q) => q.k).join()} qs={qs} onDone={setRate} /> : <Result qs={qs} rate={rate} onAgain={() => { setQs(null); setRate(null); }} onRetry={(w) => { setQs(w); setRate(null); }} />}
     </main>
   );

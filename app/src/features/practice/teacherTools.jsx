@@ -112,7 +112,7 @@ export function TrayButtons({ q, tray, setTray, release }) {
       {tray.length > 0 && (
         <>
           <button onClick={copy} className="btn btn-sm" style={{ background: 'var(--color-gold-500)', color: '#1B2A4A' }}><IconLink size={15} /> Copy link ({tray.length})</button>
-          <button onClick={() => window.open('https://classroom.google.com/share?url=' + encodeURIComponent(link()) + '&title=' + encodeURIComponent('A+ Class task (' + tray.length + ' question' + (tray.length > 1 ? 's' : '') + ')'), '_blank')} className="btn btn-sm btn-success">🎓 Share to Classroom</button>
+          <button onClick={() => window.open('https://classroom.google.com/share?url=' + encodeURIComponent(link()) + '&title=' + encodeURIComponent('A+ Class task (' + tray.length + ' question' + (tray.length > 1 ? 's' : '') + ')'), '_blank')} className="btn btn-sm btn-success">Share to Classroom</button>
           <button onClick={() => { setTray([]); setCp(''); }} className="btn btn-sm btn-secondary">Clear</button>
           {release.tid && (
             <button onClick={() => release.set(!release.rel).then(() => setCp(release.rel ? 'Mark schemes locked' : 'Mark schemes released to students')).catch(() => setCp(FAIL))} className={'btn btn-sm ' + (release.rel ? 'btn-danger' : 'btn-primary')}>

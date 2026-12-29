@@ -25,7 +25,7 @@ export function DictTap({ children }) {
         <div onClick={() => setHit(null)} style={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 900, padding: '0 12px calc(12px + env(safe-area-inset-bottom, 0px))', display: 'flex', justifyContent: 'center' }}>
           <div className="card anim-fade-up" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 480, width: '100%', padding: 16, boxShadow: 'var(--shadow-pop)', border: '2px solid #D4A62A' }}>
             <div className="flex items-center justify-between gap-3">
-              <b className="text-[17px]">📖 {hit.w}</b>
+              <b className="text-[17px]">{hit.w}</b>
               <button className="btn btn-ghost btn-sm" onClick={() => setHit(null)} aria-label="Close">✕</button>
             </div>
             {hit.res.length ? hit.res.map((r) => (

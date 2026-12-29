@@ -9,7 +9,7 @@ import { Medal } from '../../rewards/Medal';
 import { LevelBar } from '../../rewards/RewardsWatcher';
 import { Certificate } from '../../rewards/Certificate';
 import { Card, SectionTitle, StatTile, Empty } from '../../ui/primitives';
-import { IconFire, IconBack } from '../../ui/Icons';
+import { IconBack } from '../../ui/Icons';
 
 const GREEN = '#16a34a', AMBER = '#d97706', RED = '#dc2626';
 
@@ -51,7 +51,7 @@ export function NeedsWork({ an }) {
       {an.needs.length ? (
         an.needs.map((r) => (
           <div key={r.key} className="rounded-xl px-3 py-2.5 mb-1.5 text-[14px]" style={{ background: 'var(--color-bad-100)', border: '1px solid rgba(220,38,38,.35)' }}>
-            ⚠️ <b>{r.label}</b>
+            <b>{r.label}</b>
             <div className="muted text-[12px]">{Math.round(r.score * 100)}% over {r.a} questions. Practise this chapter next.</div>
           </div>
         ))
@@ -172,7 +172,7 @@ export function ProgressPage() {
       <div className="grid grid-cols-4 gap-2 mt-3">
         <StatTile value={an.total} label="Questions" />
         <StatTile value={an.acc + '%'} label="Score" colour={GREEN} />
-        <StatTile value={an.streak} label="Day streak" colour={AMBER} icon={<IconFire size={16} />} />
+        <StatTile value={an.streak} label="Day streak" colour={AMBER} />
         <StatTile value={an.pts} label="Points" colour="var(--color-brand-500)" />
       </div>
       <Rewards an={an} progress={progress} board={board} uid={hub.user.uid} profile={hub.profile} />
@@ -186,7 +186,7 @@ export function ProgressPage() {
       <Card className="p-2">
         {rows.slice(0, 10).map((b, i) => (
           <div key={b.uid} className="flex justify-between items-center rounded-lg px-3 py-2 text-[14px]" style={{ background: b.uid === hub.user.uid ? 'var(--color-gold-100)' : 'transparent', border: b.uid === hub.user.uid ? '1px solid var(--color-gold-500)' : '1px solid transparent' }}>
-            <span>{['🥇', '🥈', '🥉'][i] || i + 1 + '.'} {b.name}{star && star.uid === b.uid ? ' ⭐' : ''}</span>
+            <span><b className="tnum" style={{ display: 'inline-block', width: 26, color: i < 3 ? 'var(--color-gold-700, #7a5b00)' : 'var(--color-ink-muted)' }}>{i + 1}</b>{b.name}{star && star.uid === b.uid ? <span className="muted"> · star of the week</span> : ''}</span>
             <b className="tnum">{b.v}</b>
           </div>
         ))}

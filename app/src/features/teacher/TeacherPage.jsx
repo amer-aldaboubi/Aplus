@@ -164,7 +164,7 @@ function GiveAll({ count, onGive }) {
   return (
     <div className="mt-3 flex items-center gap-2.5 flex-wrap">
       <button disabled={st === 2} onClick={run} className="btn btn-sm" style={{ background: st === 1 ? 'var(--color-pink-500)' : 'var(--color-gold-500)', color: st === 1 ? '#fff' : '#1B2A4A', fontWeight: 800 }}>
-        {st === 1 ? 'Tap again to confirm: +1 token for ' + count + ' students' : st === 2 ? 'Giving…' : '🎟 Give +1 token to everyone shown (' + count + ')'}
+        {st === 1 ? 'Tap again to confirm: +1 token for ' + count + ' students' : st === 2 ? 'Giving…' : 'Give +1 token to everyone shown (' + count + ')'}
       </button>
       {msg && <span className="text-[13px]" style={{ color: msg.startsWith('Couldn') ? 'var(--color-bad-500)' : 'var(--color-ok-500)' }}>{msg}</span>}
     </div>

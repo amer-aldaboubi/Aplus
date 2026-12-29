@@ -1,5 +1,6 @@
 /* Graph / sketch answer tool: pen, straight line, plotted points, 4 colours, 5 axis presets, snap-to-grid, undo. */
 import React, { useRef, useState } from 'react';
+import { IconPencil, IconLine } from '../../ui/Icons';
 
 const COLOURS = ['#1F2430', '#2563EB', '#DC2626', '#16A34A'];
 const AXES = [
@@ -88,8 +89,8 @@ export function GraphTool({ value, onChange, locked }) {
     <div>
       {!locked && (
         <div className="flex flex-wrap gap-1.5 mb-2 items-center">
-          <Btn on={tool === 'pen'} onClick={() => setTool('pen')}>✏️ Pen</Btn>
-          <Btn on={tool === 'line'} onClick={() => setTool('line')}>📏 Line</Btn>
+          <Btn on={tool === 'pen'} onClick={() => setTool('pen')}><IconPencil size={15} /> Pen</Btn>
+          <Btn on={tool === 'line'} onClick={() => setTool('line')}><IconLine size={15} /> Line</Btn>
           <Btn on={tool === 'pt'} onClick={() => setTool('pt')}>✕ Point</Btn>
           <span className="w-px h-5 mx-1" style={{ background: 'var(--color-line-strong)' }} />
           {COLOURS.map((c, i) => (
