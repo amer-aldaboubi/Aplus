@@ -293,7 +293,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
                 <div className="muted text-[13px] flex flex-wrap items-center gap-x-1.5">
                   <span>{book ? bookLabel(q) + ' • Question ' + q.n : q.s + ' • ' + q.p + ' • Question ' + q.n + ' • ' + q.m + ' mark' + (q.m === 1 ? '' : 's')} • {idx + 1} of {list.length}</span>
                   <CodeChip code={q.code} />
-                  <span className="rounded-full px-2 py-0.5 text-[11.5px] font-extrabold" style={{ background: LEVELS[q.d].c, color: LEVELS[q.d].fg }}>{LEVELS[q.d].label}</span>
+                  <span className="rounded-full px-2 py-0.5 text-[12px] font-extrabold" style={{ background: LEVELS[q.d].c, color: LEVELS[q.d].fg }}>{LEVELS[q.d].label}</span>
                 </div>
               )}
             </div>

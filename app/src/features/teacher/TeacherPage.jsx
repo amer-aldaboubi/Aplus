@@ -70,10 +70,10 @@ function NewsEditor() {
           <Lab>Posted</Lab>
           {items.map((i) => (
             <div key={i.id} className="flex gap-2 items-start py-2 text-[13px]" style={{ borderTop: '1px solid var(--color-line)' }}>
-              <span className="text-[10px] font-extrabold mt-0.5" style={{ color: i.kind === 'task' ? 'var(--color-gold-500)' : 'var(--color-brand-500)' }}>{i.kind === 'task' ? 'TASK' : 'NEWS'}</span>
+              <span className="text-[12px] font-extrabold mt-0.5" style={{ color: i.kind === 'task' ? 'var(--color-gold-500)' : 'var(--color-brand-500)' }}>{i.kind === 'task' ? 'TASK' : 'NEWS'}</span>
               <div className="flex-1 min-w-0" style={{ overflowWrap: 'anywhere' }}>
                 {i.text}
-                <div className="faint text-[11px]">{i.cls === 'All' ? 'All classes' : i.cls}{i.due ? ' · due ' + i.due : ''}</div>
+                <div className="faint text-[12px]">{i.cls === 'All' ? 'All classes' : i.cls}{i.due ? ' · due ' + i.due : ''}</div>
               </div>
               <button disabled={busy} onClick={() => save(items.filter((x) => x.id !== i.id))} className="bg-transparent border-0 text-[12px] font-bold" style={{ color: 'var(--color-bad-500)' }}>Remove</button>
             </div>

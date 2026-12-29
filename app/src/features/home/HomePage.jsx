@@ -231,7 +231,7 @@ function SubjectTile({ sid, i }) {
       {marked > 0 && (
         <div className="mt-auto">
           <ProgressBar frac={marked / total} colour={S.accent} height={6} />
-          <div className="faint text-[11px] mt-1">{marked} marked</div>
+          <div className="faint text-[12px] mt-1">{marked} marked</div>
         </div>
       )}
     </button>

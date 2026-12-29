@@ -27,7 +27,7 @@ export const WHATS_NEW = [
 const isNew = (w) => Date.now() - Date.parse(w.on) < 14 * 864e5;
 
 function Chip({ children, bg, fg }) {
-  return <span className="shrink-0 rounded-md px-2 py-0.5 text-[10px] font-extrabold tracking-wider mt-0.5" style={{ background: bg, color: fg }}>{children}</span>;
+  return <span className="shrink-0 rounded-md px-2 py-0.5 text-[12px] font-extrabold tracking-wider mt-0.5" style={{ background: bg, color: fg }}>{children}</span>;
 }
 
 export function Noticeboard() {
@@ -138,7 +138,7 @@ export function Noticeboard() {
           <div key={'b' + b.uid} style={{ ...row, alignItems: 'center' }}>
             <Medal b={m} size={30} />
             <div className="flex-1 text-[14px]"><b>{me ? 'You' : b.name}</b> earned <b style={{ color: 'var(--color-gold-500)' }}>{m.n}</b></div>
-            <span className="faint text-[11px]">{ago(b.lastB.at)}</span>
+            <span className="faint text-[12px]">{ago(b.lastB.at)}</span>
           </div>
         ) : null;
       })
@@ -171,7 +171,7 @@ export function Noticeboard() {
         {tabs.map(([k, l, n]) => (
           <button key={k} onClick={() => setTab(k)} className={'chip ' + (cur === k ? 'chip-on' : '')}>
             {l}
-            {n > 0 && <span className="rounded-full text-white text-[10.5px] px-1.5 inline-flex items-center justify-center" style={{ minWidth: 17, height: 17, background: 'var(--color-bad-500)' }}>{n}</span>}
+            {n > 0 && <span className="rounded-full text-white text-[12px] px-1.5 inline-flex items-center justify-center" style={{ minWidth: 17, height: 17, background: 'var(--color-bad-500)' }}>{n}</span>}
           </button>
         ))}
       </div>

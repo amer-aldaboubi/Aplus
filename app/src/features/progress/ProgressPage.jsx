@@ -29,7 +29,7 @@ export function ChapterBars({ rows }) {
           </div>
         </div>
       ))}
-      <div className="faint text-[11px] flex gap-3 mt-1"><span style={{ color: GREEN }}>■ Got it</span><span style={{ color: AMBER }}>■ Partly</span><span style={{ color: RED }}>■ Stuck</span></div>
+      <div className="faint text-[12px] flex gap-3 mt-1"><span style={{ color: GREEN }}>■ Got it</span><span style={{ color: AMBER }}>■ Partly</span><span style={{ color: RED }}>■ Stuck</span></div>
     </div>
   ) : (
     <Empty>No questions yet. Do some practice and your chapters will show here.</Empty>
@@ -101,15 +101,15 @@ function Rewards({ an, progress, board, uid, profile }) {
           <LevelBar L={L} pts={pts} />
         </div>
       </Card>
-      <div className="faint text-[11px] mt-1.5">Got it = 2 points · Partly = 1 point</div>
+      <div className="faint text-[12px] mt-1.5">Got it = 2 points · Partly = 1 point</div>
 
       <SectionTitle right={<button onClick={() => setShowAll(!showAll)} className="btn btn-ghost btn-sm" style={{ color: 'var(--color-brand-500)' }}>{showAll ? 'Show less' : 'See all badges'}</button>}>Badges · {got}/{bs.length}</SectionTitle>
       <div className="grid gap-2" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(92px, 1fr))' }}>
         {list.map((b) => (
           <button key={b.id} onClick={() => setSel(sel === b.id ? null : b.id)} className="card flex flex-col items-center text-center px-1 pt-2.5 pb-2" style={{ background: b.ok ? 'var(--color-gold-100)' : undefined, borderColor: sel === b.id ? 'var(--color-gold-500)' : b.ok ? 'rgba(212,166,42,.5)' : undefined }}>
             <Medal b={b} size={50} locked={!b.ok} />
-            <div className="text-[10.5px] font-bold mt-1 leading-tight" style={{ color: b.ok ? '#8A6D12' : 'var(--color-ink)', opacity: b.ok ? 1 : 0.6 }}>{b.n}</div>
-            <div className="faint text-[9.5px] mt-0.5 tnum">{b.ok ? 'Earned' : Math.min(b.pr[0], b.pr[1]) + '/' + b.pr[1]}</div>
+            <div className="text-[12px] font-bold mt-1 leading-tight" style={{ color: b.ok ? '#8A6D12' : 'var(--color-ink)', opacity: b.ok ? 1 : 0.75 }}>{b.n}</div>
+            <div className="faint text-[12px] mt-0.5 tnum">{b.ok ? 'Earned' : Math.min(b.pr[0], b.pr[1]) + '/' + b.pr[1]}</div>
           </button>
         ))}
       </div>

@@ -19,7 +19,7 @@ export function Hud({ items }) {
       {items.map(([l, v, c]) => (
         <div key={l} className="flex-1 text-center rounded-xl py-1.5 px-0.5" style={{ background: '#fff', border: '1px solid var(--color-line)' }}>
           <div className="text-[19px] font-extrabold tnum" style={{ color: c || 'var(--color-gold-500)' }}>{v}</div>
-          <div className="label" style={{ fontSize: 9.5 }}>{l}</div>
+          <div className="label" style={{ fontSize: 12 }}>{l}</div>
         </div>
       ))}
     </div>

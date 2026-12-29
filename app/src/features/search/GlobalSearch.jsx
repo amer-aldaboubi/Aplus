@@ -110,7 +110,7 @@ export function GlobalSearch({ onClose }) {
           {q && !results.length && <div className="p-6 text-center muted">No matches for “{q}”.</div>}
           {results.map((r, i) => (
             <button key={(r.key || r.href || r.sid + (r.tc || '')) + i} onMouseEnter={() => setCursor(i)} onClick={() => open(r)} className="flex items-center gap-3 w-full text-left px-4 py-2.5" style={{ background: i === cursor ? 'var(--color-brand-50)' : 'transparent', borderTop: '1px solid var(--color-line)' }}>
-              <span className="shrink-0 rounded-md px-2 py-0.5 text-[11px] font-bold" style={{ background: colour(r) + '22', color: colour(r), minWidth: 64, textAlign: 'center' }}>{tag(r)}</span>
+              <span className="shrink-0 rounded-md px-2 py-0.5 text-[12px] font-bold" style={{ background: colour(r) + '22', color: colour(r), minWidth: 64, textAlign: 'center' }}>{tag(r)}</span>
               <span className="flex-1 min-w-0">
                 <span className="block text-[14.5px] font-semibold truncate">{r.title}</span>
                 <span className="block text-[12.5px] muted truncate">{r.sub}</span>
@@ -119,7 +119,7 @@ export function GlobalSearch({ onClose }) {
             </button>
           ))}
         </div>
-        <div className="px-4 py-2 text-[11.5px] faint flex gap-4" style={{ borderTop: '1px solid var(--color-line)' }}>
+        <div className="px-4 py-2 text-[12px] faint flex gap-4" style={{ borderTop: '1px solid var(--color-line)' }}>
           <span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span>
         </div>
       </div>

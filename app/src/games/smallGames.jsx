@@ -166,7 +166,7 @@ export function Escape({ onEnd }) {
         </div>
       )}
       {door < 3 && <Pad v={v} set={setV} ok={check} neg />}
-      <div className="faint text-[11px] text-center mt-2">A wrong answer costs 5 seconds</div>
+      <div className="faint text-[12px] text-center mt-2">A wrong answer costs 5 seconds</div>
     </div>
   );
 }
@@ -253,7 +253,7 @@ export function Tug({ cls, onEnd }) {
         <div className="text-[26px] font-extrabold tnum" style={{ color: 'var(--color-gold-500)', minHeight: 32 }}>{v || <span style={{ opacity: 0.3 }}>?</span>}</div>
       </div>
       <Pad v={v} set={set} />
-      <div className="faint text-[11px] text-center mt-2">Answers check themselves. Each right answer pulls the rope toward {cls}.</div>
+      <div className="faint text-[12px] text-center mt-2">Answers check themselves. Each right answer pulls the rope toward {cls}.</div>
     </div>
   );
 }

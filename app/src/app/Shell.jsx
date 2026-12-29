@@ -132,7 +132,7 @@ export function Header({ onSearch }) {
           <button onClick={onSearch} aria-label="Search questions" className="hdr-desktop hdr-search items-center gap-2 rounded-[10px] px-3 text-left" style={{ background: 'rgba(255,255,255,.12)', color: 'rgba(255,255,255,.75)', fontSize: 14 }}>
             <IconSearch size={17} />
             <span className="hdr-w2 whitespace-nowrap">Search</span>
-            <span className="hdr-w2 ml-auto text-[11px] font-semibold px-1.5 py-0.5 rounded" style={{ background: 'rgba(255,255,255,.14)' }}>/</span>
+            <span className="hdr-w2 ml-auto text-[12px] font-semibold px-1.5 py-0.5 rounded" style={{ background: 'rgba(255,255,255,.14)' }}>/</span>
           </button>
           <button onClick={onSearch} className="hdr-mobile btn btn-ghost btn-sm text-white" aria-label="Search" style={{ color: '#fff' }}>
             <IconSearch size={22} />
@@ -153,7 +153,7 @@ export function Header({ onSearch }) {
                   <Medal b={L.cur} size={32} shape="hex" />
                   <span className="leading-tight">
                     <span className="hdr-who block text-[13px] font-bold">{p.name}</span>
-                    <span className="hdr-who block text-[11px]" style={{ color: 'rgba(255,255,255,.7)' }}>{L.cur.n}{p.cls && p.cls !== 'All students' ? ' · ' + p.cls : ''}</span>
+                    <span className="hdr-who block text-[12px]" style={{ color: 'rgba(255,255,255,.7)' }}>{L.cur.n}{p.cls && p.cls !== 'All students' ? ' · ' + p.cls : ''}</span>
                   </span>
                 </button>
                 <button onClick={hub.signOut} className="btn btn-sm" style={{ background: 'rgba(255,255,255,.12)', color: '#fff' }} title="Sign out" aria-label="Sign out"><IconLogout size={16} /> <span className="hdr-w2">Sign out</span></button>

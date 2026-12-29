@@ -107,7 +107,7 @@ export function GameZone({ onClose }) {
           <div className="rounded-full overflow-hidden mt-2" style={{ height: 8, background: 'var(--color-line)' }}>
             <div style={{ width: (pcr / 15) * 100 + '%', height: '100%', background: 'linear-gradient(90deg,#3FAE5A,#E8B923,#E0524D)' }} />
           </div>
-          <div className="faint text-[11.5px] mt-1">{Math.round((pcr / 15) * 100)}% of the way to your next pass</div>
+          <div className="faint text-[12px] mt-1">{Math.round((pcr / 15) * 100)}% of the way to your next pass</div>
         </div>
         {err && <div className="text-[13px] my-1.5" style={{ color: 'var(--color-bad-500)' }}>{err}</div>}
         <div className="flex flex-col gap-2 mt-2">

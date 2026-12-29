@@ -55,7 +55,7 @@ function Popup({ kind, c, newB, lvUp, firstEver, profile, onClose, onGames }) {
               {newB.map((b) => (
                 <div key={b.id} style={{ width: 76 }}>
                   <div className="flex justify-center"><Medal b={b} size={56} /></div>
-                  <div className="text-[11px] font-bold mt-1 leading-tight" style={{ color: '#FFD86B' }}>{b.n}</div>
+                  <div className="text-[12px] font-bold mt-1 leading-tight" style={{ color: '#FFD86B' }}>{b.n}</div>
                 </div>
               ))}
             </div>

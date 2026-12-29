@@ -95,7 +95,7 @@ export function ChapterSidebar({ sid, setSid, chapters, questions, paper, setPap
       <div className="px-3 pt-3 pb-2">
         <button onClick={() => setSubjOpen(!subjOpen)} className="w-full flex items-center gap-2 text-left rounded-xl px-3 py-2.5 font-bold text-[14px]" style={{ background: S.accent, color: S.ink }} aria-expanded={subjOpen}>
           <span className="flex-1">{S.title}</span>
-          <span className="text-[11px] font-semibold opacity-80">change</span>
+          <span className="text-[12px] font-semibold opacity-80">change</span>
           <IconDown size={16} />
         </button>
         {subjOpen && (
