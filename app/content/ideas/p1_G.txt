@@ -194,8 +194,22 @@ fig: graph({ x: [0, 5], y: [0, 120], gy: 20, sy: 40, xn: 'time (hours)', yn: 'di
 fig: graph({ x: [0, 30], y: [0, 150], gx: 5, sx: 10, gy: 25, sy: 50, xn: 'pounds', yn: 'dirhams', l: [[0, 0, 30, 138], [20, 0, 20, 92, 1, 1], [20, 92, 0, 92, 1, 1]] })
 ? Use the graph to change £20 into dirhams.
 - Go up from 20 to the line. Then go across. || about 92 dirhams
+* Speed–time graph: find the acceleration
+fig: graph({ x: [0, 8], y: [0, 16], gy: 4, sx: 2, sy: 4, xn: 'time (seconds)', yn: 'speed (m/s)', l: [[0, 0, 4, 12, 1], [4, 12, 8, 12]] })
+? Find the acceleration in the first 4 seconds.
+- The speed goes from 0 to 12. || 12 m/s
+- Read the time. || 4 seconds
+- Divide. || 12 ÷ 4 = 3 m/s²
+* Speed–time graph: find the distance
+fig: graph({ x: [0, 8], y: [0, 16], gy: 4, sx: 2, sy: 4, xn: 'time (seconds)', yn: 'speed (m/s)', area: [[0, 0], [4, 12], [8, 12], [8, 0]], l: [[0, 0, 4, 12], [4, 12, 8, 12], [4, 0, 4, 12, 1, 1]] })
+? Find the distance in the 8 seconds.
+- The distance is the area under the graph. || a triangle and a rectangle
+- The triangle. || [1//2] × 4 × 12 = 24
+- The rectangle. || 4 × 12 = 48
+- Add them. || 24 + 48 = 72 m
 r: Steep line: fast     Flat line: stopped     Line going down: coming back
 r: Speed–time graph: a flat line means the same speed.
+r: Speed–time graph: acceleration = speed ÷ time     distance = area under the graph
 #
 fig: old('travel')
 ? Omar cycles 12 km in 40 minutes, stops for 20 minutes, then cycles 12 km home in 30 minutes. Find his speed on each part, in km/h.
@@ -208,3 +222,4 @@ v: 30 minutes = [30//60] = 0.5 hours
 o: On a distance–time graph a line goes from (0, 0) to (3, 150). Distance is in km and time in hours. Find the speed. || 50 km/h
 o: What does a flat line mean on a speed–time graph? || the speed stays the same
 o: A conversion graph goes through (0, 0) and (10, 46). It changes pounds to dirhams. Change £25 to dirhams. || 115 dirhams
+o: On a speed–time graph a line goes from (0, 0) to (5, 20). Speed is in m/s and time in seconds. Find the acceleration and the distance. || 20 ÷ 5 = 4 m/s² and [1//2] × 5 × 20 = 50 m

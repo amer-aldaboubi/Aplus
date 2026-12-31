@@ -12,9 +12,17 @@ fig: move(3, 4)
 * A unit vector: length 1
 ? Find a unit vector in the direction of 3**i** + 4**j**
 - Its length is 5. Divide by 5. || [1//5](3**i** + 4**j**)
+* A point that cuts a line in a ratio
+fig: vtri({ m: ['AB', 0.4, 'P'] })
+? P is on AB and AP : PB = 2 : 3. Find vec{OP} in terms of **a** and **b**.
+- 2 + 3 = 5 parts. P is 2 parts from A. || vec{AP} = [2//5]vec{AB}
+- From A to B is −**a** + **b**. || vec{AP} = [2//5](−**a** + **b**)
+- Go to A, then to P. || **a** + [2//5](−**a** + **b**)
+- Put the same parts together. || [3//5]**a** + [2//5]**b**
 r: vec{AB} = vec{OB} − vec{OA}
 r: |vec{AB}| means the length of vec{AB}.
 r: Unit vector = vector ÷ its length
+r: AP : PB = m : n gives vec{AP} = [m//m + n]vec{AB}
 #
 ? vec{OA} = 2**i** + **j** and vec{OB} = 5**i** − 3**j**. Find a unit vector in the direction of vec{AB}.
 - End − start. || (5 − 2)**i** + (−3 − 1)**j**
@@ -26,6 +34,7 @@ x: vec{AB} = vec{OA} − vec{OB}
 v: vec{AB} = vec{OB} − vec{OA}
 o: Find the length of 6**i** + 8**j**. || √{100} = 10
 o: |5**i** + k**j**| = 13 and k > 0. Find k. || 169 − 25 = 144, so k = 12
+o: vec{OA} = 2**i** + **j** and vec{OB} = 8**i** + 10**j**. P is on AB and AP : PB = 1 : 2. Find vec{OP}. || vec{AB} = 6**i** + 9**j**, so vec{OP} = 4**i** + 4**j**
 
 @fh3
 w: Two vectors are parallel when one is a number × the other.
@@ -62,8 +71,16 @@ fig: vtri({ m: ['AB', 0.55, 'X'] })
 ? k**a** + 3**b** = 2**a** + m**b**. Find k and m.
 - Match the **a** numbers. || k = 2
 - Match the **b** numbers. || m = 3
+* Show that three lines meet at one point
+fig: meet3()
+? L, M and N are the midpoints of AB, OB and OA. OL and AM cross at X, and vec{OX} = [1//3]**a** + [1//3]**b**. Show that BN also goes through X.
+- From B to N. || vec{BN} = −**b** + [1//2]**a**
+- From B to X. || vec{BX} = −**b** + [1//3]**a** + [1//3]**b** = [1//3]**a** − [2//3]**b**
+- Compare them. || vec{BX} = [2//3]vec{BN}
+- They are parallel and B is in both. || X is on BN
 r: Way 1 with λ. Way 2 with a different letter, μ.
 r: Then match **a** with **a**, and **b** with **b**.
+r: Three lines meet at one point (concurrent): find X on two lines, then show that X is on the third line.
 #
 fig: old('veccross')
 ? In triangle OAB, vec{OA} = **a** and vec{OB} = **b**. P is on OA with vec{OP} = [2//3]**a**. M is the midpoint of OB. AM and BP cross at X. Find vec{OX} in terms of **a** and **b**.
@@ -78,6 +95,7 @@ fig: old('veccross')
 t: Never use the same letter for both ways.
 o: vec{AX} = [3//5]vec{AB}. Write down the ratio AX : XB. || 3 : 2
 o: (2 − λ)**a** = λ**a**. Find λ. || 2 = 2λ, so λ = 1
+o: vec{BX} = [3//4]vec{BN}. What does this tell you about B, X and N? || they are on one line, so BN goes through X
 
 @fh5
 w: Write the sides as vectors. Then you can say the name of the shape.

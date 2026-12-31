@@ -37,9 +37,21 @@ fig: old('bisector')
 - One curve from the corner. It cuts both sides. || two points
 - The same curve from each of these points. || they cross
 - Join the corner to the cross. || the line
+* Draw a triangle when you know three sides
+fig: ctri()
+? AB = 6 cm, AC = 5 cm and BC = 4 cm. How do you draw triangle ABC?
+- Draw one side with a ruler. || AB = 6 cm
+- Open the compasses 5 cm. Put the point on A. || one curve
+- Open the compasses 4 cm. Put the point on B. || a second curve
+- The curves cross at C. Join C to A and to B. || the triangle
+* A scale drawing
+? The scale is 1 cm to 4 m. (a) A wall is 14 m long. How long is it on the paper? (b) A path is 6 cm on the paper. How long is the real path?
+- (a) Real to paper: divide. || 14 ÷ 4 = 3.5 cm
+- (b) Paper to real: multiply. || 6 × 4 = 24 m
 r: Same distance from A and B: perpendicular bisector
 r: Same distance from two lines: angle bisector
 r: 4 cm from a point: a circle with radius 4 cm
+r: Real to paper: divide by the scale     Paper to real: multiply
 #
 ? A goat is less than 4 m from a post P. It is nearer to gate A than to gate B. How do you draw the region where it can be?
 - Less than 4 m from P. || a circle, centre P
@@ -49,3 +61,5 @@ r: 4 cm from a point: a circle with radius 4 cm
 t: Do not rub out the curves. They give you the marks.
 o: Which construction gives all the points that are the same distance from A and from B? || the perpendicular bisector of AB
 o: Which construction gives all the points that are the same distance from two lines? || the angle bisector
+o: You draw a triangle with sides 7 cm, 6 cm and 3 cm. You draw the 7 cm side first. How wide do you open the compasses for the two curves? || 6 cm and 3 cm
+o: The scale is 1 cm to 5 km. Two towns are 32 km apart. How far apart are they on the map? || 32 ÷ 5 = 6.4 cm

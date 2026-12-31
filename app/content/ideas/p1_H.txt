@@ -84,8 +84,15 @@ fig: table([['red', 'blue', 'green'], ['0.4', '?x', '?2x']], { nocol: 1 })
 ? Find x.
 - Add them all. Make it 1. || 0.4 + x + 2x = 1
 - Solve it. || 3x = 0.6 \\ x = 0.2
+* Use the results of an experiment
+fig: table([['red', 'blue', 'green'], ['18', '12', '?20']], { nocol: 1 })
+? A spinner is spun 50 times. The table shows the results. Estimate the probability of green.
+- Green came 20 times out of 50. || [20//50]
+- Write it as a decimal. || 20 ÷ 50 = 0.4
 r: All the probabilities add up to 1.
 r: Number of times you expect = probability × number of tries
+r: From an experiment (relative frequency): how many times it happened ÷ number of tries
+r: More tries give a better estimate.
 #
 fig: table([['red', 'blue', 'green', 'yellow'], ['0.2', '0.35', 'x', '2x']], { nocol: 1 })
 ? The spinner is spun 300 times. Work out an estimate for the number of times it lands on yellow.
@@ -97,6 +104,7 @@ fig: table([['red', 'blue', 'green', 'yellow'], ['0.2', '0.35', 'x', '2x']], { n
 t: The probability is not the answer here. The question asks HOW MANY times.
 o: The probability of winning is 0.35. Find the probability of not winning. || 0.65
 o: A fair dice is thrown 240 times. How many sixes do you expect? || [1//6] × 240 = 40
+o: A pin is dropped 80 times. It lands point up 52 times. Estimate the probability that it lands point up. || 52 ÷ 80 = 0.65
 
 @H5
 w: Write every result in order. Then count.

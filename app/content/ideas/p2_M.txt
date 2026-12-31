@@ -43,6 +43,12 @@ fig: old('cylnet')
 - Two circles. || 2 × π × 2² = 8π
 - The curved side opens into a rectangle. || 2 × π × 2 × 5 = 20π
 - Add them. || 28π cm²
+* Count the faces, edges and vertices
+fig: cub({})
+? How many faces, edges and vertices does a box have?
+- Faces are the flat sides. || 6 faces
+- Edges are the lines. 4 on the top, 4 on the bottom, 4 standing. || 4 + 4 + 4 = 12
+- Vertices are the corners. 4 on the top, 4 on the bottom. || 4 + 4 = 8
 r: Cylinder: two circles 2πr² + curved side 2πrh
 r: “Open” box or tin: one side is missing.
 r: Face: a side     Edge: a line     Vertex: a corner
@@ -56,6 +62,7 @@ fig: wedge({ a: '3 cm', b: '4 cm', c: '5 cm', l: '10 cm' })
 t: Count the sides first. Then you do not forget one.
 o: Find the surface area of a cube with side 6 cm. || 6 × 36 = 216 cm²
 o: A closed cylinder has radius 3 cm and height 7 cm. Find the total surface area in terms of π. || 18π + 42π = 60π cm²
+o: How many faces, edges and vertices does a triangular prism have? || 5 faces, 9 edges, 6 vertices
 
 @M3
 w: These shapes have a point on top, or they are round. Use the formula.

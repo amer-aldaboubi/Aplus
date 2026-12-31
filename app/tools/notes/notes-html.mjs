@@ -37,6 +37,8 @@ const pick = (id, n) => { const L = LINKS[id] || []; if (L.length <= n) return L
 
 /* a few ideas are printed a little smaller, so that one line does not go to an empty page */
 const SMALL = { sf1: 0.88 };
+/* these start on a new page, so that the title is not left alone at the bottom */
+const NEWPAGE = new Set(['Q6']);
 const PENS = ['#1D3FA0', '#1C6B46', '#6A2C91'];
 /** One step = its number, one short sentence and one line of maths. The last line is underlined when it is the answer. */
 const steps = (L, answer) => `<ol class="steps">${L.map(([say, m], i) => { const rows = m ? m.split('\n') : []; return `<li style="--p:${PENS[i % 3]}"><b class="n">${i + 1}</b><div>${say ? `<p>${tex(say)}</p>` : ''}${rows.map((r, k) => `<p class="pen${!answer && i === L.length - 1 && k === rows.length - 1 ? ' end' : ''}">${tex(r)}</p>`).join('')}</div></li>`; }).join('')}</ol>`;
@@ -46,7 +48,7 @@ const T = {}; for (const [k, L] of [['p1', p1.IDEAS], ['p2', p2.IDEAS2], ['f', f
 
 function idea(x0, n, B) {
   const x = { ...x0, ...EASY[x0.id] }, pp = pick(x.id, 5);
-  return `<section class="idea"${SMALL[x.id] ? ` style="zoom:${SMALL[x.id]}"` : ''}>
+  return `<section class="idea"${SMALL[x.id] ? ` style="zoom:${SMALL[x.id]}"` : ''}${NEWPAGE.has(x.id) ? ' style="break-before:page"' : ''}>
   <div class="keep"><h2><b class="no">${n}</b><span>${tex(x.t)}</span></h2>
   <div class="top${x.before ? ' two' : ''}"><p class="what">${tex(x.what)}</p>${x.before ? `<div class="bef"><h3>You need this first</h3>${x.before.map(([r]) => `<p>${tex(r)}</p>`).join('')}</div>` : ''}</div></div>
   <div class="cols">

@@ -80,8 +80,15 @@ w: Find the best line through the points: y = a + bx. First b, then a.
 * Use the line
 ? y = 4 + 3x. Estimate y when x = 5.
 - Put 5 in place of x. || 4 + 3 × 5 = 19
+* Draw the line on the scatter diagram
+fig: graph({ x: [0, 6], y: [0, 24], gy: 4, sy: 8, l: [[1, 7, 5, 19, 1]], p: [[1, 10], [2, 10], [3, 7], [4, 16], [5, 22], [1, 7, '(1, 7)', 1, 6, 13], [5, 19, '(5, 19)', 1, 5, 14]] })
+? The regression line is y = 4 + 3x. The values of x go from 1 to 5. Draw the line.
+- Take a small x. || x = 1: y = 4 + 3 × 1 = 7
+- Take a big x. || x = 5: y = 4 + 3 × 5 = 19
+- Plot the two points. Join them with a ruler. || (1, 7) and (5, 19)
 r: b = [S_{xy}//S_{xx}]     a = (mean of y) − b × (mean of x)
 r: The line goes through (mean of x, mean of y).
+r: To draw the line: find two points that are far apart, then use a ruler.
 #
 ? S_{xy} = 18, S_{xx} = 10, the mean of x is 3 and the mean of y is 8. Find the equation of the regression line of y on x.
 - Find b. || b = 18 ÷ 10 = 1.8
@@ -91,6 +98,7 @@ r: The line goes through (mean of x, mean of y).
 t: Keep all the digits of b in the calculator. Round only at the end.
 o: For y = 2.6 + 1.8x, find y when x = 4. || 2.6 + 7.2 = 9.8
 o: The line y = a + 2x goes through (5, 13). Find a. || 13 − 10 = 3
+o: You want to draw y = 2.6 + 1.8x for x from 2 to 10. Find the two end points. || (2, 6.2) and (10, 20.6)
 
 @sd5
 w: The line tells a story. Say what a and b mean.
