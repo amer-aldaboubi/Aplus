@@ -1,0 +1,233 @@
+@f03-Book-Ch3p39-1
+i: make y (or x) the subject of the straight line. Put it in the other equation. Solve the quadratic, then find the other letter for each answer.
+Q1a | Both are equal to y: x + 1 = 3 − x² ~ x² + x − 2 = 0 ~ (x + 2)(x − 1) = 0, so x = 1 or x = −2 ~ Put in y = x + 1: y = 2 or y = −1 | (1, 2) and (−2, −1) | S:3 − x² − y; x + 1 − y
+Q1b | Put y = 2x + 1 in the second equation: x² − x + 3 − 2x − 1 = 0 ~ x² − 3x + 2 = 0 ~ (x − 1)(x − 2) = 0, so x = 1 or x = 2 ~ Put in y = 2x + 1: y = 3 or y = 5 | (1, 3) and (2, 5) | S:2x + 1 − y; x² − x + 3 − y
+Q1c | y = 3 − x ~ x² + (3 − x)² = 5, so 2x² − 6x + 9 = 5 ~ 2x² − 6x + 4 = 0. Divide by 2: x² − 3x + 2 = 0 ~ (x − 1)(x − 2) = 0, so x = 1 or x = 2 ~ Put in y = 3 − x: y = 2 or y = 1 | (1, 2) and (2, 1) | S:x² + y² − 5; x + y − 3
+Q1d | x² + 2x − 3 = 2x + 1 ~ x² = 4, so x = 2 or x = −2 ~ Put in y = 2x + 1: y = 5 or y = −3 | (2, 5) and (−2, −3) | S:x² + 2x − 3 − y; 2x + 1 − y
+Q1e | x² − 3x + 1 = 2x − 5 ~ x² − 5x + 6 = 0 ~ (x − 2)(x − 3) = 0, so x = 2 or x = 3 ~ Put in y = 2x − 5: y = −1 or y = 1 | (2, −1) and (3, 1) | S:x² − 3x + 1 − y; 2x − 5 − y
+Q1f | Put x = 3 + 2y in the second equation: (3 + 2y)² + 2y² = 27 ~ 9 + 12y + 4y² + 2y² = 27, so 6y² + 12y − 18 = 0 ~ Divide by 6: y² + 2y − 3 = 0 ~ (y + 3)(y − 1) = 0, so y = 1 or y = −3 ~ Put in x = 3 + 2y: x = 5 or x = −3 | (5, 1) and (−3, −3) | S:3 + 2y − x; x² + 2y² − 27
+Q1g | y = 1 − x ~ 2x² + x(1 − x) + (1 − x)² = 22 ~ 2x² + x − x² + 1 − 2x + x² = 22, so 2x² − x − 21 = 0 ~ (2x − 7)(x + 3) = 0, so x = 7/2 or x = −3 ~ Put in y = 1 − x: y = −5/2 or y = 4 | (7/2, −5/2) and (−3, 4) | S:2x² + x y + y² − 22; x + y − 1
+Q1h | Divide the first equation by 2: y = 3 − 2x ~ 2x² − 3x(3 − 2x) = 14 ~ 2x² − 9x + 6x² = 14, so 8x² − 9x − 14 = 0 ~ (x − 2)(8x + 7) = 0, so x = 2 or x = −7/8 ~ Put in y = 3 − 2x: y = −1 or y = 3 + 7/4 = 19/4 | (2, −1) and (−7/8, 19/4) | S:2y + 4x − 6; 2x² − 3x y − 14
+Q1i | Divide the first equation by 2: x = 3 − 2y ~ (3 − 2y)² − 2y + 4y² = 18 ~ 9 − 12y + 4y² − 2y + 4y² = 18, so 8y² − 14y − 9 = 0 ~ (4y − 9)(2y + 1) = 0, so y = 9/4 or y = −1/2 ~ Put in x = 3 − 2y: x = −3/2 or x = 4 | (−3/2, 9/4) and (4, −1/2) | S:2x + 4y − 6; x² − 2y + 4y² − 18
+Q1j | y = 14/x ~ 4x + 42/x = 29. Multiply by x: 4x² − 29x + 42 = 0 ~ (x − 2)(4x − 21) = 0, so x = 2 or x = 21/4 ~ Put in y = 14/x: y = 7 or y = 14 × 4/21 = 8/3 | (2, 7) and (21/4, 8/3) | S:x y − 14; 4x + 3y − 29
+Q1k | 2y = 5x + 7, so 4y² = (5x + 7)² ~ x² + (5x + 7)² + 3x + 5x + 7 − 56 = 0 ~ x² + 25x² + 70x + 49 + 8x − 49 = 0, so 26x² + 78x = 0 ~ 26x(x + 3) = 0, so x = 0 or x = −3 ~ Put in 2y = 5x + 7: y = 7/2 or y = −4 | (0, 7/2) and (−3, −4) | S:x² + 4y² + 3x + 2y − 56; 5x − 2y + 7
+Q1l | 4y = 9 − 2x, so 16y² = (9 − 2x)² ~ 4x² + (9 − 2x)² − 20x − (9 − 2x) + 19 = 0 ~ 4x² + 81 − 36x + 4x² − 20x − 9 + 2x + 19 = 0, so 8x² − 54x + 91 = 0 ~ (2x − 7)(4x − 13) = 0, so x = 7/2 or x = 13/4 ~ Put in 4y = 9 − 2x: y = 1/2 or y = 5/8 | (7/2, 1/2) and (13/4, 5/8) | S:2x + 4y − 9; 4x² + 16y² − 20x − 4y + 19
+Q1m | Divide by 2: x + y = 9, so y = 9 − x ~ (x − 2)² + (6 − x)² = 16 ~ x² − 4x + 4 + 36 − 12x + x² = 16, so 2x² − 16x + 24 = 0 ~ Divide by 2: x² − 8x + 12 = 0 ~ (x − 2)(x − 6) = 0, so x = 2 or x = 6 ~ Put in y = 9 − x: y = 7 or y = 3 | (2, 7) and (6, 3) | S:2x + 2y − 18; (x − 2)² + (y − 3)² − 16
+Q2a | The two y values are equal: x³ + 3x² − x = 4x² + 11x ~ x³ − x² − 12x = 0 ~ x(x − 4)(x + 3) = 0, so x = 0, x = 4 or x = −3 ~ Put in y = 4x² + 11x: y = 0, y = 64 + 44 = 108 or y = 36 − 33 = 3 | (0, 0), (4, 108) and (−3, 3) | S:4x² + 11x − y; x³ + 3x² − x − y
+Q2b | x³ + 3x = x² + 5x ~ x³ − x² − 2x = 0 ~ x(x − 2)(x + 1) = 0, so x = 0, x = 2 or x = −1 ~ Put in y = x² + 5x: y = 0, y = 4 + 10 = 14 or y = 1 − 5 = −4 | (0, 0), (2, 14) and (−1, −4) | S:x³ + 3x − y; x² + 5x − y
+Q2c | y = 2x³ − 8x² and y = −x² − 3x ~ 2x³ − 8x² = −x² − 3x, so 2x³ − 7x² + 3x = 0 ~ x(2x − 1)(x − 3) = 0, so x = 0, x = 1/2 or x = 3 ~ Put in y = −x² − 3x: y = 0, y = −1/4 − 3/2 = −7/4 or y = −9 − 9 = −18 | (0, 0), (1/2, −7/4) and (3, −18) | S:y + 8x² − 2x³; y + x² + 3x
+
+@f03-Book-Ch3p39-2
+i: the curves meet where the two y values are equal. Make one side 0 and take out x.
+d | 2x³ + 3x² − 7x = 2x² − x ~ 2x³ + x² − 6x = 0 ~ x(2x − 3)(x + 2) = 0, so x = 0, x = 3/2 or x = −2 ~ Put in y = 2x² − x: y = 0, y = 9/2 − 3/2 = 3 or y = 8 + 2 = 10 | (0, 0), (3/2, 3) and (−2, 10) | S:2x² − x − y; 2x³ + 3x² − 7x − y
+
+@f03-Book-Ch3p41-1
+i: solve it like an equation. Only one thing is different: if you multiply or divide by a negative number, turn the sign round.
+a | Add 2x and add 8: 7x < 14 ~ Divide by 7. | x < 2 | I:5x − 8 < 6 − 2x
+b | Add 7x and add 17: 14x > 24 ~ Divide by 14: 24/14 = 12/7 | x > 12/7 | I:7x − 17 > 7 − 7x
+c | Subtract 15x and add 3: 6 ≤ 12x ~ Divide by 12: 6/12 = 1/2 | x ≥ 1/2 | I:15x + 3 ≤ 27x − 3
+d | Add 2x and add 3: 18x ≥ 6 ~ Divide by 18: 6/18 = 1/3 | x ≥ 1/3 | I:16x − 3 ≥ 3 − 2x
+e | Subtract 3x and subtract 15: 82x > −8 ~ Divide by 82: −8/82 = −4/41 | x > −4/41 | I:85x + 15 > 7 + 3x
+f | Subtract 3x and subtract 25: 13x < 2 ~ Divide by 13. | x < 2/13 | I:16x + 25 < 27 + 3x
+g | Subtract 8x and subtract 71: x ≤ −55 | x ≤ −55 | I:9x + 71 ≤ 16 + 8x
+h | Add 3x and subtract 69: 5x ≥ −17 ~ Divide by 5. | x ≥ −17/5 | I:2x + 69 ≥ −3x + 52
+
+@f03-Book-Ch3p41-2
+i: open the brackets first. Then put the x terms on one side and the numbers on the other side.
+a | 6x + 10 ≥ 4x + 3 ~ 2x ≥ −7 | x ≥ −7/2 | I:2(3x + 5) ≥ 4x + 3
+b | 15x + 45 < 6x ~ 9x < −45 | x < −5 | I:3(5x + 15) < 6x
+c | 4x + 28 > 3x + 6 ~ Subtract 3x and subtract 28. | x > −22 | I:4(x + 7) > 3(x + 2)
+d | 15x − 30 ≥ 35x + 14 ~ Subtract 15x and subtract 14: −44 ≥ 20x ~ Divide by 20: −44/20 = −11/5 | x ≤ −11/5 | I:5(3x − 6) ≥ 7(5x + 2)
+e | 16x − 12 ≤ 42x − 18 ~ Subtract 16x and add 18: 6 ≤ 26x ~ Divide by 26: 6/26 = 3/13 | x ≥ 3/13 | I:4(4x − 3) ≤ 6(7x − 3)
+f | 66x + 176 > 15 − 3x ~ 69x > −161 ~ Divide by 69: −161/69 = −7/3 | x > −7/3 | I:22(3x + 8) > 3(5 − x)
+g | 64 − 32x ≤ 21 − 7x ~ Add 32x and subtract 21: 43 ≤ 25x | x ≥ 43/25 | I:16(4 − 2x) ≤ 7(3 − x)
+h | −21x − 21 > −24 + 6x ~ Add 21x and add 24: 3 > 27x ~ Divide by 27: 3/27 = 1/9 | x < 1/9 | I:−7(3x + 3) > −6(4 − x)
+
+@f03-Book-Ch3p41-3
+i: solve the two inequalities one by one. Then x must be right for BOTH. A number line helps.
+a | 3x − 6 > x − 4 gives 2x > 2, so x > 1 ~ 2x > 5, so x > 5/2 ~ Both together: the bigger number wins. | x > 5/2 | I:3(x − 2) > x − 4 & 4x + 12 > 2x + 17
+b | 4x + 12 > 2 gives 4x > −10, so x > −5/2 ~ 5x > 1, so x > 1/5 ~ Both together: the bigger number wins. | x > 1/5 | I:4(x + 3) > 2 & 5x + 5 > 6
+c | 15 − 5x ≥ 6x − 6 gives 21 ≥ 11x, so x ≤ 21/11 ~ 10x + 6 ≥ 8 − 4x gives 14x ≥ 2, so x ≥ 1/7 ~ Both together: x is between them. | 1/7 ≤ x ≤ 21/11 | I:5(3 − x) ≥ 2(3x − 3) & 2(5x + 3) ≥ 4(2 − x)
+d | 9 + 6x < 8x + 2 gives 7 < 2x, so x > 7/2 ~ 12x + 18 < 3x − 12 gives 9x < −30, so x < −10/3 ~ No number is more than 7/2 and also less than −10/3. | no values of x | I:3(3 + 2x) < 2(4x + 1) & 6(2x + 3) < 3(x − 4)
+e | 18x − 27 ≥ 4 gives 18x ≥ 31, so x ≥ 31/18 ~ 90x + 45 ≥ 5 gives 90x ≥ −40, so x ≥ −4/9 ~ Both together: the bigger number wins. | x ≥ 31/18 | I:9(2x − 3) ≥ 4 & 15(6x + 3) ≥ 5
+f | 8 − 4x > 9x + 9 gives −1 > 13x, so x < −1/13 ~ 6x − 12 < 8x + 8 gives −20 < 2x, so x > −10 ~ Both together: x is between them. | −10 < x < −1/13 | I:4(2 − x) > 3(3x + 3) & 6(x − 2) < 4(2x + 2)
+
+@f03-Book-Ch3p43-2
+i: find the roots first. Then sketch the U shape. Below the x-axis is < 0, and above it is > 0.
+a | Find two numbers: multiply to −18, add to −7. They are −9 and 2. ~ (x − 9)(x + 2) < 0 ~ The roots are −2 and 9. ~ The curve is a U shape. It is below 0 between the roots. | −2 < x < 9 | I:x² − 7x − 18 < 0
+b | Find two numbers: multiply to 9, add to 6. They are 3 and 3. ~ (x + 3)² ≤ 0 ~ A square is never less than 0. It is 0 only when x = −3. | x = −3 | !len(roots("x² + 6x + 9",-9,9))==1 and V("x² + 6x + 9",x=-3)==0
+c | Find two numbers: multiply to 12, add to 13. They are 1 and 12. ~ (x + 1)(x + 12) ≥ 0 ~ The roots are −12 and −1. ~ The curve is a U shape. It is above 0 outside the roots. | x ≤ −12 or x ≥ −1 | I:x² + 13x + 12 ≥ 0
+d | Find two numbers: multiply to 40, add to −14. They are −10 and −4. ~ (x − 10)(x − 4) < 0 ~ The roots are 4 and 10. ~ The curve is a U shape. It is below 0 between the roots. | 4 < x < 10 | I:x² − 14x + 40 < 0
+e | Find two numbers: multiply to 12, add to 7. They are 3 and 4. ~ (x + 3)(x + 4) > 0 ~ The roots are −4 and −3. ~ The curve is a U shape. It is above 0 outside the roots. | x < −4 or x > −3 | I:x² + 7x + 12 > 0
+f | 7 × (−20) = −140. Find two numbers: multiply to −140, add to −31. They are −35 and 4. ~ (x − 5)(7x + 4) ≤ 0 ~ The roots are −4/7 and 5. ~ The curve is a U shape. It is below 0 between the roots. | −4/7 ≤ x ≤ 5 | I:7x² − 31x − 20 ≤ 0
+g | 2 × 21 = 42. Find two numbers: multiply to 42, add to 17. They are 3 and 14. ~ (2x + 3)(x + 7) > 0 ~ The roots are −7 and −3/2. ~ The curve is a U shape. It is above 0 outside the roots. | x < −7 or x > −3/2 | I:2x² + 17x + 21 > 0
+h | 5 × (−18) = −90. Find two numbers: multiply to −90, add to −1. They are −10 and 9. ~ (x − 2)(5x + 9) < 0 ~ The roots are −9/5 and 2. ~ The curve is a U shape. It is below 0 between the roots. | −9/5 < x < 2 | I:5x² − x − 18 < 0
+i | Divide by 2: 3x² + 7x − 6 > 0 ~ 3 × (−6) = −18. Find two numbers: multiply to −18, add to 7. They are −2 and 9. ~ (3x − 2)(x + 3) > 0 ~ The roots are −3 and 2/3. ~ The curve is a U shape. It is above 0 outside the roots. | x < −3 or x > 2/3 | I:6x² + 14x − 12 > 0
+j | Difference of two squares: (x − 5)(x + 5) ≤ 0 ~ The roots are −5 and 5. ~ The curve is a U shape. It is below 0 between the roots. | −5 ≤ x ≤ 5 | I:x² − 25 ≤ 0
+k | Difference of two squares: (x − 4)(x + 4) ≥ 0 ~ The roots are −4 and 4. ~ The curve is a U shape. It is above 0 outside the roots. | x ≤ −4 or x ≥ 4 | I:x² − 16 ≥ 0
+
+@f03-Book-Ch3p47-1
+i: change every sentence into an inequality. “At most” is ≤ and “at least” is ≥.
+n: The picture is a part of a worked example in the book about cheeseburgers (x) and chicken burgers (y), not a full question.
+- | x is the number of cheeseburgers and y is the number of chicken burgers. ~ At most 40 cheeseburgers: x ≤ 40 ~ At most 70 chicken burgers: y ≤ 70 ~ At most 90 burgers in total: x + y ≤ 90 ~ You cannot have a negative number of burgers: x ≥ 0 and y ≥ 0 | x ≥ 0, y ≥ 0, x ≤ 40, y ≤ 70, x + y ≤ 90 | -
+
+@f03-Book-Ch3p47-5
+i: the biggest profit is at a corner of the region. So find the corners and try each one.
+n: The picture is a part of a worked example in the book about cheeseburgers (x) and chicken burgers (y), not a full question.
+- | Corner A is (0, 70). Corner D is (40, 0). ~ Corner B is where y = 70 meets x + y = 90, so B is (20, 70). ~ Corner C is where x = 40 meets x + y = 90, so C is (40, 50). ~ Profit at A: 0.33 × 0 + 0.21 × 70 = 14.70 ~ Profit at B: 0.33 × 20 + 0.21 × 70 = 21.30 ~ Profit at C: 0.33 × 40 + 0.21 × 50 = 23.70 ~ Profit at D: 0.33 × 40 + 0.21 × 0 = 13.20 ~ The biggest is at C. | 40 cheeseburgers and 50 chicken burgers, profit £23.70 | !max((33*x+21*y,x,y) for x in range(41) for y in range(71) if x+y<=90)==(2370,40,50)
+
+@f03-Book-Ch3p48-1
+i: find the equation of each line. A solid line means ≤ or ≥. A dashed line means < or >. Then test one point in the region.
+Q1 | The line goes through −4 on the x-axis and stands up, so it is x = −4. ~ The line is solid. The shaded side is on the left. | x ≤ −4 | -
+Q2 | The line goes through 3 on the y-axis and is flat, so it is y = 3. ~ The line is dashed. The shaded side is below. | y < 3 | -
+
+@f03-Book-Ch3p48-3
+i: find the equation of each line. A solid line means ≤ or ≥. A dashed line means < or >. Then test one point in the region.
+- | The flat solid line is y = 2. R is above it: y ≥ 2 ~ The dashed line goes through (0, 0) and (2, 2), so it is y = x. ~ Test a point in R, for example (8, 5): 5 is less than 8, so y < x | y ≥ 2 and y < x | !5>=2 and 5<8
+
+@f03-Book-Ch3p48-4
+i: find the equation of each line. A solid line means ≤ or ≥. A dashed line means < or >. Then test one point in the region.
+Q4 | The solid line that stands up is x = −3. R is on its left: x ≤ −3 ~ The other solid line goes through (0, 0) and (5, −5), so it is y = −x. ~ Test a point in R, for example (−8, 13): −x is 8, and 13 is more than 8, so y ≥ −x | x ≤ −3 and y ≥ −x | !-8<=-3 and 13>=8
+Q5 | The solid line that stands up is x = 5. R is on its left: x ≤ 5 ~ The flat dashed line is y = −6. R is above it: y > −6 ~ The other solid line goes through (0, 0) and (5, 5), so it is y = x. ~ Test a point in R, for example (2, −2): −2 is less than 2, so y ≤ x | x ≤ 5, y > −6 and y ≤ x | !2<=5 and -2>-6 and -2<=2
+
+@f03-Book-Ch3p49-6
+i: find the equation of each line. A solid line means ≤ or ≥. A dashed line means < or >. Then test one point in the region.
+Q6 | Left line: it goes through (−2, 0) and (0, 6). Gradient = 6 ÷ 2 = 3, so it is y = 3x + 6 ~ Right line: it is parallel (gradient 3) and goes through (2, −4), so it is y = 3x − 10 ~ Both lines are dashed. Test (2, 4) in R: 3 × 2 + 6 = 12 and 3 × 2 − 10 = −4 ~ 4 is between them. | 3x − 10 < y < 3x + 6 | !V("3x + 6",x=-2)==0 and V("3x − 10",x=2)==-4 and -4<4<12
+Q7 | Both solid lines cross the y-axis at −5. ~ The line that goes down passes (−2, 0): gradient = −5 ÷ 2 = −2.5, so it is y = −2.5x − 5 ~ The line that goes up passes (−20, −13) and (0, −5): gradient = 8 ÷ 20 = 0.4, so it is y = 0.4x − 5 ~ R is below both lines. Test (−8, −16): −2.5 × (−8) − 5 = 15 and 0.4 × (−8) − 5 = −8.2 ~ −16 is less than both. | y ≤ 0.4x − 5 and y ≤ −2.5x − 5 | !V("0.4x − 5",x=-20)==-13 and V("−2.5x − 5",x=-2)==0
+
+@f03-Book-Ch3p49-9
+i: draw each line first: dashed for < or >, solid for ≤ or ≥. Then test one point to see which side is right.
+- | 2y > x: draw y = x/2 dashed. The region is above it. ~ y + 2x ≤ 4: draw y = 4 − 2x solid, through (0, 4) and (2, 0). The region is below it. ~ y > 2x + 2: draw y = 2x + 2 dashed, through (0, 2) and (−1, 0). The region is above it. ~ The lines y = 4 − 2x and y = 2x + 2 meet when 4 − 2x = 2x + 2, so x = 1/2 and y = 3 ~ The lines y = x/2 and y = 2x + 2 meet when x/2 = 2x + 2, so x = −4/3 and y = −2/3 ~ Test (−1, 2): it is right in all three, so it is in the region. | the region on the left of (1/2, 3), below y = 4 − 2x, above y = 2x + 2 and above y = x/2 | !(2*2>-1 and 2-2<=4 and 2>0) and V("4 − 2x",x=.5)==V("2x + 2",x=.5)==3 and near(V("2x + 2",x=-4/3),V("x/2",x=-4/3))
+
+@f03-Book-Ch3p49-10
+i: draw each line first: dashed for < or >, solid for ≤ or ≥. Then test one point to see which side is right.
+- | x ≥ 0 and y ≥ 0: use only the top right part of the axes. ~ y < x/2 + 4: draw y = x/2 + 4 dashed, through (0, 4) and (2, 5). The region is below it. ~ y ≤ 6 − 2x: draw y = 6 − 2x solid, through (0, 6) and (3, 0). The region is below it. ~ The two lines meet when x/2 + 4 = 6 − 2x, so 5x/2 = 2 and x = 0.8, y = 4.4 ~ Test (1, 1): it is right in all four, so it is in the region. | the region with corners (0, 0), (0, 4), (0.8, 4.4) and (3, 0) | !near(V("x/2 + 4",x=.8),4.4) and near(V("6 − 2x",x=.8),4.4) and V("6 − 2x",x=3)==0
+
+@f03-Book-Ch3p49-12
+i: write one inequality for each sentence. Then find the point in the region with the most profit. The number of animals must be whole.
+a | At least 10 animals: c + l ≥ 10 ~ More lambs than chickens: l > c ~ At most Y1800: 120c + 200l ≤ 1800. Divide by 40: 3c + 5l ≤ 45 | c + l ≥ 10, l > c, 3c + 5l ≤ 45 | !120/40==3 and 200/40==5 and 1800/40==45
+b | Profit on one chicken: 150 − 120 = 30. Profit on one lamb: 450 − 200 = 250 ~ Total profit = 30c + 250l, so he wants many lambs. ~ Draw the three lines and look at the whole-number points in the region. ~ c = 0, 1 or 2: he cannot pay for enough lambs to have 10 animals. ~ c = 3: 5l ≤ 36, so l = 7. Total 10 animals. Profit = 90 + 1750 = 1840 ~ c = 4: 5l ≤ 33, so l = 6. Profit = 120 + 1500 = 1620 ~ c = 3 and l = 7 is the best. It costs 360 + 1400 = 1760, which is less than 1800. | 3 chickens and 7 lambs (profit Y1840) | !max((30*c+250*l,c,l) for c in range(30) for l in range(30) if c+l>=10 and l>c and 120*c+200*l<=1800)==(1840,3,7)
+
+@f03-Book-Ch3p49-13
+i: let w be the hours as a wedding photographer and s the hours in the studio. Write the inequalities, then try the corners.
+n: We read the 10 JOD for weddings as 10 JOD an hour, the same as for the studio.
+- | At least 6 hours in the studio: s ≥ 6 ~ At most 20 hours: w + s ≤ 20 ~ Hours cannot be negative: w ≥ 0 ~ Earnings = 10w + 8s ~ Corners (w, s) of the region: (0, 6), (0, 20) and (14, 6) ~ At (0, 6): 48. At (0, 20): 160 ~ At (14, 6): 10 × 14 + 8 × 6 = 188 | 188 JOD a week (14 hours of weddings and 6 hours in the studio) | !max(10*w+8*s for w in range(21) for s in range(6,21) if w+s<=20)==188
+
+@f03-Book-Ch3p49-14
+i: let x be the number of type A and y the number of type B. Write one inequality for each sentence.
+n: The numbers printed in the book do not work together: 50 type A lights already need 300 bulbs. Ask your teacher which number to change.
+- | At least 50 type A: x ≥ 50 ~ At least 20% of the total: x ≥ 0.2(x + y). Multiply by 5: 5x ≥ x + y, so y ≤ 4x ~ At most 40% of the total: x ≤ 0.4(x + y). Multiply by 5: 5x ≤ 2x + 2y, so 3x ≤ 2y ~ Bulbs: 3x + 2y ≤ 200 ~ Profit to make as big as possible: P = 15x + 12y ~ Now look: x ≥ 50 gives 3x ≥ 150. Then 2y ≥ 3x ≥ 150 ~ So the bulbs needed are at least 150 + 150 = 300. But the firm has only 200. ~ No point is right for all the inequalities, so with these numbers there is no answer. | x ≥ 50, y ≤ 4x, 3x ≤ 2y, 3x + 2y ≤ 200, P = 15x + 12y; no point fits all of them | !not [1 for x in range(50,70) for y in range(0,101) if y<=4*x and 3*x<=2*y and 3*x+2*y<=200]
+
+@f03-Book-Ch3p51-1
+i: divide the first terms, multiply back, subtract, and bring down the next term. Do it again until no x is left.
+a | x³ ÷ x = x². Multiply: x²(x + 4) = x³ + 4x². Subtract: left −2x² − 23x ~ −2x² ÷ x = −2x. Multiply: −2x(x + 4) = −2x² − 8x. Subtract: left −15x − 60 ~ −15x ÷ x = −15. Multiply: −15(x + 4) = −15x − 60. Subtract: remainder 0 | x² − 2x − 15, remainder 0 | !same("(x + 4)(x² − 2x − 15) + (0)","x³ + 2x² − 23x − 60")
+b | x³ ÷ x = x². Multiply: x²(x − 3) = x³ − 3x². Subtract: left 5x² − 21x ~ 5x² ÷ x = 5x. Multiply: 5x(x − 3) = 5x² − 15x. Subtract: left −6x + 18 ~ −6x ÷ x = −6. Multiply: −6(x − 3) = −6x + 18. Subtract: remainder 0 | x² + 5x − 6, remainder 0 | !same("(x − 3)(x² + 5x − 6) + (0)","x³ + 2x² − 21x + 18")
+c | x³ ÷ x = x². Multiply: x²(x + 1) = x³ + x². Subtract: left 5x² + 8x ~ 5x² ÷ x = 5x. Multiply: 5x(x + 1) = 5x² + 5x. Subtract: left 3x + 3 ~ 3x ÷ x = 3. Multiply: 3(x + 1) = 3x + 3. Subtract: remainder 0 | x² + 5x + 3, remainder 0 | !same("(x + 1)(x² + 5x + 3) + (0)","x³ + 6x² + 8x + 3")
+d | x³ ÷ x = x². Multiply: x²(x − 4) = x³ − 4x². Subtract: left 7x² − 18x ~ 7x² ÷ x = 7x. Multiply: 7x(x − 4) = 7x² − 28x. Subtract: left 10x − 40 ~ 10x ÷ x = 10. Multiply: 10(x − 4) = 10x − 40. Subtract: remainder 0 | x² + 7x + 10, remainder 0 | !same("(x − 4)(x² + 7x + 10) + (0)","x³ + 3x² − 18x − 40")
+e | x³ ÷ x = x². Multiply: x²(x + 2) = x³ + 2x². Subtract: left −3x² + x ~ −3x² ÷ x = −3x. Multiply: −3x(x + 2) = −3x² − 6x. Subtract: left 7x + 14 ~ 7x ÷ x = 7. Multiply: 7(x + 2) = 7x + 14. Subtract: remainder 0 | x² − 3x + 7, remainder 0 | !same("(x + 2)(x² − 3x + 7) + (0)","x³ − x² + x + 14")
+f | x³ ÷ x = x². Multiply: x²(x − 2) = x³ − 2x². Subtract: left −3x² + 8x ~ −3x² ÷ x = −3x. Multiply: −3x(x − 2) = −3x² + 6x. Subtract: left 2x − 4 ~ 2x ÷ x = 2. Multiply: 2(x − 2) = 2x − 4. Subtract: remainder 0 | x² − 3x + 2, remainder 0 | !same("(x − 2)(x² − 3x + 2) + (0)","x³ − 5x² + 8x − 4")
+g | x³ ÷ x = x². Multiply: x²(x − 1) = x³ − x². Subtract: left x ~ x ÷ x = 1. Multiply: 1(x − 1) = x − 1. Subtract: remainder 0 | x² + 1, remainder 0 | !same("(x − 1)(x² + 1) + (0)","x³ − x² + x − 1")
+h | x³ ÷ x = x². Multiply: x²(x + 5) = x³ + 5x². Subtract: left 2x ~ 2x ÷ x = 2. Multiply: 2(x + 5) = 2x + 10. Subtract: remainder −9 | x² + 2, remainder −9 | !same("(x + 5)(x² + 2) + (−9)","x³ + 5x² + 2x + 1")
+
+@f03-Book-Ch3p51-2
+i: divide the first terms, multiply back, subtract, and bring down the next term. Do it again until no x is left.
+n: The picture is the last step of a worked example in the book. Here are all the steps.
+- | −3x⁴ ÷ x = −3x³. Multiply: −3x³(x − 2) = −3x⁴ + 6x³. Subtract: left 2x³ − 8x² ~ 2x³ ÷ x = 2x². Multiply: 2x²(x − 2) = 2x³ − 4x². Subtract: left −4x² + 13x ~ −4x² ÷ x = −4x. Multiply: −4x(x − 2) = −4x² + 8x. Subtract: left 5x − 10 ~ 5x ÷ x = 5. Multiply: 5(x − 2) = 5x − 10. Subtract: remainder 0 ~ Remainder 0 means x − 2 is a factor. | −3x³ + 2x² − 4x + 5, remainder 0 | !same("(x − 2)(−3x³ + 2x² − 4x + 5)","−3x⁴ + 8x³ − 8x² + 13x − 10")
+
+@f03-Book-Ch3p51-4
+i: divide the first terms, multiply back, subtract, and bring down the next term. Do it again until no x is left.
+n: Part (d) has a printing mistake in the book: the first term must be 3x³, not 3x².
+a | −2x³ ÷ x = −2x². Multiply: −2x²(x + 2) = −2x³ − 4x². Subtract: left −x² + 3x ~ −x² ÷ x = −x. Multiply: −x(x + 2) = −x² − 2x. Subtract: left 5x + 10 ~ 5x ÷ x = 5. Multiply: 5(x + 2) = 5x + 10. Subtract: remainder 0 | −2x² − x + 5, remainder 0 | !same("(x + 2)(−2x² − x + 5) + (0)","−2x³ − 5x² + 3x + 10")
+b | 4x³ ÷ x = 4x². Multiply: 4x²(x + 3) = 4x³ + 12x². Subtract: left 8x² − 8x ~ 8x² ÷ x = 8x. Multiply: 8x(x + 3) = 8x² + 24x. Subtract: left −32x − 96 ~ −32x ÷ x = −32. Multiply: −32(x + 3) = −32x − 96. Subtract: remainder 0 | 4x² + 8x − 32, remainder 0 | !same("(x + 3)(4x² + 8x − 32) + (0)","4x³ + 20x² − 8x − 96")
+c | 6x³ ÷ x = 6x². Multiply: 6x²(x + 4) = 6x³ + 24x². Subtract: left 3x² + 14x ~ 3x² ÷ x = 3x. Multiply: 3x(x + 4) = 3x² + 12x. Subtract: left 2x + 8 ~ 2x ÷ x = 2. Multiply: 2(x + 4) = 2x + 8. Subtract: remainder 0 | 6x² + 3x + 2, remainder 0 | !same("(x + 4)(6x² + 3x + 2) + (0)","6x³ + 27x² + 14x + 8")
+d | 3x³ ÷ x = 3x². Multiply: 3x²(x − 4) = 3x³ − 12x². Subtract: left 2x² − 10x ~ 2x² ÷ x = 2x. Multiply: 2x(x − 4) = 2x² − 8x. Subtract: left −2x + 8 ~ −2x ÷ x = −2. Multiply: −2(x − 4) = −2x + 8. Subtract: remainder 0 | 3x² + 2x − 2, remainder 0 | !same("(x − 4)(3x² + 2x − 2) + (0)","3x³ − 10x² − 10x + 8")
+
+@f03-Book-Ch3p52-3
+i: divide the first terms, multiply back, subtract, and bring down the next term. Do it again until no x is left. Here the first term of the divisor has a number, so divide by 2x or 3x.
+n: Part (b) does not divide exactly with the numbers printed in the book, so the answer has fractions.
+a | 2x³ ÷ 2x = x². Multiply: x²(2x − 1) = 2x³ − x². Subtract: left 6x² − 5x ~ 6x² ÷ 2x = 3x. Multiply: 3x(2x − 1) = 6x² − 3x. Subtract: left −2x + 1 ~ −2x ÷ 2x = −1. Multiply: −1(2x − 1) = −2x + 1. Subtract: remainder 0 | x² + 3x − 1, remainder 0 | !same("(2x − 1)(x² + 3x − 1) + (0)","2x³ + 5x² − 5x + 1")
+b | 6x³ ÷ 3x = 2x². Multiply: 2x²(3x + 4) = 6x³ + 8x². Subtract: left −15x² − 21x ~ −15x² ÷ 3x = −5x. Multiply: −5x(3x + 4) = −15x² − 20x. Subtract: left −x − 12 ~ −x ÷ 3x = −1/3. Multiply: −1/3(3x + 4) = −x − 4/3. Subtract: remainder −32/3 | 2x² − 5x − 1/3, remainder −32/3 | !same("(3x + 4)(2x² − 5x − 1/3) + (−32/3)","6x³ − 7x² − 21x − 12")
+c | 3x³ ÷ 3x = x². Multiply: x²(3x − 1) = 3x³ − x². Subtract: left −9x² − 27x ~ −9x² ÷ 3x = −3x. Multiply: −3x(3x − 1) = −9x² + 3x. Subtract: left −30x + 10 ~ −30x ÷ 3x = −10. Multiply: −10(3x − 1) = −30x + 10. Subtract: remainder 0 | x² − 3x − 10, remainder 0 | !same("(3x − 1)(x² − 3x − 10) + (0)","3x³ − 10x² − 27x + 10")
+d | 2x³ ÷ 2x = x². Multiply: x²(2x − 1) = 2x³ − x². Subtract: left −2x² + 11x ~ −2x² ÷ 2x = −x. Multiply: −x(2x − 1) = −2x² + x. Subtract: left 10x + 6 ~ 10x ÷ 2x = 5. Multiply: 5(2x − 1) = 10x − 5. Subtract: remainder 11 | x² − x + 5, remainder 11 | !same("(2x − 1)(x² − x + 5) + (11)","2x³ − 3x² + 11x + 6")
+e | 6x³ ÷ 3x = 2x². Multiply: 2x²(3x − 1) = 6x³ − 2x². Subtract: left 3x² − 7x ~ 3x² ÷ 3x = x. Multiply: x(3x − 1) = 3x² − x. Subtract: left −6x + 2 ~ −6x ÷ 3x = −2. Multiply: −2(3x − 1) = −6x + 2. Subtract: remainder 0 | 2x² + x − 2, remainder 0 | !same("(3x − 1)(2x² + x − 2) + (0)","6x³ + x² − 7x + 2")
+f | 2x³ ÷ 2x = x². Multiply: x²(2x + 1) = 2x³ + x². Subtract: left 6x² + 7x ~ 6x² ÷ 2x = 3x. Multiply: 3x(2x + 1) = 6x² + 3x. Subtract: left 4x + 2 ~ 4x ÷ 2x = 2. Multiply: 2(2x + 1) = 4x + 2. Subtract: remainder 0 | x² + 3x + 2, remainder 0 | !same("(2x + 1)(x² + 3x + 2) + (0)","2x³ + 7x² + 7x + 2")
+
+@f03-Book-Ch3p53-1
+i: the factor theorem: if f(a) = 0 then x − a is a factor. So put in the number that makes the bracket 0.
+a | The bracket is 0 when x = −2. ~ f(−2) = −16 − 12 + 24 + 4 = 0 ~ The answer is 0, so the bracket is a factor. | f(−2) = 0, shown | !V("2x³ − 3x² − 12x + 4",x=-2)==0
+b | The bracket is 0 when x = −1. ~ f(−1) = 2 − 3 − 1 + 2 = 0 ~ The answer is 0, so the bracket is a factor. | f(−1) = 0, shown | !V("2x⁴ + 3x³ − x² + 2",x=-1)==0
+c | The bracket is 0 when x = −3. ~ f(−3) = 162 − 135 − 72 + 51 − 6 = 0 ~ The answer is 0, so the bracket is a factor. | f(−3) = 0, shown | !V("2x⁴ + 5x³ − 8x² − 17x − 6",x=-3)==0
+d | The bracket is 0 when x = 2. ~ f(2) = 8 − 20 + 4 + 8 = 0 ~ The answer is 0, so the bracket is a factor. | f(2) = 0, shown | !V("x³ − 5x² + 2x + 8",x=2)==0
+e | The bracket is 0 when x = −4. ~ f(−4) = −16384 + 40960 − 27648 + 3648 − 480 − 116 + 20 = 0 ~ The answer is 0, so the bracket is a factor. | f(−4) = 0, shown | !V("x⁷ + 10x⁶ + 27x⁵ − 57x³ − 30x² + 29x + 20",x=-4)==0
+
+@f03-Book-Ch3p53-2
+i: put in x = −1 and x = 2. If the answer is 0 it divides exactly. If not, the answer is the remainder.
+- | f(−1) = 1 − 3 − 2 + 4 = 0, so it is divisible by x + 1. ~ f(2) = 16 − 12 + 4 + 4 = 12 ~ This is not 0, so it is not divisible by x − 2. The remainder is 12. | f(−1) = 0 and f(2) = 12, shown | !V("x⁴ − 3x² + 2x + 4",x=-1)==0 and V("x⁴ − 3x² + 2x + 4",x=2)==12
+
+@f03-Book-Ch3p53-3
+i: first show f(2) = 0. Then divide by x − 2 to find the other factor.
+- | f(2) = 8 − 12 − 4 + 8 = 0, so x − 2 is a factor. ~ x³ ÷ x = x². Multiply: x²(x − 2) = x³ − 2x². Subtract: left −x² − 2x ~ −x² ÷ x = −x. Multiply: −x(x − 2) = −x² + 2x. Subtract: left −4x + 8 ~ −4x ÷ x = −4. Multiply: −4(x − 2) = −4x + 8. Subtract: remainder 0 ~ For x² − x − 4: b² − 4ac = 1 + 16 = 17. This is not a square number, so it does not factorise more. | (x − 2)(x² − x − 4) | =x³ − 3x² − 2x + 8
+
+@f03-Book-Ch3p53-4
+i: first show f(3) = 0. Then divide by x − 3 and factorise the quadratic.
+- | f(3) = 27 − 18 − 15 + 6 = 0, so x − 3 is a factor. ~ x³ ÷ x = x². Multiply: x²(x − 3) = x³ − 3x². Subtract: left x² − 5x ~ x² ÷ x = x. Multiply: x(x − 3) = x² − 3x. Subtract: left −2x + 6 ~ −2x ÷ x = −2. Multiply: −2(x − 3) = −2x + 6. Subtract: remainder 0 ~ x² + x − 2 = (x + 2)(x − 1) | (x − 3)(x + 2)(x − 1) | =x³ − 2x² − 5x + 6
+
+@f03-Book-Ch3p54-6
+i: x − 2 is a factor, so f(2) = 0.
+- | f(2) = 24 − 4 − 24 + a = 0 ~ a − 4 = 0 | a = 4 | !V("3x³ − x² − 12x + 4",x=2)==0
+
+@f03-Book-Ch3p54-7
+i: 3x + 2 = 0 when x = −2/3, so f(−2/3) = 0.
+a | 3 × (−2/3)³ = −8/9 and b × (−2/3)² = 4b/9 ~ −3 × (−2/3) = 2 ~ −8/9 + 4b/9 + 2 − 2 = 0 ~ 4b/9 = 8/9, so b = 2 | b = 2 | !near(V("3x³ + 2x² − 3x − 2",x=-2/3),0)
+b | 3x³ ÷ 3x = x². Multiply: x²(3x + 2) = 3x³ + 2x². Subtract: left −3x ~ −3x ÷ 3x = −1. Multiply: −1(3x + 2) = −3x − 2. Subtract: remainder 0 ~ x² − 1 = (x − 1)(x + 1) | (3x + 2)(x − 1)(x + 1) | =3x³ + 2x² − 3x − 2
+
+@f03-Book-Ch3p54-8
+i: each factor gives one equation. Then solve the two equations together.
+- | x − 1 is a factor, so f(1) = 0: p + q + 9 − 2 = 0, so p + q = −7 ~ 2x − 1 is a factor, so f(1/2) = 0: p/8 + q/4 + 9/2 − 2 = 0 ~ Multiply by 8: p + 2q + 20 = 0, so p + 2q = −20 ~ Subtract the first equation: q = −13 ~ p = −7 + 13 = 6 | p = 6, q = −13 | !V("6x³ − 13x² + 9x − 2",x=1)==0 and near(V("6x³ − 13x² + 9x − 2",x=.5),0)
+
+@f03-Book-Ch3p54-9
+i: f(−2) = 0 and f(2) = 0 give two equations for a and b.
+a | f(2) = 8a + 4b − 24 + 4 = 0, so 8a + 4b = 20 ~ f(−2) = −8a + 4b + 24 + 4 = 0, so −8a + 4b = −28 ~ Add the equations: 8b = −8, so b = −1 ~ 8a = 20 + 4 = 24, so a = 3 | a = 3, b = −1 | !V("3x³ − x² − 12x + 4",x=2)==0==V("3x³ − x² − 12x + 4",x=-2)
+b | (x + 2)(x − 2) = x² − 4 ~ f(x) = 3x³ − x² − 12x + 4 ~ The last factor has 3x (because 3x³ ÷ x² = 3x) and −1 (because 4 ÷ (−4) = −1). ~ So the last factor is 3x − 1. | (x + 2)(x − 2)(3x − 1) | =3x³ − x² − 12x + 4
+
+@f03-Book-Ch3p55-1
+i: the remainder theorem: put in the number that makes the bracket 0. The answer is the remainder.
+a | 2x − 1 = 0 when x = 1/2. ~ f(1/2) = 1/2 − 5/2 + 4 = 2 | 2 | !near(V("4x³ − 5x + 4",x=0.5),V("2"))
+b | x − 2 = 0 when x = 2. ~ f(2) = 32 − 20 + 14 + 1 = 27 | 27 | !near(V("4x³ − 5x² + 7x + 1",x=2.0),V("27"))
+c | x − 1 = 0 when x = 1. ~ f(1) = 6 + 7 − 15 + 4 = 2 | 2 | !near(V("6x³ + 7x² − 15x + 4",x=1.0),V("2"))
+d | x − 4 = 0 when x = 4. ~ f(4) = 2048 − 2048 + 4 − 10 = −6 | −6 | !near(V("2x⁵ − 32x³ + x − 10",x=4.0),V("−6"))
+
+@f03-Book-Ch3p55-2
+i: divide the first terms, multiply back, subtract, and bring down the next term. Do it again until no x is left.
+a | x³ ÷ x = x². Multiply: x²(x + 2) = x³ + 2x². Subtract: left x² + 3x ~ x² ÷ x = x. Multiply: x(x + 2) = x² + 2x. Subtract: left x + 1 ~ x ÷ x = 1. Multiply: 1(x + 2) = x + 2. Subtract: remainder −1 | x² + x + 1, remainder −1 | !same("(x + 2)(x² + x + 1) + (−1)","x³ + 3x² + 3x + 1")
+b | x³ ÷ x = x². Multiply: x²(x − 1) = x³ − x². Subtract: left 3x² − x ~ 3x² ÷ x = 3x. Multiply: 3x(x − 1) = 3x² − 3x. Subtract: left 2x − 1 ~ 2x ÷ x = 2. Multiply: 2(x − 1) = 2x − 2. Subtract: remainder 1 | x² + 3x + 2, remainder 1 | !same("(x − 1)(x² + 3x + 2) + (1)","x³ + 2x² − x − 1")
+c | 3x³ ÷ x = 3x². Multiply: 3x²(x − 4) = 3x³ − 12x². Subtract: left 11x² − x ~ 11x² ÷ x = 11x. Multiply: 11x(x − 4) = 11x² − 44x. Subtract: left 43x − 1 ~ 43x ÷ x = 43. Multiply: 43(x − 4) = 43x − 172. Subtract: remainder 171 | 3x² + 11x + 43, remainder 171 | !same("(x − 4)(3x² + 11x + 43) + (171)","3x³ − x² − x − 1")
+
+@f03-Book-Ch3p55-4
+i: the remainder is f(1). Make it equal to 17.
+- | f(1) = 5 + 6 + b − 1 = 10 + b ~ 10 + b = 17 | b = 7 | !V("5 + 6x + 7x² − x³",x=1)==17
+
+@f03-Book-Ch3p55-5
+i: x + 4 = 0 when x = −4. The remainder is f(−4).
+- | 3 × (−64) = −192 and p × 16 = 16p ~ −3 × (−4) = 12 ~ −192 + 16p + 12 + 4 = 16p − 176 | 16p − 176 | =3(−4)³ + p(−4)² − 3(−4) + 4
+
+@f03-Book-Ch3p55-6
+i: 2x − 1 = 0 when x = 1/2. The remainder is f(1/2).
+- | 16 × 1/8 = 2 and 30 × 1/2 = 15 ~ f(1/2) = 2 − b/4 + 15 − 8 = 9 − b/4 ~ 9 − b/4 = 1, so b/4 = 8 | b = 32 | !V("16x³ − 32x² + 30x − 8",x=.5)==1
+
+@f03-Book-Ch3p55-7
+i: each remainder gives one equation. Then solve them together.
+- | f(2) = 5: 8a − 2b + 5 = 5, so 8a = 2b and b = 4a ~ f(−1) = 6: −a + b + 5 = 6, so b − a = 1 ~ Put b = 4a: 3a = 1, so a = 1/3 ~ b = 4 × 1/3 = 4/3 | a = 1/3, b = 4/3 | !near(V("(1/3)x³ − (4/3)x + 5",x=2),5) and near(V("(1/3)x³ − (4/3)x + 5",x=-1),6)
+
+@f03-Book-Ch3p55-8
+i: each remainder gives one equation. Then solve them together.
+a | f(−3) = −73: −27a − 9 − 3b + 2 = −73, so 27a + 3b = 66 ~ Divide by 3: 9a + b = 22 ~ f(2) = 22: 8a − 4 + 2b + 2 = 22, so 8a + 2b = 24 ~ Divide by 2: 4a + b = 12 ~ Subtract: 5a = 10, so a = 2 ~ b = 12 − 8 = 4 | a = 2, b = 4 | !V("2x³ − x² + 4x + 2",x=-3)==-73 and V("2x³ − x² + 4x + 2",x=2)==22
+b | 3x + 1 = 0 when x = −1/3 ~ f(−1/3) = −2/27 − 1/9 − 4/3 + 2 ~ Same bottom: (−2 − 3 − 36 + 54)/27 = 13/27 | 13/27 | =2(−1/3)³ − (−1/3)² + 4(−1/3) + 2
+
+@f03-Book-Ch3p55-9
+i: each remainder gives one equation. Then solve them together.
+- | f(2) = 14: 16 − 4 + 2a + b = 14, so 2a + b = 2 ~ f(−3) = −86: −54 − 9 − 3a + b = −86, so −3a + b = −23 ~ Subtract: 5a = 25, so a = 5 ~ b = 2 − 10 = −8 | a = 5, b = −8 | !V("2x³ − x² + 5x − 8",x=2)==14 and V("2x³ − x² + 5x − 8",x=-3)==-86
+
+@f03-Book-Ch3p55-10
+i: divisible means the remainder is 0. So f(1) = 0 and f(−1) = 10.
+- | f(1) = 0: 3 + 2 − p + q = 0, so −p + q = −5 ~ f(−1) = 10: −3 + 2 + p + q = 10, so p + q = 11 ~ Add: 2q = 6, so q = 3 ~ p = 11 − 3 = 8 | p = 8, q = 3 | !V("3x³ + 2x² − 8x + 3",x=1)==0 and V("3x³ + 2x² − 8x + 3",x=-1)==10

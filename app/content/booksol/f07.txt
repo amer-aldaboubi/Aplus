@@ -1,0 +1,210 @@
+@f07-Book-Ch7p109-1
+i: a number in front of a vector changes its length. A minus sign turns it to the opposite direction. The new vector is always parallel to a.
+a | Draw an arrow parallel to a, in the same direction, 4 times as long. | same direction, 4 times as long | -
+b | Draw an arrow parallel to a, in the opposite direction, 2 times as long. | opposite direction, 2 times as long | -
+c | Draw an arrow parallel to a, in the same direction. Its length is a quarter of a. | same direction, 1/4 of the length | -
+d | Draw an arrow parallel to a, in the opposite direction. Its length is a third of a. | opposite direction, 1/3 of the length | -
+
+@f07-Book-Ch7p109-2
+i: draw the first vector. Start the second vector at the end of the first. The answer goes from the start to the end.
+a | Draw a. From its end draw b. ~ Join the start of a to the end of b. | the arrow from the start of a to the end of b | -
+b | Draw a two times in one line: this is 2a. ~ From its end draw −b (b turned round). ~ Join the start to the end. | the arrow from the start of 2a to the end of −b | -
+c | Draw a. ~ From its end draw −b two times. ~ Join the start to the end. | the arrow from the start of a to the end of −2b | -
+
+@f07-Book-Ch7p110-3
+i: put the vectors end to end. The angle between east and north east is 45°. Use parts: east and north.
+- | East part of b: 6 cos 45° = 4.243. North part: 6 sin 45° = 4.243 ~ East in total: 32 + 4.243 = 36.243 ~ Length: √(36.243² + 4.243²) = 36.49 | 36.5 (3 s.f.) | !near(math.hypot(32+6*math.cos(math.pi/4),6*math.sin(math.pi/4)),36.5,.05)
+
+@f07-Book-Ch7p110-4
+i: south west and south east make a right angle. So use Pythagoras.
+- | Length² = 16² + 20² = 256 + 400 = 656 ~ √656 = 4√41 = 25.6 | 4√41 = 25.6 (3 s.f.) | !near(math.hypot(16,20),25.6,.05) and near(V("4√41"),math.hypot(16,20))
+
+@f07-Book-Ch7p110-5
+i: walk from the first letter to the second letter along vectors that you know. If you walk against an arrow, change the sign.
+a | NQ = NP + PQ | a + b | !same("a + b","a + b")
+b | MN = MQ + QP + PN ~ QM = c, so MQ = −c. In the same way QP = −b and PN = −a | −a − b − c | !same("0 − (a + b + c)","−a − b − c")
+c | OQ = ON + NP + PQ = −d + a + b | a + b − d | =−d + a + b
+d | PO = PN + NO = −a + d | d − a | =−a + d
+
+@f07-Book-Ch7p110-6
+i: walk from the first letter to the second letter along vectors that you know. If you walk against an arrow, change the sign.
+a | M is the midpoint of PR, so PM is half of a. | (1/2)a | -
+b | MQ = MP + PQ = −(1/2)a + b | b − (1/2)a | =−(1/2)a + b
+c | QM is the opposite of MQ, so change the signs. | (1/2)a − b | =−(b − (1/2)a)
+
+@f07-Book-Ch7p110-7
+i: find PR and RS with a, b and c. Then make them equal.
+- | PR = PQ + QR = −a + b ~ RS = RQ + QS = −b + c ~ PR = RS: −a + b = −b + c ~ Add b: −a + 2b = c. This is what we had to prove. | −a + 2b = c, proved | !same("(−a + b) + b","−a + 2b")
+
+@f07-Book-Ch7p112-1
+i: walk from the first letter to the second letter along vectors that you know. If you walk against an arrow, change the sign.
+a | AC = AB + BC | 2a + b | -
+b | M is the midpoint of AC: AM = (1/2)(2a + b) | a + (1/2)b | =(1/2)(2a + b)
+c | CM is the same length as AM but in the opposite direction. | −a − (1/2)b | =−(1/2)(2a + b)
+
+@f07-Book-Ch7p112-2
+i: in a parallelogram opposite sides are the same vector: DC = AB = b and BC = AD = a. BE : EC = 1 : 3, so BE is 1/4 of BC.
+a | DC = AB | b | -
+b | CD is the opposite of DC. | −b | -
+c | AC = AB + BC = b + a | a + b | =b + a
+d | AE = AB + BE = b + (1/4)a | b + (1/4)a | =b + a/(1 + 3)
+e | DE = DA + AE = −a + b + (1/4)a | b − (3/4)a | =−a + b + (1/4)a
+
+@f07-Book-Ch7p112-3
+i: two vectors are parallel when one is a number times the other. So divide the a numbers and the b numbers. The two answers must be the same.
+a | 6 ÷ 2 = 3 and 9 ÷ 3 = 3 ~ 6a + 9b = 3(2a + 3b) | parallel | !6*3==9*2
+b | 24 ÷ 2 = 12 but 7 ÷ 3 = 7/3 | not parallel | !24*3!=7*2
+c | 1 ÷ 2 = 1/2 and 3/2 ÷ 3 = 1/2 ~ a + (3/2)b = (1/2)(2a + 3b) | parallel | !1*3==1.5*2
+d | The a number is 14 and the b number is 6. ~ 14 ÷ 2 = 7 but 6 ÷ 3 = 2 | not parallel | !14*3!=6*2
+
+@f07-Book-Ch7p112-4
+i: a and b are not parallel. So the numbers in front of a are equal on the two sides, and the numbers in front of b are equal too.
+n: In part (e) the book prints 2a on the right side, without μ. Then no λ works. It must be 2μa, so we use that.
+a | a: 1 = 2λ, so λ = 1/2 ~ b: 4 = −μ, so μ = −4 | λ = 1/2, μ = −4 | !(lambda λ,μ:near(1-2*λ,0) and near(4+μ,0))(0.5,-4)
+b | a: λ + 2 = 0, so λ = −2 ~ b: μ − 3 = 0, so μ = 3 | λ = −2, μ = 3 | !(lambda λ,μ:near(λ+2,0) and near(μ-3,0))(-2,3)
+c | a: 5λ − 2 = 0, so λ = 2/5 ~ b: −4 + μ = 0, so μ = 4 | λ = 2/5, μ = 4 | !(lambda λ,μ:near(5*λ-2,0) and near(μ-4,0))(0.4,4)
+d | a: 1 + λ = μ ~ b: 3λ = 4μ ~ Put the first in the second: 3λ = 4 + 4λ, so λ = −4 ~ μ = 1 − 4 = −3 | λ = −4, μ = −3 | !(lambda λ,μ:near(1+λ-μ,0) and near(3*λ-4*μ,0))(-4,-3)
+e | b: 1 = λ − 3, so λ = 4 ~ a: 3λ + 5 = 2μ, so 17 = 2μ and μ = 17/2 | λ = 4, μ = 17/2 | !(lambda λ,μ:near(1-(λ-3),0) and near(3*λ+5-2*μ,0))(4,8.5)
+f | a: 2λ + μ = 6 ~ b: λ − μ = −5 ~ Add: 3λ = 1, so λ = 1/3 ~ μ = λ + 5 = 16/3 | λ = 1/3, μ = 16/3 | !(lambda λ,μ:near(2*λ+μ-6,0) and near(λ-μ+5,0))(1/3,16/3)
+g | a: 4λ + 2μ = 10, so 2λ + μ = 5 ~ b: λ − μ = −8 ~ Add: 3λ = −3, so λ = −1 ~ μ = λ + 8 = 7 | λ = −1, μ = 7 | !(lambda λ,μ:near(4*λ+2*μ-10,0) and near(λ-μ+8,0))(-1,7)
+
+@f07-Book-Ch7p112-5
+i: walk from the first letter to the second letter along vectors that you know. If you walk against an arrow, change the sign. PN : PR = 1 : 4, so PN is a quarter of PR.
+a | M is the midpoint of PQ. | (1/2)a | -
+b | QR = QP + PR = −a + b | b − a | =−a + b
+c | PN is 1/4 of PR. | (1/4)b | -
+d | RN = RP + PN = −b + (1/4)b | −(3/4)b | =−b + (1/4)b
+e | QN = QP + PN = −a + (1/4)b | (1/4)b − a | =−a + (1/4)b
+
+@f07-Book-Ch7p113-6
+i: in a regular hexagon each side is parallel to a line from the centre. So BC = AO = −a, and opposite corners are opposite vectors from O.
+a | OB = OA + AB | a + b | -
+b | BC = AO = −a ~ AC = AB + BC = b − a | b − a | =b + (−a)
+c | E is opposite B, so OE = −(a + b) ~ OC = OB + BC = a + b − a = b ~ EC = EO + OC = a + b + b | a + 2b | !(lambda p:abs((1+2*(p-1))-(p*p-(-p)))<1e-9)(complex(.5,3**.5/2))
+
+@f07-Book-Ch7p113-7
+i: PR is 3 times PQ and PU is 2 times PS. Opposite sides of the parallelograms are the same vector.
+a | PU = 2 × 3b = 6b ~ UV = PQ = 2a ~ PV = PU + UV | 2a + 6b | -
+b | PR = 3 × 2a = 6a ~ RU = RP + PU = −6a + 6b | 6b − 6a | =−3(2a) + 2(3b)
+
+@f07-Book-Ch7p113-8
+i: go from O to A, then along AB. The ratio 1 : 2 has 3 parts.
+- | AB = b − a ~ P is 1 part out of 3 along AB: AP = (1/3)(b − a) ~ OP = OA + AP = a + (1/3)(b − a) | (2/3)a + (1/3)b | =a + (1/3)(b − a)
+
+@f07-Book-Ch7p114-1
+i: go from O to A, then along AB. The ratio 1 : 5 has 6 parts.
+- | AB = b − a ~ P is 1 part out of 6 along AB: AP = (1/6)(b − a) ~ OP = OA + AP = a + (1/6)(b − a) | (5/6)a + (1/6)b | =a + (1/6)(b − a)
+
+@f07-Book-Ch7p114-2
+i: the midpoint of AB has position vector (1/2)(a + b). Then PC = OC − OP.
+- | OP = (1/2)a + (1/2)b ~ PC = OC − OP = c − (1/2)a − (1/2)b | c − (1/2)a − (1/2)b | =c − (a + (1/2)(b − a))
+
+@f07-Book-Ch7p114-3
+i: call the centre X. In a regular hexagon OX = AB. O and C, A and D, B and E are opposite corners.
+- | OX = AB = b − a ~ C is opposite O: OC = 2 × OX = 2b − 2a ~ D: CD = −OA = −a, so OD = 2b − 2a − a = 2b − 3a ~ E: DE = −AB = a − b, so OE = 2b − 3a + a − b = b − 2a | C: 2b − 2a, D: 2b − 3a, E: b − 2a | !(lambda w:(lambda a,b:abs((2*b-2*a)-(1+w+w*w))<1e-9 and abs((2*b-3*a)-(1+w+w*w-1))<1e-9 and abs((b-2*a)-(w*w))<1e-9)(1,1+w))(complex(.5,3**.5/2))
+
+@f07-Book-Ch7p115-1
+i: walk from the first letter to the second letter along vectors that you know. If you walk against an arrow, change the sign.
+n: The picture is a part of a worked example in the book. There AB = a, AC = b, XB is 1/5 of AB, BY : YC = 2 : 3 and CD = (3/5)b.
+a | XB = (1/5)a ~ BC = BA + AC = −a + b ~ BY is 2 parts out of 5: BY = (2/5)(−a + b) ~ XY = XB + BY = (1/5)a − (2/5)a + (2/5)b = (2/5)b − (1/5)a. This is what we had to show. | XY = (2/5)b − (1/5)a, shown | !same("(1/5)a + (2/5)(−a + b)","(2/5)b − (1/5)a")
+
+@f07-Book-Ch7p115-2
+i: show that XD is a number times XY. They both start at X, so the three points are on one line.
+n: The picture is a part of a worked example in the book. There AB = a, AC = b, XB is 1/5 of AB, BY : YC = 2 : 3 and CD = (3/5)b.
+b | XA = −(4/5)a ~ AD = AC + CD = b + (3/5)b = (8/5)b ~ XD = XA + AD = −(4/5)a + (8/5)b ~ XY = −(1/5)a + (2/5)b, so XD = 4 × XY ~ XD and XY are parallel and both have the point X. So X, Y and D are on one straight line. | XD = 4XY, shown | !same("−(4/5)a + b + (3/5)b","4((2/5)b − (1/5)a)")
+
+@f07-Book-Ch7p116-1
+i: walk from the first letter to the second letter along vectors that you know. If you walk against an arrow, change the sign.
+a | AB = AO + OB = −x + y ~ OM = OA + (1/2)AB = x + (1/2)(y − x) = (1/2)x + (1/2)y ~ DC = DO + OC = −2x + 2y | AB = y − x, OM = (1/2)(x + y), DC = 2y − 2x | !same("x + (1/2)(y − x)","(1/2)(x + y)") and same("−2x + 2y","2y − 2x")
+b | DC = 2y − 2x = 2(y − x) = 2AB ~ DC is a number times AB, so they are parallel. | DC = 2AB, shown | !same("2y − 2x","2(y − x)")
+
+@f07-Book-Ch7p116-2
+i: show that MN is a number times AB.
+- | AB = AO + OB = −a + b ~ OM = (1/2)a and ON = (1/2)b ~ MN = MO + ON = −(1/2)a + (1/2)b = (1/2)(b − a) ~ So MN = (1/2)AB. One is a number times the other, so MN is parallel to AB. | MN = (1/2)AB, shown | !same("−(1/2)a + (1/2)b","(1/2)(b − a)")
+
+@f07-Book-Ch7p116-3
+i: C is on the other side of O from A, and it is 2 times as far. So OC = −2 × OA.
+a | AB = AO + OB = −x + y ~ OC = −2x and OD = −2y ~ DC = DO + OC = 2y − 2x | AB = y − x, OC = −2x, OD = −2y, DC = 2y − 2x | !same("−(−2y) + (−2x)","2y − 2x")
+b | DC = 2(y − x) = 2AB ~ DC is a number times AB, so they are parallel. | DC = 2AB, shown | !same("2y − 2x","2(y − x)")
+
+@f07-Book-Ch7p116-4
+i: OP = b and OQ = a. Find MR by walking M to O, O to P and P to R.
+n: The letters in the question do not match the diagram: there is no A and no N. The lines that are parallel are OP and MR.
+- | OM : MQ = 1 : 2, so OM = (1/3)a ~ PQ = PO + OQ = −b + a, so PR = (1/3)(a − b) ~ MR = MO + OP + PR = −(1/3)a + b + (1/3)a − (1/3)b = (2/3)b ~ So MR = (2/3)OP. One is a number times the other, so they are parallel. | MR = (2/3)OP, shown | !same("−(1/3)a + b + (1/3)(a − b)","(2/3)b")
+
+@f07-Book-Ch7p116-5
+i: walk from the first letter to the second letter along vectors that you know. If you walk against an arrow, change the sign. AM : MB = 2 : 1, so AM is 2/3 of AB. AN : NC = 1 : 2, so AN is 1/3 of AC.
+a | AB = AO + OB | b − a | =−a + b
+b | OM = OA + (2/3)AB = a + (2/3)(b − a) | (1/3)a + (2/3)b | =a + (2/3)(b − a)
+c | OC = b + 3b = 4b, so AC = 4b − a ~ ON = OA + (1/3)AC = a + (1/3)(4b − a) = (2/3)a + (4/3)b ~ ON = 2 × ((1/3)a + (2/3)b) = 2OM ~ They are parallel and both start at O. So O, M and N are on one straight line. | ON = 2OM, shown | !same("a + (1/3)(4b − a)","2((1/3)a + (2/3)b)")
+
+@f07-Book-Ch7p117-6
+i: OB : OD = 1 : 3, so OD = 3b. In the parallelogram BC = OA = a.
+a | AD = AO + OD = −a + 3b. This is what we had to show. | AD = 3b − a, shown | !same("−a + 3b","3b − a")
+b | XC is 1/3 of BC, so BX = (2/3)a ~ AX = AO + OB + BX = −a + b + (2/3)a = b − (1/3)a ~ AD = 3b − a = 3(b − (1/3)a) = 3AX ~ They are parallel and both start at A. So A, X and D are on one straight line. | AD = 3AX, shown | !same("3(−a + b + (2/3)a)","3b − a")
+
+@f07-Book-Ch7p117-7
+i: M divides PR in the ratio 2 : 1, so PM is 2/3 of PR. OPQR is a parallelogram, so PQ = OR = b.
+n: The question does not say it, but we need OPQR to be a parallelogram, as it looks in the diagram.
+a | PR = PO + OR = −a + b ~ OM = OP + (2/3)PR = a + (2/3)(b − a) = (1/3)a + (2/3)b. This is what we had to show. | OM = (1/3)a + (2/3)b, shown | !same("a + (2/3)(b − a)","(1/3)a + (2/3)b")
+b | PQ = b and QN = PQ = b, so PN = 2b ~ ON = OP + PN = a + 2b ~ ON = 3 × ((1/3)a + (2/3)b) = 3OM ~ They are parallel and both start at O. So OMN is a straight line. | ON = 3OM, proved | !same("a + 2b","3((1/3)a + (2/3)b)")
+
+@f07-Book-Ch7p118-1
+i: work with the i numbers and the j numbers separately. The length of xi + yj is √(x² + y²).
+a | 2 × 3 = 6 and 2 × 4 = 8 | 6i + 8j | =2(3i + 4j)
+b | −3 × (−2) = 6 and −3 × 2 = −6 | 6i − 6j | =−3(−2i + 2j)
+c | i: 3 − 2 = 1. j: 4 + 2 = 6 | i + 6j | =(3i + 4j) + (−2i + 2j)
+d | 4b = −8i + 8j and 5a = 15i + 20j ~ i: −8 − 15 = −23. j: 8 − 20 = −12 | −23i − 12j | =4(−2i + 2j) − 5(3i + 4j)
+
+@f07-Book-Ch7p118-2
+i: work with the i numbers and the j numbers separately. The length of xi + yj is √(x² + y²).
+a | i: 4 + 2 + 3 = 9. j: 4 + 6 + 4 = 14 | 9i + 14j | =(4i + 4j) + (2i + 6j) + (3i + 4j)
+b | a + b = 6i + 10j ~ √(6² + 10²) = √136 = 2√34 | 2√34 = 11.7 (3 s.f.) | !near(math.hypot(6,10),V("2√34")) and near(math.hypot(6,10),11.7,.05)
+c | 2b = 4i + 12j ~ i: 4 − 3 = 1. j: 12 − 4 = 8 | i + 8j | =2(2i + 6j) − (3i + 4j)
+d | √(1² + 8²) = √65 | √65 = 8.06 (3 s.f.) | !near(math.hypot(1,8),8.06,.005)
+e | 2b + 2c = 4i + 12j + 6i + 8j = 10i + 20j ~ 3a = 12i + 12j ~ i: 10 − 12 = −2. j: 20 − 12 = 8 | −2i + 8j | =2(2i + 6j) + 2(3i + 4j) − 3(4i + 4j)
+
+@f07-Book-Ch7p118-3
+i: the position vector of (x, y) is xi + yj. AB = OB − OA: end minus start.
+a | The x number goes with i and the y number goes with j. | OA = 4i − 2j, OB = 6i + 4j, OC = −2i + 6j | -
+b | (6 − 4)i + (4 − (−2))j | 2i + 6j | =(6i + 4j) − (4i − 2j)
+c | (−2 − 4)i + (6 − (−2))j | −6i + 8j | =(−2i + 6j) − (4i − 2j)
+d | √((−2)² + 6²) = √40 = 2√10 | 2√10 = 6.32 (3 s.f.) | !near(math.hypot(-2,6),V("2√10")) and near(math.hypot(-2,6),6.32,.005)
+e | √(2² + 6²) = √40 = 2√10 | 2√10 = 6.32 (3 s.f.) | !near(math.hypot(2,6),V("2√10"))
+f | √((−6)² + 8²) = √100 = 10 | 10 | =√((−6)² + 8²)
+
+@f07-Book-Ch7p119-1
+i: AB = OB − OA: end minus start. Work with i and j separately.
+a | PQ = OQ − OP: i: 1 − 2 = −1. j: 2 − (−3) = 5 | −i + 5j | =(i + 2j) − (2i − 3j)
+b | QR = OR − OQ: i: 4 − 1 = 3. j: −2 − 2 = −4 | 3i − 4j | =(4i − 2j) − (i + 2j)
+c | RP = OP − OR: i: 2 − 4 = −2. j: −3 − (−2) = −1 | −2i − j | =(2i − 3j) − (4i − 2j)
+
+@f07-Book-Ch7p119-2
+i: OB = OA + AB.
+- | OA = 3i + 4j ~ OB = (3i + 4j) + (2i + 2j) | 5i + 6j | =(3i + 4j) + (2i + 2j)
+
+@f07-Book-Ch7p119-6
+i: a unit vector has length 1. Divide the vector by its length.
+a | |a| = √(6² + 3²) = √45 = 3√5 ~ (6i + 3j)/(3√5) = (2i + j)/√5 | (2i + j)/√5 | =(6i + 3j)/√(6² + 3²)
+b | |b| = √(6² + (−8)²) = √100 = 10 ~ (6i − 8j)/10 | (3i − 4j)/5 | =(6i − 8j)/√(6² + 8²)
+c | |c| = √((−5)² + 14²) = √221 | (−5i + 14j)/√221 | =(−5i + 14j)/√(5² + 14²)
+
+@f07-Book-Ch7p119-7
+i: make one equation from the top numbers and one from the bottom numbers.
+- | Top: 2 × 4 − 3n = 5, so 3n = 3 and n = 1 ~ Bottom: 2m − 3 × (−3) = 15, so 2m = 6 and m = 3 | m = 3, n = 1 | !2*4-3*1==5 and 2*3+9==15
+
+@f07-Book-Ch7p119-8
+i: make one equation from the top numbers and one from the bottom numbers. Then solve them together.
+- | Top: 4p + 3q = 7 ~ Bottom: −p + 7q = 37, so p = 7q − 37 ~ Put it in the first: 28q − 148 + 3q = 7, so 31q = 155 and q = 5 ~ p = 35 − 37 = −2 | p = −2, q = 5 | !4*-2+3*5==7 and 2+7*5==37
+
+@f07-Book-Ch7p119-9
+i: work with the top numbers and the bottom numbers separately. The length is √(top² + bottom²).
+a | Top: 2 + 3 × 2 = 8 ~ Bottom: 3 + 3 × (−6) = −15 | top 8, bottom −15 | !2+3*2==8 and 3-18==-15
+b | √(8² + (−15)²) = √289 = 17 | 17 | =√(8² + 15²)
+c | Top: 4 × 2 + 2 × 2 = 12 ~ Bottom: 4 × 3 + 2 × (−6) = 0 | top 12, bottom 0 | !8+4==12 and 12-12==0
+d | √(12² + 0²) = 12 | 12 | =√(12²)
+
+@f07-Book-Ch7p123-1
+i: learn these facts. You use them in every vector question.
+n: The picture is the summary of the chapter in the book, not a question.
+- | Parallel vectors: one is a number times the other. ~ A unit vector has length 1. Divide a vector by its length to get it. ~ If λa + μb = αa + βb and a and b are not parallel, then λ = α and μ = β. ~ OA is the position vector of A. We write it as a. ~ AB = b − a (end minus start). | the key points of the chapter | -

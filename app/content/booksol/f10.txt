@@ -1,0 +1,168 @@
+@f10-Book-Ch10p164-1
+i: add 1 to the power, then divide by the new power. Do not forget + c.
+n: In part (i) we read the bottom of the fraction as 2x³ (in the book the x looks like a power of 2).
+a | x³: new power 4, then 1 ÷ 4 = 1/4 ~ 3x: new power 2, then 3 ÷ 2 = 3/2 | (1/4)x⁴ + (3/2)x² + c | J:x³ + 3x
+b | 4x³: new power 4, then 4 ÷ 4 = 1 ~ −2x: new power 2, then −2 ÷ 2 = −1 | x⁴ − x² + c | J:4x³ − 2x
+c | 3x⁻²: new power −1, then 3 ÷ (−1) = −3 ~ 4 becomes 4x | −3x⁻¹ + 4x + c | J:3x⁻² + 4
+d | 5x^(1/2): new power 3/2, then 5 ÷ (3/2) = 10/3 ~ −3x²: new power 3, then −3 ÷ 3 = −1 | (10/3)x^(3/2) − x³ + c | J:5x^(1/2) − 3x²
+e | 30x²: new power 3, then 30 ÷ 3 = 10 ~ −x⁻³: new power −2, then −1 ÷ (−2) = 1/2 | 10x³ + (1/2)x⁻² + c | J:30x² − x⁻³
+f | x²: new power 3, then 1 ÷ 3 = 1/3 ~ x^(−1/2): new power 1/2, then 1 ÷ (1/2) = 2 ~ −x^(3/2): new power 5/2, then −1 ÷ (5/2) = −2/5 ~ 4 becomes 4x | (1/3)x³ + 2x^(1/2) − (2/5)x^(5/2) + 4x + c | J:x² + x^(−1/2) − x^(3/2) + 4
+g | r is a number, so it becomes rx. ~ 4x²: new power 3, then 4 ÷ 3 = 4/3 ~ −3x⁻⁴: new power −3, then −3 ÷ (−3) = 1 | (4/3)x³ + x⁻³ + r x + c | J:4x² − 3x⁻⁴ + r
+h | p and t are numbers. 2t becomes 2tx. ~ px⁴: new power 5, then divide by 5 ~ 3x⁻²: new power −1, then 3 ÷ (−1) = −3 | (p/5)x⁵ + 2t x − 3x⁻¹ + c | J:p x⁴ + 2t + 3x⁻²
+i | Divide each term by 2x³: (3/2)x⁻³ − 1/2 ~ (3/2)x⁻³: new power −2, then 3/2 ÷ (−2) = −3/4 ~ −1/2 becomes −(1/2)x | −(3/4)x⁻² − (1/2)x + c | J:(3 − x³)/(2x³)
+
+@f10-Book-Ch10p164-2
+i: open the brackets or divide first. Then add 1 to the power, then divide by the new power. Do not forget + c.
+a | Open the bracket: 2x³ + 3x² ~ 2x³: new power 4, then 2 ÷ 4 = 1/2 ~ 3x²: new power 3, then 3 ÷ 3 = 1 | (1/2)x⁴ + x³ + c | J:(2x + 3)x²
+b | Divide each term by x²: 2 + 3x⁻² ~ 2 becomes 2x ~ 3x⁻²: new power −1, then 3 ÷ (−1) = −3 | 2x − 3x⁻¹ + c | J:(2x² + 3)/x²
+c | (2x + 3)² = 4x² + 12x + 9 ~ 4x²: new power 3, then 4 ÷ 3 = 4/3 ~ 12x: new power 2, then 12 ÷ 2 = 6 ~ 9 becomes 9x | (4/3)x³ + 6x² + 9x + c | J:(2x + 3)²
+d | Divide by x^(1/2): 2x^(1/2) + 3x^(−1/2) ~ 2x^(1/2): new power 3/2, then 2 ÷ (3/2) = 4/3 ~ 3x^(−1/2): new power 1/2, then 3 ÷ (1/2) = 6 | (4/3)x^(3/2) + 6x^(1/2) + c | J:(2x + 3)/√x
+e | Write as powers: (1/4)x⁻³ − 3x⁻² ~ (1/4)x⁻³: new power −2, then 1/4 ÷ (−2) = −1/8 ~ −3x⁻²: new power −1, then −3 ÷ (−1) = 3 | −(1/8)x⁻² + 3x⁻¹ + c | J:1/(4x³) − 3/x²
+f | x^(5/3): new power 8/3, then 1 ÷ (8/3) = 3/8 ~ x^(−7/4): new power −3/4, then 1 ÷ (−3/4) = −4/3 | (3/8)x^(8/3) − (4/3)x^(−3/4) + c | J:x^(5/3) + x^(−7/4)
+
+@f10-Book-Ch10p164-3
+i: cos ax becomes (1/a) sin ax. sin ax becomes −(1/a) cos ax. e^(ax) becomes (1/a)e^(ax). Do not forget + c.
+a | cos x becomes sin x. | 2 sin x + c | J:2 cos x
+b | sin 3x becomes −(1/3) cos 3x | −(2/3)cos(3x) + c | J:2 sin(3x)
+c | e^x stays e^x. | 4e^(x) + c | J:4e^(x)
+d | Divide by 4: 3 ÷ 4 = 3/4 | (3/4)e^(4x) + c | J:3e^(4x)
+e | Divide by −1. | −3e^(−x) + c | J:3e^(−x)
+f | Divide by −3: 5 ÷ (−3) = −5/3 | −(5/3)e^(−3x) + c | J:5e^(−3x)
+g | Divide by 1/2, which is multiply by 2. | −2 cos(x/2) + c | J:sin(x/2)
+h | Divide by 3. | (5/3)sin(3x) + c | J:5 cos(3x)
+i | sin 3x becomes −(1/3) cos 3x | −(4/3)cos(3x) + c | J:4 sin(3x)
+
+@f10-Book-Ch10p164-4
+i: cos ax becomes (1/a) sin ax. sin ax becomes −(1/a) cos ax. e^(ax) becomes (1/a)e^(ax). Do not forget + c. Do each term separately.
+a | 2 cos x becomes 2 sin x ~ −2 sin x becomes 2 cos x ~ 6x becomes 3x² | 2 sin x + 2 cos x + 3x² + c | J:2(cos x − sin x + 3x)
+b | 3 sin x becomes −3 cos x ~ −2x⁻² becomes 2x⁻¹ | 7e^(x) − 3 cos x + 2x⁻¹ + c | J:7e^(x) + 3 sin x − 2x⁻²
+c | sin x becomes −cos x ~ 2 cos x becomes 2 sin x | e^(x) − cos x + 2 sin x + c | J:e^(x) + sin x + 2 cos x
+d | 3x² becomes x³ ~ 2 sin 2x becomes −cos 2x ~ 3e^(4x) becomes (3/4)e^(4x) | x³ − cos(2x) + (3/4)e^(4x) + c | J:3x² + 2 sin(2x) + 3e^(4x)
+e | 4 cos x becomes 4 sin x ~ 4e^x stays 4e^x ~ 4x² becomes (4/3)x³ | 4 sin x + 4e^(x) + (4/3)x³ + c | J:4(cos x + e^(x) + x²)
+
+@f10-Book-Ch10p170-1
+i: find where the curve crosses the x-axis. Integrate between these points. An area under the x-axis comes out negative, so make it positive.
+a | It crosses at x = 0 and x = 2. It is a U shape, so the region is under the axis. ~ x² − 2x becomes x³/3 − x² ~ At 2: 8/3 − 4 = −4/3. At 0: 0 | 4/3 | !near(integ("x(x − 2)",0,2,True),V("4/3"),1e-3)
+b | It crosses at x = −2 and x = 3. The region is under the axis. ~ x² − x − 6 becomes x³/3 − x²/2 − 6x ~ At 3: 9 − 9/2 − 18 = −27/2. At −2: −8/3 − 2 + 12 = 22/3 ~ −27/2 − 22/3 = −125/6 | 125/6 | !near(integ("(x + 2)(x − 3)",-2,3,True),V("125/6"),1e-3)
+c | It crosses at x = −4 and x = 1. The curve is upside down, so the region is above the axis. ~ −x² − 3x + 4 becomes −x³/3 − (3x²)/2 + 4x ~ At 1: −1/3 − 3/2 + 4 = 13/6. At −4: 64/3 − 24 − 16 = −56/3 ~ 13/6 + 56/3 = 125/6 | 125/6 | !near(integ("−(x + 4)(x − 1)",-4,1,True),V("125/6"),1e-3)
+d | It crosses at x = 0, 2 and 5. There are two regions. ~ x³ − 7x² + 10x becomes F(x) = x⁴/4 − (7x³)/3 + 5x² ~ F(0) = 0. F(2) = 4 − 56/3 + 20 = 16/3 ~ F(5) = 625/4 − 875/3 + 125 = −125/12 ~ From 0 to 2: 16/3 (above). From 2 to 5: −125/12 − 16/3 = −63/4 (below) ~ Total: 16/3 + 63/4 = 253/12 | 253/12 (about 21.1) | !near(integ("x(x − 2)(x − 5)",0,5,True),V("253/12"),1e-3)
+
+@f10-Book-Ch10p170-2
+i: find where the curve crosses the x-axis. Integrate between these points. An area under the x-axis comes out negative, so make it positive.
+n: In part (d) the function has no value at x = 0, but this does not change the area.
+a | The curve is above the axis (b² − 4ac = 4 − 32 is negative). ~ 4x² − 2x + 2 becomes (4/3)x³ − x² + 2x ~ At 3: 36 − 9 + 6 = 33. At 0: 0 | 33 | !near(integ("4x² − 2x + 2",0,3,True),V("33"),1e-3)
+b | 3x − x² = 0 at x = 0, so cut the area at 0. ~ 3x − x² becomes F(x) = (3x²)/2 − x³/3 ~ F(−1) = 3/2 + 1/3 = 11/6. F(0) = 0. F(2) = 6 − 8/3 = 10/3 ~ From −1 to 0: −11/6 (below). From 0 to 2: 10/3 (above) ~ Total: 11/6 + 10/3 = 31/6 | 31/6 | !near(integ("3x − x²",-1,2,True),V("31/6"),1e-3)
+c | x³ − 4x = x(x − 2)(x + 2). From 1 to 2 it is below the axis. ~ x³ − 4x becomes x⁴/4 − 2x² ~ At 2: 4 − 8 = −4. At 1: 1/4 − 2 = −7/4 ~ −4 + 7/4 = −9/4 | 9/4 | !near(integ("x³ − 4x",1,2,True),V("9/4"),1e-3)
+d | Divide each term: (4x⁴ − x)/(2x) = 2x³ − 1/2 ~ 2x³ − 1/2 = 0 when x³ = 1/4, so x = 0.62996. Cut the area here. ~ F(x) = x⁴/2 − x/2 ~ F(−1) = 1/2 + 1/2 = 1. F(0.62996) = −0.23624. F(2) = 8 − 1 = 7 ~ From −1 to 0.63: −1.23624 (below). From 0.63 to 2: 7.23624 (above) ~ Total: 1.23624 + 7.23624 = 8.47248 | 8.47 (3 s.f.) | !near(integ("2x³ − 1/2",-1,2,True),V("8.47248"),1e-3)
+e | The curve is above the axis. ~ 8x⁻³ + x^(1/2) becomes −4x⁻² + (2/3)x^(3/2) ~ At 4: −1/4 + 16/3 = 61/12. At 1: −4 + 2/3 = −10/3 ~ 61/12 + 10/3 = 101/12 | 101/12 (about 8.42) | !near(integ("8x⁻³ + √x",1,4,True),V("101/12"),1e-3)
+
+@f10-Book-Ch10p170-3
+i: make the two equations equal to find where they meet. Then integrate (top − bottom) between these points.
+a | x² = 2x, so x = 0 or x = 2. The line is on top. ~ 2x − x² becomes x² − x³/3 ~ At 2: 4 − 8/3 = 4/3 | 4/3 | !near(integ("2x − x²",0,2,True),V("4/3"),1e-3)
+b | x² = 4, so x = −2 or x = 2. The line is on top. ~ 4 − x² becomes 4x − x³/3 ~ At 2: 16/3. At −2: −16/3 ~ 16/3 + 16/3 = 32/3 | 32/3 | !near(integ("4 − x²",-2,2,True),V("32/3"),1e-3)
+c | 2x − x² = x, so x − x² = 0 and x = 0 or x = 1. The curve is on top. ~ x − x² becomes x²/2 − x³/3 ~ At 1: 1/2 − 1/3 = 1/6 | 1/6 | !near(integ("x(2 − x) − x",0,1,True),V("1/6"),1e-3)
+d | x² − 2 = (1/2)x², so x² = 4 and x = −2 or x = 2 ~ Top − bottom: (1/2)x² − (x² − 2) = 2 − (1/2)x² ~ It becomes 2x − x³/6 ~ At 2: 4 − 4/3 = 8/3. At −2: −8/3 ~ 8/3 + 8/3 = 16/3 | 16/3 | !near(integ("(1/2)x² − (x² − 2)",-2,2,True),V("16/3"),1e-3)
+e | x² − 1 = x + 1, so x² − x − 2 = 0 and x = −1 or x = 2 ~ Top − bottom: x + 1 − (x² − 1) = 2 + x − x² ~ It becomes 2x + x²/2 − x³/3 ~ At 2: 4 + 2 − 8/3 = 10/3. At −1: −2 + 1/2 + 1/3 = −7/6 ~ 10/3 + 7/6 = 9/2 | 9/2 | !near(integ("x + 1 − (x² − 1)",-1,2,True),V("9/2"),1e-3)
+
+@f10-Book-Ch10p170-4
+i: integrate. Put in the top number, put in the bottom number, and subtract.
+a | 3x² becomes x³ ~ 2³ − 1³ = 8 − 1 = 7 | 7 | !near(integ("3x²",1,2),V("7"),1e-3)
+b | x⁻² becomes −x⁻¹ ~ −1/2 − (−1) = 1/2 | 1/2 | !near(integ("1/x²",1,2),V("1/2"),1e-3)
+c | x^(−1/2) becomes 2x^(1/2) ~ 2 × 3 − 2 × 2 = 2 | 2 | !near(integ("1/√x",4,9),V("2"),1e-3)
+d | It becomes x⁴/4 − x² − 2x^(3/2) ~ At 4: 64 − 16 − 2 × 8 = 32. At 0: 0 | 32 | !near(integ("x³ − 2x − 3√x",0,4),V("32"),1e-3)
+
+@f10-Book-Ch10p170-5
+i: make the two equations equal to find where they meet. Then integrate (top − bottom) between these points.
+- | x² − x − 1 = 5, so x² − x − 6 = 0 ~ (x − 3)(x + 2) = 0, so x = 3 or x = −2 ~ Top − bottom: 5 − (x² − x − 1) = 6 + x − x² ~ It becomes 6x + x²/2 − x³/3 ~ At 3: 18 + 9/2 − 9 = 27/2. At −2: −12 + 2 + 8/3 = −22/3 ~ 27/2 + 22/3 = 125/6 | 125/6 | !near(integ("5 − (x² − x − 1)",-2,3,True),V("125/6"),1e-3)
+
+@f10-Book-Ch10p170-6
+i: the curve is above the x-axis, so integrate from 1 to 2.
+- | 1 + 4x⁻² becomes x − 4x⁻¹ ~ At 2: 2 − 2 = 0. At 1: 1 − 4 = −3 ~ 0 − (−3) = 3 | 3 | !near(integ("1 + 4x⁻²",1,2,True),V("3"),1e-3)
+
+@f10-Book-Ch10p170-7
+i: make the two equations equal to find where they meet. Then integrate (top − bottom) between these points.
+a | x² = 9, so x = −3 or x = 3 | A(−3, 9) and B(3, 9) | !(-3)**2==9==3**2
+b | Top − bottom: 9 − x². It becomes 9x − x³/3 ~ At 3: 27 − 9 = 18. At −3: −18 ~ 18 + 18 = 36 | 36 | !near(integ("9 − x²",-3,3,True),V("36"),1e-3)
+
+@f10-Book-Ch10p171-8
+i: make the two equations equal to find where they meet. Then integrate (top − bottom) between these points.
+a | x² − 2x + 1 = x + 1, so x² − 3x = 0 ~ x(x − 3) = 0, so x = 0 or x = 3 ~ Put in y = x + 1. | (0, 1) and (3, 4) | S:x² − 2x + 1 − y; x + 1 − y
+b | Top − bottom: x + 1 − (x² − 2x + 1) = 3x − x² ~ It becomes (3x²)/2 − x³/3 ~ At 3: 27/2 − 9 = 9/2 | 9/2 | !near(integ("x + 1 − (x² − 2x + 1)",0,3,True),V("9/2"),1e-3)
+
+@f10-Book-Ch10p171-9
+i: find where the curve crosses the x-axis. Integrate between these points. An area under the x-axis comes out negative, so make it positive.
+- | The curve crosses the axis at x = 0, so cut the area at 0. ~ x² + 3x becomes F(x) = x³/3 + (3x²)/2 ~ F(−1) = −1/3 + 3/2 = 7/6. F(0) = 0. F(2) = 8/3 + 6 = 26/3 ~ From −1 to 0: −7/6 (below). From 0 to 2: 26/3 (above) ~ Total: 7/6 + 26/3 = 59/6 | 59/6 (about 9.83) | !near(integ("x² + 3x",-1,2,True),V("59/6"),1e-3)
+
+@f10-Book-Ch10p171-10
+i: make the two equations equal to find where they meet. Then integrate (top − bottom) between these points.
+a | x(4 + x) = 12, so x² + 4x − 12 = 0 ~ (x + 6)(x − 2) = 0, so x = −6 or x = 2 ~ A is on the right side, so x = 2. | A(2, 12) | !V("x(4 + x)",x=2)==12
+b | The region goes from x = 0 to x = 2. Top − bottom: 12 − 4x − x² ~ It becomes 12x − 2x² − x³/3 ~ At 2: 24 − 8 − 8/3 = 40/3, which is 13 and 1/3. This is what we had to show. | 40/3, shown | !near(integ("12 − x(4 + x)",0,2,True),V("40/3"),1e-3)
+
+@f10-Book-Ch10p171-11
+i: integrate from 0 to 5. But look: the curve goes under the x-axis after x = 4.
+n: 8 1/3 is the value of the integral. From x = 4 to x = 5 the curve is under the axis, so the real area is 32/3 + 7/3 = 13. In an exam, always check where the curve crosses the axis.
+- | 4x − x² becomes 2x² − x³/3 ~ At 5: 50 − 125/3 = 25/3, which is 8 and 1/3. This is the number in the question. | 25/3, shown | !near(integ("4x − x²",0,5),25/3,1e-6) and near(integ("4x − x²",0,5,True),13,1e-3)
+
+@f10-Book-Ch10p173-1
+i: the volume is π times the integral of y².
+- | The curve meets the x-axis at x = 0, so go from 0 to 2. ~ y² = x⁴, which becomes x⁵/5 ~ At 2: 32/5 | (32/5)π | !near(math.pi*integ("(x²)²",0,2),V("(32/5)π"),1e-3)
+
+@f10-Book-Ch10p173-2
+i: the volume is π times the integral of y².
+- | The curve meets the x-axis at x = 0, so go from 0 to 2. ~ y² = x⁶, which becomes x⁷/7 ~ At 2: 128/7 | (128/7)π | !near(math.pi*integ("(x³)²",0,2),V("(128/7)π"),1e-3)
+
+@f10-Book-Ch10p173-3
+i: the volume is π times the integral of y².
+- | x³ + 1 = 0 when x = −1, so go from −1 to 2. ~ y² = x⁶ + 2x³ + 1, which becomes x⁷/7 + x⁴/2 + x ~ At 2: 128/7 + 8 + 2 = 198/7. At −1: −1/7 + 1/2 − 1 = −9/14 ~ 198/7 + 9/14 = 405/14 | (405/14)π | !near(math.pi*integ("(x³ + 1)²",-1,2),V("(405/14)π"),1e-3)
+
+@f10-Book-Ch10p173-4
+i: the area is the integral of y. The volume is π times the integral of y².
+n: Part (b) needs integration by parts. It is not in the 4PM1 exam, so you can leave it.
+a | (i) 2/(1 + x) becomes 2 ln(1 + x): 2 ln 2 − 2 ln 1 = 2 ln 2 ~ (ii) y² = 4(1 + x)⁻², which becomes −4(1 + x)⁻¹ ~ −4/2 − (−4) = 2, then multiply by π | (i) 2 ln 2 (ii) 2π | !near(integ("2/(1 + x)",0,1),V("2 ln 2"),1e-4) and near(math.pi*integ("(2/(1 + x))²",0,1),V("2π"),1e-4)
+b | (i) The integral of ln x is x ln x − x (use integration by parts). ~ At 2: 2 ln 2 − 2. At 1: −1. So the area is 2 ln 2 − 1 ~ (ii) The integral of (ln x)² is x(ln x)² − 2x ln x + 2x ~ At 2: 2(ln 2)² − 4 ln 2 + 4. At 1: 2 ~ So the volume is π(2(ln 2)² − 4 ln 2 + 2) | (i) 2 ln 2 − 1 (ii) 2π(1 − ln 2)² | !near(integ("ln x",1,2),V("2 ln 2 − 1"),1e-4) and near(math.pi*integ("(ln x)²",1,2),V("2π(1 − ln 2)²"),1e-4)
+c | (i) x√(4 − x²) becomes −(1/3)(4 − x²)^(3/2) ~ At 2: 0. At 0: −8/3. So the area is 8/3 ~ (ii) y² = x²(4 − x²) = 4x² − x⁴, which becomes (4/3)x³ − x⁵/5 ~ At 2: 32/3 − 32/5 = 64/15 | (i) 8/3 (ii) (64/15)π | !near(integ("x√(4 − x²)",0,2),V("8/3"),1e-4) and near(math.pi*integ("(x√(4 − x²))²",0,2),V("(64/15)π"),1e-4)
+
+@f10-Book-Ch10p174-4
+i: use the chain rule to join the rates: dy/dt = dy/dx × dx/dt.
+n: The picture is a part of a worked example in the book, not a full question.
+- | dx/dt = dA/dt ÷ dA/dx ~ dx/dt = 0.032/(2πx) = 0.016/(πx) ~ x = 2: 0.016/(2π) = 0.002546 | 0.00255 cm/s (3 s.f.) | !near(.032/(2*math.pi*2),.00255,5e-6)
+
+@f10-Book-Ch10p176-1
+i: use the chain rule to join the rates: dy/dt = dy/dx × dx/dt.
+- | dV/dr = πr². At r = 3: 9π ~ dr/dt = dV/dt ÷ dV/dr = 8/(9π) = 0.2829 | 8/(9π) = 0.283 (3 s.f.) | !near(8/(math.pi*9),.283,.0005) and near((V("(1/3)πr³",r=3.0001)-V("(1/3)πr³",r=2.9999))/2e-4,9*math.pi,1e-5)
+
+@f10-Book-Ch10p176-2
+i: use the chain rule to join the rates: dy/dt = dy/dx × dx/dt.
+- | dV/dr = (1/2)πr. At r = 2: π ~ dV/dt = dV/dr × dr/dt = π × 6 | 6π = 18.8 (3 s.f.) | !near((V("(1/4)πr²",r=2.0001)-V("(1/4)πr²",r=1.9999))/2e-4*6,6*math.pi,1e-5) and near(6*math.pi,18.8,.05)
+
+@f10-Book-Ch10p176-3
+i: use the chain rule to join the rates: dy/dt = dy/dx × dx/dt.
+- | Product rule: dy/dx = e^x + x e^x = (1 + x)e^x ~ At x = 2: 3e² ~ dy/dt = 3e² × 5 | 15e² = 111 (3 s.f.) | !near((V("x e^(x)",x=2.0001)-V("x e^(x)",x=1.9999))/2e-4*5,V("15e²"),1e-4) and near(V("15e²"),111,.5)
+
+@f10-Book-Ch10p176-4
+i: use the chain rule to join the rates: dy/dt = dy/dx × dx/dt.
+- | dr/dθ = −3 sin θ. At θ = π/6: −3 × 1/2 = −3/2 ~ dr/dt = −3/2 × 3 = −9/2 | −9/2 | =−3 sin(π/6) × 3
+
+@f10-Book-Ch10p176-5
+i: a small change: δy is about dy/dx × δx. Here δx = 0.01x.
+- | dy/dx = 6x ~ δy = 6x × 0.01x = 0.06x² ~ δy/y = 0.06x²/(3x²) = 0.02 | about 2% | !near(3*1.01**2/3-1,.02,.0002)
+
+@f10-Book-Ch10p176-6
+i: a small change: δy is about dy/dx × δx. Here δx = 0.01x.
+- | dy/dx = 27x² ~ δy = 27x² × 0.01x = 0.27x³ ~ δy/y = 0.27x³/(9x³) = 0.03 | about 3% | !near(1.01**3-1,.03,.0004)
+
+@f10-Book-Ch10p176-7
+i: “proportional to M” means k × M. The mass gets smaller, so the rate is negative.
+- | The rate of change of the mass is dM/dt. ~ It is proportional to M, and it is a loss, so put a minus sign. | dM/dt = −kM, where k > 0 | -
+
+@f10-Book-Ch10p176-8
+i: “proportional to the product xy” means dy/dx = kxy. Use the point A to find k.
+- | dy/dx = kxy ~ At (4, 2) the gradient is 1/2: 1/2 = k × 4 × 2 = 8k ~ k = 1/16 ~ So dy/dx = xy/16. This is what we had to show. | dy/dx = (xy)/16, shown | !4*2/16==.5
+
+@f10-Book-Ch10p177-9
+i: let the side of the cube be x. Write A and V with x, then join the rates.
+- | A = 6x², so dA/dx = 12x ~ dx/dt = dA/dt ÷ dA/dx = 2/(12x) = 1/(6x) ~ V = x³, so dV/dx = 3x² ~ dV/dt = 3x² × 1/(6x) = x/2 ~ x = V^(1/3), so dV/dt = (1/2)V^(1/3). This is what we had to show. | dV/dt = (1/2)V^(1/3), shown | !same("3x² × 1/(6x)","x/2")
+
+@f10-Book-Ch10p177-10
+i: use tan 30° to write the radius with h. Then join the rates.
+- | tan 30° = r/h, so r = h/√3 and r² = h²/3 ~ V = (1/3)πr²h = (1/3)π × h²/3 × h = (1/9)πh³. This is what we had to show. ~ dV/dh = (1/3)πh² ~ The salt goes out, so dV/dt = −6 ~ dh/dt = −6 ÷ ((1/3)πh²) = −18/(πh²) ~ This is a number divided by h², so it is inversely proportional to h². | dh/dt = −18/(πh²) | !same("(1/3)π(h tan 30°)²h","(1/9)πh³") and same("−6 ÷ ((1/3)πh²)","−18/(πh²)")

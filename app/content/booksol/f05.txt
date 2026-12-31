@@ -1,0 +1,325 @@
+@f05-Book-Ch5p75-1
+i: a sequence is a list of numbers. A series is the sum of the numbers.
+n: The picture is a part of an explanation in the book, not a question.
+- | Sequence: put commas between the terms, for example 3, 5, 7, 9, … ~ Series: put + between the terms, for example 3 + 5 + 7 + 9 + … ~ The order is important in a sequence. The same numbers in another order make a different sequence. | a sequence has commas, a series has + signs | -
+
+@f05-Book-Ch5p77-1
+i: a sequence is arithmetic when you add the same number every time. So subtract each term from the next one.
+a | 11 − 9 = 2 but 12 − 11 = 1 | not arithmetic | !11-9!=12-11
+b | 10 − 8 = 2, 12 − 10 = 2, 14 − 12 = 2, 16 − 14 = 2 | arithmetic, d = 2 | !len({10-8,12-10,14-12,16-14})==1
+c | Use the bottom 6: 2/6, 3/6, 4/6 ~ It goes up by 1/6 each time. | arithmetic, d = 1/6 | !near(V("1/2 − 1/3"),1/6) and near(V("2/3 − 1/2"),1/6)
+d | 8 − 16 = −8 but 4 − 8 = −4 ~ (Here you divide by 2, so it is geometric.) | not arithmetic | !8-16!=4-8
+e | It goes up by 3 each time. | arithmetic, d = 3 | !10-7==13-10==16-13==19-16==3
+f | It goes up by 1.5 each time. | arithmetic, d = 1.5 | !4-2.5==5.5-4==7-5.5==1.5
+g | −6 − (−3) = −3 but −8 − (−6) = −2 | not arithmetic | !-6+3!=-8+6
+h | It goes up by 2y each time. | arithmetic, d = 2y | !same("4y − 2y","2y") and same("8y − 6y","2y")
+i | (6 + 2d) − (4 + d) = 2 + d ~ (8 + 3d) − (6 + 2d) = 2 + d ~ (10 + 3d) − (8 + 3d) = 2 ~ The last one is different. | not arithmetic | !not same("(10 + 3d) − (8 + 3d)","(8 + 3d) − (6 + 2d)")
+
+@f05-Book-Ch5p77-2
+i: the nth term is a + (n − 1)d. For the 10th term, add d nine times.
+a | a = 3, d = 2 ~ 3 + 9 × 2 = 21 | 21 | =3 + 9(5 − 3)
+b | a = 7, d = 0.5 ~ 7 + 9 × 0.5 = 11.5 | 11.5 | =7 + 9(7.5 − 7)
+c | a = 69, d = 4 ~ 69 + 9 × 4 = 105 | 105 | =69 + 9(73 − 69)
+d | a = x, d = x ~ x + 9x = 10x | 10x | =x + 9(2x − x)
+e | d = (6 + 2a) − (4 + a) = 2 + a ~ 4 + a + 9(2 + a) = 4 + a + 18 + 9a | 22 + 10a | =4 + a + 9((8 + 3a) − (6 + 2a))
+
+@f05-Book-Ch5p77-3
+i: at the start of month n she has made n − 1 payments of $200.
+a | At the start of the 10th month she has made 9 payments. ~ 4000 + 9 × 200 = 5800 | $5800 | !4000+9*200==5800
+b | 4000 + 200(n − 1) = 4000 + 200n − 200 | 3800 + 200n dollars | !same("4000 + 200(n − 1)","3800 + 200n") and V("3800 + 200n",n=10)==5800
+
+@f05-Book-Ch5p77-4
+i: go from the first term to the last term. Divide by the common difference. Then add 1, because the first term also counts.
+n: Part (f) has a printing mistake in the book. The last term must be m + (n − 1)p.
+a | a = 5, d = 4, last term = 133 ~ The jump from the first to the last: 133 − 5 = 128 ~ Number of steps: 128 ÷ 4 = 32 ~ Terms = steps + 1 = 33 | 33 terms | !len([k for k in range(1,900) if near(5.0+(k-1)*(4.0),133.0,1e-6)])==1 and near(5.0+(33-1)*(4.0),133.0,1e-6)
+b | a = 11, d = 3, last term = 59 ~ The jump from the first to the last: 59 − 11 = 48 ~ Number of steps: 48 ÷ 3 = 16 ~ Terms = steps + 1 = 17 | 17 terms | !len([k for k in range(1,900) if near(11.0+(k-1)*(3.0),59.0,1e-6)])==1 and near(11.0+(17-1)*(3.0),59.0,1e-6)
+c | a = 136, d = −11, last term = −84 ~ The jump from the first to the last: −84 − 136 = −220 ~ Number of steps: −220 ÷ (−11) = 20 ~ Terms = steps + 1 = 21 | 21 terms | !len([k for k in range(1,900) if near(136.0+(k-1)*(-11.0),-84.0,1e-6)])==1 and near(136.0+(21-1)*(-11.0),-84.0,1e-6)
+d | a = 671, d = −7.5, last term = 581 ~ The jump from the first to the last: 581 − 671 = −90 ~ Number of steps: −90 ÷ (−7.5) = 12 ~ Terms = steps + 1 = 13 | 13 terms | !len([k for k in range(1,900) if near(671.0+(k-1)*(-7.5),581.0,1e-6)])==1 and near(671.0+(13-1)*(-7.5),581.0,1e-6)
+e | d = 2y ~ 35y − y = 34y ~ 34y ÷ 2y = 17 ~ Terms = 17 + 1 = 18 | 18 terms | !1+17*2==35
+f | The common difference is p, so the nth term is m + (n − 1)p. ~ The last term is the nth term. | n terms | !same("m + (3 − 1)p","m + 2p")
+
+@f05-Book-Ch5p79-1
+i: write each term that you know as a + (n − 1)d. Subtract the two equations to find d.
+n: The picture is the solution of a worked example in the book. Here are the same steps.
+a | The 3rd term is 20: a + 2d = 20 ~ The 7th term is 12: a + 6d = 12 ~ Subtract: 4d = −8, so d = −2 ~ a − 4 = 20, so a = 24 | a = 24, d = −2 | !24+2*-2==20 and 24+6*-2==12
+b | The 20th term is a + 19d. ~ 24 + 19 × (−2) = 24 − 38 = −14 | −14 | =24 + 19(−2)
+
+@f05-Book-Ch5p80-1
+i: find a (the first term) and d (the common difference). The nth term is a + (n − 1)d.
+n: In part (e) the 4th term printed in the book does not fit. It must be 11/5 (that is, 33/15), not 11/15.
+a | a = 4, d = 3 ~ (i) 20th term: a + 19d = 4 + 19 × 3 = 61 ~ (ii) nth term: 4 + (n − 1) × 3 = 3n + 1 | (i) 61 (ii) 3n + 1 | !near(4.0+19*(3.0),V("61")) and same("3n + 1","4 + (n − 1)(3)")
+b | a = 17, d = 3 ~ (i) 20th term: a + 19d = 17 + 19 × 3 = 74 ~ (ii) nth term: 17 + (n − 1) × 3 = 3n + 14 | (i) 74 (ii) 3n + 14 | !near(17.0+19*(3.0),V("74")) and same("3n + 14","17 + (n − 1)(3)")
+c | a = 102, d = −4 ~ (i) 20th term: a + 19d = 102 − 19 × 4 = 26 ~ (ii) nth term: 102 + (n − 1) × (−4) = −4n + 106 | (i) 26 (ii) −4n + 106 | !near(102.0+19*(-4.0),V("26")) and same("−4n + 106","102 + (n − 1)(−4)")
+d | a = 16, d = −6 ~ (i) 20th term: a + 19d = 16 − 19 × 6 = −98 ~ (ii) nth term: 16 + (n − 1) × (−6) = −6n + 22 | (i) −98 (ii) −6n + 22 | !near(16.0+19*(-6.0),V("−98")) and same("−6n + 22","16 + (n − 1)(−6)")
+e | 6/5 = 18/15, so the terms are 18/15, 23/15, 28/15, 33/15 ~ a = 18/15, d = 5/15 = 1/3 ~ (i) 20th term: 18/15 + 19 × 5/15 = 113/15 ~ (ii) nth term: (18 + 5(n − 1))/15 = (5n + 13)/15 | (i) 113/15 (ii) (5n + 13)/15 | !near(V("(5n + 13)/15",n=1),1.2) and near(V("(5n + 13)/15",n=2),23/15) and near(V("(5n + 13)/15",n=4),11/5) and near(V("(5n + 13)/15",n=20),113/15)
+f | a = q, d = 2q ~ (i) 20th term: q + 19 × 2q = 39q ~ (ii) nth term: q + (n − 1) × 2q = 2nq − q = (2n − 1)q | (i) 39q (ii) (2n − 1)q | !same("q + 19(2q)","39q") and same("q + (n − 1)2q","(2n − 1)q")
+g | a = 5k, d = k − 5k = −4k ~ (i) 20th term: 5k − 19 × 4k = −71k ~ (ii) nth term: 5k − 4k(n − 1) = (9 − 4n)k | (i) −71k (ii) (9 − 4n)k | !same("5k − 19(4k)","−71k") and same("5k − 4k(n − 1)","(9 − 4n)k")
+
+@f05-Book-Ch5p80-2
+i: go from the first term to the last term. Divide by the common difference. Then add 1, because the first term also counts.
+a | a = 5, d = 3, last term = 62 ~ The jump from the first to the last: 62 − 5 = 57 ~ Number of steps: 57 ÷ 3 = 19 ~ Terms = steps + 1 = 20 | 20 terms | !len([k for k in range(1,900) if near(5.0+(k-1)*(3.0),62.0,1e-6)])==1 and near(5.0+(20-1)*(3.0),62.0,1e-6)
+b | a = −14, d = 6, last term = 700 ~ The jump from the first to the last: 700 − (−14) = 714 ~ Number of steps: 714 ÷ 6 = 119 ~ Terms = steps + 1 = 120 | 120 terms | !len([k for k in range(1,900) if near(-14.0+(k-1)*(6.0),700.0,1e-6)])==1 and near(-14.0+(120-1)*(6.0),700.0,1e-6)
+c | a = 120, d = −3, last term = 24 ~ The jump from the first to the last: 24 − 120 = −96 ~ Number of steps: −96 ÷ (−3) = 32 ~ Terms = steps + 1 = 33 | 33 terms | !len([k for k in range(1,900) if near(120.0+(k-1)*(-3.0),24.0,1e-6)])==1 and near(120.0+(33-1)*(-3.0),24.0,1e-6)
+d | d = 4x ~ 201x − x = 200x ~ 200x ÷ 4x = 50 ~ Terms = 50 + 1 = 51 | 51 terms | !1+50*4==201
+e | a = 0.25, d = 1.5, last term = 39.25 ~ The jump from the first to the last: 39.25 − 0.25 = 39 ~ Number of steps: 39 ÷ 1.5 = 26 ~ Terms = steps + 1 = 27 | 27 terms | !len([k for k in range(1,900) if near(0.25+(k-1)*(1.5),39.25,1e-6)])==1 and near(0.25+(27-1)*(1.5),39.25,1e-6)
+f | a = 2100, d = −10.5, last term = 1669.5 ~ The jump from the first to the last: 1669.5 − 2100 = −430.5 ~ Number of steps: −430.5 ÷ (−10.5) = 41 ~ Terms = steps + 1 = 42 | 42 terms | !len([k for k in range(1,900) if near(2100.0+(k-1)*(-10.5),1669.5,1e-6)])==1 and near(2100.0+(42-1)*(-10.5),1669.5,1e-6)
+
+@f05-Book-Ch5p80-3
+i: from the 1st term to the 4th term there are 3 steps of d.
+- | 6 + 3d = 18 ~ 3d = 12 | d = 4 | !6+3*4==18
+
+@f05-Book-Ch5p80-4
+i: from the 3rd term to the 10th term there are 7 steps of d.
+a | a + 2d = 12 and a + 9d = −93 ~ Subtract: 7d = −105, so d = −15 ~ a = 12 − 2 × (−15) = 42 | a = 42, d = −15 | !42+2*-15==12 and 42+9*-15==-93
+b | nth term: 42 − 15(n − 1) = 57 − 15n ~ 57 − 15n < 0, so n > 3.8 ~ The first whole number is n = 4. ~ Check: 42, 27, 12, −3 | the 4th term (it is −3) | !42-15*2>0 and 42-15*3==-3
+
+@f05-Book-Ch5p80-5
+i: find d from the two terms. Then go back from the 20th term to the 5th term: 15 steps.
+- | From the 20th to the 35th term there are 15 steps: 15d = 15.52 − 18.82 = −3.3 ~ d = −3.3 ÷ 15 = −0.22 ~ 5th term = 20th term − 15d = 18.82 + 3.3 = 22.12 | 22.12 | !near(18.82-(15.52-18.82),22.12)
+
+@f05-Book-Ch5p80-6
+i: in an arithmetic series the two differences are equal. So the middle term is half of the first plus the third.
+- | 20 − 5p = 3p − 20 ~ 40 = 8p, so p = 5 ~ 5p = 25 and 3p = 15 ~ Check: 25, 20, 15 goes down by 5. | p = 5; the terms are 25, 20, 15 | !20-25==15-20
+
+@f05-Book-Ch5p80-7
+i: the two differences are equal. This gives a quadratic equation in n.
+- | n² − (−8) = 17n − n² ~ 2n² − 17n + 8 = 0 ~ (2n − 1)(n − 8) = 0 | n = 1/2 or n = 8 | 0:n² + 8 − (17n − n²)
+
+@f05-Book-Ch5p83-1
+i: find a, d and n. Then use Sₙ = (n/2)(2a + (n − 1)d).
+n: In part (e) the last term printed in the book is 21x + 11. It does not fit the pattern, so we use 21x + 1.
+a | a = 4, d = 3, n = 20 ~ Sum = (20/2)(2 × 4 + 19 × 3) ~ = 10 × 65 = 650 | 650 | !near(sum(4.0+k*(3.0) for k in range(20)),650.0,1e-6)
+b | a = 3, d = 2, n = 30 ~ Sum = (30/2)(2 × 3 + 29 × 2) ~ = 15 × 64 = 960 | 960 | !near(sum(3.0+k*(2.0) for k in range(30)),960.0,1e-6)
+c | a = 150, d = −5, n = 10 ~ Sum = (10/2)(2 × 150 + 9 × (−5)) ~ = 5 × 255 = 1275 | 1275 | !near(sum(150.0+k*(-5.0) for k in range(10)),1275.0,1e-6)
+d | a = −15, d = 2.5, n = 50 ~ Sum = (50/2)(2 × (−15) + 49 × 2.5) ~ = 25 × 92.5 = 2312.5 | 2312.5 | !near(sum(-15.0+k*(2.5) for k in range(50)),2312.5,1e-6)
+e | The terms are x + 1, 2x + 1, 3x + 1, …, 21x + 1, so there are 21 terms. ~ Sum = (n/2)(first + last) = (21/2)(x + 1 + 21x + 1) ~ = (21/2)(22x + 2) = 21(11x + 1) | 21(11x + 1) = 231x + 21 | !same("231x + 21","21(11x + 1)") and sum(range(1,22))==231
+
+@f05-Book-Ch5p83-2
+i: find a, d and n. Then use Sₙ = (n/2)(2a + (n − 1)d). Make it equal to the sum. You get a quadratic equation in n.
+n: In part (c) the 4th term printed in the book is −8. It does not fit. It must be −11, because d = 3.
+a | a = 6, d = 10 ~ (n/2)(2 × 6 + (n − 1) × 10) = 12550 ~ Tidy up: 5n² + n − 12550 = 0 ~ (n − 50)(5n + 251) = 0, so n = 50 ~ (The other answer of the quadratic is negative or not whole, so we do not use it.) | 50 terms | !sum(6+k*(10) for k in range(50))==12550 and same("(n − 50)(5n + 251)","5n² + n − 12550") and not [n for n in range(1,2000) if n!=50 and V("5n² + n − 12550",n=n)==0]
+b | a = 7, d = 4 ~ (n/2)(2 × 7 + (n − 1) × 4) = 900 ~ Tidy up: 2n² + 5n − 900 = 0 ~ (n − 20)(2n + 45) = 0, so n = 20 ~ (The other answer of the quadratic is negative or not whole, so we do not use it.) | 20 terms | !sum(7+k*(4) for k in range(20))==900 and same("(n − 20)(2n + 45)","2n² + 5n − 900") and not [n for n in range(1,2000) if n!=20 and V("2n² + 5n − 900",n=n)==0]
+c | a = −20, d = 3 ~ (n/2)(2 × (−20) + (n − 1) × 3) = 848 ~ Tidy up: 3n² − 43n − 1696 = 0 ~ (n − 32)(3n + 53) = 0, so n = 32 ~ (The other answer of the quadratic is negative or not whole, so we do not use it.) | 32 terms | !sum(-20+k*(3) for k in range(32))==848 and same("(n − 32)(3n + 53)","3n² − 43n − 1696") and not [n for n in range(1,2000) if n!=32 and V("3n² − 43n − 1696",n=n)==0]
+d | a = 29, d = −5 ~ (n/2)(2 × 29 + (n − 1) × (−5)) = −247491 ~ Tidy up: 5n² − 63n − 494982 = 0 ~ (n − 321)(5n + 1542) = 0, so n = 321 ~ (The other answer of the quadratic is negative or not whole, so we do not use it.) | 321 terms | !sum(29+k*(-5) for k in range(321))==-247491 and same("(n − 321)(5n + 1542)","5n² − 63n − 494982") and not [n for n in range(1,2000) if n!=321 and V("5n² − 63n − 494982",n=n)==0]
+
+@f05-Book-Ch5p83-3
+i: the odd numbers 1, 3, 5, … have a = 1 and d = 2.
+- | Sum = (30/2)(2 × 1 + 29 × 2) = 15 × 60 = 900 ~ (A quick way: the sum of the first n odd numbers is n², and 30² = 900.) | 900 | !sum(range(1,60,2))==900
+
+@f05-Book-Ch5p83-4
+i: 15 years is 30 periods of 6 months. In each period he gets half of his annual salary.
+n: We read “an increase of $120” as an increase in the annual salary. If the pay for each 6 months goes up by $120, the answer is $352 200.
+- | First period: 20 000 ÷ 2 = 10 000 ~ The annual salary goes up by 120, so the pay for 6 months goes up by 60. ~ a = 10 000, d = 60, n = 30 ~ Sum = (30/2)(2 × 10 000 + 29 × 60) = 15 × 21 740 = 326 100 | $326 100 | !sum((20000+120*k)/2 for k in range(30))==326100
+
+@f05-Book-Ch5p83-5
+i: 1 + 2 + 3 + … + n = n(n + 1)/2.
+- | 200 × 201 ÷ 2 = 20 100 | 20 100 | !sum(range(201))==20100
+
+@f05-Book-Ch5p83-6
+i: his 20 salaries make an arithmetic series. Find the total, then 5% of it.
+n: This is what the question says word for word: 5% of the total of all 20 years, every month. It is not a real-life pension!
+- | a = 35 000, d = 123, n = 20 ~ Sum = (20/2)(2 × 35 000 + 19 × 123) = 10 × 72 337 = 723 370 ~ 5% of the total: 0.05 × 723 370 = 36 168.5 | €36 168.50 each month | !near(.05*sum(35000+123*k for k in range(20)),36168.5)
+
+@f05-Book-Ch5p83-7
+i: find how many even numbers there are first.
+- | Steps: (126 − 26) ÷ 2 = 50, so there are 51 numbers. ~ Sum = (51/2)(26 + 126) = (51/2) × 152 = 3876 | 3876 | !sum(range(26,127,2))==3876
+
+@f05-Book-Ch5p83-8
+i: 5 km = 5000 m. Find n when the nth term is 5000.
+- | a = 200, d = 50 ~ 200 + 50(n − 1) = 5000 ~ 50(n − 1) = 4800, so n − 1 = 96 | 97 days (on day 97 she runs 5 km) | !200+50*96==5000
+
+@f05-Book-Ch5p83-9
+i: the first 2n natural numbers are 1, 2, 3, …, 2n. So the number of terms is 2n.
+- | a = 1, last term = 2n, number of terms = 2n ~ Sum = (number of terms ÷ 2)(first + last) = (2n/2)(1 + 2n) ~ = n(2n + 1). This is what we had to show. | n(2n + 1), shown | !all(sum(range(1,2*n+1))==n*(2*n+1) for n in range(1,50))
+
+@f05-Book-Ch5p83-10
+i: the angles go up by 180° each time. A triangle has 3 sides, so it is the first term.
+- | a = 180, d = 180 ~ A shape with 12 sides is the 10th term (3 sides is the 1st). ~ 180 + 9 × 180 = 1800 ~ Check: (12 − 2) × 180 = 1800 | 1800° | !180+9*180==1800==(12-2)*180
+
+@f05-Book-Ch5p83-11
+i: find the rth term. Then find how many terms there are. Write Σ with r from 1 to that number.
+a | d = 2, so the rth term is 2r + 1 ~ 2r + 1 = 21, so r = 10 | Σ(2r + 1) from r = 1 to 10 | ![2*r+1 for r in range(1,11)]==list(range(3,22,2))
+b | d = 8, so the rth term is 8r + 1 ~ 8r + 1 = 97, so r = 12 | Σ(8r + 1) from r = 1 to 12 | ![8*r+1 for r in range(1,13)]==list(range(9,98,8))
+c | d = −4, so the rth term is 40 − 4r ~ 40 − 4r = 0, so r = 10 | Σ(40 − 4r) from r = 1 to 10 | ![40-4*r for r in range(1,11)]==list(range(36,-1,-4))
+d | The rth multiple of 4 is 4r. ~ 75 ÷ 4 = 18.75, so the last one is r = 18 (it is 72) | Σ4r from r = 1 to 18 | ![4*r for r in range(1,19)]==[k for k in range(1,75) if k%4==0]
+
+@f05-Book-Ch5p83-12
+i: write the sum two times: once forwards and once backwards. Then add.
+- | Sₙ = a + (a + d) + (a + 2d) + … + (L − d) + L ~ Backwards: Sₙ = L + (L − d) + (L − 2d) + … + (a + d) + a ~ Add them in pairs. Every pair is a + L, and there are n pairs. ~ 2Sₙ = n(a + L) ~ Divide by 2: Sₙ = (n/2)(a + L). This is what we had to prove. | Sₙ = (n/2)(a + L), proved | !all(sum(a+k*d for k in range(n))*2==n*(2*a+(n-1)*d) for a in range(5) for d in range(-3,4) for n in range(1,9))
+
+@f05-Book-Ch5p83-13
+i: find the first term and the last term. Then use (n/2)(first + last).
+n: The bottom of each Σ is cut in the picture. We use r = 1.
+a | r = 1 gives 3. r = 15 gives 59. There are 15 terms. ~ Sum = (15/2)(3 + 59) = 465 | 465 | !near(sum(V("4r − 1",r=r) for r in range(1,16)),465)
+b | r = 1 gives 0. r = 21 gives 60. There are 21 terms. ~ Sum = (21/2)(0 + 60) = 630 | 630 | !near(sum(V("3(r − 1)",r=r) for r in range(1,22)),630)
+c | r = 1 gives −3. r = 12 gives −69. There are 12 terms. ~ Sum = (12/2)(−3 + (−69)) = −432 | −432 | !near(sum(V("3 − 6r",r=r) for r in range(1,13)),-432)
+d | r = 1 gives 28. r = 7 gives 118. There are 7 terms. ~ Sum = (7/2)(28 + 118) = 511 | 511 | !near(sum(V("15r + 13",r=r) for r in range(1,8)),511)
+
+@f05-Book-Ch5p83-14
+i: find the sum with n in it. Make it more than 100 and find the first whole number.
+- | First term: 5. Last term: 2n + 3 ~ Sum = (n/2)(5 + 2n + 3) = n(n + 4) = n² + 4n ~ n = 8: 64 + 32 = 96, not enough ~ n = 9: 81 + 36 = 117, more than 100 | n = 9 | !min(n for n in range(1,50) if sum(2*r+3 for r in range(1,n+1))>100)==9
+
+@f05-Book-Ch5p84-1
+i: a sequence is geometric when you multiply by the same number every time. Divide each term by the one before.
+a | 10 ÷ 2 = 5, 50 ÷ 10 = 5, 250 ÷ 50 = 5 | geometric, r = 5 | !10/2==50/10==250/50==5
+b | 6 ÷ 3 = 2 but 18 ÷ 6 = 3 | not geometric | !6/3!=18/6
+c | 105.5 ÷ 211 = 0.5, 52.75 ÷ 105.5 = 0.5 | geometric, r = 0.5 | !105.5/211==52.75/105.5==.5
+d | 7 ÷ 4 = 1.75 but 9 ÷ 7 is not 1.75 | not geometric | !7/4!=9/7
+e | −7 ÷ 7 = −1 every time | geometric, r = −1 | !-7/7==7/-7==-1
+f | 9 ÷ 9 = 1 every time | geometric, r = 1 | !9/9==1
+g | −30 ÷ 120 = −0.25, 7.5 ÷ (−30) = −0.25, −1.875 ÷ 7.5 = −0.25 | geometric, r = −0.25 | !-30/120==7.5/-30==-1.875/7.5==-.25
+h | It goes down by 2 each time. You subtract, you do not multiply. | not geometric | !59/61!=57/59
+
+@f05-Book-Ch5p84-2
+i: find the common ratio r = second term ÷ first term. Then multiply by r again and again.
+a | r = −339 ÷ 113 = −3 ~ 1017 × (−3) = −3051 ~ −3051 × (−3) = 9153 ~ 9153 × (−3) = −27 459 | −3051, 9153, −27 459 | ![113*(-3)**k for k in range(2,6)]==[1017,-3051,9153,-27459]
+b | r = 80 ÷ 20 = 4 ~ 320 × 4 = 1280, 1280 × 4 = 5120, 5120 × 4 = 20 480 | 1280, 5120, 20 480 | ![20*4**k for k in range(3,6)]==[1280,5120,20480]
+c | r = 2/3 ÷ (2/9) = 3 ~ 2 × 3 = 6, 6 × 3 = 18, 18 × 3 = 54 | 6, 18, 54 | !near(V("(2/3) ÷ (2/9)"),3)
+d | r = 15 ÷ 3 = 5 ~ 75 × 5 = 375, 375 × 5 = 1875, 1875 × 5 = 9375 | 375, 1875, 9375 | ![3*5**k for k in range(3,6)]==[375,1875,9375]
+e | r = −0.25 ~ 0.0625 × (−0.25) = −0.015625 ~ −0.015625 × (−0.25) = 0.00390625 ~ 0.00390625 × (−0.25) = −0.0009765625 | −0.015625, 0.00390625, −0.0009765625 | ![(-.25)**k for k in (3,4,5)]==[-.015625,.00390625,-.0009765625]
+f | r = x ~ Multiply by x each time. | x³, x⁴, x⁵ | !same("x² × x","x³")
+
+@f05-Book-Ch5p84-3
+i: the ratios are equal: p ÷ 4 = 16 ÷ p.
+a | p/4 = 16/p ~ p² = 64 | p = 8 or p = −8 | 0:p² − 4 × 16
+b | r = p ÷ 4, so r = 2 or r = −2 ~ 5th term = 4th step from the first: 4 × r⁴ = 4 × 16 = 64 ~ Both values of r give the same answer. | 64 | !4*2**4==4*(-2)**4==64
+
+@f05-Book-Ch5p87-1
+i: find a and r. The nth term is a × r^(n − 1).
+a | a = 3, r = 2 ~ 5th term: 3 × 2⁴ = 48 ~ 7th term: 3 × 2⁶ = 192 ~ nth term: a × r^(n − 1) | 48, 192 and 3 × 2^(n − 1) | !all(near(V("3 × 2^(n − 1)",n=n),3.0*(2.0)**(n-1),1e-6) for n in range(1,8)) and near(V("192"),192.0)
+b | a = 160, r = 1/2 ~ 5th term: 160 × (1/2)⁴ = 10 ~ 7th term: 160 × (1/2)⁶ = 5/2 ~ nth term: a × r^(n − 1) | 10, 5/2 and 160 × (1/2)^(n − 1) | !all(near(V("160 × (1/2)^(n − 1)",n=n),160.0*(0.5)**(n-1),1e-6) for n in range(1,8)) and near(V("5/2"),2.5)
+c | a = 2, r = −3 ~ 5th term: 2 × (−3)⁴ = 162 ~ 7th term: 2 × (−3)⁶ = 1458 ~ nth term: a × r^(n − 1) | 162, 1458 and 2 × (−3)^(n − 1) | !all(near(V("2 × (−3)^(n − 1)",n=n),2.0*(-3.0)**(n-1),1e-6) for n in range(1,8)) and near(V("1458"),1458.0)
+d | a = −1, r = 2 ~ 5th term: −1 × 2⁴ = −16 ~ 7th term: −1 × 2⁶ = −64 ~ nth term: a × r^(n − 1) | −16, −64 and −(2^(n − 1)) | !all(near(V("−(2^(n − 1))",n=n),-1.0*(2.0)**(n-1),1e-6) for n in range(1,8)) and near(V("−64"),-64.0)
+
+@f05-Book-Ch5p87-2
+i: divide the later term by the earlier term. This gives a power of r. Then find a.
+a | From the 2nd to the 4th term: r² = 24 ÷ 6 = 4, so r = 2 or r = −2 ~ a × r = 6, so a = 3 or a = −3 | r = 2, a = 3 or r = −2, a = −3 | !3*2==6==-3*-2 and 3*8==24==-3*-8
+b | From the 3rd to the 6th term: r³ = −480 ÷ 60 = −8, so r = −2 ~ a × r² = 60, so a = 60 ÷ 4 = 15 | r = −2, a = 15 | !15*4==60 and 15*(-2)**5==-480
+c | r³ = 0.9375 ÷ (−7.5) = −0.125, so r = −0.5 ~ a × r² = −7.5, so a = −7.5 ÷ 0.25 = −30 | r = −0.5, a = −30 | !-30*.25==-7.5 and -30*(-.5)**5==.9375
+d | r³ = 32 ÷ 4 = 8, so r = 2 ~ a × r³ = 4, so a = 4 ÷ 8 = 1/2 | r = 2, a = 1/2 | !.5*8==4 and .5*64==32
+
+@f05-Book-Ch5p87-3
+i: put n = 1 and n = 5 in 3 × 5^(n − 1).
+a | 3 × 5⁰ = 3 × 1 = 3 | 3 | =3 × 5⁰
+b | 3 × 5⁴ = 3 × 625 = 1875 | 1875 | =3 × 5⁴
+
+@f05-Book-Ch5p87-4
+i: from the first term to the third term you multiply by r two times.
+- | r² = 2 ÷ 8 = 1/4, so r = 1/2 or r = −1/2 ~ 6th term = 8 × r⁵ ~ 8 × 1/32 = 1/4 or 8 × (−1/32) = −1/4 | 1/4 or −1/4 | !8*.5**5==.25 and 8*(-.5)**5==-.25
+
+@f05-Book-Ch5p87-5
+i: the ratios are equal: 2p ÷ (p − 6) = p² ÷ 2p.
+- | (2p)² = p²(p − 6) ~ 4p² = p³ − 6p² ~ p³ − 10p² = 0, so p²(p − 10) = 0 ~ p = 10 or p = 0 ~ p = 0 gives −6, 0, 0. This has no useful ratio, so we do not use it. ~ p = 10 gives 4, 20, 100 with r = 5 | first term = 4 (p = 10) | !20/4==100/20==5
+
+@f05-Book-Ch5p87-6
+i: find a, r and n. Then use Sₙ = a(rⁿ − 1)/(r − 1).
+n: The picture is a part of a worked example in the book, not a full question. Here is the full working.
+- | The series is 2 + 6 + 18 + … with 10 terms. ~ a = 2, r = 6 ÷ 2 = 3, n = 10 ~ Sum = 2(3¹⁰ − 1)/(3 − 1) = 59 048 | 59 048 | !sum(2*3**k for k in range(10))==59048
+
+@f05-Book-Ch5p87-7
+i: find a, r and n. Then use Sₙ = a(rⁿ − 1)/(r − 1).
+n: The picture is a part of a worked example in the book, not a full question. Here is the full working.
+a | a = 2, r = 3, n = 10 ~ Sum = 2(3¹⁰ − 1)/(3 − 1) = 59 048 | 59 048 | !sum(2*3**k for k in range(10))==59048
+b | a = 1024, r = −512 ÷ 1024 = −1/2 ~ The last term is 1: 1024 × (−1/2)^(n − 1) = 1 ~ 1024 = 2¹⁰, so n − 1 = 10 and n = 11 ~ Sum = 1024(1 − (−1/2)¹¹)/(1 + 1/2) = 683 | 683 | !sum(1024*(-.5)**k for k in range(11))==683
+
+@f05-Book-Ch5p87-8
+i: first find n from the last term. Then use the sum formula.
+n: The picture is a part of a worked example in the book, not a full question. Here is the full working.
+- | a = 1024, r = −1/2 and the last term is 1. ~ 1024 × (−1/2)^(n − 1) = 1 ~ (−2)^(n − 1) = 1024 = 2¹⁰, so n − 1 = 10 and n = 11 ~ Sum = 1024(1 − (−1/2)¹¹)/(1 + 1/2) = 683 | n = 11, sum = 683 | !1024*(-.5)**10==1 and sum(1024*(-.5)**k for k in range(11))==683
+
+@f05-Book-Ch5p89-1
+i: find a, r and n. If r is more than 1 use a(rⁿ − 1)/(r − 1). If r is less than 1 use a(1 − rⁿ)/(1 − r).
+n: In part (h) we read −7ʳ as −(7ʳ), the way it is printed. If your teacher means (−7)ʳ, the answer is 308 826.
+a | a = 1, r = 3, n = 7 ~ (3⁷ − 1)/(3 − 1) = 2186/2 = 1093 | 1093 | !sum(3**k for k in range(7))==1093
+b | a = 50, r = −25 ÷ 50 = −0.5, n = 10 ~ 50(1 − (−0.5)¹⁰)/(1 + 0.5) = 33.30 | 33.3 (3 s.f.) | !near(sum(50*(-.5)**k for k in range(10)),33.3,.05)
+c | a = 4, r = 3, n = 15 ~ 4(3¹⁵ − 1)/(3 − 1) = 2 × 14 348 906 = 28 697 812 | 28 697 812 | !sum(4*3**k for k in range(15))==28697812
+d | a = 320, r = 80 ÷ 320 = 0.25, n = 6 ~ 320(1 − 0.25⁶)/(1 − 0.25) = 426.5625 | 427 (3 s.f.), exactly 426.5625 | !sum(320*.25**k for k in range(6))==426.5625
+e | r = 1 gives the first term 5. So a = 5, the ratio is 5 and n = 7. ~ 5(5⁷ − 1)/(5 − 1) = 97 655 | 97 655 | !sum(5**r for r in range(1,8))==97655
+f | The top number and the bottom number are both 1, so there is only one term. ~ r = 1: 2 × 2¹ = 4 | 4 | =2 × 2¹
+g | 1 ÷ 0.75 = 4/3 ~ First term: 6 × 4/3 = 8. So a = 8, the ratio is 4/3 and n = 11. ~ 8((4/3)¹¹ − 1)/(4/3 − 1) = 544.2 | 544 (3 s.f.) | !near(sum(6*(1/.75)**r for r in range(1,12)),544.2,.06)
+h | −7ʳ means −(7ʳ), so the terms are −21, −147, −1029, … ~ a = −21, the ratio is 7, n = 6 ~ −21(7⁶ − 1)/(7 − 1) = −411 768 | −411 768 | !sum(3*-(7**r) for r in range(1,7))==-411768
+
+@f05-Book-Ch5p89-2
+i: each square has 2 times the rice of the square before. So it is geometric with a = 1, r = 2 and n = 64.
+- | Sum = (2⁶⁴ − 1)/(2 − 1) = 2⁶⁴ − 1 ~ On the calculator this is about 1.84 × 10¹⁹ | 2⁶⁴ − 1, about 1.84 × 10¹⁹ grains | !abs((2**64-1)/1e19-1.84)<.005
+
+@f05-Book-Ch5p89-3
+i: each $500 grows by 3.5% every year. The savings make a geometric series.
+n: We think that she pays $500 at the start of each year and gets the interest at the end of the year.
+- | After n years: 500 × 1.035 + 500 × 1.035² + … + 500 × 1.035ⁿ ~ a = 517.5, r = 1.035 ~ 517.5(1.035ⁿ − 1)/0.035 > 20 000 ~ 1.035ⁿ − 1 > 1.35266, so 1.035ⁿ > 2.35266 ~ Take logs: n > lg 2.35266 ÷ lg 1.035 = 24.87 | 25 years | !min(n for n in range(1,99) if sum(500*1.035**k for k in range(1,n+1))>=20000)==25
+
+@f05-Book-Ch5p89-4
+i: add the 12 salaries. Then see if the total is more or less than 50 000.
+- | a = 3750, r = 1.03, n = 12 ~ Total = 3750(1.03¹² − 1)/(1.03 − 1) = 53 220.1, so 53 220 to the nearest rupee ~ This is more than 50 000, so the tax is 20%. ~ 0.2 × 53 220 = 10 644 | 10 644 rupees | !round(.2*sum(3750*1.03**k for k in range(12)))==10644
+
+@f05-Book-Ch5p89-5
+i: option a is an arithmetic series: the pay goes up by $100 every day.
+n: The picture does not show option b. Find its total in the book, then compare it with option a.
+a | 5 weeks = 35 days (if you work every day) ~ a = 100, d = 100, n = 35 ~ Total = (35/2)(2 × 100 + 34 × 100) = (35/2) × 3600 = 63 000 | $63 000 | !sum(100*k for k in range(1,36))==63000
+
+@f05-Book-Ch5p90-6
+i: he cycles 15% more each day, so multiply by 1.15. Find n when the total is 1600 km.
+- | a = 15, r = 1.15 ~ 15(1.15ⁿ − 1)/0.15 ≥ 1600 ~ 100(1.15ⁿ − 1) ≥ 1600, so 1.15ⁿ ≥ 17 ~ n ≥ lg 17 ÷ lg 1.15 = 20.27 ~ He needs whole days, so round up. | 21 days | !min(n for n in range(1,99) if sum(15*1.15**k for k in range(n))>=1600)==21
+
+@f05-Book-Ch5p90-7
+i: find the sum of n terms. Make it more than 1 500 000 and use logs.
+n: We read n as the number of terms.
+- | a = 3, r = 2 ~ 3(2ⁿ − 1)/(2 − 1) > 1 500 000 ~ 2ⁿ > 500 001 ~ n > lg 500 001 ÷ lg 2 = 18.93 ~ Check: 3(2¹⁸ − 1) = 786 429 and 3(2¹⁹ − 1) = 1 572 861 | n = 19 | !min(n for n in range(1,99) if 3*(2**n-1)>1500000)==19
+
+@f05-Book-Ch5p90-8
+i: use the sum with the last term L: S = (rL − a)/(r − 1).
+- | (2048r − 2)/(r − 1) = 2730 ~ 2048r − 2 = 2730r − 2730 ~ 2728 = 682r, so r = 4 ~ Last term: 2 × 4^(n − 1) = 2048, so 4^(n − 1) = 1024 = 4⁵ ~ n − 1 = 5, so n = 6 | 6 terms, r = 4 | !sum(2*4**k for k in range(6))==2730 and 2*4**5==2048
+
+@f05-Book-Ch5p91-1
+i: write two equations: S₄ = a(1 − r⁴)/(1 − r) and S∞ = a/(1 − r). Put the second into the first.
+n: The picture is a part of a worked example in the book. The sum of the first 4 terms is 15 and the sum to infinity is 16.
+a | a/(1 − r) = 16, so 16(1 − r⁴) = 15 ~ 16r⁴ = 1, so r⁴ = 1/16 | r = 1/2 or r = −1/2 | 0:16(1 − r⁴) − 15@-1,1
+b | All the terms are positive, so r = 1/2. ~ a = 16(1 − 1/2) = 8 | 8 | !8+4+2+1==15 and 8/(1-.5)==16
+
+@f05-Book-Ch5p91-2
+i: use a/(1 − r) = 16 with r = 1/2.
+n: The picture is a part of a worked example in the book. The sum of the first 4 terms is 15 and the sum to infinity is 16.
+- | a/(1 − 1/2) = 16 ~ a = 16 × 1/2 = 8 | 8 | !8/(1-.5)==16
+
+@f05-Book-Ch5p92-1
+i: the sum to infinity is a/(1 − r). It exists only for a geometric series with r between −1 and 1.
+a | a = 1, r = 0.1 ~ 1/(1 − 0.1) = 1/0.9 = 10/9 | 10/9 | =1/(1 − 0.1)
+b | It goes up by 4 each time, so it is arithmetic. The terms get bigger and bigger. | it does not exist | !6-2==10-6==4
+c | It goes up by 0.4 each time, so it is arithmetic. The terms get bigger and bigger. | it does not exist | !near(.8-.4,1.2-.8)
+d | a = 1, r = −2y ~ 1/(1 − (−2y)) = 1/(1 + 2y) ~ It exists only when r is between −1 and 1, so −1/2 < y < 1/2 | 1/(1 + 2y), for −1/2 < y < 1/2 | !near(sum((-2*.2)**k for k in range(200)),V("1/(1 + 2y)",y=.2))
+
+@f05-Book-Ch5p92-2
+i: r = second term ÷ first term. The sum to infinity is a/(1 − r).
+a | 2 ÷ 4 = 1/2 | 1/2 | =2/4
+b | 4/(1 − 1/2) = 4 ÷ (1/2) = 8 | 8 | !near(sum(4*.5**k for k in range(200)),8)
+
+@f05-Book-Ch5p92-3
+i: r = second term ÷ first term. The sum to infinity is a/(1 − r).
+a | 90 ÷ 100 = 0.9 | 0.9 | =90/100
+b | 100/(1 − 0.9) = 100/0.1 = 1000 | 1000 | !near(sum(100*.9**k for k in range(2000)),1000)
+
+@f05-Book-Ch5p92-4
+i: put r = 1 to find the first term. Then use a/(1 − r).
+- | First term: 3 × 0.5 = 1.5. The ratio is 0.5. ~ 1.5/(1 − 0.5) = 3 | 3 | !near(sum(3*.5**k for k in range(1,200)),3)
+
+@f05-Book-Ch5p92-5
+i: divide the 5th term by the 2nd term to find r³.
+- | r³ = 1/3 ÷ (−9) = −1/27, so r = −1/3 ~ a × (−1/3) = −9, so a = 27 ~ Sum to infinity = 27/(1 + 1/3) = 27 × 3/4 = 81/4 | 81/4 = 20.25 | !near(sum(27*(-1/3)**k for k in range(200)),20.25) and near(27*(-1/3)**4,1/3)
+
+@f05-Book-Ch5p92-6
+i: the ball goes down 6 m one time. After that, each height is travelled two times: up and down.
+- | First bounce: 6 × 2/3 = 4 m up and 4 m down. ~ The bounce heights are 4, 8/3, 16/9, … with r = 2/3 ~ Sum of the heights: 4/(1 − 2/3) = 4 ÷ (1/3) = 12 ~ Total distance: 6 + 2 × 12 = 30 | 30 m | !near(6+2*sum(6*(2/3)**k for k in range(1,300)),30)
+
+@f05-Book-Ch5p92-7
+i: the area is πr², so the ratio of the areas is the square of the ratio of the radii.
+n: We read the question like this: each radius is 4/5 of the one before. If the radius goes down BY 4/5 (so 1/5 is left), the answer is 234.375π cm².
+- | Radii: 15, 12, 9.6, … with ratio 4/5 ~ First area: π × 15² = 225π ~ Ratio of the areas: (4/5)² = 16/25 ~ Total: 225π/(1 − 16/25) = 225π × 25/9 = 625π | 625π cm² | !near(V("625π"),V("225π/(1 − (4/5)²)"))
+
+@f05-Book-Ch5p92-8
+i: each time 75% of the money is spent again. Add all the times with a/(1 − r).
+n: With the first £1 million, the total is £4 million.
+- | First time: 0.75 million. The ratio is 0.75. ~ 0.75/(1 − 0.75) = 0.75/0.25 = 3 | about £3 million is re-spent | !near(sum(.75**k for k in range(1,400)),3)
+
+@f05-Book-Ch5p92-9
+i: write the two sums. Divide them to find r³.
+- | The sum to infinity (8) is less than the sum of 3 terms (9). So the terms after the third one add up to −1. This means r is negative. ~ a/(1 − r) = 8 and a(1 − r³)/(1 − r) = 9 ~ So 8(1 − r³) = 9 ~ 1 − r³ = 9/8, so r³ = −1/8 and r = −1/2 ~ a = 8(1 + 1/2) = 12 ~ Check: 12 − 6 + 3 = 9 | r is negative: r = −1/2, first term 12 | !12-6+3==9 and near(12/(1+.5),8)

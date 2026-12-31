@@ -16,7 +16,7 @@ export const labelOf = (q) => `${q.s} · ${q.p} · question ${q.n}`;
 export const LEVEL = ['Easy', 'Medium', 'Hard', 'Grade 9'];
 export const helpReady = () => window.APQH;
 /** The worked steps: { idea, groups: [{ label, steps, marks }], answer, note } */
-export const loadSteps = () => loadScript('qhelp.js?v=4').then(() => window.APQH || {});
+export const loadSteps = () => loadScript('qhelp.js?v=5').then(() => window.APQH || {});
 export const stepsOf = (key) => {
   const h = window.APQH && window.APQH[key]; if (!h) return null;
   const d = parseSolution(h.e);

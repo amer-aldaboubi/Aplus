@@ -1,0 +1,154 @@
+@f08-Book-Ch8p126-1
+i: gradient = (change in y) ÷ (change in x). Take the points in the same order on the top and on the bottom.
+a | (4 − 3)/(6 − 4) = 1/2 | 1/2 | !near((3.0-(4.0))/(4.0-(6.0)),V("1/2"))
+b | (−2 − 2)/(−4 − (−3)) = 4 | 4 | !near((2.0-(-2.0))/(-3.0-(-4.0)),V("4"))
+c | Top: 1/2 − 2/3 = −1/6 ~ Bottom: 4/5 − 1/3 = 7/15 ~ −1/6 ÷ (7/15) = −1/6 × 15/7 = −5/14 | −5/14 | =(1/2 − 2/3)/(4/5 − 1/3)
+d | (6c − 4c)/(5c − 2c) = 2c/(3c) | 2/3 | =(6c − 4c)/(5c − 2c)
+
+@f08-Book-Ch8p126-2
+i: gradient = (change in y) ÷ (change in x). Take the points in the same order on the top and on the bottom. Make it equal to the given gradient and solve.
+- | (d + 4)/(5 − 2) = 3 ~ d + 4 = 9 | d = 5 | 0:(d + 4)/(5 − 2) − 3
+
+@f08-Book-Ch8p126-3
+i: gradient = (change in y) ÷ (change in x). Take the points in the same order on the top and on the bottom. Make it equal to the given gradient and solve.
+- | (a + 6)/(6 − 3) = 3 ~ a + 6 = 9 | a = 3 | 0:(a + 6)/(6 − 3) − 3
+
+@f08-Book-Ch8p126-4
+i: gradient = (change in y) ÷ (change in x). Take the points in the same order on the top and on the bottom. Make it equal to the given gradient and solve.
+- | (1 − 3)/(2 − a) = −1/3 ~ −2/(2 − a) = −1/3, so 2 − a = 6 | a = −4 | 0:(1 − 3) × 3 + (2 − a)
+
+@f08-Book-Ch8p126-5
+i: gradient = (change in y) ÷ (change in x). Take the points in the same order on the top and on the bottom. Make it equal to the given gradient and solve.
+- | (−4 − 6)/(17 + 10a) = −1/5 ~ 17 + 10a = 50 ~ 10a = 33 | a = 3.3 | 0:(−4 − 6) × 5 + (17 + 10a)
+
+@f08-Book-Ch8p126-6
+i: gradient = (change in y) ÷ (change in x). Take the points in the same order on the top and on the bottom. Make it equal to the given gradient and solve.
+- | (−7 − a)/(−27 − 3a) = 23/25, which is (a + 7)/(3a + 27) = 23/25 ~ 25(a + 7) = 23(3a + 27) ~ 25a + 175 = 69a + 621 ~ −446 = 44a, so a = −446/44 = −223/22 | a = −223/22 (about −10.1) | !near(V("(−7 − a)/(−27 − 3a)",a=-223/22),23/25)
+
+@f08-Book-Ch8p126-7
+i: find the four gradients. Equal gradients mean parallel. If two gradients multiply to −1, the lines are perpendicular.
+a | AB: (4 − 1)/(−4 + 6) = 3/2 ~ BC: (0 − 4)/(2 + 4) = −2/3 ~ CD: (−3 − 0)/(0 − 2) = 3/2 ~ DA: (1 + 3)/(−6 − 0) = −2/3 | AB = 3/2, BC = −2/3, CD = 3/2, DA = −2/3 | !(4-1)/2==1.5 and near((0-4)/6,-2/3) and (-3-0)/(0-2)==1.5 and near((1+3)/-6,-2/3)
+b | AB and CD are parallel. BC and DA are parallel. ~ 3/2 × (−2/3) = −1, so the sides next to each other are perpendicular. ~ AB = √(2² + 3²) = √13 and BC = √(6² + 4²) = √52. They are different, so it is not a square. | it is a rectangle | !near(1.5*-2/3,-1)
+
+@f08-Book-Ch8p128-1
+i: use y = mx + c. Put in the gradient m and the point to find c.
+a | y = 3x + c. Put in (2, 6): 6 = 6 + c, so c = 0 | y = 3x | !near(V("3x",x=2.0),6.0) and near(V("3x",x=1)-V("3x",x=0),3.0)
+b | y = −6x + c. Put in (3, 6): 6 = −18 + c, so c = 24 | y = −6x + 24 | !near(V("−6x + 24",x=3.0),6.0) and near(V("−6x + 24",x=1)-V("−6x + 24",x=0),-6.0)
+c | y = (1/2)x + c. Put in (−6, −10): −10 = −3 + c, so c = −7 | y = (1/2)x − 7 | !near(V("(1/2)x − 7",x=-6.0),-10.0) and near(V("(1/2)x − 7",x=1)-V("(1/2)x − 7",x=0),0.5)
+
+@f08-Book-Ch8p128-2
+i: find the gradient from the two points first. Then use one of the points to find c.
+- | Gradient: (6 − 13)/(−15 − 4) = 7/19 ~ y = (7/19)x + c. Put in (4, 13): 13 = 28/19 + c, so c = 219/19 ~ y = (7/19)x + 219/19 ~ Multiply to remove the fractions, and move everything to one side. | 7x − 19y + 219 = 0 | !near(V("7x − 19y + 219",x=4.0,y=13.0),0) and near(V("7x − 19y + 219",x=-15.0,y=6.0),0)
+
+@f08-Book-Ch8p128-3
+i: find the gradient from the two points first. Then use one of the points to find c.
+- | Gradient: (8 − 9)/(6 − 22) = 1/16 ~ y = (1/16)x + c. Put in (22, 9): 9 = 11/8 + c, so c = 61/8 | y = (1/16)x + 61/8 | !near(V("(1/16)x + 61/8",x=22.0),9.0) and near(V("(1/16)x + 61/8",x=6.0),8.0)
+
+@f08-Book-Ch8p128-4
+i: find the gradient from the two points first. Then use one of the points to find c.
+- | Gradient: (12 − 6)/(4 − 18) = −3/7 ~ y = −(3/7)x + c. Put in (18, 6): 6 = −54/7 + c, so c = 96/7 | y = −(3/7)x + 96/7 | !near(V("−(3/7)x + 96/7",x=18.0),6.0) and near(V("−(3/7)x + 96/7",x=4.0),12.0)
+
+@f08-Book-Ch8p128-5
+i: parallel lines have the same gradient. The y-intercept is c.
+- | Gradient = −2/5 and c = −4: y = −(2/5)x − 4 ~ Multiply by 5: 5y = −2x − 20 | 2x + 5y + 20 = 0 | !near(V("2x + 5y + 20",x=0.0,y=-4.0),0) and near(V("2x + 5y + 20",x=1,y=-0.4)-V("2x + 5y + 20",x=0,y=0),0)
+
+@f08-Book-Ch8p128-6
+i: parallel lines have the same gradient. The y-intercept is c.
+- | 3y = 2x + 7, so the gradient is 2/3 ~ The line goes through (0, 3), so c = 3 | y = (2/3)x + 3 | !near(V("(2/3)x + 3",x=0.0),3.0) and near(V("(2/3)x + 3",x=1)-V("(2/3)x + 3",x=0),0.6666666666666666)
+
+@f08-Book-Ch8p128-7
+i: on the x-axis y = 0.
+- | 6x − 18 = 0 ~ x = 3 | P is (3, 0) | !V("6x − 18",x=3)==0
+
+@f08-Book-Ch8p128-8
+i: the line meets the y-axis at c. So B is (0, 7).
+- | B is (0, 7) and C is (6, 3). ~ Gradient: (3 − 7)/(6 − 0) = −2/3 ~ c = 7 | y = −(2/3)x + 7 | !near(V("−(2/3)x + 7",x=0.0),7.0) and near(V("−(2/3)x + 7",x=6.0),3.0)
+
+@f08-Book-Ch8p129-1
+i: write both lines as y = mx + c. Same gradient: parallel. If the gradients multiply to −1: perpendicular. If not: neither.
+n: The picture is a part of a worked example in the book, not a full question.
+b | 3x − y − 2 = 0 gives y = 3x − 2, so the gradient is 3 ~ x + 3y − 6 = 0 gives y = −(1/3)x + 2, so the gradient is −1/3 ~ 3 × (−1/3) = −1 | perpendicular | !near(3*-1/3,-1)
+
+@f08-Book-Ch8p129-2
+i: write both lines as y = mx + c. Same gradient: parallel. If the gradients multiply to −1: perpendicular. If not: neither.
+n: The picture is a part of a worked example in the book, not a full question.
+b | x + 3y − 6 = 0 ~ 3y = −x + 6 ~ y = −(1/3)x + 2 | the gradient is −1/3 | !near(V("−(1/3)x + 2",x=6),0)
+
+@f08-Book-Ch8p129-3
+i: write both lines as y = mx + c. Same gradient: parallel. If the gradients multiply to −1: perpendicular. If not: neither.
+n: The picture is a part of a worked example in the book, not a full question. In the first line there must be a minus: 3 × (−1/3) = −1.
+b | 3 × (−1/3) = −1 | perpendicular | !near(3*-1/3,-1)
+c | y = (1/2)x has gradient 1/2 ~ 2x − y + 4 = 0 gives y = 2x + 4, so the gradient is 2 ~ They are different, and 1/2 × 2 = 1, not −1. | neither | !.5*2==1
+
+@f08-Book-Ch8p130-1
+i: write both lines as y = mx + c. Same gradient: parallel. If the gradients multiply to −1: perpendicular. If not: neither.
+a | Gradients: 4 and −1/4 ~ 4 × (−1/4) = −1 | perpendicular | !4*-.25==-1
+b | Gradients: 3/4 and 3/4 | parallel | -
+c | 5x − y = −4 gives y = 5x + 4 ~ Gradients: 5 and 5 | parallel | !V("5x + 4",x=0)==4
+d | 5x − y − 1 = 0 gives y = 5x − 1 ~ Gradients: 5 and −1/5 ~ 5 × (−1/5) = −1 | perpendicular | !5*-.2==-1
+e | 3x + 2y − 3 = 0 gives y = −(3/2)x + 3/2 ~ Gradients: −3/2 and −3/2 | parallel | !V("3x + 2y − 3",x=1,y=0)==0==V("3x + 2y − 3",x=0,y=1.5)
+f | 5x − y + 5 = 0 gives y = 5x + 5, gradient 5 ~ 2x − 6 = 0 gives x = 3. This line stands up. ~ A line perpendicular to x = 3 must be flat. | neither | -
+
+@f08-Book-Ch8p130-2
+i: the gradient of the perpendicular line is −1/m. Then find c.
+- | The gradient of the line is 5, so the perpendicular gradient is −1/5. ~ y = −(1/5)x + c. Put in (−3, 8): 8 = 3/5 + c, so c = 37/5 | y = −(1/5)x + 37/5 | !near(V("−(1/5)x + 37/5",x=-3.0),8.0) and near(V("−(1/5)x + 37/5",x=1)-V("−(1/5)x + 37/5",x=0),-0.2)
+
+@f08-Book-Ch8p130-3
+i: parallel: use the same gradient. Perpendicular: use −1/m. Then find c.
+a | Parallel, so the gradient is −2. ~ (The point (1, 1) is on the line y = −2x + 3 itself. So the answer is the same line.) ~ y = −2x + c. Put in (1, 1): 1 = −2 + c, so c = 3 | y = −2x + 3 | !near(V("−2x + 3",x=1.0),1.0) and near(V("−2x + 3",x=1)-V("−2x + 3",x=0),-2.0)
+b | The gradient is 4, so the perpendicular gradient is −1/4. ~ y = −(1/4)x + c. Put in (−2, 6): 6 = 1/2 + c, so c = 11/2 | y = −(1/4)x + 11/2 | !near(V("−(1/4)x + 11/2",x=-2.0),6.0) and near(V("−(1/4)x + 11/2",x=1)-V("−(1/4)x + 11/2",x=0),-0.25)
+c | y = −2x + 9 has gradient −2, so the perpendicular gradient is 1/2. ~ y = (1/2)x + c. Put in (3, 2): 2 = 3/2 + c, so c = 1/2 | y = (1/2)x + 1/2 | !near(V("(1/2)x + 1/2",x=3.0),2.0) and near(V("(1/2)x + 1/2",x=1)-V("(1/2)x + 1/2",x=0),0.5)
+d | 6y = 4x + 7, so the gradient is 4/6 = 2/3. The perpendicular gradient is −3/2. ~ y = −(3/2)x + c. Put in (−3, 4): 4 = 9/2 + c, so c = −1/2 | y = −(3/2)x − 1/2 | !near(V("−(3/2)x − 1/2",x=-3.0),4.0) and near(V("−(3/2)x − 1/2",x=1)-V("−(3/2)x − 1/2",x=0),-1.5)
+
+@f08-Book-Ch8p130-4
+i: find the gradient of the given line. The perpendicular gradient is −1/m. Then find c.
+- | 6y = −8x + 15, so the gradient is −8/6 = −4/3. The perpendicular gradient is 3/4. ~ y = (3/4)x + c. Put in (3, −4): −4 = 9/4 + c, so c = −25/4 ~ y = (3/4)x − 25/4 ~ Multiply to remove the fractions, and move everything to one side. | 3x − 4y − 25 = 0 | !near(V("3x − 4y − 25",x=3.0,y=-4.0),0) and near(V("3x − 4y − 25",x=1,y=0.75)-V("3x − 4y − 25",x=0,y=0),0)
+
+@f08-Book-Ch8p130-5
+i: find the gradient of the given line. The perpendicular gradient is −1/m. Then find c.
+- | 5y = 4x + 10, so the gradient is 4/5. The perpendicular gradient is −5/4. ~ y = −(5/4)x + c. Put in (6, 3): 3 = −15/2 + c, so c = 21/2 ~ y = −(5/4)x + 21/2 ~ Multiply to remove the fractions, and move everything to one side. | 5x + 4y − 42 = 0 | !near(V("5x + 4y − 42",x=6.0,y=3.0),0) and near(V("5x + 4y − 42",x=1,y=-1.25)-V("5x + 4y − 42",x=0,y=0),0)
+
+@f08-Book-Ch8p130-6
+i: find the gradient of the given line. The perpendicular gradient is −1/m. Then find c.
+- | The gradient is 2/3, so the perpendicular gradient is −3/2. ~ y = −(3/2)x + c. Put in (5, 6): 6 = −15/2 + c, so c = 27/2 | y = −(3/2)x + 27/2 | !near(V("−(3/2)x + 27/2",x=5.0),6.0) and near(V("−(3/2)x + 27/2",x=1)-V("−(3/2)x + 27/2",x=0),-1.5)
+
+@f08-Book-Ch8p130-7
+i: find the gradient of the given line. The perpendicular gradient is −1/m. Then find c.
+- | 3y = −4x + 12, so the gradient is −4/3. The perpendicular gradient is 3/4. ~ y = (3/4)x + c. Put in (7, −3): −3 = 21/4 + c, so c = −33/4 | y = (3/4)x − 33/4 | !near(V("(3/4)x − 33/4",x=7.0),-3.0) and near(V("(3/4)x − 33/4",x=1)-V("(3/4)x − 33/4",x=0),0.75)
+
+@f08-Book-Ch8p130-8
+i: a rectangle has opposite sides parallel and corners of 90°. Find the four gradients.
+- | PQ: (1 − 5)/(7 + 1) = −1/2 ~ QR: (−3 − 1)/(5 − 7) = 2 ~ RS: (1 + 3)/(−3 − 5) = −1/2 ~ SP: (5 − 1)/(−1 + 3) = 2 ~ PQ is parallel to RS, and QR is parallel to SP. ~ −1/2 × 2 = −1, so the corners are 90°. So it is a rectangle. | gradients −1/2, 2, −1/2, 2, shown | !(1-5)/8==-.5==(1+3)/-8 and (-3-1)/(5-7)==2==(5-1)/2
+
+@f08-Book-Ch8p131-1
+i: use Pythagoras: distance = √((change in x)² + (change in y)²).
+n: In parts (f), (g) and (h) we take a, b and c as positive numbers.
+a | Change in x: 6. Change in y: 8 ~ Distance = √(6² + 8²) = √100 = 10 | 10 | !near(math.hypot(6,8),V("10"))
+b | Change in x: 5. Change in y: 12 ~ Distance = √(5² + 12²) = √169 = 13 | 13 | !near(math.hypot(5,12),V("13"))
+c | Change in x: 3. Change in y: 4 ~ Distance = √(3² + 4²) = √25 = 5 | 5 | !near(math.hypot(3,4),V("5"))
+d | Change in x: 4. Change in y: 4 ~ Distance = √(4² + 4²) = √32 = 4√2 | 4√2 | !near(math.hypot(-4,4),V("4√2"))
+e | Change in x: 6. Change in y: 10 ~ Distance = √(6² + 10²) = √136 = 2√34 | 2√34 | !near(math.hypot(6,10),V("2√34"))
+f | Change in x: 7a (ignore the sign). Change in y: 2a ~ Distance = √(7² + 2²) × a = √53 × a | √53a | !near(math.hypot(7,-2),V("√53a",a=1))
+g | Change in x: 9b (ignore the sign). Change in y: 10b ~ Distance = √(9² + 10²) × b = √181 × b | √181b | !near(math.hypot(9,-10),V("√181b",b=1))
+h | Change in x: c (ignore the sign). Change in y: 3c ~ Distance = √(1² + 3²) × c = √10 × c | √10c | !near(math.hypot(-1,3),V("√10c",c=1))
+
+@f08-Book-Ch8p131-2
+i: use Pythagoras, then simplify the root.
+n: The picture shows only the last line of a worked example in the book.
+- | 4√5 = √16 × √5 = √80 ~ So the distance squared is 80. | d = 4√5 | !near(V("4√5"),V("√80"))
+
+@f08-Book-Ch8p132-2
+i: for the ratio m : n, the point is m/(m + n) of the way from the first point to the second point.
+a | The point is 1/3 of the way from A to B. ~ x: 1 + 1/3 × (−2 − 1) = 0 ~ y: 5 + 1/3 × (8 − 5) = 6 | (0, 6) | !near((2*(1)+1*(-2))/3,V("0")) and near((2*(5)+1*(8))/3,V("6"))
+b | The point is 3/5 of the way from A to B. ~ x: 3 + 3/5 × (−2 − 3) = 0 ~ y: −7 + 3/5 × (8 − (−7)) = 2 | (0, 2) | !near((2*(3)+3*(-2))/5,V("0")) and near((2*(-7)+3*(8))/5,V("2"))
+c | The point is 4/7 of the way from A to B. ~ x: −2 + 4/7 × (5 − (−2)) = 2 ~ y: 5 + 4/7 × (2 − 5) = 23/7 | (2, 23/7) | !near((3*(-2)+4*(5))/7,V("2")) and near((3*(5)+4*(2))/7,V("23/7"))
+d | The point is 2/4 = 1/2 of the way from A to B. ~ x: 4 + 1/2 × (6 − 4) = 5 ~ y: 2 + 1/2 × (8 − 2) = 5 | (5, 5) | !near((2*(4)+2*(6))/4,V("5")) and near((2*(2)+2*(8))/4,V("5"))
+
+@f08-Book-Ch8p132-3
+i: for the ratio m : n, the point is m/(m + n) of the way from the first point to the second point.
+- | The point is 3/7 of the way from (−2, 1) to (2, 3). ~ x: −2 + 3/7 × (2 − (−2)) = −2/7 ~ y: 1 + 3/7 × (3 − 1) = 13/7 | (−2/7, 13/7) | !near((4*(-2)+3*(2))/7,V("−2/7")) and near((4*(1)+3*(3))/7,V("13/7"))
+
+@f08-Book-Ch8p132-4
+i: for the ratio m : n, the point is m/(m + n) of the way from the first point to the second point.
+n: The book calls both points M. We read the second one, (0, 4), as N.
+- | The point is 3/4 of the way from M to N. ~ x: −4 + 3/4 × (0 − (−4)) = −1 ~ y: 0 + 3/4 × (4 − 0) = 3 | (−1, 3) | !near((1*(-4)+3*(0))/4,V("−1")) and near((1*(0)+3*(4))/4,V("3"))

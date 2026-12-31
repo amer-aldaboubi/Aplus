@@ -1,0 +1,24 @@
+@f11-Book-Ch10p165-1
+i: velocity is ds/dt: differentiate s with t.
+- | 250 is a number, so it becomes 0. ~ 10t² becomes 20t | v = 20t | !near((V("250 + 10t²",t=1.001)-V("250 + 10t²",t=.999))/.002,V("20t",t=1),1e-6)
+
+@f11-Book-Ch10p165-2
+i: velocity is ds/dt: differentiate s with t.
+- | 60 becomes 0, 48t becomes 48 and −16t² becomes −32t | v = 48 − 32t | !near((V("60 + 48t − 16t²",t=1.001)-V("60 + 48t − 16t²",t=.999))/.002,V("48 − 32t",t=1),1e-6)
+
+@f11-Book-Ch10p165-3
+i: velocity is ds/dt: differentiate s with t.
+a | 25 becomes 0, 30t becomes 30 and −5t² becomes −10t | v = 30 − 10t | !near((V("25 + 30t − 5t²",t=1.001)-V("25 + 30t − 5t²",t=.999))/.002,20,1e-6)
+b | t = 3: 30 − 30 = 0 ~ The particle stops for a moment. | 0 m/s | !30-10*3==0
+
+@f11-Book-Ch10p165-4
+i: acceleration is dv/dt: differentiate v. Displacement: integrate v and use the given numbers to find c.
+a | 160 becomes 0 and −32t becomes −32 | a = −32 m/s² | !V("160 − 32t",t=1)-V("160 − 32t",t=0)==-32
+b | (i) s is the integral of 160 − 32t: s = 160t − 16t² + c ~ t = 0 gives s = 384, so c = 384 ~ (ii) At the origin s = 0: 384 + 160t − 16t² = 0 ~ Divide by −16: t² − 10t − 24 = 0 ~ (t − 12)(t + 2) = 0. Time is positive, so t = 12 | (i) s = 384 + 160t − 16t² (ii) t = 12 seconds | !V("384 + 160t − 16t²",t=0)==384 and V("384 + 160t − 16t²",t=12)==0 and len(roots("384 + 160t − 16t²",0,99))==1
+
+@f11-Book-Ch10p165-5
+i: acceleration is dv/dt: differentiate v. Displacement: integrate v and use the given numbers to find c.
+a | 24 becomes 0, 6t becomes 6 and −t² becomes −2t | a = 6 − 2t | !near((V("24 + 6t − t²",t=1.001)-V("24 + 6t − t²",t=.999))/.002,4,1e-6)
+b | t = 2: 6 − 4 = 2 | 2 m/s² | !6-2*2==2
+c | This is a fact for part (d): s = 0 when t = 0. ~ s is the integral of v: s = 24t + 3t² − t³/3 + c ~ Put in t = 0 and s = 0: c = 0 | s = 24t + 3t² − t³/3 | !near(integ("24 + 6x − x²",0,1.5),V("24t + 3t² − t³/3",t=1.5),1e-5)
+d | t = 2: 48 + 12 − 8/3 = 172/3 | 172/3 = 57.3 m (3 s.f.) | !near(integ("24 + 6x − x²",0,2),172/3,1e-5) and near(172/3,57.3,.05)

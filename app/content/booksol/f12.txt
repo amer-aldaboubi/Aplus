@@ -1,0 +1,391 @@
+@f12-Book-Ch11p185-1
+i: π radians = 180°. So put 180° in place of π.
+a | 180 ÷ 10 = 18 | 18° | !near(1/10*180,18)
+b | 180 ÷ 20 = 9 | 9° | !near(1/20*180,9)
+c | 180 ÷ 12 × 5 = 75 | 75° | !near(5/12*180,75)
+d | 180 ÷ 2 = 90 | 90° | !near(1/2*180,90)
+e | π is 180°. | 180° | !near(1*180,180)
+f | 3 × 180 = 540 | 540° | !near(3*180,540)
+g | 5 × 180 = 900 | 900° | !near(5*180,900)
+h | 180 ÷ 9 × 7 = 140 | 140° | !near(7/9*180,140)
+i | 180 ÷ 4 × 5 = 225 | 225° | !near(5/4*180,225)
+j | 3 × 180 ÷ 2 = 270 | 270° | !near(3/2*180,270)
+
+@f12-Book-Ch11p185-2
+i: to change radians to degrees, multiply by 180 and divide by π. The small c means radians.
+a | 0.57 × 180/π = 32.66 | 32.7° (1 d.p.) | !near(math.degrees(0.57),32.7,.0501)
+b | 1 × 180/π = 57.30 | 57.3° (1 d.p.) | !near(math.degrees(1),57.3,.0501)
+c | 2 × 180/π = 114.59 | 114.6° (1 d.p.) | !near(math.degrees(2),114.6,.0501)
+d | 1.37 × 180/π = 78.50 | 78.5° (1 d.p.) | !near(math.degrees(1.37),78.5,.0501)
+e | √2 × 180/π = 81.03 | 81.0° (1 d.p.) | !near(math.degrees(1.4142135623730951),81.0,.0501)
+f | 3.14 × 180/π = 179.91 | 179.9° (1 d.p.) | !near(math.degrees(3.14),179.9,.0501)
+g | 4.49 × 180/π = 257.26 | 257.3° (1 d.p.) | !near(math.degrees(4.49),257.3,.0501)
+
+@f12-Book-Ch11p185-3
+i: put the calculator in radians (R) first. The small c means radians.
+a | In radian mode: sin(1/4) = 0.2474 | 0.247 (3 s.f.) | !near(math.sin(.25),0.247,abs(0.24740395925452294)*.005)
+b | In radian mode: tan(√2) = 6.3341 | 6.33 (3 s.f.) | !near(math.tan(2**.5),6.33,abs(6.3341191670421955)*.005)
+c | In radian mode: cos 0.56 = 0.8473 | 0.847 (3 s.f.) | !near(math.cos(.56),0.847,abs(0.8472551110134161)*.005)
+d | In radian mode: cos 3.2 = −0.9983 | −0.998 (3 s.f.) | !near(math.cos(3.2),-0.998,abs(-0.9982947757947531)*.005)
+e | In radian mode: sin 3.2 = −0.0584 | −0.0584 (3 s.f.) | !near(math.sin(3.2),-0.0584,abs(-0.058374143427580086)*.005)
+f | In radian mode: tan 3.2 = 0.0585 | 0.0585 (3 s.f.) | !near(math.tan(3.2),0.0585,abs(0.058473854459578645)*.005)
+
+@f12-Book-Ch11p185-4
+i: to change degrees to radians, multiply by π/180 and cancel.
+a | 8 × π/180 = (2π)/45 | (2π)/45 | !near(V("(2π)/45"),math.radians(8))
+b | 10 × π/180 = π/18 | π/18 | !near(V("π/18"),math.radians(10))
+c | 22.5 × π/180 = π/8 | π/8 | !near(V("π/8"),math.radians(22.5))
+d | 30 × π/180 = π/6 | π/6 | !near(V("π/6"),math.radians(30))
+e | 112.5 × π/180 = (5π)/8 | (5π)/8 | !near(V("(5π)/8"),math.radians(112.5))
+f | 120 × π/180 = (2π)/3 | (2π)/3 | !near(V("(2π)/3"),math.radians(120))
+g | 135 × π/180 = (3π)/4 | (3π)/4 | !near(V("(3π)/4"),math.radians(135))
+h | 240 × π/180 = (4π)/3 | (4π)/3 | !near(V("(4π)/3"),math.radians(240))
+i | 270 × π/180 = (3π)/2 | (3π)/2 | !near(V("(3π)/2"),math.radians(270))
+j | 315 × π/180 = (7π)/4 | (7π)/4 | !near(V("(7π)/4"),math.radians(315))
+k | 330 × π/180 = (11π)/6 | (11π)/6 | !near(V("(11π)/6"),math.radians(330))
+
+@f12-Book-Ch11p185-5
+i: to change degrees to radians, multiply by π and divide by 180.
+a | 50 × π/180 = 0.8727 | 0.873 | !near(math.radians(50),0.873,.00501)
+b | 75 × π/180 = 1.3090 | 1.31 | !near(math.radians(75),1.31,.00501)
+c | 100 × π/180 = 1.7453 | 1.75 | !near(math.radians(100),1.75,.00501)
+d | 120 × π/180 = 2.0944 | 2.09 | !near(math.radians(120),2.09,.00501)
+e | 235 × π/180 = 4.1015 | 4.10 | !near(math.radians(235),4.10,.00501)
+f | 325 × π/180 = 5.6723 | 5.67 | !near(math.radians(325),5.67,.00501)
+
+@f12-Book-Ch11p188-1
+i: the angle is in radians, so arc L = rθ and area of a sector = (1/2)r²θ.
+a | (i) 8 × 0.45 = 3.6 ~ (ii) 5.5 × (3/2)π = 25.918 ~ (iii) 22 × 0.7 = 15.4 | (i) 3.6 (ii) 25.9 (iii) 15.4 | !near(8*.45,3.6,abs(8*.45)*.0051) and near(5.5*1.5*math.pi,25.9,abs(5.5*1.5*math.pi)*.0051) and near(22*.7,15.4,abs(22*.7)*.0051)
+b | r = L ÷ θ ~ (i) 10 ÷ 0.5 = 20 ~ (ii) 2.34 ÷ 0.7 = 3.343 ~ (iii) 2.5 ÷ (5π/12) = 1.910 | (i) 20 (ii) 3.34 (iii) 1.91 | !10/.5==20 and near(2.34/.7,3.34,.005) and near(2.5/(5*math.pi/12),1.91,.005)
+c | θ = L ÷ r ~ (i) 10 ÷ 8.4 = 1.190 ~ (ii) 5.5 ÷ 5.625 = 0.9778 ~ (iii) √12 ÷ √2 = √6 | (i) 1.19 (ii) 0.978 (iii) √6 = 2.45 | !near(10/8.4,1.19,.005) and near(5.5/5.625,.978,.0005) and near(6**.5,2.45,.005)
+d | (i) (1/2) × 8² × 0.43 = 13.76 ~ (ii) (1/2) × 3.5² × (3π)/2 = 28.86 ~ (iii) (1/2) × 22² × 0.7 = 169.4 | (i) 13.8 (ii) 28.9 (iii) 169 | !near(32*.43,13.8,.05) and near(.5*3.5**2*1.5*math.pi,28.9,.05) and near(.5*484*.7,169,.5)
+
+@f12-Book-Ch11p188-2
+i: area = (1/2)r²θ and arc = rθ, with the angle in radians.
+a | Area: (1/2) × 9² × 0.6 = 24.30 ~ Arc: 9 × 0.6 = 5.40 | area 24.3 cm², arc 5.40 cm | !near(.5*9**2*0.6,24.3,.0501) and near(9*0.6,5.40,.0501)
+b | Area: (1/2) × 6.7² × 0.3 = 6.73 ~ Arc: 6.7 × 0.3 = 2.01 | area 6.73 cm², arc 2.01 cm | !near(.5*6.7**2*0.3,6.73,.0501) and near(6.7*0.3,2.01,.0501)
+c | Area: (1/2) × 6.7² × (5π)/4 = 88.14 ~ Arc: 6.7 × (5π)/4 = 26.31 | area 88.1 cm², arc 26.3 cm | !near(.5*6.7**2*3.9269908169872414,88.1,.0501) and near(6.7*3.9269908169872414,26.3,.0501)
+
+@f12-Book-Ch11p188-3
+i: area of a sector = (1/2)r²θ. If the shaded part is the big one, its angle is 2π − θ.
+a | (1/2) × 4² × 0.7 = 5.6 | 5.6 cm² | !near(8*.7,5.6)
+b | Angle of the shaded part: 2π − π/6 = (11π)/6 ~ (1/2) × 1.3² × (11π)/6 = 4.867 | 4.87 cm² (3 s.f.) | !near(.5*1.69*11*math.pi/6,4.87,.005)
+
+@f12-Book-Ch11p189-1
+i: the triangle has two radii of 4 cm and a chord of 4 cm. So it is equilateral and its angle at the centre is 60°.
+- | Angle in the triangle: 60° = π/3 ~ The straight line is a diameter, so the shaded angle is π − π/3 = (2π)/3 ~ Area: (1/2) × 4² × (2π)/3 = (16π)/3 | (16π)/3 = 16.8 cm² (3 s.f.) | !near(8*2*math.pi/3,V("(16π)/3")) and near(V("(16π)/3"),16.8,.05)
+
+@f12-Book-Ch11p189-2
+i: use area = (1/2)r²θ to find θ. Then arc = rθ.
+n: The picture in the book is not to scale: 4.13 radians is about 237°, more than half of a circle.
+a | (1/2) × 11² × θ = 250 ~ 60.5θ = 250 ~ θ = 250 ÷ 60.5 = 4.132 | 4.13 radians | !near(250/60.5,4.13,.005)
+b | 11 × 4.132 = 45.45 | 45.5 cm (3 s.f.) | !near(11*250/60.5,45.5,.05)
+
+@f12-Book-Ch11p189-6
+i: area = (1/2)r²θ. The perimeter is the arc and two radii.
+- | Area: (1/2) × 6² × 2.2 = 39.6 ~ Arc: 6 × 2.2 = 13.2 ~ Perimeter: 13.2 + 6 + 6 = 25.2 | area 39.6 cm², perimeter 25.2 cm | !near(18*2.2,39.6) and near(13.2+12,25.2)
+
+@f12-Book-Ch11p189-7
+i: there are two sectors with the same angle: radius 6 cm (4 + 2) and radius 4 cm.
+a | Big arc: 6 × 0.6 = 3.6. Small arc: 4 × 0.6 = 2.4 ~ Two straight sides: 2 + 2 = 4 ~ 3.6 + 2.4 + 4 = 10 | 10 cm | !near(3.6+2.4+4,10)
+b | (1/2) × 6² × 0.6 − (1/2) × 4² × 0.6 = 10.8 − 4.8 = 6 | 6 cm² | !near(.3*(36-16),6)
+
+@f12-Book-Ch11p189-8
+i: the shaded region is the sector COB and the triangle AOC.
+a | Arc BC: 4 × (2π)/3 = (8π)/3 ~ Angle AOC = π − (2π)/3 = π/3, so triangle AOC is equilateral and AC = 4 ~ AB = 8 ~ Perimeter: 8 + 4 + (8π)/3 = 20.38 | 12 + (8π)/3 = 20.4 cm (3 s.f.) | !near(12+8*math.pi/3,20.4,.05)
+b | Sector: (1/2) × 4² × (2π)/3 = (16π)/3 ~ Triangle: (1/2) × 4 × 4 × sin 60° = 4√3 ~ Total: (16π)/3 + 4√3 = 23.68 | (16π)/3 + 4√3 = 23.7 cm² (3 s.f.) | !near(16*math.pi/3+8*math.sin(math.pi/3),23.7,.05) and near(8*math.sin(math.pi/3),V("4√3"))
+
+@f12-Book-Ch11p189-9
+i: the perimeter of a sector is two radii and the arc rθ.
+n: In part (b) the book says “segment”, but 50 cm² is the area of the sector AOB.
+a | 2r + 0.25r = 45 ~ 2.25r = 45 | r = 20 cm | !2*20+.25*20==45
+b | (1/2) × 20² × 0.25 = 50. This is what we had to show. | 50 cm², shown | !200*.25==50
+c | Triangle: (1/2) × 20² × sin 0.25 = 49.481 (radian mode) ~ Segment = sector − triangle = 50 − 49.481 = 0.519 | 0.519 cm² (3 s.f.) | !near(50-200*math.sin(.25),.519,.0005)
+
+@f12-Book-Ch11p189-10
+i: shaded area = the big sector − the triangle OAD.
+- | Sector: (1/2) × 7² × 1.9 = 46.55 ~ Triangle: (1/2) × 3 × 3 × sin 1.9 = 4.258 (radian mode) ~ 46.55 − 4.258 = 42.29 | 42.3 cm² (3 s.f.) | !near(24.5*1.9-4.5*math.sin(1.9),42.3,.05)
+
+@f12-Book-Ch11p190-11
+i: OT is a radius of the big circle, so OT = R. CT is a radius of the small circle, so CT = r.
+a | OC = OT − CT | OC = R − r | -
+b | The radius CE is perpendicular to OB, so triangle OCE has a right angle at E. ~ Angle COE is half of 2θ, so it is θ. ~ sin θ = CE/OC = r/(R − r) ~ (R − r) sin θ = r ~ R sin θ = r + r sin θ = r(1 + sin θ). This is what we had to show. | R sin θ = r(1 + sin θ), shown | !(lambda R,t:near(R*math.sin(t),(R*math.sin(t)/(1+math.sin(t)))*(1+math.sin(t))) and near((R*math.sin(t)/(1+math.sin(t)))/(R-R*math.sin(t)/(1+math.sin(t))),math.sin(t)))(5,.7)
+c | θ = sin⁻¹(3/4) = 0.8481 radians ~ Perimeter: R + R + R × 2θ = 21 ~ R(2 + 2 × 0.8481) = 21 ~ R = 21 ÷ 3.6962 = 5.682 | R = 5.68 (3 s.f.) | !near(21/(2+2*math.asin(.75)),5.68,.005)
+
+@f12-Book-Ch11p190-12
+i: use the cosine rule for the angle. The flowerbed is the triangle minus the sector.
+a | cos A = (12² + 10² − 14²)/(2 × 12 × 10) = 48/240 = 0.2 ~ A = cos⁻¹(0.2) = 1.369 radians. This is 1.37 to 3 s.f. | 1.37 radians, shown | !near(math.acos((144+100-196)/240),1.37,.005)
+b | Triangle: (1/2) × 12 × 10 × sin 1.3694 = 58.79 ~ Lawn: (1/2) × 6² × 1.3694 = 24.65 ~ 58.79 − 24.65 = 34.14 | 34.1 m² (3 s.f.) | !near(60*math.sin(math.acos(.2))-18*math.acos(.2),34.1,.05)
+
+@f12-Book-Ch11p190-13
+i: cut the triangle in half from C. Each half has a right angle, a side of 35 m and a longest side of 44 m.
+a | sin(half angle) = 35/44 ~ Half angle = 0.9197 radians ~ Angle ACB = 2 × 0.9197 = 1.839, which is 1.84 to 2 d.p. | 1.84 radians, shown | !near(2*math.asin(35/44),1.84,.005)
+b | (i) Arc: 44 × 1.8395 = 80.94 ~ (ii) Pythagoras: √(44² − 35²) = √711 = 26.66 ~ (iii) Sector: (1/2) × 44² × 1.839515 = 1780.7. Triangle: (1/2) × 70 × 26.665 = 933.3 ~ Sector − triangle = 847.4 | (i) 80.9 m (ii) 26.7 m (iii) 847 m² | !near(44*2*math.asin(35/44),80.9,.05) and near(math.sqrt(711),26.7,.05) and near(968*(1.8393-math.sin(1.8393)),847,.6)
+
+@f12-Book-Ch11p192-1
+i: find the angle to the x-axis (30°, 45° or 60°). Then use the quarter to choose + or −: first all +, second sin +, third tan +, fourth cos +.
+a | 180 − 135 = 45. Second quarter: sin is + | sin 45° = √2/2 | !near(V("sin 135°"),V("√2/2")) and near(V("sin 45°"),V("√2/2"))
+b | 180 − 120 = 60. Second quarter: cos is − | −cos 60° = −1/2 | !near(V("cos 120°"),V("−1/2")) and near(V("−cos 60°"),V("−1/2"))
+c | −60° is in the fourth quarter: sin is − | −sin 60° = −√3/2 | !near(V("sin(−60°)"),V("−√3/2")) and near(V("−sin 60°"),V("−√3/2"))
+d | 360 − 330 = 30. Fourth quarter: sin is − | −sin 30° = −1/2 | !near(V("sin 330°"),V("−1/2")) and near(V("−sin 30°"),V("−1/2"))
+e | 210 − 180 = 30. Third quarter: tan is + | tan 30° = √3/3 | !near(V("tan 210°"),V("√3/3")) and near(V("tan 30°"),V("√3/3"))
+f | 180 − 135 = 45. Second quarter: tan is − | −tan 45° = −1 | !near(V("tan 135°"),V("−1")) and near(V("−tan 45°"),V("−1"))
+g | 405 − 360 = 45. First quarter: sin is + | sin 45° = √2/2 | !near(V("sin 405°"),V("√2/2")) and near(V("sin 45°"),V("√2/2"))
+h | −150° is in the third quarter, 30° from the axis: cos is − | −cos 30° = −√3/2 | !near(V("cos(−150°)"),V("−√3/2")) and near(V("−cos 30°"),V("−√3/2"))
+i | 360 − 330 = 30. Fourth quarter: cos is + | cos 30° = √3/2 | !near(V("cos 330°"),V("√3/2")) and near(V("cos 30°"),V("√3/2"))
+j | 360 − 300 = 60. Fourth quarter: tan is − | −tan 60° = −√3 | !near(V("tan 300°"),V("−√3")) and near(V("−tan 60°"),V("−√3"))
+k | 420 − 360 = 60. First quarter: sin is + | sin 60° = √3/2 | !near(V("sin 420°"),V("√3/2")) and near(V("sin 60°"),V("√3/2"))
+l | −240 + 360 = 120. Second quarter, 60° from the axis: sin is + | sin 60° = √3/2 | !near(V("sin(−240°)"),V("√3/2")) and near(V("sin 60°"),V("√3/2"))
+m | −120 + 360 = 240. Third quarter, 60° from the axis: tan is + | tan 60° = √3 | !near(V("tan(−120°)"),V("√3")) and near(V("tan 60°"),V("√3"))
+n | 225 − 180 = 45. Third quarter: cos is − | −cos 45° = −√2/2 | !near(V("cos 225°"),V("−√2/2")) and near(V("−cos 45°"),V("−√2/2"))
+o | 360 − 300 = 60. Fourth quarter: tan is − | −tan 60° = −√3 | !near(V("tan 300°"),V("−√3")) and near(V("−tan 60°"),V("−√3"))
+
+@f12-Book-Ch11p193-1
+i: the curve crosses the x-axis where cos x = 0. Read these points from the graph.
+- | The first point is at π/2 (90°). ~ After that, add π each time: (3π)/2, (5π)/2, (7π)/2 | x = π/2, (3π)/2, (5π)/2, (7π)/2 | 0:cos x@0,4π
+
+@f12-Book-Ch11p193-2
+i: these are the three rules for a triangle without a right angle.
+n: The picture is the box of rules in the book, not a question.
+- | Sine rule: you know a side and the angle opposite to it. ~ Cosine rule: you know two sides and the angle between them, or three sides. ~ Area: two sides and the angle between them. | the rules of the chapter | -
+
+@f12-Book-Ch11p193-3
+i: you know a side (8 cm) and the angle opposite to it (40°). So use the sine rule.
+- | x/sin 30° = 8/sin 40° ~ x = (8 sin 30°)/(sin 40°) = 6.223 | BC = 6.22 cm (3 s.f.) | !near(8*math.sin(math.radians(30))/math.sin(math.radians(40)),6.22,.005)
+
+@f12-Book-Ch11p196-1
+i: a side with its opposite angle: use the sine rule. Two sides with the angle between them, or three sides: use the cosine rule.
+a | sin x/4.2 = sin 56°/5.7 ~ sin x = 0.6109, so x = 37.7° ~ y = 180 − 56 − 37.7 = 86.3° ~ z = (5.7 sin y)/(sin 56°) = 6.86 | x = 37.7°, y = 86.3°, z = 6.86 cm | !(lambda T:near(T[1]+T[3]+T[5],180,.16) and max(T[k]/math.sin(math.radians(T[k+1])) for k in (0,2,4))/min(T[k]/math.sin(math.radians(T[k+1])) for k in (0,2,4))<1.012)((lambda x,y,z:(5.7,56,4.2,x,z,y))(37.7,86.3,6.86))
+b | x = 180 − 48 − 84 = 48° ~ Two angles are 48°, so the triangle is isosceles and z = 14.6 ~ y = (14.6 sin 84°)/(sin 48°) = 19.54 | x = 48°, y = 19.5 cm, z = 14.6 cm | !(lambda T:near(T[1]+T[3]+T[5],180,.16) and max(T[k]/math.sin(math.radians(T[k+1])) for k in (0,2,4))/min(T[k]/math.sin(math.radians(T[k+1])) for k in (0,2,4))<1.012)((lambda x,y,z:(14.6,48,z,x,y,84))(48.0,19.5,14.6))
+c | x = 180 − 30 − 120 = 30° ~ Two angles are 30°, so y = z ~ z = (20 sin 30°)/(sin 120°) = 11.55 | x = 30°, y = 11.5 cm, z = 11.5 cm | !(lambda T:near(T[1]+T[3]+T[5],180,.16) and max(T[k]/math.sin(math.radians(T[k+1])) for k in (0,2,4))/min(T[k]/math.sin(math.radians(T[k+1])) for k in (0,2,4))<1.012)((lambda x,y,z:(20,120,z,30,y,x))(30.0,11.5,11.5))
+d | sin x/6 = sin 130°/12.8 ~ sin x = 0.3591, so x = 21.0° ~ y = 180 − 130 − 21.0 = 29.0° ~ z = (12.8 sin y)/(sin 130°) = 8.09 | x = 21.0°, y = 29.0°, z = 8.09 cm | !(lambda T:near(T[1]+T[3]+T[5],180,.16) and max(T[k]/math.sin(math.radians(T[k+1])) for k in (0,2,4))/min(T[k]/math.sin(math.radians(T[k+1])) for k in (0,2,4))<1.012)((lambda x,y,z:(12.8,130,6,x,z,y))(21.0,29.0,8.09))
+e | Three sides, so use the cosine rule. ~ x is opposite 6: cos x = (3² + 5² − 6²)/(2 × 3 × 5) = −2/30, so x = 93.8° ~ y is opposite 5: cos y = (3² + 6² − 5²)/(2 × 3 × 6) = 20/36, so y = 56.3° ~ z = 180 − x − y = 29.9° | x = 93.8°, y = 56.3°, z = 29.9° | !(lambda T:near(T[1]+T[3]+T[5],180,.16) and max(T[k]/math.sin(math.radians(T[k+1])) for k in (0,2,4))/min(T[k]/math.sin(math.radians(T[k+1])) for k in (0,2,4))<1.012)((lambda x,y,z:(6,x,5,y,3,z))(93.8,56.3,29.9))
+f | cos x = (8² + 8² − 12²)/(2 × 8 × 8) = −16/128, so x = 97.2° ~ Two sides are 8 cm, so y = z = (180 − 97.2)/2 = 41.4° | x = 97.2°, y = 41.4°, z = 41.4° | !(lambda T:near(T[1]+T[3]+T[5],180,.16) and max(T[k]/math.sin(math.radians(T[k+1])) for k in (0,2,4))/min(T[k]/math.sin(math.radians(T[k+1])) for k in (0,2,4))<1.012)((lambda x,y,z:(12,x,8,y,8,z))(97.2,41.4,41.4))
+g | sin x/10.5 = sin 40°/9.5 ~ sin x = 0.7104, so x = 45.3° ~ y = 180 − 40 − 45.3 = 94.7° ~ z = (9.5 sin y)/(sin 40°) = 14.7 | x = 45.3°, y = 94.7°, z = 14.7 cm | !(lambda T:near(T[1]+T[3]+T[5],180,.16) and max(T[k]/math.sin(math.radians(T[k+1])) for k in (0,2,4))/min(T[k]/math.sin(math.radians(T[k+1])) for k in (0,2,4))<1.012)((lambda x,y,z:(9.5,40,10.5,x,z,y))(45.3,94.7,14.7))
+h | Two sides and the angle between them, so use the cosine rule. ~ x² = 9.6² + 4.8² − 2 × 9.6 × 4.8 × cos 45° = 50.03, so x = 7.07 ~ sin z = (4.8 sin 45°)/7.073, so z = 28.7° ~ y = 180 − 45 − 28.7 = 106.3° | x = 7.07 cm, y = 106.3°, z = 28.7° | !(lambda T:near(T[1]+T[3]+T[5],180,.16) and max(T[k]/math.sin(math.radians(T[k+1])) for k in (0,2,4))/min(T[k]/math.sin(math.radians(T[k+1])) for k in (0,2,4))<1.012)((lambda x,y,z:(x,45,4.8,z,9.6,y))(7.07,106.3,28.7))
+i | x is opposite 15.6 in the triangle ABC. ~ cos x = (12.3² + 20.4² − 15.6²)/(2 × 12.3 × 20.4) = 0.6458, so x = 49.8° ~ Right-angled triangle ABD: y = 12.3 sin x = 9.39 ~ sin z = 9.39/15.6, so z = 37.0° | x = 49.8°, y = 9.39 cm, z = 37.0° | !(lambda T:near(T[1]+T[3]+T[5],180,.16) and max(T[k]/math.sin(math.radians(T[k+1])) for k in (0,2,4))/min(T[k]/math.sin(math.radians(T[k+1])) for k in (0,2,4))<1.012)((lambda x,y,z:(15.6,x,12.3,z,20.4,180-x-z))(49.8,9.39,37.0))
+
+@f12-Book-Ch11p196-2
+i: area = (1/2)ab sin C, with the angle between the two sides.
+a | (1/2) × 8.6 × 7.8 × sin 45° = 23.72 | 23.7 cm² (3 s.f.) | !near(.5*8.6*7.8*math.sin(math.radians(45)),23.7,.05)
+b | (1/2) × 3.5 × 2.5 × sin 100° = 4.31 | 4.31 cm² (3 s.f.) | !near(.5*3.5*2.5*math.sin(math.radians(100)),4.31,.05)
+c | (1/2) × 6.4 × 6.4 × sin 80° = 20.17 | 20.2 cm² (3 s.f.) | !near(.5*6.4*6.4*math.sin(math.radians(80)),20.2,.05)
+
+@f12-Book-Ch11p196-3
+i: find one angle with the cosine rule. Then use area = (1/2)ab sin C.
+- | cos A = (11² + 10² − 9²)/(2 × 11 × 10) = 140/220 = 0.6364 ~ A = 50.48° ~ Area = (1/2) × 11 × 10 × sin 50.48° = 42.43 | 42.4 cm² (3 s.f.) | !near(math.sqrt(15*4*6*5),42.4,.05)
+
+@f12-Book-Ch11p196-4
+i: draw the north lines. Find the angle at B first. Then use the cosine rule and the sine rule.
+- | From B back to A the bearing is 128 + 180 = 308°. From B to C it is 066°. ~ Angle ABC: 360 − 308 + 66 = 118° ~ AC² = 3.2² + 4.7² − 2 × 3.2 × 4.7 × cos 118° = 46.45, so AC = 6.816 km ~ sin C/3.2 = sin 118°/6.816 ~ sin C = 0.4145, so C = 24.5°. This is what we had to show. | angle ACB = 24.5°, shown | !(lambda B,C:near(math.degrees(abs(__import__("cmath").phase((0-C)/(B-C)))),24.5,.05))(*(lambda z1,z2:(z1,z1+z2))(3.2*complex(math.sin(math.radians(128)),math.cos(math.radians(128))),4.7*complex(math.sin(math.radians(66)),math.cos(math.radians(66)))))
+
+@f12-Book-Ch11p196-5
+i: draw the diagonal AC. It makes two triangles: ABC (cosine rule) and ADC (right angle at D).
+- | AC² = 7² + 9² − 2 × 7 × 9 × cos 75° = 97.39 ~ Triangle ADC: CD² = AC² − 6² = 61.39, so CD = 7.835 ~ Perimeter: 7 + 9 + 7.835 + 6 = 29.84 | 29.8 cm (3 s.f.) | !near(22+math.sqrt(130-126*math.cos(math.radians(75))-36),29.8,.05)
+
+@f12-Book-Ch11p196-6
+i: draw the height of the triangle. Write it in two ways.
+- | Draw the height h from C to the side AB. ~ In the left triangle: h = b sin A ~ In the right triangle: h = a sin B ~ So a sin B = b sin A. Divide by sin A sin B: a/(sin A) = b/(sin B) ~ In the same way, the height from A gives b/(sin B) = c/(sin C) ~ (If the angle at A is more than 90°, the height is outside. It is b sin(180° − A), which is the same as b sin A.) | a/(sin A) = b/(sin B) = c/(sin C), proved | !all(near(math.sin(math.radians(180-A)),math.sin(math.radians(A))) for A in range(1,180))
+
+@f12-Book-Ch11p196-7
+i: draw the height from C. Use Pythagoras in the two right-angled triangles.
+- | Draw the height h from C to AB. Let x be the distance from A to the foot of the height. ~ Left triangle: b² = h² + x² and x = b cos A ~ Right triangle: a² = h² + (c − x)² = h² + c² − 2cx + x² ~ Put in h² + x² = b²: a² = b² + c² − 2cx ~ Put in x = b cos A: a² = b² + c² − 2bc cos A. This is what we had to prove. ~ (If A is more than 90°, then cos A is negative and the same steps work.) | a² = b² + c² − 2bc cos A, proved | !same("h² + (c − x)²","(h² + x²) + c² − 2c x")
+
+@f12-Book-Ch11p196-8
+i: the largest angle is opposite the longest side. Use the cosine rule with cos 120° = −1/2.
+a | (2x − 1)² = (x − 1)² + (x + 1)² − 2(x − 1)(x + 1) cos 120° ~ −2 × (−1/2) = 1, so (2x − 1)² = (x − 1)² + (x + 1)² + (x² − 1) ~ 4x² − 4x + 1 = 3x² + 1 ~ x² − 4x = 0, so x = 4 or x = 0 ~ x = 0 gives negative lengths, so x = 4 | x = 4 | !(2*4-1)**2==3**2+5**2+3*5
+b | The sides are 3, 5 and 7. ~ Area = (1/2) × 3 × 5 × sin 120° = (15√3)/4 | (15√3)/4 = 6.50 cm² (3 s.f.) | !near(math.sqrt(7.5*4.5*2.5*.5),V("(15√3)/4")) and near(V("(15√3)/4"),6.5,.005)
+
+@f12-Book-Ch11p197-1
+i: find a right-angled triangle on the base. Then use Pythagoras.
+n: The picture is a part of a worked example in the book: a cuboid with AB = 8 cm, BC = 6 cm and CG = 5 cm.
+a | Triangle ABC has a right angle at B. ~ AC² = 8² + 6² = 100 | AC = 10 cm | !math.hypot(8,6)==10
+
+@f12-Book-Ch11p197-2
+i: use Pythagoras in the triangle ABC.
+n: The picture is a part of a worked example in the book: a cuboid with AB = 8 cm, BC = 6 cm and CG = 5 cm.
+a | AC² = AB² + BC² = 8² + 6² = 100 ~ AC = √100 = 10 | AC = 10 cm | !math.hypot(8,6)==10
+
+@f12-Book-Ch11p197-3
+i: C is below G, so the triangle AGC has a right angle at C.
+n: The picture is a part of a worked example in the book: a cuboid with AB = 8 cm, BC = 6 cm and CG = 5 cm.
+b | AG² = AC² + CG² = 10² + 5² = 125 ~ AG = √125 = 11.18 | AG = 11.2 cm (3 s.f.) | !near(math.hypot(10,5),11.2,.05)
+
+@f12-Book-Ch11p197-4
+i: use tan in the right-angled triangle AGC.
+n: The picture is a part of a worked example in the book: a cuboid with AB = 8 cm, BC = 6 cm and CG = 5 cm.
+c | tan θ = 5/10 = 0.5 ~ θ = tan⁻¹(0.5) = 26.57° | 26.6° (1 d.p.) | !near(math.degrees(math.atan(.5)),26.6,.05)
+
+@f12-Book-Ch11p198-1
+i: X is the centre of the square, so AX is half of the diagonal AC. EX is vertical.
+a | AC² = 8² + 8² = 128 ~ AC = √128 = 8√2 | 8√2 = 11.3 cm (3 s.f.) | !near(math.hypot(8,8),V("8√2")) and near(V("8√2"),11.3,.05)
+b | AX = 4√2, so AX² = 32 ~ AE² = 32 + 7² = 81 | AE = 9 cm | !near(math.sqrt(4**2+4**2+49),9)
+c | tan(EAC) = EX/AX = 7/(4√2) = 1.2374 | 51.1° (1 d.p.) | !near(math.degrees(math.acos(math.sqrt(32)/9)),51.1,.05)
+d | Triangle AEB has sides 9, 9 and 8. ~ Its height: √(9² − 4²) = √65 ~ Area: (1/2) × 8 × √65 = 4√65 | 4√65 = 32.2 cm² (3 s.f.) | !near(math.sqrt(13*4*4*5),V("4√65")) and near(V("4√65"),32.2,.05)
+
+@f12-Book-Ch11p198-2
+i: AC is the diagonal of the base. BC is vertical. So the triangle ABC has a right angle at C.
+a | AC² = 6² + 6² = 72 ~ AB² = 72 + 6² = 108 ~ AB = √108 = 6√3 | 6√3 = 10.4 cm (3 s.f.) | !near(math.sqrt(108),V("6√3")) and near(V("6√3"),10.4,.05)
+b | The angle is BAC. sin(BAC) = BC/AB = 6/(6√3) = 0.5774 | 35.3° (1 d.p.) | !near(math.degrees(math.atan(6/math.sqrt(72))),35.3,.05)
+
+@f12-Book-Ch11p198-3
+i: G is above C. So the triangle ACG has a right angle at C, and the angle is GAC.
+a | AC² = 8² + 10² = 164 ~ AG² = 164 + 4² = 180 ~ AG = √180 = 13.42 | 13.4 cm (3 s.f.) | !near(math.sqrt(64+100+16),13.4,.05)
+b | tan(GAC) = 4/√164 = 0.3123 | 17.3° (3 s.f.) | !near(math.degrees(math.asin(4/math.sqrt(180))),17.3,.05)
+
+@f12-Book-Ch11p198-4
+i: E is above B. So the angle between DE and the plane is EDB.
+- | Triangle ABE: BE = 60 tan 30° = 34.64 ~ Diagonal of the square: DB = 60√2 = 84.85 ~ tan(EDB) = 34.64/84.85 = 0.4082 | 22.2° (3 s.f.) | !near(math.degrees(math.atan(math.tan(math.radians(30))/math.sqrt(2))),22.2,.05)
+
+@f12-Book-Ch11p199-5
+i: the two planes meet in the vertical line MN. So the angle between them is the angle on the floor at N.
+a | NC = 12 ÷ 2 = 6 and BC = 4.5 ~ BN² = 6² + 4.5² = 56.25 | BN = 7.5 m | !math.hypot(6,4.5)==7.5
+b | tan(BNC) = 4.5/6 = 0.75, so BNC = 36.87° ~ The obtuse angle is BND = 180 − 36.87 = 143.13° | 143° (3 s.f.) | !near(180-math.degrees(math.atan(.75)),143,.5)
+
+@f12-Book-Ch11p199-6
+i: the tower is vertical, so each cable makes a right-angled triangle with the ground. East and south also make a right angle.
+n: The words of part (a) are not clear in the book. We find x, the distance on the ground from the tower to B.
+a | tan 50° = 150/x ~ x = 150 ÷ tan 50° = 125.9 | x = 126 m (3 s.f.) | !near(150/math.tan(math.radians(50)),126,.5)
+b | AB² = 300² + 125.86² ~ AB = 325.3 | 325 m (3 s.f.) | !near(math.hypot(300,150/math.tan(math.radians(50))),325,.5)
+
+@f12-Book-Ch11p200-1
+i: use sin(A − B) = sin A cos B − cos A sin B with 45° and 30°.
+n: The picture also shows how the book proves the rule for tan(A + B) and tan(A − B).
+- | 15 = 45 − 30 ~ sin 15° = sin 45° cos 30° − cos 45° sin 30° ~ = √2/2 × √3/2 − √2/2 × 1/2 ~ = √6/4 − √2/4 = (√6 − √2)/4. This is what we had to show. | (√6 − √2)/4, shown | !near(V("(√6 − √2)/4"),V("sin 15°"))
+
+@f12-Book-Ch11p201-1
+i: use sin² + cos² = 1 and tan = sin/cos. The angle must be the same.
+n: In parts (f) and (g) we take the angles where sin and cos are positive.
+a | sin²θ + cos²θ = 1, so 1 − sin²θ = cos²θ | cos²θ | =1 − sin²θ
+b | The angle is θ/2. 1 − cos² = sin² | sin²(θ/2) | =1 − cos²(θ/2)
+c | Take out 6: 6(sin²4θ + cos²4θ) = 6 × 1 | 6 | =6 sin²(4θ) + 6 cos²(4θ)
+d | 1 − cos²A = sin²A. Change the sign. | −sin²A | =cos²A − 1
+e | tan 4θ = sin 4θ/cos 4θ ~ sin 4θ ÷ (sin 4θ/cos 4θ) = cos 4θ | cos(4θ) | =sin(4θ)/(tan(4θ))
+f | 1 − cos²θ = sin²θ, so the root is sin θ ~ sin θ/cos θ | tan θ | !near(V("√(1 − cos²θ)/(cos θ)",θ=.7),V("tan θ",θ=.7))
+g | Top: √(sin²3A) = sin 3A. Bottom: √(cos²3A) = cos 3A | tan(3A) | !near(V("√(1 − cos²(3A))/√(1 − sin²(3A))",A=.4),V("tan(3A)",A=.4))
+h | 1 + 2 cos x + cos²x + 1 − 2 cos x + cos²x + 2 sin²x ~ = 2 + 2(cos²x + sin²x) = 2 + 2 | 4 | =(1 + cos x)² + (1 − cos x)² + 2 sin²x
+i | Take out sin²x: sin²x(sin²x + cos²x) | sin²x | =sin⁴x + sin²x cos²x
+j | This is a perfect square: (sin²x + cos²x)² = 1² | 1 | =sin⁴x + 2 sin²x cos²x + cos⁴x
+
+@f12-Book-Ch11p201-2
+i: start with one side. Use sin² + cos² = 1 and tan = sin/cos until you get the other side.
+a | Left side: cos²x + 2 sin x cos x + sin²x ~ cos²x + sin²x = 1, so it is 1 + 2 sin x cos x | proved | !same("(cos x + sin x)²","1 + 2 sin x cos x")
+b | Left side: (1 − cos²θ)/(cos θ) = (sin²θ)/(cos θ) ~ = sin θ × (sin θ)/(cos θ) = sin θ tan θ | proved | !same("1/(cos θ) − cos θ","sin θ tan θ")
+c | Top: cos²θ = 1 − sin²θ = (1 − sin θ)(1 + sin θ) ~ Cancel 1 − sin θ. The answer is 1 + sin θ. | proved | !same("cos²θ/(1 − sin θ)","1 + sin θ")
+d | Left side: multiply the top and the bottom by 1 − sin x ~ Top: (1 + sin x)(1 − sin x) = 1 − sin²x = cos²x ~ (cos²x)/(cos x(1 − sin x)) = (cos x)/(1 − sin x) | proved | !same("(1 + sin x)/(cos x)","(cos x)/(1 − sin x)")
+e | Left side: (sin x)/(cos x) + (cos x)/(sin x) ~ Same bottom: (sin²x + cos²x)/(sin x cos x) = 1/(sin x cos x) | proved | !same("tan x + 1/(tan x)","1/((sin x)(cos x))")
+f | Put sin²A = 1 − cos²A: cos²A − (1 − cos²A) = 2 cos²A − 1 ~ Put cos²A = 1 − sin²A: (1 − sin²A) − sin²A = 1 − 2 sin²A | proved | !same("cos²A − sin²A","2 cos²A − 1") and same("cos²A − sin²A","1 − 2 sin²A")
+g | Left side: 2 − (sin²x − 2 sin x cos x + cos²x) = 2 − (1 − 2 sin x cos x) ~ = 1 + 2 sin x cos x ~ Right side: sin²x + 2 sin x cos x + cos²x = 1 + 2 sin x cos x. The same. | proved | !same("2 − (sin x − cos x)²","(sin x + cos x)²")
+h | Put cos²y = 1 − sin²y and cos²x = 1 − sin²x ~ sin²x(1 − sin²y) − (1 − sin²x)sin²y ~ = sin²x − sin²x sin²y − sin²y + sin²x sin²y = sin²x − sin²y | proved | !same("sin²x cos²y − cos²x sin²y","sin²x − sin²y")
+
+@f12-Book-Ch11p201-3
+i: compare with the addition formulae: sin(A ± B), cos(A ± B) and tan(A ± B). For cos the sign in the middle is the other one.
+a | This is sin(A + B) with A = 15 and B = 20. | sin 35° | =sin 15° cos 20° + cos 15° sin 20°
+b | This is cos(A + B) with A = 130 and B = 80. | cos 210° | =cos 130° cos 80° − sin 130° sin 80°
+c | This is tan(A − B) with A = 76 and B = 45. | tan 31° | =(tan 76° − tan 45°)/(1 + tan 76° tan 45°)
+d | This is cos(A + B) with A = 2x and B = x. | cos(3x) | =cos(2x) cos x − sin(2x) sin x
+e | This is cos(A + B) with A = 4θ and B = 3θ. | cos(7θ) | =cos(4θ) cos(3θ) − sin(4θ) sin(3θ)
+f | This is tan(A + B) with A = 2x and B = 3x. | tan(5x) | =(tan(2x) + tan(3x))/(1 − tan(2x) tan(3x))
+g | This is sin(P − Q) with P = A + B and Q = B. ~ A + B − B = A | sin A | =sin(A + B) cos B − cos(A + B) sin B
+h | This is cos(P + Q). ~ (3x + 2y)/2 + (3x − 2y)/2 = 6x/2 = 3x | cos(3x) | =cos((3x + 2y)/2) cos((3x − 2y)/2) − sin((3x + 2y)/2) sin((3x − 2y)/2)
+
+@f12-Book-Ch11p201-4
+i: compare with the addition formulae: sin(A ± B), cos(A ± B) and tan(A ± B). For cos the sign in the middle is the other one.
+a | sin(30° + 60°) = sin 90° | 1 | =sin 30° cos 60° + cos 30° sin 60°
+b | cos(110° − 20°) = cos 90° | 0 | =cos 110° cos 20° + sin 110° sin 20°
+c | sin(60° − 15°) = sin 45° | √2/2 | =sin 60° cos 15° − cos 60° sin 15°
+d | tan(45° + 15°) = tan 60° | √3 | =(tan 45° + tan 15°)/(1 − tan 45° tan 15°)
+e | tan 45° = 1, so write 1 as tan 45°: tan(45° − 15°) = tan 30° | √3/3 | =(1 − tan 15°)/(1 + tan 15°)
+f | (7π)/12 − π/3 = (7π)/12 − (4π)/12 = (3π)/12 = π/4 ~ tan(π/4) | 1 | =(tan((7π)/12) − tan(π/3))/(1 + tan((7π)/12) tan(π/3))
+
+@f12-Book-Ch11p202-5
+i: compare with the addition formulae: sin(A ± B), cos(A ± B) and tan(A ± B). For cos the sign in the middle is the other one.
+a | sin A cos 60° + cos A sin 60° + sin A cos 60° − cos A sin 60° ~ = 2 sin A cos 60° = 2 sin A × 1/2 = sin A | proved | !same("sin(A + 60°) + sin(A − 60°)","sin A")
+b | Top: sin x cos y + cos x sin y ~ Divide each part by cos x cos y: (sin x)/(cos x) + (sin y)/(cos y) = tan x + tan y | proved | !same("sin(x + y)/((cos x)(cos y))","tan x + tan y")
+c | Left side: cos θ × 1/2 − sin θ × √3/2 + √3 sin θ = (1/2)cos θ + (√3/2)sin θ ~ Right side: sin θ cos(π/6) + cos θ sin(π/6) = (√3/2)sin θ + (1/2)cos θ. The same. | proved | !same("cos(θ + π/3) + √3 sin θ","sin(θ + π/6)")
+
+@f12-Book-Ch11p205-1
+i: find the first angle with the calculator (without the minus sign). Then use the quarters: all, sin, tan, cos are +. Write every answer in the interval.
+a | sin⁻¹(1/2) = 30°. sin is − in the third and fourth quarters. ~ 180 + 30 = 210 and 360 − 30 = 330 | θ = 210° or θ = 330° | 0:sin(θ°) + 1/2@0-0.06,360+0.06
+b | tan⁻¹(√3) = 60°. tan is + in the first and third quarters. ~ 180 + 60 = 240 | θ = 60° or θ = 240° | 0:(sin(θ°)) − √3 (cos(θ°))@0-0.06,360+0.06
+c | cos is −1 only at 180°. | θ = 180° | 0:cos(θ°) + 1@0-0.06,360+0.06
+d | One answer is 15°. sin is also + in the second quarter: 180 − 15 = 165 | θ = 15° or θ = 165° | 0:sin(θ°) − sin 15°@0-0.06,360+0.06
+e | cos is − in the second and third quarters. ~ 180 − 40 = 140 and 180 + 40 = 220 | θ = 140° or θ = 220° | 0:cos(θ°) + cos 40°@0-0.06,360+0.06
+f | tan θ = 1, so θ = 45° ~ 180 + 45 = 225 | θ = 45° or θ = 225° | 0:(sin(θ°)) − (cos(θ°))@0-0.06,360+0.06
+g | Look at the graph: cos is 0 at 90° and 270°. | θ = 90° or θ = 270° | 0:cos(θ°)@0-0.06,360+0.06
+h | sin⁻¹(0.766) = 50.0°. sin is − in the third and fourth quarters. ~ 180 + 50 = 230 and 360 − 50 = 310 | θ = 230.0° or θ = 310.0° | 0:sin(θ°) + 0.766@0-0.06,360+0.06
+i | sin θ = 5/7, so the first angle is 45.6° ~ 180 − 45.6 = 134.4 | θ = 45.6° or θ = 134.4° | 0:7 sin(θ°) − 5@0-0.06,360+0.06
+j | cos θ = −√2/2. The first angle is 45°. cos is − in the second and third quarters. ~ 180 − 45 = 135 and 180 + 45 = 225 | θ = 135° or θ = 225° | 0:2 cos(θ°) + √2@0-0.06,360+0.06
+
+@f12-Book-Ch11p205-2
+i: find the first angle with the calculator (without the minus sign). Then use the quarters: all, sin, tan, cos are +. Write every answer in the interval. For negative angles, subtract 360° (or 2π).
+a | First angle 60°. sin is −, so the angles are below the axis: −60 and −(180 − 60) | x = −60° or x = −120° | 0:sin(x°) + √3/2@-180-0.06,180+0.06
+b | sin x = −0.15. The first angle is 8.63° ~ −8.63 and −(180 − 8.63) = −171.37 | x = −8.63° or x = −171.37° | 0:2 sin(x°) + 0.3@-180-0.06,180+0.06
+c | cos⁻¹(−0.809) = 144.00°. cos is the same for x and −x. | x = 144.00° or x = −144.00° | 0:cos(x°) + 0.809@-180-0.06,180+0.06
+d | cos⁻¹(0.84) = 32.86°. cos is the same for x and −x: −32.86 ~ −360 + 32.86 = −327.14 | x = −32.86° or x = −327.14° | 0:cos(x°) − 0.84@-360-0.06,0+0.06
+e | tan⁻¹(√3/3) = 30°. Add 180° again and again. | x = 30° or x = 210° or x = 390° or x = 570° | 0:(sin(x°)) − (√3/3) (cos(x°))@0-0.06,720+0.06
+f | tan⁻¹(2.90) = 70.97°. This is less than 80°. ~ 70.97 + 180 = 250.97 and 250.97 + 180 = 430.97 | x = 250.97° or x = 430.97° | 0:(sin(x°)) − 2.90 (cos(x°))@80-0.06,440+0.06
+g | sin is 0 at every multiple of π. | θ = −2π or θ = −π or θ = 0 or θ = π or θ = 2π | 0:sin θ@−2π-0.002,2π+0.002
+h | First angle π/4. sin is + in the first and second quarters: π/4 and π − π/4 = (3π)/4 ~ Subtract 2π: π/4 − 2π = −(7π)/4 and (3π)/4 − 2π = −(5π)/4 | θ = π/4 or θ = (3π)/4 or θ = −(5π)/4 or θ = −(7π)/4 | 0:sin θ − 1/√2@−2π-0.002,π+0.002
+i | First angle π/3. cos is − in the second quarter: π − π/3 = (2π)/3 ~ cos is the same for −θ: −(2π)/3 ~ (2π)/3 − 2π = −(4π)/3 | θ = (2π)/3 or θ = −(2π)/3 or θ = −(4π)/3 | 0:cos θ + 1/2@−2π-0.002,π+0.002
+j | 2 + 2 tan θ = 1 − 5 tan θ, so 7 tan θ = −1 ~ tan θ = −1/7, so θ = −0.1419 ~ Add π: 3.00. Add π again: 6.14 | θ = −0.14 or θ = 3.00 or θ = 6.14 | 0:7 (sin θ) + (cos θ)@−π-0.002,2π+0.002
+
+@f12-Book-Ch11p205-3
+i: let the bracket (or the angle) be X. Write the interval for X, find all the X values, then go back to θ.
+a | 4θ goes from 0 to 1440. sin is 0 at every multiple of 180. ~ 4θ = 0, 180, 360, …, 1440. Divide by 4. | θ = 0° or θ = 45° or θ = 90° or θ = 135° or θ = 180° or θ = 225° or θ = 270° or θ = 315° or θ = 360° | 0:sin((4θ)°)@0-0.06,360+0.06
+b | 3θ goes from 0 to 1080. cos is −1 at 180, 540 and 900. Divide by 3. | θ = 60° or θ = 180° or θ = 300° | 0:cos((3θ)°) + 1@0-0.06,360+0.06
+c | 2θ goes from 0 to 720. 2θ = 45, 225, 405, 585. Divide by 2. | θ = 22.5° or θ = 112.5° or θ = 202.5° or θ = 292.5° | 0:(sin((2θ)°)) − (cos((2θ)°))@0-0.06,360+0.06
+d | (1/2)θ goes from 0 to 180. The first angle is 30° and tan is −: 180 − 30 = 150 ~ (1/2)θ = 150, so θ = 300 | θ = 300° | 0:√3 (sin((θ/2)°)) + (cos((θ/2)°))@0-0.06,360+0.06
+e | sin(−θ) = −sin θ, so sin θ = −1/√2 ~ First angle 45°: 180 + 45 = 225 and 360 − 45 = 315 | θ = 225° or θ = 315° | 0:sin((−θ)°) − 1/√2@0-0.06,360+0.06
+f | sin(θ − 20) = 1/2 ~ θ − 20 = 30 or 150. Add 20. | θ = 50° or θ = 170° | 0:2 sin((θ − 20)°) − 1@0-0.06,360+0.06
+g | θ + 75 goes from 75 to 435. tan⁻¹(√3) = 60°, which is too small. ~ θ + 75 = 240 or 420. Subtract 75. | θ = 165° or θ = 345° | 0:(sin((θ + 75)°)) − √3 (cos((θ + 75)°))@0-0.06,360+0.06
+
+@f12-Book-Ch11p205-4
+i: move everything to one side. Do not divide by sin θ, because you lose answers.
+a | sin is 0 at every multiple of π. | θ = −2π or θ = −π or θ = 0 or θ = π or θ = 2π | 0:sin θ@−2π-0.002,2π+0.002
+b | Multiply by cos θ: sin θ cos θ = sin θ ~ sin θ cos θ − sin θ = 0, so sin θ(cos θ − 1) = 0 ~ sin θ = 0 gives 0, π and 2π. cos θ = 1 gives 0 and 2π. | θ = 0 or θ = π or θ = 2π | 0:(sin θ)((cos θ) − 1)@0-0.002,2π+0.002
+
+@f12-Book-Ch11p205-5
+i: let the bracket be X. Write the interval for X, find all the X values, then go back to x.
+a | 3x + 60 goes from −210 to 330. ~ cos X = 1/2: X = −60, 60, 300 ~ Subtract 60 and divide by 3. | x = −40° or x = 0° or x = 80° | 0:cos((3x + 60)°) − 1/2@-90-0.06,90+0.06
+b | X = x + π/4 goes from 0.785 to 7.069. ~ cos⁻¹(3/4) = 0.7227. This is too small. ~ X = 2π − 0.7227 = 5.5605 or X = 2π + 0.7227 = 7.0059 ~ Subtract π/4. | x = 4.78 or x = 6.22 | 0:cos(x + π/4) − 3/4@0-0.002,2π+0.002
+c | X = 4x − 30 goes from 330 to 1050. ~ tan⁻¹(2) = 63.4°. Add 180 again and again: 423.4, 603.4, 783.4, 963.4 ~ Add 30 and divide by 4: 113.4, 158.4, 203.4, 248.4 | x = 113.4° or x = 158.4° or x = 203.4° or x = 248.4° | 0:(sin((4x − 30)°)) − 2 (cos((4x − 30)°))@90-0.06,270+0.06
+d | X = 2x − π goes from −3π to π. ~ sin X = −1/2: X = −π/6, −(5π)/6, −(13π)/6, −(17π)/6 ~ Add π and divide by 2. | x = (5π)/12 or x = π/12 or x = −(7π)/12 or x = −(11π)/12 | 0:sin(2x − π) + 1/2@−π-0.002,π+0.002
+e | Take the square root: cos X = 1/2 or cos X = −1/2, with X = x − π/16 ~ X = π/3, −π/3, (2π)/3, −(2π)/3 ~ Add π/16 = (3π)/48. | x = (19π)/48 or x = −(13π)/48 or x = (35π)/48 or x = −(29π)/48 | 0:(cos(x − π/16))² − 1/4@−π-0.002,π+0.002
+
+@f12-Book-Ch11p207-1
+i: divide by cos θ to get tan θ.
+a | 1 = √3 tan θ, so tan θ = 1/√3 ~ θ = 30° and 180 + 30 = 210 | θ = 30° or θ = 210° | 0:(cos(θ°)) − √3 (sin(θ°))@0-0.06,360+0.06
+b | tan θ = −1. The first angle is 45°, and tan is − in the second and fourth quarters. ~ 180 − 45 = 135 and 360 − 45 = 315 | θ = 135° or θ = 315° | 0:(sin(θ°)) + (cos(θ°))@0-0.06,360+0.06
+
+@f12-Book-Ch11p207-2
+i: divide by cos θ to get tan θ.
+- | 2 = 3 tan θ, so tan θ = 2/3 ~ tan⁻¹(2/3) = 0.588 (radian mode) ~ Add π: 3.730 | θ = 0.588 or θ = 3.73 | 0:2 (cos θ) − 3 (sin θ)@0-0.002,2π+0.002
+
+@f12-Book-Ch11p207-3
+i: if there is sin² or cos² with the other one, use sin² + cos² = 1. Then you have a quadratic equation.
+a | cos²θ = 1/4, so cos θ = 1/2 or cos θ = −1/2 ~ cos θ = 1/2: 60 and 300 ~ cos θ = −1/2: 120 and 240 | θ = 60° or θ = 120° or θ = 240° or θ = 300° | 0:4 cos²(θ°) − 1@0-0.06,360+0.06
+b | 2 cos²θ − 5 cos θ + 2 = 0 ~ (2 cos θ − 1)(cos θ − 2) = 0 ~ cos θ = 2 is not possible. cos θ = 1/2: 60 and 300 | θ = 60° or θ = 300° | 0:2 cos²(θ°) − 5 cos(θ°) + 2@0-0.06,360+0.06
+c | Put cos²θ = 1 − sin²θ: sin θ + 2 − 2 sin²θ + 1 = 0 ~ 2 sin²θ − sin θ − 3 = 0, so (2 sin θ − 3)(sin θ + 1) = 0 ~ sin θ = 3/2 is not possible. sin θ = −1: 270 | θ = 270° | 0:sin(θ°) + 2 cos²(θ°) + 1@0-0.06,360+0.06
+d | Put cos²θ = 1 − sin²θ: 4 − 4 sin²θ − 5 sin θ = 5 ~ 4 sin²θ + 5 sin θ + 1 = 0, so (4 sin θ + 1)(sin θ + 1) = 0 ~ sin θ = −1: 270 ~ sin θ = −1/4: the first angle is 14.5°, so 194.5 and 345.5 | θ = 194.5° or θ = 270° or θ = 345.5° | 0:4 cos²(θ°) − 5 sin(θ°) − 5@0-0.06,360+0.06
+
+@f12-Book-Ch11p207-4
+i: use sin² + cos² = 1 so that there is only sin or only cos. Work in radians.
+a | sin²(x + π/3) = 1/2, so sin X = 1/√2 or −1/√2 with X = x + π/3 ~ X goes from π/3 to (7π)/3: X = (3π)/4, (5π)/4, (7π)/4, (9π)/4 ~ Subtract π/3 = (4π)/12. | x = (5π)/12 or x = (11π)/12 or x = (17π)/12 or x = (23π)/12 | 0:2 (sin(x + π/3))² − 1@0-0.002,2π+0.002
+b | 6(1 − cos²x) + cos x = 4 ~ 6 cos²x − cos x − 2 = 0, so (3 cos x − 2)(2 cos x + 1) = 0 ~ cos x = 2/3: 0.841 and 2π − 0.841 = 5.44 ~ cos x = −1/2: (2π)/3 and (4π)/3 | x = 0.841 or x = (2π)/3 or x = (4π)/3 or x = 5.44 | 0:6 sin²x + (cos x) − 4@0-0.002,2π+0.002
+c | 1 − sin²x − 6 sin x = 5 ~ sin²x + 6 sin x + 4 = 0 ~ sin x = −3 ± √5. Only −3 + √5 = −0.7639 is possible. ~ The first angle is 0.8694: π + 0.8694 = 4.01 and 2π − 0.8694 = 5.41 | x = 4.01 or x = 5.41 | 0:cos²x − 6 (sin x) − 5@0-0.002,2π+0.002
+
+@f12-Book-Ch11p212-1
+i: this page explains words that start with c, d, e and f.
+n: The picture is a page from the end of the book, not a question. There is nothing to solve here.
+- | Factor theorem: if f(p) = 0, then x − p is a factor of f(x). ~ Common difference: the number you add in an arithmetic sequence. ~ Common ratio: the number you multiply by in a geometric sequence. | no question on this page | -
+
+@f12-Book-Ch11p214-1
+i: this page explains words that start with p, q, r and s.
+n: The picture is a page from the end of the book, not a question. There is nothing to solve here.
+- | Product rule: dy/dx = u dv/dx + v du/dx ~ Sequence: a list of numbers. Series: the numbers added together. ~ Radians: π radians is 180°. | no question on this page | -
+
+@f12-Book-Ch11p222-1
+i: this page is a part of the answers in the book.
+n: The picture is a page from the end of the book, not a question. There is nothing to solve here.
+- | It shows the answers of the linear programming and the graph questions in other chapters. ~ Try the questions first, then compare your graph with the picture. | no question on this page | -

@@ -44,7 +44,7 @@ export function Solution({ lines, k = '' }) {
   const named = useMemo(() => (k ? rulesFor(d, Math.min(gi, d.groups.length - 1), k).map((r) => r.rule) : []), [d, gi, k]), [ideaRule, setIdeaRule] = useState([]);
   useEffect(() => { let on = true; setIdeaRule([]); if (hint && k) import('../../book/ruleof').then((m) => on && setIdeaRule(m.ruleOf(k))).catch(() => {}); return () => { on = false; }; }, [hint, k]);
   const rules = named.length ? named : gi === 0 ? ideaRule : [];
-  const parts = (d.answer || '').replace(/\.$/, '').split(/;\s+(?=\([a-z]+\))/);
+  const parts = (d.answer || '').replace(/\.$/, '').split(/;\s+(?=\((?:Q\d+)?[a-z]*\))/);
   const paper = { background: 'repeating-linear-gradient(#fffdf5 0 31px, #cfe3f5 31px 32px)', border: '2px solid #e5d9a8', borderRadius: 14, padding: '14px 16px' };
   const allShown = () => { const s = {}; d.groups.forEach((x, i) => { s[i] = x.steps.length; }); setShown(s); setAns(true); setHint(true); };
 

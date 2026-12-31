@@ -1,0 +1,207 @@
+@f01-Book-Ch1p5-1
+i: look for the biggest square number (4, 9, 16, 25, 36, 49, 64 …) that divides the number under the root. Its root comes outside.
+a | 18 = 9 × 2, and 9 is a square number. ~ √18 = √9 × √2 = 3√2 | 3√2 | =√18
+b | 50 = 25 × 2 ~ √50 = √25 × √2 = 5√2 | 5√2 | =√50
+c | 125 = 25 × 5 ~ √125 = √25 × √5 = 5√5 | 5√5 | =√125
+d | 128 = 64 × 2 ~ √128 = √64 × √2 = 8√2 | 8√2 | =√128
+e | 132 = 4 × 33 ~ √132 = √4 × √33 = 2√33 | 2√33 | =√132
+f | 8625 = 25 × 345 ~ √8625 = √25 × √345 = 5√345 ~ 345 = 3 × 5 × 23 has no square number in it, so stop. | 5√345 | =√8625
+@f01-Book-Ch1p5-2
+i: simplify the root on the top first. Then cancel the numbers outside the root.
+a | √60 = √4 × √15 = 2√15 ~ Divide by 2: √60/2 = √15 | √15 | =√60/2
+b | √135 = √9 × √15 = 3√15 ~ 3 and 2 do not cancel. | (3√15)/2 | =√135/2
+c | √128 = √64 × √2 = 8√2 ~ Divide by 8: √128/8 = √2 | √2 | =√128/8
+d | √68 = √4 × √17 = 2√17 ~ Cancel by 2: (2√17)/4 = √17/2 | √17/2 | =√68/4
+e | √96 = √16 × √6 = 4√6 ~ Cancel by 2: (4√6)/6 = (2√6)/3 | (2√6)/3 | =√96/6
+@f01-Book-Ch1p5-3
+i: you can add or subtract roots only when the number under the root is the same. So simplify each root first. To multiply, use √a × √a = a.
+a | Both have √3, so subtract the numbers in front. ~ 6√3 − 2√3 = 4√3 | 4√3 | =6√3 − 2√3
+b | √12 = 2√3 and √48 = 4√3 ~ 7√3 − 2√3 + 4√3 = 9√3 | 9√3 | =7√3 − √12 + √48
+c | √112 = √16 × √7 = 4√7 and √63 = √9 × √7 = 3√7 ~ √172 = √4 × √43 = 2√43, so 2√172 = 4√43 ~ 4√7 + 4√43 − 3√7 = √7 + 4√43 ~ √7 and √43 are different, so stop. | √7 + 4√43 | =√112 + 2√172 − √63
+d | √48 = 4√3, so 6√48 = 24√3 ~ √12 = 2√3, so 3√12 = 6√3 ~ √27 = 3√3, so 2√27 = 6√3 ~ 24√3 − 6√3 + 6√3 = 24√3 | 24√3 | =6√48 − 3√12 + 2√27
+e | √578 = √289 × √2 = 17√2, so 3√578 = 51√2 ~ √162 = √81 × √2 = 9√2 ~ √32 = √16 × √2 = 4√2, so 4√32 = 16√2 ~ 51√2 − 9√2 + 16√2 = 58√2 | 58√2 | =3√578 − √162 + 4√32
+f | Numbers: 2 × 3 = 6. Roots: √5 × √5 = 5 ~ 6 × 5 = 30 | 30 | =2√5 × 3√5
+g | Numbers: 6 × 4 = 24. Roots: √7 × √7 = 7 ~ 24 × 7 = 168 | 168 | =6√7 × 4√7
+h | Numbers: 4 × 6 = 24. Roots: √8 × √8 = 8 ~ 24 × 8 = 192 | 192 | =4√8 × 6√8
+@f01-Book-Ch1p5-4
+i: multiply out the brackets in the same way as in algebra. Then simplify the roots and collect the same roots.
+a | 6(4 − √12) = 24 − 6√12 ~ √12 = 2√3, so 6√12 = 12√3 | 24 − 12√3 | =6(4 − √12)
+b | 9 × 6 = 54 and 9 × 3√29 = 27√29 | 54 − 27√29 | =9(6 − 3√29)
+c | Open the brackets: 4 + 4√3 + 9 + 6√3 ~ Add the numbers: 4 + 9 = 13. Add the roots: 4√3 + 6√3 = 10√3 | 13 + 10√3 | =4(1 + √3) + 3(3 + 2√3)
+d | Open the brackets: 3√2 − 3√7 − 5√2 − 5√7 ~ 3√2 − 5√2 = −2√2 ~ −3√7 − 5√7 = −8√7 | −2√2 − 8√7 | =3(√2 − √7) − 5(√2 + √7)
+e | This is a difference of two squares: (a + b)(a − b) = a² − b² ~ 4² − (√3)² = 16 − 3 = 13 | 13 | =(4 + √3)(4 − √3)
+f | First × first: 2√7 × √7 = 14 ~ Outside: 2√7 × (−2√6) = −4√42 ~ Inside: −√6 × √7 = −√42 ~ Last × last: −√6 × (−2√6) = 12 ~ 14 + 12 = 26 and −4√42 − √42 = −5√42 | 26 − 5√42 | =(2√7 − √6)(√7 − 2√6)
+g | Difference of two squares: (√8)² − (√5)² = 8 − 5 = 3 | 3 | =(√8 + √5)(√8 − √5)
+@f01-Book-Ch1p5-5
+i: find the two areas. Then percentage = pond ÷ garden × 100.
+- | Garden: √30 × √8 = √240 m² ~ Pond: √2 × √6 = √12 m² ~ Pond ÷ garden: √12/√240 = √(12/240) = √(1/20) ~ √(1/20) = 0.2236 ~ Multiply by 100: 22.36, so the pond is about 22.4% of the garden. | 22.4% (exactly 10√5%) | !near(V('100 × (√2 × √6)/(√30 × √8)'),22.4,.05) and near(V('10√5'),V('100 × (√2 × √6)/(√30 × √8)'))
+@f01-Book-Ch1p5-6
+i: work out p² and pq first. Then put them in 2p² − 3pq.
+- | p² = (√2 + 3)² = 2 + 6√2 + 9 = 11 + 6√2 ~ 2p² = 22 + 12√2 ~ pq = (√2 + 3)(√2 − 2) = 2 − 2√2 + 3√2 − 6 = −4 + √2 ~ −3pq = 12 − 3√2 ~ Add: 22 + 12√2 + 12 − 3√2 = 34 + 9√2 | 34 + 9√2 | =2(√2 + 3)² − 3(√2 + 3)(√2 − 2)
+@f01-Book-Ch1p6-1
+i: rationalise means no root on the bottom. Multiply the top and the bottom by the root on the bottom. If the bottom is a − √b, multiply by a + √b.
+a | Multiply the top and the bottom by √3. ~ 1/√3 = √3/(√3 × √3) = √3/3 | √3/3 | =1/√3
+b | Multiply the top and the bottom by √7. ~ 1/√7 = √7/7 | √7/7 | =1/√7
+c | Multiply the top and the bottom by √3. ~ 2/√3 = (2√3)/3 | (2√3)/3 | =2/√3
+d | √6/√3 = √(6/3) = √2 | √2 | =√6/√3
+e | Multiply the top and the bottom by √3: 12/√3 = (12√3)/3 = 4√3 | 4√3 | =12/√3
+f | Multiply the top and the bottom by √3: (3√5)/√3 = (3√15)/3 = √15 | √15 | =(3√5)/√3
+g | √12 = 2√3 and √18 = 3√2 ~ (9 × 2√3)/(2 × 3√2) = (18√3)/(6√2) = (3√3)/√2 ~ Multiply the top and the bottom by √2: (3√3)/√2 = (3√6)/2 | (3√6)/2 | =(9√12)/(2√18)
+h | Multiply the top and the bottom by 2 + √3. ~ Bottom: (2 − √3)(2 + √3) = 4 − 3 = 1 ~ Top: 2 + √3 | 2 + √3 | =1/(2 − √3)
+@f01-Book-Ch1p6-2
+i: change the sign in the middle of the bottom. Multiply the top and the bottom by that. The bottom becomes a difference of two squares, so the roots go.
+a | Multiply the top and the bottom by √6 − √3. ~ Bottom: (√6 + √3)(√6 − √3) = 6 − 3 = 3 ~ Top: √6(√6 − √3) = 6 − √18 = 6 − 3√2 ~ Divide by 3: (6 − 3√2)/3 = 2 − √2 | 2 − √2 | =√6/(√3 + √6)
+b | Multiply the top and the bottom by 2 + √3. ~ Bottom: 4 − 3 = 1 ~ Top: (2 + √3)² = 4 + 4√3 + 3 = 7 + 4√3 | 7 + 4√3 | =(2 + √3)/(2 − √3)
+c | Multiply the top and the bottom by √2 − √3. ~ Bottom: 2 − 3 = −1 ~ Top: (√2 − √3)² = 2 − 2√6 + 3 = 5 − 2√6 ~ Divide by −1: −5 + 2√6 | 2√6 − 5 | =(√2 − √3)/(√2 + √3)
+d | Multiply the top and the bottom by √3 − √2. ~ Bottom: (√3 + √2)(√3 − √2) = 3 − 2 = 1 ~ Top: (4√2 − 2√3)(√3 − √2) = 4√6 − 8 − 6 + 2√6 = 6√6 − 14 | 6√6 − 14 | =(4√2 − 2√3)/(√2 + √3)
+e | Multiply the top and the bottom by √5 + √2. ~ Bottom: 5 − 2 = 3 ~ Top: (√2 + 2√5)(√5 + √2) = √10 + 2 + 10 + 2√10 = 12 + 3√10 ~ Divide by 3: 4 + √10 | 4 + √10 | =(√2 + 2√5)/(√5 − √2)
+f | Multiply the top and the bottom by √7 + √3. ~ Bottom: 7 − 3 = 4 ~ Top: (√7 + √3)² = 7 + 2√21 + 3 = 10 + 2√21 ~ Cancel by 2: (10 + 2√21)/4 = (5 + √21)/2 | (5 + √21)/2 | =(√7 + √3)/(√7 − √3)
+g | Multiply the top and the bottom by √11 − 3√5. ~ Bottom: (√11)² − (3√5)² = 11 − 45 = −34 ~ Top: (√11 + 2√5)(√11 − 3√5) = 11 − 3√55 + 2√55 − 30 = −19 − √55 ~ Change the signs on the top and the bottom: (19 + √55)/34 | (19 + √55)/34 | =(√11 + 2√5)/(√11 + 3√5)
+h | Multiply the top and the bottom by 5√6 − 4√2. ~ Bottom: (5√6)² − (4√2)² = 150 − 32 = 118 ~ 2√5 × 5√6 = 10√30 and 2√5 × 4√2 = 8√10 ~ 3√7 × 5√6 = 15√42 and 3√7 × 4√2 = 12√14 ~ Top: 10√30 − 8√10 − 15√42 + 12√14, over 118 ~ Cancel by 2 in the first two terms: (10√30 − 8√10)/118 = (5√30 − 4√10)/59 | (5√30 − 4√10)/59 − (15√42 − 12√14)/118 | =(2√5 − 3√7)/(5√6 + 4√2)
+i | Look at the top: √2 × √2 = 2 and √2 × √5 = √10 ~ So 2 + √10 = √2(√2 + √5) ~ Cancel √2 + √5. Only √2 is left. | √2 | =(2 + √10)/(√2 + √5)
+j | Multiply the top and the bottom by a√b + b√a. ~ Bottom: (a√b)² − (b√a)² = a²b − b²a = ab(a − b) ~ Top: ab(a√b + b√a) ~ Cancel ab. | (a√b + b√a)/(a − b) | =(ab)/(a√b − b√a)
+k | Multiply the top and the bottom by a√b + b√a. ~ Bottom: a²b − b²a = ab(a − b) ~ Top: (a − b)(a√b + b√a) ~ Cancel a − b. | (a√b + b√a)/(ab) | =(a − b)/(a√b − b√a)
+@f01-Book-Ch1p7-1
+i: every graph y = aˣ goes through (0, 1), because a⁰ = 1. If a is more than 1 the graph goes up. If a is between 0 and 1 it goes down.
+n: The picture shows part of a worked example from the book. Part (a) is solved in the picture.
+a | All three graphs go through (0, 1). ~ To the right of 0, 3ˣ is the highest and 1.5ˣ is the lowest. ~ To the left of 0 the order is the other way round. | see the graph in the picture | !V('3^x',x=2)>V('2^x',x=2)>V('1.5^x',x=2) and V('3^x',x=-2)<V('2^x',x=-2)<V('1.5^x',x=-2)
+b | (1/2)ˣ is the same as 2⁻ˣ. ~ So y = (1/2)ˣ is the graph of y = 2ˣ reflected in the y-axis. ~ Both go through (0, 1). Both stay above the x-axis: the asymptote is y = 0. ~ Two points to help: y = 2ˣ goes through (2, 4), and y = (1/2)ˣ goes through (−2, 4). | y = 2ˣ goes up and y = (1/2)ˣ goes down, they cross at (0, 1) | !V('(1/2)^x',x=-2)==4==V('2^x',x=2)
+@f01-Book-Ch1p8-1
+i: y = aˣ always goes through (0, 1) and never touches the x-axis. A bigger a is steeper. If a is less than 1, the graph goes down.
+a | y = 5ˣ goes through (0, 1) and (1, 5). It goes up. The asymptote is y = 0. | up through (0, 1) and (1, 5) | !V('5^x',x=0)==1 and V('5^x',x=1)==5
+b | y = 7ˣ goes through (0, 1) and (1, 7). ~ For x > 0 it is above y = 5ˣ. For x < 0 it is below y = 5ˣ. | up through (0, 1) and (1, 7), steeper than (a) | !V('7^x',x=1)==7 and V('7^x',x=-1)<V('5^x',x=-1)
+c | y = (1/3)ˣ goes through (0, 1) and (−1, 3). It goes down. The asymptote is y = 0. | down through (−1, 3) and (0, 1) | !near(V('(1/3)^x',x=-1),3)
+@f01-Book-Ch1p9-2
+i: y = log x to any base goes through (1, 0), because log 1 = 0. The y-axis is an asymptote.
+a | y = log₅x goes through (1, 0) and (5, 1), because log₅5 = 1. ~ x must be more than 0. The asymptote is x = 0. | through (1, 0) and (5, 1) | !V('log₅5')==1
+b | y = log₇x goes through (1, 0) and (7, 1). ~ For x > 1 it is below y = log₅x, because it goes up more slowly. For 0 < x < 1 it is above. | through (1, 0) and (7, 1) | !V('log₇3')<V('log₅3') and V('log₇(1/3)')>V('log₅(1/3)')
+c | log₅1 = 0 and log₇1 = 0, so both graphs go through the same point. | (1, 0) | !V('log₅1')==0==V('log₇1')
+@f01-Book-Ch1p9-3
+i: y = log₃x is the inverse of y = 3ˣ. So one graph is the reflection of the other in the line y = x.
+a | y = 3ˣ goes through (0, 1) and (1, 3). The asymptote is y = 0. | through (0, 1) and (1, 3) | !V('3^x',x=1)==3
+b | Swap the coordinates: y = log₃x goes through (1, 0) and (3, 1). The asymptote is x = 0. ~ Draw the line y = x to check: the two graphs are mirror pictures. | through (1, 0) and (3, 1) | !V('log₃3')==1
+@f01-Book-Ch1p9-4
+i: all these graphs go through (1, 0). If the base is more than 1 the graph goes up. If the base is between 0 and 1 the graph goes down.
+a | y = log₃x goes up through (1, 0) and (3, 1). | up through (1, 0) and (3, 1) | !V('log₃3')==1
+b | y = log₅x goes up through (1, 0) and (5, 1). It is less steep than (a). | up through (1, 0) and (5, 1) | !V('log₅5')==1
+c | The base is 0.5, so the graph goes down. ~ It goes through (1, 0) and (2, −1), because (0.5)⁻¹ = 2 ~ It is y = log₂x reflected in the x-axis. | down through (1, 0) and (2, −1) | !near(math.log(2,.5),-1)
+d | The base is 0.25, so the graph goes down. ~ It goes through (1, 0) and (4, −1), because (0.25)⁻¹ = 4 | down through (1, 0) and (4, −1) | !near(math.log(4,.25),-1)
+@f01-Book-Ch1p11-1
+i: start with y = ln x. Then see how each graph moves: left, right, up, down or a reflection.
+n: The picture shows the answer to a worked example in the book. These steps tell you how to draw each graph.
+a | y = ln x: the asymptote is x = 0. It crosses the x-axis at (1, 0), because ln 1 = 0 | asymptote x = 0, through (1, 0) | !V('ln 1')==0
+b | y = ln(3 − x): 3 − x must be more than 0, so x < 3. The asymptote is x = 3. ~ It crosses the x-axis when 3 − x = 1, so x = 2. ~ It crosses the y-axis at ln 3 = 1.10 | asymptote x = 3, through (2, 0) and (0, ln 3) | !V('ln(3 − x)',x=2)==0 and near(V('ln 3'),1.10,.005)
+c | y = 3 + ln(2x): the asymptote is x = 0. ~ ln(2x) = ln 2 + ln x, so the graph is y = ln x moved up by 3 + ln 2 = 3.69 ~ It crosses the x-axis when ln(2x) = −3, so x = (1/2)e^(−3) = 0.025 | asymptote x = 0, y = ln x moved up by 3.69 | !near(V('3 + ln(2x)',x=V('(1/2)e^(−3)')),0) and near(V('3 + ln 2'),3.69,.005)
+@f01-Book-Ch1p11-2
+i: find where each graph crosses the axes. Then find the asymptote: think what happens when the power is a very big negative number, because then e to that power is nearly 0.
+a | At x = 0: y = 1 + 1 = 2 ~ When x is very negative, eˣ is nearly 0, so the asymptote is y = 1. ~ The graph goes up. | through (0, 2), asymptote y = 1, going up | !V('e^x + 1',x=0)==2
+b | At x = 0: y = 4 × 1 = 4 ~ When x is very big, e^(−2x) is nearly 0, so the asymptote is y = 0. ~ The graph goes down. | through (0, 4), asymptote y = 0, going down | !V('4e^(−2x)',x=0)==4
+c | At x = 0: y = 2 − 3 = −1 ~ At y = 0: eˣ = 3/2, so x = ln(3/2) = 0.405 ~ The asymptote is y = −3. The graph goes up. | through (0, −1) and (0.405, 0), asymptote y = −3 | !V('2e^x − 3',x=0)==-1 and near(V('2e^x − 3',x=.405465),0,1e-5)
+d | At x = 0: y = 6 + 1 = 7 ~ The asymptote is y = 6. The graph goes up. | through (0, 7), asymptote y = 6, going up | !V('6 + 10^(x/2)',x=0)==7
+e | At x = 0: y = 100 + 10 = 110 ~ When x is very big, e^(−x) is nearly 0, so the asymptote is y = 10. ~ The graph goes down. | through (0, 110), asymptote y = 10, going down | !V('100e^(−x) + 10',x=0)==110
+@f01-Book-Ch1p11-3
+i: ln(…) needs the bracket to be more than 0. The asymptote is where the bracket is 0. The graph y = ln(…) crosses the x-axis where the bracket is 1.
+a | Bracket = 0: x = −1 is the asymptote. ~ Bracket = 1: x = 0, so it goes through (0, 0). | asymptote x = −1, through (0, 0) | !V('ln(x + 1)',x=0)==0
+b | The asymptote is x = 0. ~ 2 ln x = 0 when x = 1. It does not cross the y-axis. ~ It is y = ln x stretched by 2 up and down. | asymptote x = 0, through (1, 0) | !V('2 ln x',x=1)==0
+c | The asymptote is x = 0. ~ 2x = 1, so x = 1/2. It does not cross the y-axis. | asymptote x = 0, through (1/2, 0) | !V('ln(2x)',x=.5)==0
+d | 4 − x = 0: x = 4 is the asymptote. The graph is on the left of it. ~ 4 − x = 1: x = 3, so it goes through (3, 0). ~ At x = 0: y = ln 4 = 1.39 | asymptote x = 4, through (3, 0) and (0, 1.39) | !V('ln(4 − x)',x=3)==0 and near(V('ln 4'),1.39,.005)
+e | x + 2 = 0: x = −2 is the asymptote. ~ At x = 0: y = 4 + ln 2 = 4.69 ~ At y = 0: ln(x + 2) = −4, so x = e^(−4) − 2 = −1.98 | asymptote x = −2, through (0, 4.69) and (−1.98, 0) | !near(V('4 + ln 2'),4.69,.005) and near(V('4 + ln(x + 2)',x=V('e^(−4) − 2')),0)
+@f01-Book-Ch1p13-1
+i: the graph is y = ln x. In (c), draw the line y = 0.5 and read x. In (d), change the equation so that one side is ln x. The other side is the line to draw.
+n: The picture shows only parts (c) and (d) of this question.
+c | Draw the line y = 0.5. Go down from where it meets the graph and read x. ~ Check with a calculator: x = e^(0.5) = 1.65, so an answer of 1.6 or 1.7 from a graph is good. | x = 1.6 | !abs(roots('ln x − 0.5',.01,9)[0]-1.6)<.06
+d | Take ln of both sides: ln x = x − 2 ~ So draw the line y = x − 2 on the same axes. ~ The line meets the graph at x = 3.1, so x = 3 to 1 significant figure. ~ If your graph starts very near 0, you also see the line meet it at about x = 0.2. | x = 3 | !(lambda R:len(R)==2 and abs(R[0]-.2)<.05 and abs(R[1]-3.1)<.05)(roots('x − e^(x − 2)',-5,9))
+@f01-Book-Ch1p14-1
+i: draw the graph first. Then change each equation until one side is the same as your graph. The other side is the line to draw.
+n: The table for question 3 is not in the picture, so question 3 has only the method.
+Q1a | Make a table: x = 0 gives y = 5, x = 2 gives y = 3.74, x = 4 gives y = 3.27, x = 6 gives y = 3.10 ~ Plot the points and join them with a smooth curve. It goes down towards y = 3. | curve from (0, 5) down to (6, 3.10) | !all(near(V('3 + 2e^(−x/2)',x=a),b,.0051) for a,b in ((0,5),(2,3.74),(4,3.27),(6,3.10)))
+Q1b | Make the left side the same as the graph: multiply by 2 and add 3. ~ 3 + 2e^(−x/2) = 3 + 2 × 0.5 = 4 ~ Draw the line y = 4. It meets the curve at x = 1.4. | x = 1.4 | 0:e^(−x/2) − 0.5@0,6
+Q1c | Divide by −2: −x/2 = ln((x − 2)/2) ~ Take e of both sides: e^(−x/2) = (x − 2)/2 ~ Multiply by 2: 2e^(−x/2) = x − 2 ~ Add 3: 3 + 2e^(−x/2) = x + 1 ~ Draw the line y = x + 1. It meets the curve at x = 2.6. | x = 2.6 | 0:x + 2 ln((x − 2)/2)@2.0001,6
+Q2a | Make a table: x = −1 gives y = 2.12, x = 0 gives y = 2.33, x = 1 gives y = 2.91, x = 2 gives y = 4.46, x = 3 gives y = 8.70 ~ Plot the points and join them with a smooth curve. | curve from (−1, 2.12) up to (3, 8.70) | !all(near(V('2 + (1/3)e^x',x=a),b,.0051) for a,b in ((-1,2.12),(0,2.33),(1,2.91),(2,4.46),(3,8.70)))
+Q2b | Divide by 3 and add 2: 2 + (1/3)eˣ = 4 + 2 = 6 ~ Draw the line y = 6. It meets the curve at x = 2.5. | x = 2.5 | 0:e^x − 12@-1,3
+Q2c | Take e of both sides: eˣ = 6 − 6x ~ Divide by 3: (1/3)eˣ = 2 − 2x ~ Add 2: 2 + (1/3)eˣ = 4 − 2x ~ Draw the line y = 4 − 2x. It meets the curve at x = 0.67. An answer near 0.7 is good. | x = 0.67 | 0:x − ln(6 − 6x)@-1,0.9999
+Q3a | Put each x from the table in y = 5 sin 2x − 2 cos x. ~ Round each y to 2 decimal places. ~ Example: x = 0 gives y = 0 − 2 = −2 ~ Check first if the table has degrees or radians, and set your calculator to match. | put each x of the table in y = 5 sin 2x − 2 cos x | !V('5 sin(2x) − 2 cos x',x=0)==-2
+@f01-Book-Ch1p15-1
+i: aᵇ = c is the same as log to the base a of c = b. The base stays the base, and the power becomes the answer of the log.
+a | The base is 4 and the power is 3. | log₄64 = 3 | !near(V('log₄64'),3)
+b | The base is 5 and the power is −2. | log₅(1/25) = −2 | !near(V('log₅(1/25)'),-2)
+c | The base is 8 and the power is 6. | log₈262 144 = 6 | !near(V('log₈(262144)'),6)
+d | The base is 3 and the power is x. ~ (Here x = 2, because 3² = 9.) | log₃9 = x | !near(V('log₃9'),2)
+e | The base is 8 and the power is x. ~ (Here x = 0, because 8⁰ = 1.) | log₈1 = x | !V('log₈1')==0
+f | The base is 2 and the power is x. ~ (Here x = −2, because 2⁻² = 1/4.) | log₂(1/4) = x | !near(V('log₂(1/4)'),-2)
+@f01-Book-Ch1p15-2
+i: log to the base a of c = b means aᵇ = c. The small number is the base. The answer of the log is the power.
+n: Part (f) has a printing mistake in the book. lg means log to the base 10, and lg 0.01 = −2.
+a | Base 3, power 4. | 3⁴ = 81 | !V('3⁴')==81
+b | Base 3, power 6. | 3⁶ = 729 | !V('3⁶')==729
+c | Base 5, power 4. | 5⁴ = 625 | !V('5⁴')==625
+d | Base 16, power 1/2. | 16^(1/2) = 4 | !V('16^(1/2)')==4
+e | Base 3, power −3. | 3⁻³ = 1/27 | !near(V('3⁻³'),1/27)
+f | lg has base 10. The power is −2. | 10⁻² = 0.01 | !near(V('10⁻²'),.01) and near(V('lg 0.01'),-2)
+@f01-Book-Ch1p15-3
+i: ask: which power of the base gives this number? That power is the answer.
+a | 2² = 4 | 2 | =log₂4
+b | 3³ = 27 | 3 | =log₃27
+c | 3⁴ = 81 | 4 | =log₃81
+d | 5⁴ = 625 | 4 | =log₅625
+e | 125 = 5³, so 1/125 = 5⁻³ | −3 | =log₅(1/125)
+f | lg has base 10, and √10 = 10^(1/2) | 1/2 | =lg √10
+g | √27 = (3³)^(1/2) = 3^(3/2) | 3/2 | =log₃√27
+h | The fifth root of 3 is 3^(1/5). | 1/5 | =log₃(3^(1/5))
+@f01-Book-Ch1p15-4
+i: write each log as a power first. Then find x.
+a | x = 3⁴ = 81 | x = 81 | !near(V('log₃81'),4)
+b | x = 6³ = 216 | x = 216 | !near(V('log₆216'),3)
+c | x³ = 64 ~ x = ∛64 = 4 | x = 4 | !near(V('log₄64'),3)
+d | x^(4/3) = 16 ~ Take the power 3/4 of both sides: x = 16^(3/4) ~ The fourth root of 16 is 2, and 2³ = 8 | x = 8 | !near(V('8^(4/3)'),16)
+e | x^(2/3) = 64 ~ Take the power 3/2 of both sides: x = 64^(3/2) ~ √64 = 8, and 8³ = 512 | x = 512 | !near(V('512^(2/3)'),64)
+@f01-Book-Ch1p15-5
+i: lg is the log button on the calculator (base 10). If the number is less than 1, its lg is negative.
+a | lg 20 = 1.3010 | 1.30 (3 s.f.) | !near(V('lg 20'),1.30,.005)
+b | lg 14 = 1.1461 | 1.15 (3 s.f.) | !near(V('lg 14'),1.15,.005)
+c | lg 0.25 = −0.6021 | −0.602 (3 s.f.) | !near(V('lg 0.25'),-.602,.0005)
+d | lg 0.3 = −0.5229 | −0.523 (3 s.f.) | !near(V('lg 0.3'),-.523,.0005)
+e | lg 54.6 = 1.7372 | 1.74 (3 s.f.) | !near(V('lg 54.6'),1.74,.005)
+@f01-Book-Ch1p17-1
+i: use the laws of logs: log a + log b = log(ab), log a − log b = log(a/b), and n log a = log(aⁿ). Move the number in front to the power first.
+n: Part (d) has a printing mistake in the book: the last log has base 5. A single log needs the same base, so we use base 4 for all three.
+a | Add means multiply: 8 × 8 = 64 ~ log₄64 = 3, because 4³ = 64 | log₄64 = 3 | !near(V('log₄8 + log₄8'),3)
+b | 3 × 2 = 6 | log₉6 | =log₉3 + log₉2
+c | 27 × 3 = 81 | log₅81 | =log₅27 + log₅3
+d | Add means multiply: 24 × 15 = 360 ~ Subtract means divide: 360 ÷ 3 = 120 | log₄120 | =log₄24 + log₄15 − log₄3
+e | 81 = 9², so log₆81 = 2 log₆9 ~ 10 log₆81 = 20 log₆9 ~ 2 log₆9 − 20 log₆9 = −18 log₆9 ~ Move −18 to the power. (9⁻¹⁸ is the same as 3⁻³⁶.) | log₆(9⁻¹⁸) | =2 log₆9 − 10 log₆81
+f | (1/2) log₂25 = log₂(25^(1/2)) = log₂5 ~ 2 log₂3 = log₂9 ~ 5 × 9 = 45 | log₂45 | =(1/2)log₂25 + 2 log₂3
+g | 3 log₈5 = log₈125 ~ 25 × 10 ÷ 125 = 2 ~ log₈2 = 1/3, because the cube root of 8 is 2 | log₈2 = 1/3 | !near(V('log₈25 + log₈(10) − 3 log₈5'),1/3) and near(V('log₈2'),1/3)
+h | 2 log 3 = log 9 and 4 log 2 = log 16 (all with base 12) ~ 9 × 16 = 144 ~ 12² = 144, so the log is 2. | log₁₂144 = 2 | !near(2*math.log(3,12)+4*math.log(2,12),2)
+i | 2 lg 20 = lg 400 ~ lg 5 + lg 8 = lg 40 ~ 400 ÷ 40 = 10, and lg 10 = 1 | lg 10 = 1 | !near(V('2 lg 20 − (lg 5 + lg 8)'),1)
+@f01-Book-Ch1p17-2
+i: multiply becomes +, divide becomes −, and a power comes down in front. A square root is the power 1/2.
+a | logₐ(x⁴) + logₐ(y³) + logₐz ~ Bring the powers down. | 4 logₐx + 3 logₐy + logₐz | =logₐ(x⁴y³z)
+b | logₐ(x⁶) − logₐ(y³) ~ Bring the powers down. | 6 logₐx − 3 logₐy | =logₐ(x⁶/y³)
+c | (xz)² = x²z² ~ logₐ(x²) + logₐ(z²) | 2 logₐx + 2 logₐz | =logₐ((xz)²)
+d | logₐ1 − logₐ(xyz), and logₐ1 = 0 ~ Every letter is on the bottom, so every sign is −. | −logₐx − logₐy − logₐz | =logₐ(1/(xyz))
+e | The root is the power 1/2: (1/2)logₐ(xy) | (1/2)logₐx + (1/2)logₐy | =logₐ√(xy)
+f | (1/2)logₐ(x⁴y²z³) ~ Half of each power: 4 ÷ 2 = 2, 2 ÷ 2 = 1, 3 ÷ 2 = 3/2 | 2 logₐx + logₐy + (3/2)logₐz | =logₐ√(x⁴y²z³)
+g | Top: (1/2)logₐ(x³y⁷) = (3/2)logₐx + (7/2)logₐy ~ Bottom: take away 3 logₐz | (3/2)logₐx + (7/2)logₐy − 3 logₐz | =logₐ(√(x³y⁷)/z³)
+@f01-Book-Ch1p18-1
+i: change the base: the log of b to the base a is lg b ÷ lg a. Then use the calculator.
+a | lg 785 ÷ lg 8 = 3.2055 | 3.21 | =log₈785
+b | lg 15 ÷ lg 5 = 1.6826 | 1.68 | =log₅15
+c | lg 32 ÷ lg 6 = 1.9343 | 1.93 | =log₆32
+d | lg 4 ÷ lg 12 = 0.5579 | 0.558 | =lg 4 ÷ lg 12
+e | lg(1/7) ÷ lg 15 = −0.7186 | −0.719 | =lg(1/7) ÷ lg 15
+@f01-Book-Ch1p18-2
+i: x is in the power. Take lg of both sides, bring the power down, then divide.
+a | x lg 6 = lg 15 ~ x = lg 15 ÷ lg 6 = 1.5114 | x = 1.51 | 0:6^x − 15@-9,9
+b | x lg 9 = lg 751 ~ x = lg 751 ÷ lg 9 = 3.0135 | x = 3.01 | 0:9^x − 751@-9,9
+c | x lg 15 = lg 3 ~ x = lg 3 ÷ lg 15 = 0.4057 | x = 0.406 | 0:15^x − 3@-9,9
+d | x lg 3 = lg 17.3 ~ x = lg 17.3 ÷ lg 3 = 2.5949 | x = 2.59 | 0:3^x − 17.3@-9,9
+e | 2x lg 3 = lg 25 ~ 2x = lg 25 ÷ lg 3 = 2.9299 ~ x = 2.9299 ÷ 2 = 1.4650 | x = 1.46 | 0:3^(2x) − 25@-9,9
+f | 64 = 4³, so 3x = 3 ~ x = 1 | x = 1 | 0:4^(3x) − 64@-5,5
+g | 3x lg 7 = lg 152 ~ 3x = lg 152 ÷ lg 7 = 2.5818 ~ x = 2.5818 ÷ 3 = 0.8606 | x = 0.861 | 0:7^(3x) − 152@-5,5
+@f01-Book-Ch1p18-3
+i: the bases are swapped, so use: the log of a to the base x is 1 ÷ (the log of x to the base a). Call the log L. You get an equation in L.
+a | Let L = log₂x. Then the log of 2 to the base x is 1/L. ~ L = 8 + 9/L ~ Multiply by L: L² − 8L − 9 = 0 ~ (L − 9)(L + 1) = 0, so L = 9 or L = −1 ~ x = 2⁹ = 512 or x = 2⁻¹ = 0.5 | x = 512 or x = 0.5 | 0:log₂x − 8 − 9 ÷ log₂x@0.01,700
+b | Let L = log₆x. ~ L + 3/L = 4 ~ Multiply by L: L² − 4L + 3 = 0 ~ (L − 1)(L − 3) = 0, so L = 1 or L = 3 ~ x = 6¹ = 6 or x = 6³ = 216 | x = 6 or x = 216 | 0:log₆x + 3 ÷ log₆x − 4@0.01,400
+c | Let L = lg x. ~ L + 5/L = −6 ~ Multiply by L: L² + 6L + 5 = 0 ~ (L + 1)(L + 5) = 0, so L = −1 or L = −5 ~ x = 10⁻¹ = 0.1 or x = 10⁻⁵ = 0.00001 | x = 0.1 or x = 0.00001 | !all(near(V('lg x + 5 ÷ lg x',x=a),-6) for a in (.1,.00001)) and len(roots('L + 5/L + 6',-9,-.01))==2
+d | log₄x = log₂x ÷ log₂4 = (1/2)log₂x ~ Let L = log₂x: L + (1/2)L = 2 ~ (3/2)L = 2, so L = 4/3 ~ x = 2^(4/3) = 2.5198 | x = 2.52 | 0:log₂x + log₄x − 2@0.01,50

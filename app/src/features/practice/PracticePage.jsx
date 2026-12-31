@@ -181,7 +181,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
   useEffect(() => { loadHelp().then((d) => setQhAll(d.qhelp || {})).catch(() => setQhAll({})); }, []);
   const solSteps = q && qhAll && qhAll[q.k] ? qhAll[q.k].e : null;
   const qImg = useQuestionImage(q, 'q', !!q);
-  const msImg = useQuestionImage(q, 'ms', !!(q && st && st.shown));
+  const msImg = useQuestionImage(q, 'ms', !!(q && !book && st && st.shown));
   const narrow = boxW && boxW < 600;
   const zq = zoom || 1;
   const zms = zoom || (narrow ? 2.3 : 1);
@@ -312,7 +312,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
               <div className="flex flex-wrap gap-2 mb-2.5">
                 {unlocked && <Tab on={st.view === 'q'} onClick={() => patch({ view: 'q' })}>Question</Tab>}
                 {qImg.url && <button onClick={() => setPen(true)} className="btn btn-sm" style={{ background: '#fff', color: S.accent, border: '2px solid ' + S.accent, fontWeight: 700 }}><IconPencil size={16} /> {st.ink ? 'My writing' : 'Write with a pen'}</button>}
-                {unlocked && <Tab on={st.view === 'ms'} onClick={() => patch({ view: 'ms' })}>Mark scheme</Tab>}
+                {unlocked && !book && <Tab on={st.view === 'ms'} onClick={() => patch({ view: 'ms' })}>Mark scheme</Tab>}
                 {solSteps && unlocked && <Tab on={st.view === 'sol'} onClick={() => patch({ view: 'sol' })}>Step-by-step solution</Tab>}
                 {st.view !== 'sol' && (
                   <div className="flex gap-1.5" style={{ marginLeft: 'auto' }}>
@@ -359,8 +359,19 @@ export function PracticePage({ sid0, tc0, key0 }) {
                       <input type="checkbox" checked={st.paper} onChange={(e) => patch({ paper: e.target.checked })} style={{ width: 17, height: 17 }} /> I worked it out on paper (graph, drawing or long working)
                     </label>
                   )}
-                  {book ? (
-                    <div className="muted text-[13px] font-semibold mt-3">Book question: no mark scheme. Check your answer in the back of your book or ask your teacher, then rate how it went.</div>
+                  {book && !classTask ? (
+                    solSteps ? (
+                      <>
+                        {st.shown ? (
+                          <button onClick={() => patch({ view: st.view === 'sol' ? 'q' : 'sol' })} className="btn btn-secondary btn-lg w-full mt-3">{st.view === 'sol' ? '← Back to the question' : 'View the solution'}</button>
+                        ) : (
+                          <button disabled={!hasAnswer} onClick={() => patch({ shown: true, view: 'sol' })} className="btn btn-lg w-full mt-3" style={{ background: S.accent, color: S.ink }}>{hasAnswer ? 'Show the solution' : 'Write your answer first'}</button>
+                        )}
+                        <div className="muted text-[13px] font-semibold mt-2">Compare your answer with the solution, then rate how it went.</div>
+                      </>
+                    ) : (
+                      <div className="muted text-[13px] font-semibold mt-3">Book question: no solution here yet. Check your answer in the back of your book or ask your teacher, then rate how it went.</div>
+                    )
                   ) : st.shown ? (
                     <button onClick={() => patch({ view: st.view === 'ms' ? 'q' : 'ms' })} className="btn btn-secondary btn-lg w-full mt-3">{st.view === 'ms' ? '← Back to the question' : 'View the mark scheme'}</button>
                   ) : (

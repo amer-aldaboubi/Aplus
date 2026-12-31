@@ -1,0 +1,106 @@
+@f06-Book-Ch6p98-1
+i: take the row of Pascal’s triangle with the same power. The power of the first number goes down and the power of x goes up.
+a | Row 3 of Pascal’s triangle: 1, 3, 3, 1 ~ Term 1: 3³ = 27 ~ Term 2: 3 × 3² × (x) = 27x ~ Term 3: 3 × 3 × (x)² = 9x² | 27 + 27x + 9x² + x³ | =(3 + x)^3
+b | Row 3 of Pascal’s triangle: 1, 3, 3, 1 ~ Term 1: 5³ = 125 ~ Term 2: 3 × 5² × (2x) = 150x ~ Term 3: 3 × 5 × (2x)² = 60x² | 125 + 150x + 60x² + 8x³ | =(5 + 2x)^3
+c | Row 4 of Pascal’s triangle: 1, 4, 6, 4, 1 ~ Term 1: 2⁴ = 16 ~ Term 2: 4 × 2³ × (x) = 32x ~ Term 3: 6 × 2² × (x)² = 24x² ~ Term 4: 4 × 2 × (x)³ = 8x³ | 16 + 32x + 24x² + 8x³ + x⁴ | =(2 + x)^4
+
+@f06-Book-Ch6p98-2
+i: find only the term with x³. Use the binomial number for 3, and remember to cube the number in front of x.
+a | The term with x³: choosing 3 from 7 gives 35 ~ 35 × 5⁴ × (x)³ = 21875x³ | 21875 | !(lambda s,x:s.Poly(((5)+(1)*x)**7,x).coeff_monomial(x**3)==21875)(__import__("sympy"),__import__("sympy").Symbol("x"))
+b | The term with x³: choosing 3 from 5 gives 10 ~ 10 × 6² × (3x)³ = 9720x³ | 9720 | !(lambda s,x:s.Poly(((6)+(3)*x)**5,x).coeff_monomial(x**3)==9720)(__import__("sympy"),__import__("sympy").Symbol("x"))
+
+@f06-Book-Ch6p99-1
+i: use the binomial numbers for the power. Put brackets around the whole term, so that the number in front also gets the power.
+a | Row 3 of Pascal’s triangle: 1, 3, 3, 1 ~ Term 1: (3x)³ = 27x³ ~ Term 2: 3 × (3x)² × (y) = 27x²y ~ Term 3: 3 × (3x) × (y)² = 9xy² | 27x³ + 27x²y + 9xy² + y³ | =(3x + y)^3
+b | Row 4 of Pascal’s triangle: 1, 4, 6, 4, 1 ~ Term 2: 4 × (m)³ × (−n) = −4m³n ~ Term 3: 6 × (m)² × (−n)² = 6m²n² ~ Term 4: 4 × (m) × (−n)³ = −4mn³ | m⁴ − 4m³n + 6m²n² − 4mn³ + n⁴ | =(m − n)^4
+c | Row 3 of Pascal’s triangle: 1, 3, 3, 1 ~ Term 2: 3 × (3x) = 9x ~ Term 3: 3 × (3x)² = 27x² | 1 + 9x + 27x² + 27x³ | =(1 + 3x)^3
+d | Row 4 of Pascal’s triangle: 1, 4, 6, 4, 1 ~ Term 2: 4 × ((1/4)y) = y ~ Term 3: 6 × ((1/4)y)² = (3/8)y² ~ Term 4: 4 × ((1/4)y)³ = (1/16)y³ | 1 + y + (3/8)y² + (1/16)y³ + (1/256)y⁴ | =(1 + (1/4)y)^4
+e | Row 3 of Pascal’s triangle: 1, 3, 3, 1 ~ Term 1: (3y)³ = 27y³ ~ Term 2: 3 × (3y)² × (4x) = 108y²x ~ Term 3: 3 × (3y) × (4x)² = 144yx² | 27y³ + 108y²x + 144yx² + 64x³ | =(3y + 4x)^3
+
+@f06-Book-Ch6p99-2
+i: find only the term with x⁴. Use the binomial number for 4.
+a | The term with x⁴: choosing 4 from 6 gives 15 ~ 15 × 6² × (3x)⁴ = 43740x⁴ | 43740x⁴ | !(lambda s,x:s.Poly(((6)+(3)*x)**6,x).coeff_monomial(x**4)==43740)(__import__("sympy"),__import__("sympy").Symbol("x"))
+b | The term with x⁴: choosing 4 from 7 gives 35 ~ 35 × 4³ × (5x)⁴ = 1400000x⁴ | 1400000x⁴ | !(lambda s,x:s.Poly(((4)+(5)*x)**7,x).coeff_monomial(x**4)==1400000)(__import__("sympy"),__import__("sympy").Symbol("x"))
+c | The term with x⁴: choosing 4 from 21 gives 5985 ~ 5985 × (x)⁴ = 5985x⁴ | 5985x⁴ | !(lambda s,x:s.Poly(((1)+(1)*x)**21,x).coeff_monomial(x**4)==5985)(__import__("sympy"),__import__("sympy").Symbol("x"))
+d | The term with x⁴: choosing 4 from 30 gives 27405 ~ 27405 × (−x)⁴ = 27405x⁴ | 27405x⁴ | !(lambda s,x:s.Poly(((1)+(-1)*x)**30,x).coeff_monomial(x**4)==27405)(__import__("sympy"),__import__("sympy").Symbol("x"))
+
+@f06-Book-Ch6p99-3
+i: start with the number term, then go up in powers of x. Take the first four terms.
+n: We write the terms with the powers of x going up. In part (a) the whole expansion is 81x⁴ + 108x³ + 54x² + 12x + 1.
+a | Row 4 of Pascal’s triangle: 1, 4, 6, 4, 1 ~ Term 2: 4 × (3x) = 12x ~ Term 3: 6 × (3x)² = 54x² ~ Term 4: 4 × (3x)³ = 108x³ | 1 + 12x + 54x² + 108x³ | !(lambda h:abs(V("(1 + 3x)^4",x=h)-V("1 + 12x + 54x² + 108x³",x=h))<abs(V("(1 + 3x)^4",x=0))*2e-9 and abs(V("(1 + 3x)^4",x=0.1)-V("1 + 12x + 54x² + 108x³",x=.1))<abs(V("108"))*.1**3*3)(.0005)
+b | Term 2: 7 × (−(1/4)y) = −(7/4)y ~ Term 3: 21 × (−(1/4)y)² = (21/16)y² ~ Term 4: 35 × (−(1/4)y)³ = −(35/64)y³ | 1 − (7/4)y + (21/16)y² − (35/64)y³ | !(lambda h:abs(V("(1 − (1/4)y)^7",y=h)-V("1 − (7/4)y + (21/16)y² − (35/64)y³",y=h))<abs(V("(1 − (1/4)y)^7",y=0))*2e-9 and abs(V("(1 − (1/4)y)^7",y=0.1)-V("1 − (7/4)y + (21/16)y² − (35/64)y³",y=.1))<abs(V("(35/64)"))*.1**3*3)(.0005)
+c | Row 3 of Pascal’s triangle: 1, 3, 3, 1 ~ Term 1: 7³ = 343 ~ Term 2: 3 × 7² × (−b) = −147b ~ Term 3: 3 × 7 × (−b)² = 21b² | 343 − 147b + 21b² − b³ | =(7 − b)^3
+d | Let the number come first: (2 + 3x²)¹⁰ ~ Term 1: 2¹⁰ = 1024 ~ Term 2: 10 × 2⁹ × (3x²) = 15360x² ~ Term 3: 45 × 2⁸ × (3x²)² = 103680x⁴ ~ Term 4: 120 × 2⁷ × (3x²)³ = 414720x⁶ | 1024 + 15360x² + 103680x⁴ + 414720x⁶ | !(lambda s,x:[s.Poly((3*x**2+2)**10,x).coeff_monomial(x**k) for k in (0,2,4,6)]==[1024,15360,103680,414720])(__import__("sympy"),__import__("sympy").Symbol("x"))
+
+@f06-Book-Ch6p99-4
+i: the x² term of (1 + (2/5)x)ⁿ is n(n − 1)/2 × ((2/5)x)².
+a | n(n − 1)/2 × 4/25 = 1.6 ~ n(n − 1) = 1.6 × 25/2 = 20 ~ 5 × 4 = 20 | n = 5 | !V("n(n − 1)/2 × 4/25",n=5)==1.6
+b | The binomial number for x⁴ is 5. ~ 5 × (2/5)⁴ = 5 × 16/625 = 16/125 | 16/125 = 0.128 | !near(5*.4**4,.128)
+
+@f06-Book-Ch6p101-1
+i: use (1 + y)ⁿ = 1 + ny + n(n − 1)/2 y² + n(n − 1)(n − 2)/6 y³ + … Put the whole x term in place of y.
+a | Term 2: 9 × (x) = 9x ~ Term 3: 36 × (x)² = 36x² ~ Term 4: 84 × (x)³ = 84x³ | 1 + 9x + 36x² + 84x³ | !(lambda h:abs(V("(1 + x)^9",x=h)-V("1 + 9x + 36x² + 84x³",x=h))<abs(V("(1 + x)^9",x=0))*2e-9 and abs(V("(1 + x)^9",x=0.1)-V("1 + 9x + 36x² + 84x³",x=.1))<abs(V("84"))*.1**3*3)(.0005)
+b | Row 5 of Pascal’s triangle: 1, 5, 10, 10, 5, 1 ~ Term 2: 5 × (−3y) = −15y ~ Term 3: 10 × (−3y)² = 90y² ~ Term 4: 10 × (−3y)³ = −270y³ | 1 − 15y + 90y² − 270y³ | !(lambda h:abs(V("(1 − 3y)^5",y=h)-V("1 − 15y + 90y² − 270y³",y=h))<abs(V("(1 − 3y)^5",y=0))*2e-9 and abs(V("(1 − 3y)^5",y=0.1)-V("1 − 15y + 90y² − 270y³",y=.1))<abs(V("270"))*.1**3*3)(.0005)
+c | Term 2: 7 × (4x) = 28x ~ Term 3: 21 × (4x)² = 336x² ~ Term 4: 35 × (4x)³ = 2240x³ | 1 + 28x + 336x² + 2240x³ | !(lambda h:abs(V("(1 + 4x)^7",x=h)-V("1 + 28x + 336x² + 2240x³",x=h))<abs(V("(1 + 4x)^7",x=0))*2e-9 and abs(V("(1 + 4x)^7",x=0.1)-V("1 + 28x + 336x² + 2240x³",x=.1))<abs(V("2240"))*.1**3*3)(.0005)
+d | Term 2: 9 × ((1/2)x) = (9/2)x ~ Term 3: 36 × ((1/2)x)² = 9x² ~ Term 4: 84 × ((1/2)x)³ = (21/2)x³ | 1 + (9/2)x + 9x² + (21/2)x³ | !(lambda h:abs(V("(1 + x/2)^9",x=h)-V("1 + (9/2)x + 9x² + (21/2)x³",x=h))<abs(V("(1 + x/2)^9",x=0))*2e-9 and abs(V("(1 + x/2)^9",x=0.1)-V("1 + (9/2)x + 9x² + (21/2)x³",x=.1))<abs(V("(21/2)"))*.1**3*3)(.0005)
+e | Term 2: 7 × (−3x) = −21x ~ Term 3: 21 × (−3x)² = 189x² ~ Term 4: 35 × (−3x)³ = −945x³ | 1 − 21x + 189x² − 945x³ | !(lambda h:abs(V("(1 − 3x)^7",x=h)-V("1 − 21x + 189x² − 945x³",x=h))<abs(V("(1 − 3x)^7",x=0))*2e-9 and abs(V("(1 − 3x)^7",x=0.1)-V("1 − 21x + 189x² − 945x³",x=.1))<abs(V("945"))*.1**3*3)(.0005)
+f | Row 6 of Pascal’s triangle: 1, 6, 15, 20, 15, 6, 1 ~ Term 2: 6 × (−(1/3)x) = −2x ~ Term 3: 15 × (−(1/3)x)² = (5/3)x² ~ Term 4: 20 × (−(1/3)x)³ = −(20/27)x³ | 1 − 2x + (5/3)x² − (20/27)x³ | !(lambda h:abs(V("(1 − (1/3)x)^6",x=h)-V("1 − 2x + (5/3)x² − (20/27)x³",x=h))<abs(V("(1 − (1/3)x)^6",x=0))*2e-9 and abs(V("(1 − (1/3)x)^6",x=0.1)-V("1 − 2x + (5/3)x² − (20/27)x³",x=.1))<abs(V("(20/27)"))*.1**3*3)(.0005)
+g | Row 6 of Pascal’s triangle: 1, 6, 15, 20, 15, 6, 1 ~ Term 2: 6 × (−(1/4)x) = −(3/2)x ~ Term 3: 15 × (−(1/4)x)² = (15/16)x² ~ Term 4: 20 × (−(1/4)x)³ = −(5/16)x³ | 1 − (3/2)x + (15/16)x² − (5/16)x³ | !(lambda h:abs(V("(1 − x/4)^6",x=h)-V("1 − (3/2)x + (15/16)x² − (5/16)x³",x=h))<abs(V("(1 − x/4)^6",x=0))*2e-9 and abs(V("(1 − x/4)^6",x=0.1)-V("1 − (3/2)x + (15/16)x² − (5/16)x³",x=.1))<abs(V("(5/16)"))*.1**3*3)(.0005)
+
+@f06-Book-Ch6p101-2
+i: the coefficient of x is (the power) × (the number in front of x).
+n: With q > 0 the coefficient of x is negative. So the number 40 in the book must be −40.
+a | The coefficient of x is −5q. ~ −5q = −40, so q = 8 | q = 8 | !-5*8==-40
+b | 8 × 7/2 = 28 ~ 28 × (−5)² = 28 × 25 = 700 | 700 | =28 × 25
+c | 8 × 7 × 6/6 = 56 ~ 56 × (−5)³ = 56 × (−125) = −7000 | −7000 | =56(−5)³
+
+@f06-Book-Ch6p101-3
+i: use (1 + y)ⁿ = 1 + ny + n(n − 1)/2 y² + n(n − 1)(n − 2)/6 y³ + … Put the whole x term in place of y.
+a | Term 2: 8 × (−x) = −8x ~ Term 3: 28 × (−x)² = 28x² ~ Term 4: 56 × (−x)³ = −56x³ | 1 − 8x + 28x² − 56x³ | !(lambda h:abs(V("(1 − x)^8",x=h)-V("1 − 8x + 28x² − 56x³",x=h))<abs(V("(1 − x)^8",x=0))*2e-9 and abs(V("(1 − x)^8",x=0.1)-V("1 − 8x + 28x² − 56x³",x=.1))<abs(V("56"))*.1**3*3)(.0005)
+b | 1 − x = 0.99, so x = 0.01 ~ 1 − 8 × 0.01 + 28 × 0.01² − 56 × 0.01³ ~ = 1 − 0.08 + 0.0028 − 0.000056 = 0.922744 | 0.9227 (4 d.p.) | !near(.99**8,.9227,.00005)
+
+@f06-Book-Ch6p101-4
+i: use (1 + y)ⁿ = 1 + ny + n(n − 1)/2 y² + n(n − 1)(n − 2)/6 y³ + … Put the whole x term in place of y.
+n: The book prints 1.02⁶ in part (b), but the expansion in part (a) has the power 8. So the question must be 1.02⁸.
+a | Term 2: 8 × ((1/8)x) = x ~ Term 3: 28 × ((1/8)x)² = (7/16)x² ~ Term 4: 56 × ((1/8)x)³ = (7/64)x³ | 1 + x + (7/16)x² + (7/64)x³ | !(lambda h:abs(V("(1 + x/8)^8",x=h)-V("1 + x + (7/16)x² + (7/64)x³",x=h))<abs(V("(1 + x/8)^8",x=0))*2e-9 and abs(V("(1 + x/8)^8",x=0.1)-V("1 + x + (7/16)x² + (7/64)x³",x=.1))<abs(V("(7/64)"))*.1**3*3)(.0005)
+b | 1 + x/8 = 1.02, so x = 0.16 ~ x² = 0.0256 and x³ = 0.004096 ~ 1 + 0.16 + (7/16) × 0.0256 + (7/64) × 0.004096 ~ = 1 + 0.16 + 0.0112 + 0.000448 = 1.171648 | 1.02⁸ = 1.1716 (4 d.p.) | !near(1.171648,1.02**8,.00002)
+
+@f06-Book-Ch6p101-5
+i: find only the term with x³. Use the binomial number for 3.
+a | The term with x³: choosing 3 from 6 gives 20 ~ 20 × (−x)³ = −20x³ | −20 | !(lambda s,x:s.Poly(((1)+(-1)*x)**6,x).coeff_monomial(x**3)==-20)(__import__("sympy"),__import__("sympy").Symbol("x"))
+b | The term with x³: choosing 3 from 9 gives 84 ~ 84 × (x)³ = 84x³ | 84 | !(lambda s,x:s.Poly(((1)+(1)*x)**9,x).coeff_monomial(x**3)==84)(__import__("sympy"),__import__("sympy").Symbol("x"))
+c | The term with x³: choosing 3 from 7 gives 35 ~ 35 × (2x)³ = 280x³ | 280 | !(lambda s,x:s.Poly(((1)+(2)*x)**7,x).coeff_monomial(x**3)==280)(__import__("sympy"),__import__("sympy").Symbol("x"))
+
+@f06-Book-Ch6p101-6
+i: the coefficient of x is (the power) × (the number in front of x).
+a | −(2/3)p = −4 ~ p = 4 × 3/2 = 6 | p = 6 | !near(-(2/3)*6,-4)
+b | 6 × 5/2 = 15 ~ 15 × (−2/3)² = 15 × 4/9 = 20/3 | 20/3 | =15(−2/3)²
+c | 6 × 5 × 4/6 = 20 ~ 20 × (−2/3)³ = 20 × (−8/27) = −160/27 | −160/27 | =20(−2/3)³
+
+@f06-Book-Ch6p103-1
+i: (1 + y)ⁿ = 1 + ny + n(n − 1)/2 y² + n(n − 1)(n − 2)/6 y³ + … When n is negative or a fraction, it works only when y is between −1 and 1.
+n: In part (c) we read the question as 1 over the square root of (4 + 6x).
+a | n = −3 and y = 2x ~ x term: (−3) × (2x) = −6x ~ x² term: ((−3) × (−4)/2) × (2x)² = 24x² ~ x³ term: ((−3) × (−4) × (−5)/6) × (2x)³ = −80x³ ~ It works when y is between −1 and 1: −1/2 < x < 1/2 | 1 − 6x + 24x² − 80x³ + …, valid for −1/2 < x < 1/2 | !abs(V("(1 + 2x)^(−3)",x=.001)-V("1 − 6x + 24x² − 80x³",x=.001))<2e-9 and abs(V("(1 + 2x)^(−3)",x=-.001)-V("1 − 6x + 24x² − 80x³",x=-.001))<2e-9
+b | Write it as (1 − 3x)⁻¹ ~ n = −1 and y = −3x ~ x term: (−1) × (−3x) = 3x ~ x² term: ((−1) × (−2)/2) × (−3x)² = 9x² ~ x³ term: ((−1) × (−2) × (−3)/6) × (−3x)³ = 27x³ ~ It works when y is between −1 and 1: −1/3 < x < 1/3 | 1 + 3x + 9x² + 27x³ + …, valid for −1/3 < x < 1/3 | !abs(V("1/(1 − 3x)",x=.001)-V("1 + 3x + 9x² + 27x³",x=.001))<2e-9 and abs(V("1/(1 − 3x)",x=-.001)-V("1 + 3x + 9x² + 27x³",x=-.001))<2e-9
+c | Write it as (4 + 6x)^(−1/2). Take out 4: 4^(−1/2) × (1 + (3/2)x)^(−1/2) ~ 4^(−1/2) = 1/2, so multiply every term by 1/2 at the end. ~ n = −1/2 and y = (3/2)x ~ x term: (−1/2) × ((3/2)x) = −(3/4)x ~ x² term: ((−1/2) × (−3/2)/2) × ((3/2)x)² = (27/32)x² ~ x³ term: ((−1/2) × (−3/2) × (−5/2)/6) × ((3/2)x)³ = −(135/128)x³ ~ It works when y is between −1 and 1: −2/3 < x < 2/3 | (1/2) − (3/8)x + (27/64)x² − (135/256)x³ + …, valid for −2/3 < x < 2/3 | !abs(V("1/√(4 + 6x)",x=.001)-V("(1/2) − (3/8)x + (27/64)x² − (135/256)x³",x=.001))<2e-9 and abs(V("1/√(4 + 6x)",x=-.001)-V("(1/2) − (3/8)x + (27/64)x² − (135/256)x³",x=-.001))<2e-9
+
+@f06-Book-Ch6p103-2
+i: (1 + y)ⁿ = 1 + ny + n(n − 1)/2 y² + n(n − 1)(n − 2)/6 y³ + … When n is negative or a fraction, it works only when y is between −1 and 1. Here you need only the x³ term.
+a | Write it as (1 + x)⁻¹ ~ n = −1 and y = x ~ x³ term: ((−1) × (−2) × (−3)/6) × (x)³ = −x³ ~ It works when y is between −1 and 1: −1 < x < 1 | −1, valid for −1 < x < 1 | !abs(V("1/(1 + x)",x=.001)-V("1 − x + x² − x³",x=.001))<2e-9 and near(V("−1"),-1.0)
+b | Write it as (1 + 2x)^(1/2) ~ n = 1/2 and y = 2x ~ x³ term: ((1/2) × (−1/2) × (−3/2)/6) × (2x)³ = (1/2)x³ ~ It works when y is between −1 and 1: −1/2 < x < 1/2 | 1/2, valid for −1/2 < x < 1/2 | !abs(V("√(1 + 2x)",x=.001)-V("1 + x − (1/2)x² + (1/2)x³",x=.001))<2e-9 and near(V("1/2"),0.5)
+c | Write it as (1 − 3x)⁻¹ ~ n = −1 and y = −3x ~ x³ term: ((−1) × (−2) × (−3)/6) × (−3x)³ = 27x³ ~ It works when y is between −1 and 1: −1/3 < x < 1/3 | 27, valid for −1/3 < x < 1/3 | !abs(V("1/(1 − 3x)",x=.001)-V("1 + 3x + 9x² + 27x³",x=.001))<2e-9 and near(V("27"),27.0)
+d | Write it as (1 − x)^(1/3) ~ n = 1/3 and y = −x ~ x³ term: ((1/3) × (−2/3) × (−5/3)/6) × (−x)³ = −(5/81)x³ ~ It works when y is between −1 and 1: −1 < x < 1 | −5/81, valid for −1 < x < 1 | !abs(V("(1 − x)^(1/3)",x=.001)-V("1 − (1/3)x − (1/9)x² − (5/81)x³",x=.001))<2e-9 and near(V("−5/81"),-0.06172839506172839)
+
+@f06-Book-Ch6p103-3
+i: (1 + y)ⁿ = 1 + ny + n(n − 1)/2 y² + n(n − 1)(n − 2)/6 y³ + … When n is negative or a fraction, it works only when y is between −1 and 1.
+a | n = −1 and y = 3x ~ x term: (−1) × (3x) = −3x ~ x² term: ((−1) × (−2)/2) × (3x)² = 9x² ~ x³ term: ((−1) × (−2) × (−3)/6) × (3x)³ = −27x³ | 1 − 3x + 9x² − 27x³ | !abs(V("1/(1 + 3x)",x=.001)-V("1 − 3x + 9x² − 27x³",x=.001))<2e-9
+b | (1 − x)/(1 + 3x) = (1 − x) × (1 − 3x + 9x² − 27x³) ~ x term: −3x − x = −4x ~ x² term: 9x² + 3x² = 12x² ~ x³ term: −27x³ − 9x³ = −36x³ | 1 − 4x + 12x² − 36x³ | !abs(V("(1 − x)/(1 + 3x)",x=.001)-V("1 − 4x + 12x² − 36x³",x=.001))<2e-9
+
+@f06-Book-Ch6p103-4
+i: n = −1/2. Write the x² coefficient with b in it and make it 24.
+- | n(n − 1)/2 = (−1/2)(−3/2)/2 = 3/8 ~ (3/8)b² = 24, so b² = 64 ~ b = 8 or b = −8 ~ x³: (−1/2)(−3/2)(−5/2)/6 = −5/16 ~ b = 8: (−5/16) × 512 = −160 ~ b = −8: (−5/16) × (−512) = 160 | b = 8 with x³ coefficient −160, or b = −8 with x³ coefficient 160 | !all(abs(V("(1 + b x)^(−1/2)",b=b,x=1e-3)-(1-b/2*1e-3+24e-6+c*1e-9))<2e-8 for b,c in ((8,-160),(-8,160)))
+
+@f06-Book-Ch6p103-5
+i: (1 + y)ⁿ = 1 + ny + n(n − 1)/2 y² + n(n − 1)(n − 2)/6 y³ + … When n is negative or a fraction, it works only when y is between −1 and 1.
+a | Write it as (1 + 6x)^(1/3) ~ n = 1/3 and y = 6x ~ x term: (1/3) × (6x) = 2x ~ x² term: ((1/3) × (−2/3)/2) × (6x)² = −4x² ~ x³ term: ((1/3) × (−2/3) × (−5/3)/6) × (6x)³ = (40/3)x³ | 1 + 2x − 4x² + (40/3)x³ | !abs(V("(1 + 6x)^(1/3)",x=.0005)-V("1 + 2x − 4x² + (40/3)x³",x=.0005))<2e-9
+b | x = 0.004: 1 + 6x = 1.024 ~ 1 + 0.008 − 4 × 0.004² + (40/3) × 0.004³ = 1.00793685 ~ 1.024 = 1024/1000 = 2 × 512/1000 ~ The cube root of 512 is 8 and the cube root of 1000 is 10. So ∛1.024 = (8/10)∛2 ~ ∛2 = 1.00793685 × 10/8 = 1.25992107 (keep all the digits) ~ The calculator gives ∛2 = 1.25992105 | about 1.259921; it is correct to 6 decimal places | !near(1.25*V("1 + 2x − 4x² + (40/3)x³",x=.004),2**(1/3),5e-8) and round(1.25*V("1 + 2x − 4x² + (40/3)x³",x=.004),6)==round(2**(1/3),6)
