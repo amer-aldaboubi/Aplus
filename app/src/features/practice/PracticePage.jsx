@@ -369,7 +369,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
                         )}
                         <div className="muted text-[13px] font-semibold mt-2">Compare your answer with the solution, then rate how it went.</div>
                       </>
-                    ) : (
+                    ) : qhAll && (
                       <div className="muted text-[13px] font-semibold mt-3">Book question: no solution here yet. Check your answer in the back of your book or ask your teacher, then rate how it went.</div>
                     )
                   ) : st.shown ? (
