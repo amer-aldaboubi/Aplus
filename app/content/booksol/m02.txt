@@ -31,10 +31,10 @@ Q3b | √245 = √49 × √5 = 7√5 ~ 14/(7√5) = 2/√5 ~ Multiply the top an
 Q3c | Open the bracket: e² − 4e√3 + 12 ~ Compare the √3 parts: 4e = 20, so e = 5 ~ Compare the numbers: f = e² + 12 = 25 + 12 = 37 | e = 5, f = 37 | !near(V("(5 − 2√3)²"),V("37 − 20√3"))
 @m02-Book-FR2p41-18
 i: simplify every root first: find the biggest square number inside it. Then add the same roots.
-Q4b | √125 = 5√5 and √80 = 4√5 ~ Top: 5√5 + 4√5 = 9√5 ~ Put 9 inside the root: 9√5 = √81 × √5 = √405 ~ √405/√3 = √135 | √135 | =(√125 + √80)/√3
-Q5a | √50 = 5√2, √128 = 8√2, √200 = 10√2 ~ 5√2 + 8√2 − 10√2 = 3√2 | n = 3 | !near(V("√50 + √128 − √200"),V("3√2"))
-Q5b | Cut the fraction into two parts: (5√a)/(10√a) + a/(10√a) ~ First part: 5/10 = 1/2 ~ Second part: a = √a × √a, so a/(10√a) = √a/10 | 1/2 + (1/10)√a | =(5√a + a)/(10√a)
+a | Let x = 0.3727272… ~ 10x = 3.727272… and 1000x = 372.7272… ~ Take away: 990x = 369 ~ x = 369/990. Cancel by 9: 41/110. This is what we had to show. | 41/110, shown | !near(.3+72/990,41/110)
+b | √125 = 5√5 and √80 = 4√5 ~ Top: 5√5 + 4√5 = 9√5 ~ Put 9 inside the root: 9√5 = √81 × √5 = √405 ~ √405/√3 = √135 | √135 | =(√125 + √80)/√3
 @m02-Book-FR2p42-19
 i: change the sign in the middle of the bottom. Multiply the top and the bottom by that. The roots on the bottom go.
-Q6b | Multiply the top and the bottom by 6 + 3√2 ~ Bottom: 6² − (3√2)² = 36 − 18 = 18 ~ Top: 2(6 + 3√2) = 12 + 6√2 ~ Cancel by 6: (12 + 6√2)/18 = (2 + √2)/3. This is what we had to show. | (2 + √2)/3, so a = 2 and b = 3 | !near(V("2/(6 − 3√2)"),V("(2 + √2)/3"))
-Q7 | Multiply the top and the bottom by √8 + 2 ~ Bottom: 8 − 4 = 4 ~ Top: √8(√8 + 2) = 8 + 2√8 = 8 + 4√2 ~ Divide by 4: 2 + √2. This is what we had to show. | 2 + √2, so n = 2 | !near(V("√8/(√8 − 2)"),V("2 + √2"))
+Q1a | Let x = 4.575757… ~ 100x = 457.5757… ~ Take away: 99x = 453 ~ x = 453/99. Cancel by 3: 151/33. 33 goes into 151 four times, with 19 left. So x is 4 and 19/33. This is what we had to show. | 4 and 19/33, shown | !near(4+57/99,4+19/33)
+Q1b | Multiply the top and the bottom by 6 + 3√2 ~ Bottom: 6² − (3√2)² = 36 − 18 = 18 ~ Top: 2(6 + 3√2) = 12 + 6√2 ~ Cancel by 6: (12 + 6√2)/18 = (2 + √2)/3. This is what we had to show. | (2 + √2)/3, so a = 2 and b = 3 | !near(V("2/(6 − 3√2)"),V("(2 + √2)/3"))
+Q2 | Multiply the top and the bottom by √8 + 2 ~ Bottom: 8 − 4 = 4 ~ Top: √8(√8 + 2) = 8 + 2√8 = 8 + 4√2 ~ Divide by 4: 2 + √2. This is what we had to show. | 2 + √2, so n = 2 | !near(V("√8/(√8 − 2)"),V("2 + √2"))

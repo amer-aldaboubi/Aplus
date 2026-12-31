@@ -46,55 +46,38 @@ Ex6:11 | 1 d.p.: keep 3.0, the next digit is 0, so no change. Write the 0 | 3.0 
 Ex6:12 | 1 d.p.: keep 9.0, the next digit is 9, so round up | 9.1 | !near(9.09,9.1,.05)
 @m01-Book-FR1p12-5
 i: work out the top and the bottom separately, then divide. Write all the digits first. Round only at the end.
-Q1a | Top: 56² + √983 = 3136 + 31.35283 = 3167.35283 ~ Bottom: 42.6 − 28.9 = 13.7 ~ 3167.35283 ÷ 13.7 = 231.1936 | 231.193637… | !near(V("(56² + √983)/(42.6 − 28.9)"),231.193637,1e-6)
-Q1b | 2 significant figures: keep 23, the next digit is 1, so no change. | 230 | !round(V("(56² + √983)/(42.6 − 28.9)"),-1)==230
-Q2a | Bottom: 2.7 + 1.2 = 3.9 ~ 9.8 ÷ 3.9 = 2.51282 ~ 2.6 − 2.51282 = 0.08718 | 0.0871794871… | !near(V("2.6 − 9.8/(2.7 + 1.2)"),.0871794871,1e-9)
-Q2b | The first significant figure is 8. Keep 0.087, the next digit is 1. | 0.087 | !near(V("2.6 − 9.8/(2.7 + 1.2)"),.087,.0005)
-Q3a | Top: √7.4 = 2.720294 ~ Bottom: 9.8 − 2.1 = 7.7 ~ 2.720294 ÷ 7.7 = 0.353285 | 0.3532849482… | !near(V("√7.4/(9.8 − 2.1)"),.3532849482,1e-9)
-Q3b | Keep 0.35, the next digit is 3, so no change. | 0.35 | !near(V("√7.4/(9.8 − 2.1)"),.35,.005)
-Q4a | Top: 8.9 + 2.345 = 11.245 ~ Bottom: 0.76 × 2.9 = 2.204 ~ 11.245 ÷ 2.204 = 5.102087 ~ √5.102087 = 2.258780 | 2.258780005… | !near(V("√((8.9 + 2.345)/(0.76 × 2.9))"),2.258780005,1e-8)
-Q4b | Keep 2.2, the next digit is 5, so round up. | 2.3 | !near(V("√((8.9 + 2.345)/(0.76 × 2.9))"),2.3,.05)
+a | Top: √7.4 = 2.720294 ~ Bottom: 9.8 − 2.1 = 7.7 ~ 2.720294 ÷ 7.7 = 0.353285 | 0.3532849482… | !near(V("√7.4/(9.8 − 2.1)"),.3532849482,1e-9)
+b | Keep 0.35, the next digit is 3, so no change. | 0.35 | !near(V("√7.4/(9.8 − 2.1)"),.35,.005)
 @m01-Book-FR1p13-6
 i: work inside the brackets first. To estimate, round every number to 1 significant figure.
-n: In question 6 some digits are covered by the words “First Road”. We read (3.7 + 4.6)² over 2.8 + 6.3. Check with your book.
-Q5a | 125.6 ÷ 4.7 = 26.7234 ~ 26.7234² = 714.140 | 714.1403349… | !near(V("(125.6/4.7)²"),714.1403349,1e-6)
-Q5b | Keep 714, the next digit is 1, so no change. | 714 | !round(V("(125.6/4.7)²"))==714
-Q6a | Top: (3.7 + 4.6)² = 8.3² = 68.89 ~ Bottom: 2.8 + 6.3 = 9.1 ~ 68.89 ÷ 9.1 = 7.57033 | 7.57032967… | !near(V("(3.7 + 4.6)²/(2.8 + 6.3)"),7.57032967,1e-8)
-Q6b | 2 decimal places: keep 7.57, the next digit is 0, so no change. | 7.57 | !near(V("(3.7 + 4.6)²/(2.8 + 6.3)"),7.57,.005)
-Q7 | Round to 1 significant figure: 68.3 is about 70, 42.8 is about 40, 0.021 is about 0.02 ~ 70 × 40 ÷ 0.02 = 2800 ÷ 0.02 = 140 000 ~ This is close to 139 201.9048 | about 140 000, so his answer is sensible | !near(68.3*42.8/.021,139201.9048,1e-3) and near(70*40/.02,140000,1e-6)
+- | Round to 1 significant figure: 68.3 is about 70, 42.8 is about 40, 0.021 is about 0.02 ~ 70 × 40 ÷ 0.02 = 2800 ÷ 0.02 = 140 000 ~ This is close to 139 201.9048 | about 140 000, so his answer is sensible | !near(68.3*42.8/.021,139201.9048,1e-3) and near(70*40/.02,140000,1e-6)
 @m01-Book-FR1p14-7
 i: round each number to 1 significant figure. Then work it out without a calculator.
 Q8c | 4.766 is about 5. 815 is about 800. 0.399 is about 0.4 ~ 5 × 800 = 4000 ~ 4000 ÷ 0.4 = 40 000 ÷ 4 = 10 000 | 10 000 | =5 × 800 ÷ 0.4
 @m01-Book-FR1p21-8
 i: “of” means multiply. For the smallest number of people, every group must be a whole number, so use the bottom numbers.
-Q1a | Females: 1 − 5/9 = 4/9 ~ Right-handed females: 5/6 of 4/9 = 5/6 × 4/9 = 20/54 ~ Cancel by 2: 20/54 = 10/27 | 10/27 | =(5/6) × (1 − 5/9)
-Q1b | The number of right-handed females is 10/27 of the group. It must be a whole number. ~ So the group must divide by 27. ~ Check 27: male 15, female 12, right-handed females 10. All are whole numbers. | 27 | !min(n for n in range(1,99) if n*5%9==0 and (n*4//9)*5%6==0)==27
-Q2a | 5/6 of 3/10 = 5/6 × 3/10 = 15/60 = 1/4 | 1/4 | =(5/6) × (3/10)
-Q2b | 7/12 of the members must be a whole number, so the number divides by 12. ~ 3/8 of the members must be a whole number, so it divides by 8. ~ The lowest common multiple of 12 and 8 is 24. | 24 | !min(n for n in range(1,99) if n*7%12==0 and n*3%8==0)==24
+a | Females: 1 − 5/9 = 4/9 ~ Right-handed females: 5/6 of 4/9 = 5/6 × 4/9 = 20/54 ~ Cancel by 2: 20/54 = 10/27 | 10/27 | =(5/6) × (1 − 5/9)
+b | The number of right-handed females is 10/27 of the group. It must be a whole number. ~ So the group must divide by 27. ~ Check 27: male 15, female 12, right-handed females 10. All are whole numbers. | 27 | !min(n for n in range(1,99) if n*5%9==0 and (n*4//9)*5%6==0)==27
 @m01-Book-FR1p22-9
 i: do one group at a time. Write the number of people (or the money) after each step.
 Q3 | Girls: 5/8 of 320 = 200. Boys: 320 − 200 = 120 ~ Girls with blue eyes: 3/4 × 200 = 150 ~ Boys with blue eyes: 2/3 × 120 = 80 ~ Total: 150 + 80 = 230 ~ Fraction: 230/320 = 23/32 | 23/32 | =(5/8) × (3/4) + (3/8) × (2/3)
 Q4 | Cost: 100 × 1.80 = 180 dollars ~ Monday: 60 × 4 = 240 dollars ~ Tuesday price: 1/5 of 4.00 is 0.80, so 4.00 − 0.80 = 3.20 ~ Tuesday: 35 × 3.20 = 112 dollars ~ Money in: 240 + 112 = 352 ~ Profit: 352 − 180 = 172 | $172 | !near(60*4+35*4*.8-180,172)
 @m01-Book-FR2p6-10
 i: change to pounds first, then to the other money. From £1 to another money you multiply. Back to £ you divide.
-Q1 | To pounds: 630 ÷ 2.61 = 241.379 ~ To euros: 241.379 × 1.45 = 350 | 350 euros | !near(630/2.61*1.45,350)
-Q2 | To pounds: 50 × 0.72 = 36 ~ To rupees: 36 × 221 = 7956 | 7956 Sri Lankan rupees | !near(50*.72*221,7956)
-Q3 | £1 in euros: 715.5 ÷ 530 = 1.35 ~ Cottage: 750 × 1.35 = 1012.5 | 1012.50 euros | !near(715.5/530*750,1012.5)
+- | £1 in euros: 715.5 ÷ 530 = 1.35 ~ Cottage: 750 × 1.35 = 1012.5 | 1012.50 euros | !near(715.5/530*750,1012.5)
 @m01-Book-FR2p7-11
 i: change every price to the same money. Then compare or add.
-Q4 | Egypt price in euros: 210 ÷ 9.72 = 21.6049 ~ In US dollars: 21.6049 × 1.10 = 23.765 ~ Difference: 79 − 23.765 = 55.235 | 55 US dollars | !round(79-210/9.72*1.1)==55
-Q5a | 450 × 1.16 = 522 | 522 euros | !near(450*1.16,522)
-Q5b | The ring in pounds: 850 ÷ 1.16 = 732.759 ~ Add the bank charge: 732.759 + 3.50 = 736.259 | £736.26 | !near(850/1.16+3.5,736.26,.005)
+a | 450 × 1.16 = 522 | 522 euros | !near(450*1.16,522)
+b | The ring in pounds: 850 ÷ 1.16 = 732.759 ~ Add the bank charge: 732.759 + 3.50 = 736.259 | £736.26 | !near(850/1.16+3.5,736.26,.005)
 @m01-Book-FR2p8-12
 i: 1 m = 100 cm, so 1 m² = 100² cm² and 1 m³ = 100³ cm³. For speed, change the distance and the time one by one.
-Q1 | 1 m² = 100 × 100 = 10 000 cm² ~ 12 × 10 000 = 120 000 | 120 000 cm² | !12*100**2==120000
-Q2 | 1 m³ = 100 × 100 × 100 = 1 000 000 cm³ ~ 32.4 × 1 000 000 = 32 400 000 | 32 400 000 cm³ | !near(32.4*100**3,32400000)
-Q3 | In 1 hour (3600 seconds): 22 × 3600 = 79 200 m ~ In km: 79 200 ÷ 1000 = 79.2 | 79.2 km/h | !near(22*3600/1000,79.2)
-Q4 | In metres: 72 × 1000 = 72 000 m in 1 hour ~ In 1 second: 72 000 ÷ 3600 = 20 | 20 m/s | !72*1000/3600==20
-Q5 | In metres: 1000x in 1 hour ~ In 1 second: (1000x)/3600 ~ Cancel by 200: (5x)/18 | (5x)/18 m/s | !same("1000x ÷ 3600","(5x)/18")
+Q1 | 1 m³ = 100 × 100 × 100 = 1 000 000 cm³ ~ 32.4 × 1 000 000 = 32 400 000 | 32 400 000 cm³ | !near(32.4*100**3,32400000)
+Q2 | In 1 hour (3600 seconds): 22 × 3600 = 79 200 m ~ In km: 79 200 ÷ 1000 = 79.2 | 79.2 km/h | !near(22*3600/1000,79.2)
+Q3 | In metres: 72 × 1000 = 72 000 m in 1 hour ~ In 1 second: 72 000 ÷ 3600 = 20 | 20 m/s | !72*1000/3600==20
+Q4 | In metres: 1000x in 1 hour ~ In 1 second: (1000x)/3600 ~ Cancel by 200: (5x)/18 | (5x)/18 m/s | !same("1000x ÷ 3600","(5x)/18")
 @m01-Book-FR2p9-13
 i: change the seconds to 1 hour, then change metres to kilometres.
-Q6 | In 1 hour (3600 seconds): 3600w metres ~ In km: (3600w)/1000 ~ Cancel by 200: (18w)/5 | (18w)/5 = 3.6w km/h | !same("3600w ÷ 1000","(18w)/5") and near(18/5,3.6)
+- | In 1 hour (3600 seconds): 3600w metres ~ In km: (3600w)/1000 ~ Cancel by 200: (18w)/5 | (18w)/5 = 3.6w km/h | !same("3600w ÷ 1000","(18w)/5") and near(18/5,3.6)
 @m01-Book-FR2p10-14
 i: pressure = force ÷ area, so force = pressure × area. Find the area first.
 Q1 | Area: 2 × 1.25 = 2.5 m² ~ Force: 42 × 2.5 = 105 | 105 newtons | !42*2*1.25==105

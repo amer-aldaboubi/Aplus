@@ -82,7 +82,7 @@ Ex2*:2c | 9600 ÷ 120 = 80 | 80 m/s | =9600/120
 
 @m06-Book-FR2p9-37
 i: change the seconds to 1 hour, then change metres to kilometres.
-Q6 | In 1 hour (3600 seconds): 3600w metres ~ In km: (3600w)/1000 ~ Cancel by 200: (18w)/5 | (18w)/5 = 3.6w km/h | !same("3600w ÷ 1000","(18w)/5") and near(18/5,3.6)
+- | In 1 hour (3600 seconds): 3600w metres ~ In km: (3600w)/1000 ~ Cancel by 200: (18w)/5 | (18w)/5 = 3.6w km/h | !same("3600w ÷ 1000","(18w)/5") and near(18/5,3.6)
 
 @m06-Book-FR2p10-38
 i: pressure = force ÷ area, so force = pressure × area. Find the area first.

@@ -65,9 +65,10 @@ export function allChapters(sid) {
 const chapCache = {};
 export function chapters(sid) {
   const all = allChapters(sid);
-  if (YEAR !== '10' || (sid !== 'm' && sid !== 'w')) return all;
-  if (chapCache[sid]) return chapCache[sid];
-  return (chapCache[sid] = all.map((t) => ({ ...t, q: t.q.filter((r) => !hiddenForYear10(sid, t, r)) })).filter((t) => t.q.length));
+  if (sid !== 'm' && (YEAR !== '10' || sid !== 'w')) return all;
+  const ck = sid + (YEAR === '10' ? '10' : '');
+  if (chapCache[ck]) return chapCache[ck];
+  return (chapCache[ck] = all.map((t) => ({ ...t, q: t.q.filter((r) => !r[10] && (YEAR !== '10' || !hiddenForYear10(sid, t, r))) })).filter((t) => t.q.length));
 }
 
 export function questionCount(sid) {
@@ -81,7 +82,10 @@ export function chapterName(sid, code) {
 
 /** Questions cut from the student book (series "Book", paper "Ch8p130" = chapter 8, page 130). They have no mark scheme. */
 export function isBook(q) { return !!q && q.s === 'Book'; }
+/** A "Book" row whose picture is made of real past-paper questions. It has a mark scheme. */
+export function isPaperSet(q) { return isBook(q) && q.lm > 0; }
 export function bookLabel(q) {
+  if (isPaperSet(q)) return 'Past paper practice';
   const m = /Ch(\d+)p(\d+)/.exec(q.p || '');
   return m ? 'Book · Chapter ' + m[1] + ' · page ' + m[2] : 'Book';
 }
@@ -93,7 +97,8 @@ export function paperNumber(p) {
 
 /**
  * Flatten one subject into question records.
- * Pack rows are [blob, offset, lenQ, lenMS, series, paper, number, marks, difficulty, answer].
+ * Pack rows are [blob, offset, lenQ, lenMS, series, paper, number, marks, difficulty, answer, hidden].
+ * A hidden row repeats another one. It keeps its place, so the codes do not change, and old links to it still open.
  * The key format must stay identical to the old app (it is stored in Firestore and in task links).
  */
 const flatCache = {};
@@ -104,7 +109,7 @@ export function questionsOf(sid, all) {
   const out = [];
   allChapters(sid).forEach((t, ti) =>
     t.q.forEach((r, qi) =>
-      (all || YEAR !== '10' || !hiddenForYear10(sid, t, r)) && out.push({
+      (all || (!r[10] && (YEAR !== '10' || !hiddenForYear10(sid, t, r)))) && out.push({
         k: sid + t.c + '-' + r[4].replace(/\s/g, '') + '-' + r[5].replace(/\s/g, '') + '-' + r[6],
         code: SUBJECT_CODES[sid] + t.c + String(qi + 1).padStart(3, '0'),
         sid,
@@ -168,6 +173,7 @@ export function allChapterKeys() {
 /** Human label for a question key, e.g. "June 2023 · Paper 2 · Q7". */
 export function questionLabel(k) {
   const a = String(k).split('-');
+  if (a[1] === 'Book' && /^FR/.test(a[2])) return 'Past paper practice · Q' + a[3];
   if (a[1] === 'Book' && a.length > 3) { const m = /Ch(\d+)p(\d+)/.exec(a[2]); return 'Book · Ch ' + (m ? m[1] + ' p' + m[2] : a[2]) + ' · Q' + a[3]; }
   if (a[1] === 'ICS' && a.length > 3) return 'Lesson ' + a[2].replace(/\D/g, '') + ' · Q' + a[3];
   return a.length > 3

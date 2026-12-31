@@ -2,7 +2,7 @@
 import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useHub } from '../../app/HubContext';
 import { useRouter } from '../../app/router';
-import { SUBJECTS, LEVELS, chapters, questionsOf, chapterName, paperNumber, orderedQuestions, checkAnswer, isBook, bookLabel } from '../../data/subjects';
+import { SUBJECTS, LEVELS, chapters, questionsOf, chapterName, paperNumber, orderedQuestions, checkAnswer, isBook, isPaperSet, bookLabel } from '../../data/subjects';
 import { useQuestionImage, loadImage } from '../../data/packs';
 import { loadOrdering, loadCalculator, loadHelp } from '../../data/lazy';
 import { lsGet, lsSet, lsJson, setDone } from '../../data/local';
@@ -174,6 +174,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
   const idx = cur ? list.findIndex((q) => q.k === cur) : -1;
   const q = idx >= 0 ? list[idx] : null;
   const book = isBook(q);
+  const hasMs = !book || isPaperSet(q); // book pages have no mark scheme, unless they are made of past-paper questions
   const st = q ? states[q.k] || EMPTY : null;
   const patch = (p) => setStates((s) => ({ ...s, [q.k]: { ...(s[q.k] || EMPTY), ...p } }));
 
@@ -181,7 +182,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
   useEffect(() => { loadHelp().then((d) => setQhAll(d.qhelp || {})).catch(() => setQhAll({})); }, []);
   const solSteps = q && qhAll && qhAll[q.k] ? qhAll[q.k].e : null;
   const qImg = useQuestionImage(q, 'q', !!q);
-  const msImg = useQuestionImage(q, 'ms', !!(q && !book && st && st.shown));
+  const msImg = useQuestionImage(q, 'ms', !!(q && hasMs && st && st.shown));
   const narrow = boxW && boxW < 600;
   const zq = zoom || 1;
   const zms = zoom || (narrow ? 2.3 : 1);
@@ -230,15 +231,16 @@ export function PracticePage({ sid0, tc0, key0 }) {
   const hasAnswer = st && (st.txt.trim().length > 0 || st.paper || st.ink > 0 || hasWorking(st));
   const match = q && q.a && st ? checkAnswer(q.a, st.txt) : null;
   const classTask = task && !released; // "mark as done" mode: mark scheme locked
-  const unlocked = !!(st && st.shown && !classTask && !book); // the other views appear only when they can be opened
+  const unlocked = !!(st && st.shown && !classTask && (!book || solSteps || hasMs)); // the other views appear only when they can be opened
 
   const mark = (marks) => {
     if (st.got !== null) return;
-    const frac = q.m ? marks / q.m : 0;
+    const tot = book ? 2 : q.m; // book questions are rated 0, 1 or 2 (Stuck, Partly, Got it)
+    const frac = tot ? marks / tot : 0;
     const res = frac >= 0.75 ? 'g' : frac >= 0.4 ? 'p' : 's';
     const card = reviewMark(q.k, res);
     patch({ got: marks, back: card === undefined ? '' : card ? 'This question comes back on ' + dayName(card.d) + '.' : 'You have learned this one. It will not come back.' });
-    setDone(q.k, { g: marks, m: q.m, t: Date.now() });
+    setDone(q.k, { g: marks, m: tot, t: Date.now() });
     bump((x) => x + 1);
     hub.record({ key: q.sid + ':' + q.tc, qid: q.k, res, card, d: q.d, rev: task && task.rev ? task.rev : undefined });
   };
@@ -305,14 +307,14 @@ export function PracticePage({ sid0, tc0, key0 }) {
             : <Welcome S={S} topic={topic} wide={wide} onOpen={() => setDrawer(true)} />)}
 
           {q && pen && qImg.url && (
-            <Suspense fallback={null}><PenPad uid={uid} qkey={q.k} img={qImg.url} ms={st.shown && !classTask && !book ? msImg.url : null} colour={S.accent} title={(book ? 'Book question ' : q.s + ' ' + q.p + ' Q') + q.n} onClose={(n) => { patch({ ink: n }); setPen(false); }} /></Suspense>
+            <Suspense fallback={null}><PenPad uid={uid} qkey={q.k} img={qImg.url} ms={st.shown && !classTask && hasMs ? msImg.url : null} colour={S.accent} title={(book ? bookLabel(q) + ' ' : q.s + ' ' + q.p + ' Q') + q.n} onClose={(n) => { patch({ ink: n }); setPen(false); }} /></Suspense>
           )}
           {q && (
             <div key={q.k} className="anim-fade-up">
               <div className="flex flex-wrap gap-2 mb-2.5">
                 {unlocked && <Tab on={st.view === 'q'} onClick={() => patch({ view: 'q' })}>Question</Tab>}
                 {qImg.url && <button onClick={() => setPen(true)} className="btn btn-sm" style={{ background: '#fff', color: S.accent, border: '2px solid ' + S.accent, fontWeight: 700 }}><IconPencil size={16} /> {st.ink ? 'My writing' : 'Write with a pen'}</button>}
-                {unlocked && !book && <Tab on={st.view === 'ms'} onClick={() => patch({ view: 'ms' })}>Mark scheme</Tab>}
+                {unlocked && hasMs && <Tab on={st.view === 'ms'} onClick={() => patch({ view: 'ms' })}>Mark scheme</Tab>}
                 {solSteps && unlocked && <Tab on={st.view === 'sol'} onClick={() => patch({ view: 'sol' })}>Step-by-step solution</Tab>}
                 {st.view !== 'sol' && (
                   <div className="flex gap-1.5" style={{ marginLeft: 'auto' }}>
@@ -359,7 +361,7 @@ export function PracticePage({ sid0, tc0, key0 }) {
                       <input type="checkbox" checked={st.paper} onChange={(e) => patch({ paper: e.target.checked })} style={{ width: 17, height: 17 }} /> I worked it out on paper (graph, drawing or long working)
                     </label>
                   )}
-                  {book && !classTask ? (
+                  {book && !classTask && (solSteps || !hasMs) ? (
                     solSteps ? (
                       <>
                         {st.shown ? (

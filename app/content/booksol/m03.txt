@@ -71,29 +71,23 @@ Ex4*:6 | the quarter circle is from 9.5 to 10.5 cm², so r² = 4 × area ÷ π. 
 i: lower bound = number − half the unit. Upper bound = number + half the unit. Then choose the bounds that make the answer as small or as big as possible.
 Q1 | Half of 1 metre is 0.5 ~ (i) 137 − 0.5 = 136.5 ~ (ii) 137 + 0.5 = 137.5 | (i) 136.5 m (ii) 137.5 m | !137-.5==136.5
 Q2 | The unit is 0.1, so half is 0.05. Smallest y: 1.8 − 0.05 = 1.75 ~ 4 × 1.75 + 1 = 8 | 8 | =4 × 1.75 + 1
-Q3a | (i) 57 + 0.5 = 57.5 ~ (ii) 57 − 0.5 = 56.5 | (i) 57.5 kg (ii) 56.5 kg | !57+.5==57.5
-Q3b | Biggest difference: Alice as big as possible, Mia as small as possible. ~ 62.5 − 56.5 = 6 | 6 kg | =62.5 − 56.5
 
 @m03-Book-FR1p28-25
 i: lower bound = number − half the unit. Upper bound = number + half the unit. Then choose the bounds that make the answer as small or as big as possible.
-Q4 | Smallest e − f: small e and big f ~ 8.305 − 0.655 = 7.65 | 7.65 | =8.305 − 0.655
-Q5a | Smallest P: small e and small f ~ 4.75 × 0.255 = 1.21125 | 1.21 (3 s.f.) | !near(4.75*.255,1.21,.005)
-Q5b | Biggest Q: big t and small w ~ t is up to 2.735. For w the unit is 0.01, so the smallest w is 0.035 ~ 2.735 ÷ 0.035 = 78.14 | 78 (2 s.f.) | !near(2.735/.035,78,.5)
-Q6a | Smallest: 6.5 × 8.5 = 55.25 | 55.25 | =6.5 × 8.5
-Q6b | Biggest: big x and small y ~ 7.5 ÷ 8.5 = 0.88235 | 0.882 (3 s.f.) | !near(7.5/8.5,.882,.0005)
+Q1 | Smallest e − f: small e and big f ~ 8.305 − 0.655 = 7.65 | 7.65 | =8.305 − 0.655
+Q2a | Smallest P: small e and small f ~ 4.75 × 0.255 = 1.21125 | 1.21 (3 s.f.) | !near(4.75*.255,1.21,.005)
+Q2b | Biggest Q: big t and small w ~ t is up to 2.735. For w the unit is 0.01, so the smallest w is 0.035 ~ 2.735 ÷ 0.035 = 78.14 | 78 (2 s.f.) | !near(2.735/.035,78,.5)
 
 @m03-Book-FR1p29-26
 i: lower bound = number − half the unit. Upper bound = number + half the unit. Then choose the bounds that make the answer as small or as big as possible. For b − c on the bottom, think about the whole b − c.
-Q7 | Biggest: big x, big y and small z ~ 3.5 × (8.375 − 5.25) = 3.5 × 3.125 = 10.9375 | 10.9375 | =3.5(8.375 − 5.25)
-Q8 | Biggest: big a and small b − c ~ Small b − c: small b and big c: 27.5 − 18.5 = 9 ~ 58.5 ÷ 9 = 6.5 | 6.5 | =58.5/(27.5 − 18.5)
-Q9 | Smallest: small a and big b − c ~ Big b − c: 24.5 − 13.5 = 11 ~ 2 × 41.5 ÷ 11 = 83 ÷ 11 = 7.545 | 7.5 (2 s.f.) | !near(2*41.5/(24.5-13.5),7.5,.05)
+Q1 | Biggest: big x, big y and small z ~ 3.5 × (8.375 − 5.25) = 3.5 × 3.125 = 10.9375 | 10.9375 | =3.5(8.375 − 5.25)
+Q2 | Smallest: small a and big b − c ~ Big b − c: 24.5 − 13.5 = 11 ~ 2 × 41.5 ÷ 11 = 83 ÷ 11 = 7.545 | 7.5 (2 s.f.) | !near(2*41.5/(24.5-13.5),7.5,.05)
 
 @m03-Book-FR1p30-27
 i: 2 decimal places means the unit is 0.01. Half of it is 0.005. To estimate, round each number to 1 significant figure.
-n: Some digits are covered by the words “First Road”. The question is 81.3 × 59.2 over 1.9².
-Q10a | 2.75 − 0.005 = 2.745 | 2.745 kg | =2.75 − 0.005
-Q10b | 2.75 + 0.005 = 2.755 | 2.755 kg | =2.75 + 0.005
-Q10c | 81.3 is about 80, 59.2 is about 60 and 1.9 is about 2 ~ 80 × 60 ÷ 2² = 4800 ÷ 4 = 1200 ~ Her answer is more than 13 000. This is about 10 times too big. | about 1200, so her answer is not sensible | !near(81.3*59.2/1.9**2*10,13332.29917,.02)
+a | 2.75 − 0.005 = 2.745 | 2.745 kg | =2.75 − 0.005
+b | 2.75 + 0.005 = 2.755 | 2.755 kg | =2.75 + 0.005
+c | 81.3 is about 80, 59.2 is about 60 and 1.9 is about 2 ~ 80 × 60 ÷ 2² = 4800 ÷ 4 = 1200 ~ Her answer is more than 13 000. This is about 10 times too big. | about 1200, so her answer is not sensible | !near(81.3*59.2/1.9**2*10,13332.29917,.02)
 
 @m03-Book-FR1p31-28
 i: lower bound = number − half the unit. Upper bound = number + half the unit. Then choose the bounds that make the answer as small or as big as possible.
@@ -102,5 +96,5 @@ Q12 | Most tins: big volume of oil and small tins ~ Oil: 1000 + 5 = 1005. Tin: 2
 
 @m03-Book-FR1p32-29
 i: lower bound = number − half the unit. Upper bound = number + half the unit. Then choose the bounds that make the answer as small or as big as possible. For a suitable degree of accuracy, find both bounds and see where they round to the same number.
-Q13 | Biggest a: big v, small u and small t ~ (45.235 − 5.115)/8.45 = 40.12 ÷ 8.45 = 4.748 ~ Smallest a: small v, big u and big t ~ (45.225 − 5.125)/8.55 = 40.1 ÷ 8.55 = 4.690 ~ Both round to 4.7 to 1 decimal place. (To 2 decimal places they are different.) | a = 4.7, because both bounds round to 4.7 | !round((45.235-5.115)/8.45,1)==4.7==round((45.225-5.125)/8.55,1)
-Q14 | Martin as fast as possible: 82.5 km in 2.65 hours ~ 82.5 ÷ 2.65 = 31.13 km/h ~ Lucia as slow as possible: 32.5 km in 1.05 hours ~ 32.5 ÷ 1.05 = 30.95 km/h ~ 31.13 is more than 30.95, so Martin is correct. This is what we had to show. | 31.1 km/h is more than 31.0 km/h, shown | !82.5/2.65>32.5/1.05
+Q1 | Biggest a: big v, small u and small t ~ (45.235 − 5.115)/8.45 = 40.12 ÷ 8.45 = 4.748 ~ Smallest a: small v, big u and big t ~ (45.225 − 5.125)/8.55 = 40.1 ÷ 8.55 = 4.690 ~ Both round to 4.7 to 1 decimal place. (To 2 decimal places they are different.) | a = 4.7, because both bounds round to 4.7 | !round((45.235-5.115)/8.45,1)==4.7==round((45.225-5.125)/8.55,1)
+Q2 | Kaidan as fast as possible: 82.5 km in 2.65 hours ~ 82.5 ÷ 2.65 = 31.13 km/h ~ Sonja as slow as possible: 32.5 km in 1.05 hours ~ 32.5 ÷ 1.05 = 30.95 km/h ~ 31.13 is more than 30.95, so Kaidan is correct. This is what we had to show. | 31.1 km/h is more than 31.0 km/h, shown | !82.5/2.65>32.5/1.05

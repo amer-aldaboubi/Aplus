@@ -1,6 +1,6 @@
 /* Left panel: subject switcher, paper + level filters, chapters with grouped questions — or the task list in task mode. */
 import React, { useEffect, useRef, useState } from 'react';
-import { SUBJECTS, SUBJECT_IDS, LEVELS, CHAPTER_COLOURS, shortSeries, paperNumber, groupQuestions, isBook } from '../../data/subjects';
+import { SUBJECTS, SUBJECT_IDS, LEVELS, CHAPTER_COLOURS, shortSeries, paperNumber, groupQuestions, isBook, isPaperSet } from '../../data/subjects';
 import { doneState } from '../../data/local';
 import { useRouter } from '../../app/router';
 import { IconBook, IconDown } from '../../ui/Icons';
@@ -32,7 +32,7 @@ export function TaskSidebar({ task, questions, states, current, onPick, S, teach
             const fin = states[q.k] && states[q.k].done;
             return (
               <button key={q.k} onClick={() => onPick(q.k)} className="text-left rounded-lg px-3 py-2.5 text-[14px] font-semibold" style={{ background: on ? S.accent : '#fff', color: on ? S.ink : 'var(--color-ink)', border: '1px solid ' + (on ? S.accent : 'var(--color-line)') }}>
-                {fin ? '✓ ' : ''}{i + 1}. {isBook(q) ? 'Book ' + q.p : q.s + ' · ' + q.p.replace('Paper ', 'P')} · Q{q.n}{isBook(q) ? '' : ' · ' + q.m + 'm'} <span className="opacity-60 tnum">· {q.code}</span>
+                {fin ? '✓ ' : ''}{i + 1}. {isPaperSet(q) ? 'Past papers' : isBook(q) ? 'Book ' + q.p : q.s + ' · ' + q.p.replace('Paper ', 'P')} · Q{q.n}{isBook(q) ? '' : ' · ' + q.m + 'm'} <span className="opacity-60 tnum">· {q.code}</span>
               </button>
             );
           })}
@@ -66,7 +66,7 @@ export function ChapterQuestions({ sid, tc, ti, list, level, current, onPick, or
                   <button key={q.k} onClick={() => onPick(q.k)} className={'flex items-center gap-2 text-left rounded-lg px-2 ' + (roomy ? 'py-3 text-[14px]' : 'py-1.5 text-[13px]')} style={{ background: on ? lv.c : lv.tint || '#fff', color: on ? lv.fg || '#fff' : 'var(--color-ink)', borderLeft: '4px solid ' + lv.c }}>
                     <span className="w-[9px] h-[9px] rounded-full shrink-0" style={{ border: '1.5px solid ' + (on ? lv.fg || '#fff' : lv.c), background: dotColour(st) }} />
                     <span className="font-extrabold tnum" style={{ minWidth: 30 }}>{ordered.findIndex((x) => x.k === q.k) + 1}.</span>
-                    <span className="flex-1">{isBook(q) ? 'Book ' + q.p.replace('Ch', 'Ch ').replace('p', ' p') : shortSeries(q.s) + ' · ' + q.p.replace('Paper ', 'P')} · Q{q.n} <span className="tnum font-bold" style={{ opacity: 0.85, fontSize: 12 }}>{q.code}</span></span>
+                    <span className="flex-1">{isPaperSet(q) ? 'Past papers' : isBook(q) ? 'Book ' + q.p.replace('Ch', 'Ch ').replace('p', ' p') : shortSeries(q.s) + ' · ' + q.p.replace('Paper ', 'P')} · Q{q.n} <span className="tnum font-bold" style={{ opacity: 0.85, fontSize: 12 }}>{q.code}</span></span>
                     {!isBook(q) && <span className="tnum">{q.m}m</span>}
                   </button>
                 );
