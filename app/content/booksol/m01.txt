@@ -51,17 +51,10 @@ b | Keep 0.35, the next digit is 3, so no change. | 0.35 | !near(V("√7.4/(9.8 
 @m01-Book-FR1p13-6
 i: work inside the brackets first. To estimate, round every number to 1 significant figure.
 - | Round to 1 significant figure: 68.3 is about 70, 42.8 is about 40, 0.021 is about 0.02 ~ 70 × 40 ÷ 0.02 = 2800 ÷ 0.02 = 140 000 ~ This is close to 139 201.9048 | about 140 000, so his answer is sensible | !near(68.3*42.8/.021,139201.9048,1e-3) and near(70*40/.02,140000,1e-6)
-@m01-Book-FR1p14-7
-i: round each number to 1 significant figure. Then work it out without a calculator.
-Q8c | 4.766 is about 5. 815 is about 800. 0.399 is about 0.4 ~ 5 × 800 = 4000 ~ 4000 ÷ 0.4 = 40 000 ÷ 4 = 10 000 | 10 000 | =5 × 800 ÷ 0.4
 @m01-Book-FR1p21-8
 i: “of” means multiply. For the smallest number of people, every group must be a whole number, so use the bottom numbers.
 a | Females: 1 − 5/9 = 4/9 ~ Right-handed females: 5/6 of 4/9 = 5/6 × 4/9 = 20/54 ~ Cancel by 2: 20/54 = 10/27 | 10/27 | =(5/6) × (1 − 5/9)
 b | The number of right-handed females is 10/27 of the group. It must be a whole number. ~ So the group must divide by 27. ~ Check 27: male 15, female 12, right-handed females 10. All are whole numbers. | 27 | !min(n for n in range(1,99) if n*5%9==0 and (n*4//9)*5%6==0)==27
-@m01-Book-FR1p22-9
-i: do one group at a time. Write the number of people (or the money) after each step.
-Q3 | Girls: 5/8 of 320 = 200. Boys: 320 − 200 = 120 ~ Girls with blue eyes: 3/4 × 200 = 150 ~ Boys with blue eyes: 2/3 × 120 = 80 ~ Total: 150 + 80 = 230 ~ Fraction: 230/320 = 23/32 | 23/32 | =(5/8) × (3/4) + (3/8) × (2/3)
-Q4 | Cost: 100 × 1.80 = 180 dollars ~ Monday: 60 × 4 = 240 dollars ~ Tuesday price: 1/5 of 4.00 is 0.80, so 4.00 − 0.80 = 3.20 ~ Tuesday: 35 × 3.20 = 112 dollars ~ Money in: 240 + 112 = 352 ~ Profit: 352 − 180 = 172 | $172 | !near(60*4+35*4*.8-180,172)
 @m01-Book-FR2p6-10
 i: change to pounds first, then to the other money. From £1 to another money you multiply. Back to £ you divide.
 - | £1 in euros: 715.5 ÷ 530 = 1.35 ~ Cottage: 750 × 1.35 = 1012.5 | 1012.50 euros | !near(715.5/530*750,1012.5)

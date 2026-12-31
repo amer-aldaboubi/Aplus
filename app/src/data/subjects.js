@@ -85,7 +85,7 @@ export function isBook(q) { return !!q && q.s === 'Book'; }
 /** A "Book" row whose picture is made of real past-paper questions. It has a mark scheme. */
 export function isPaperSet(q) { return isBook(q) && q.lm > 0; }
 export function bookLabel(q) {
-  if (isPaperSet(q)) return 'Past paper practice';
+  if (isPaperSet(q)) return q.p === 'FR5p80' ? 'Practice question' : 'Past paper practice'; // FR5p80 is our own question
   const m = /Ch(\d+)p(\d+)/.exec(q.p || '');
   return m ? 'Book · Chapter ' + m[1] + ' · page ' + m[2] : 'Book';
 }
@@ -173,7 +173,7 @@ export function allChapterKeys() {
 /** Human label for a question key, e.g. "June 2023 · Paper 2 · Q7". */
 export function questionLabel(k) {
   const a = String(k).split('-');
-  if (a[1] === 'Book' && /^FR/.test(a[2])) return 'Past paper practice · Q' + a[3];
+  if (a[1] === 'Book' && /^FR/.test(a[2])) return (a[2] === 'FR5p80' ? 'Practice question' : 'Past paper practice') + ' · Q' + a[3];
   if (a[1] === 'Book' && a.length > 3) { const m = /Ch(\d+)p(\d+)/.exec(a[2]); return 'Book · Ch ' + (m ? m[1] + ' p' + m[2] : a[2]) + ' · Q' + a[3]; }
   if (a[1] === 'ICS' && a.length > 3) return 'Lesson ' + a[2].replace(/\D/g, '') + ' · Q' + a[3];
   return a.length > 3

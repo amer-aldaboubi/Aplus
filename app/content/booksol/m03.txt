@@ -89,11 +89,6 @@ a | 2.75 − 0.005 = 2.745 | 2.745 kg | =2.75 − 0.005
 b | 2.75 + 0.005 = 2.755 | 2.755 kg | =2.75 + 0.005
 c | 81.3 is about 80, 59.2 is about 60 and 1.9 is about 2 ~ 80 × 60 ÷ 2² = 4800 ÷ 4 = 1200 ~ Her answer is more than 13 000. This is about 10 times too big. | about 1200, so her answer is not sensible | !near(81.3*59.2/1.9**2*10,13332.29917,.02)
 
-@m03-Book-FR1p31-28
-i: lower bound = number − half the unit. Upper bound = number + half the unit. Then choose the bounds that make the answer as small or as big as possible.
-Q11 | The unit is 10 (2 significant figures), so the smallest area is 230 − 5 = 225 ~ Side: √225 = 15 ~ Perimeter: 4 × 15 = 60 | 60 cm | =4√225
-Q12 | Most tins: big volume of oil and small tins ~ Oil: 1000 + 5 = 1005. Tin: 2.5 − 0.05 = 2.45 ~ 1005 ÷ 2.45 = 410.2 ~ 410 tins are not enough for all the oil, so we need one more. | 411 tins | !math.ceil(1005/2.45)==411
-
 @m03-Book-FR1p32-29
 i: lower bound = number − half the unit. Upper bound = number + half the unit. Then choose the bounds that make the answer as small or as big as possible. For a suitable degree of accuracy, find both bounds and see where they round to the same number.
 Q1 | Biggest a: big v, small u and small t ~ (45.235 − 5.115)/8.45 = 40.12 ÷ 8.45 = 4.748 ~ Smallest a: small v, big u and big t ~ (45.225 − 5.125)/8.55 = 40.1 ÷ 8.55 = 4.690 ~ Both round to 4.7 to 1 decimal place. (To 2 decimal places they are different.) | a = 4.7, because both bounds round to 4.7 | !round((45.235-5.115)/8.45,1)==4.7==round((45.225-5.125)/8.55,1)
