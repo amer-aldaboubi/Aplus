@@ -1,0 +1,106 @@
+@m03-Book-SBp305-20
+i: half of the rounding unit goes down for the lower bound and up for the upper bound.
+n: This page has only worked examples from the book. The steps here are for Example 7.
+- | “To the nearest cm” means the unit is 1 cm. Half of it is 0.5 cm. ~ Tile: 12 − 0.5 = 11.5 and 12 + 0.5 = 12.5 ~ Smallest area: 11.5² = 132.25 cm² ~ Biggest area: 12.5² = 156.25 cm² | side from 11.5 to 12.5 cm, area from 132.25 to 156.25 cm² | !11.5**2==132.25 and 12.5**2==156.25
+
+@m03-Book-SBp306-21
+i: biggest difference = big upper bound − small lower bound. For a fraction, the biggest value has a big top and a small bottom.
+n: This page has only worked examples from the book. Here (a) is Example 8 and (b) is Example 9.
+a | Example 8. Half of 1000 is 500. ~ Cardiff: 349 500 to 350 500. Nottingham: 313 500 to 314 500 ~ Biggest difference: 350 500 − 313 500 = 37 000 ~ Smallest difference: 349 500 − 314 500 = 35 000 | between 35 000 and 37 000 | !350500-313500==37000 and 349500-314500==35000
+b | Example 9. Smallest c: 2.2 ÷ 5 = 0.44 ~ Biggest c: 2.4 ÷ 4 = 0.6 ~ Middle: (0.44 + 0.6) ÷ 2 = 0.52. Half of the difference: (0.6 − 0.44) ÷ 2 = 0.08 | c = 0.52 ± 0.08 | !near(2.2/5,.44) and near(2.4/4,.6)
+
+@m03-Book-SBp307-22
+i: take half of the rounding unit. Go down for the lower bound and up for the upper bound.
+n: In Exercise 3 the answers are: lower bound, upper bound, a ± b. In question 12 of Exercise 3* the book says 7.40 to 2 significant figures. We use 7.4 to 2 significant figures.
+Ex3:1 | half of 10 is 5. Lower 230 − 5 = 225. Upper 230 + 5 = 235 | 225, 235, 230 ± 5 | !near(230-10/2,225) and near(230+10/2,235)
+Ex3:2 | half of 10 is 5. Lower 70 − 5 = 65. Upper 70 + 5 = 75 | 65, 75, 70 ± 5 | !near(70-10/2,65) and near(70+10/2,75)
+Ex3:3 | half of 1 is 0.5. Lower 74 − 0.5 = 73.5. Upper 74 + 0.5 = 74.5 | 73.5, 74.5, 74 ± 0.5 | !near(74-1/2,73.5) and near(74+1/2,74.5)
+Ex3:4 | half of 1 is 0.5. Lower 19 − 0.5 = 18.5. Upper 19 + 0.5 = 19.5 | 18.5, 19.5, 19 ± 0.5 | !near(19-1/2,18.5) and near(19+1/2,19.5)
+Ex3:5 | half of 0.5 is 0.25. Lower 2.5 − 0.25 = 2.25. Upper 2.5 + 0.25 = 2.75 | 2.25, 2.75, 2.5 ± 0.25 | !near(2.5-0.5/2,2.25) and near(2.5+0.5/2,2.75)
+Ex3:6 | half of 0.1 is 0.05. Lower 10.5 − 0.05 = 10.45. Upper 10.5 + 0.05 = 10.55 | 10.45, 10.55, 10.5 ± 0.05 | !near(10.5-0.1/2,10.45) and near(10.5+0.1/2,10.55)
+Ex3:7 | half of 5 is 2.5. Lower 5465 − 2.5 = 5462.5. Upper 5465 + 2.5 = 5467.5 | 5462.5, 5467.5, 5465 ± 2.5 | !near(5465-5/2,5462.5) and near(5465+5/2,5467.5)
+Ex3:8 | half of 10 is 5. Lower 5470 − 5 = 5465. Upper 5470 + 5 = 5475 | 5465, 5475, 5470 ± 5 | !near(5470-10/2,5465) and near(5470+10/2,5475)
+Ex3:9 | half of 100 is 50. Lower 5500 − 50 = 5450. Upper 5500 + 50 = 5550 | 5450, 5550, 5500 ± 50 | !near(5500-100/2,5450) and near(5500+100/2,5550)
+Ex3:10 | half of 1000 is 500. Lower 6000 − 500 = 5500. Upper 6000 + 500 = 6500 | 5500, 6500, 6000 ± 500 | !near(6000-1000/2,5500) and near(6000+1000/2,6500)
+Ex3:11 | the middle of 12.2 and 12.4 is 12.3. The gap is 0.2 | 12.3 m/s, nearest 0.2, 12.3 ± 0.1 | !near((12.2+12.4)/2,12.3)
+Ex3:12 | the middle of 20.15 and 20.25 is 20.2. The gap is 0.1 | 20.2 s, nearest 0.1, 20.2 ± 0.05 | !near((20.15+20.25)/2,20.2)
+Ex3:13 | 10 − 5 = 5 and 10 + 5 = 15. The gap is 10 | 10 m/s², nearest 10, bounds 5 and 15 | !10-5==5 and 10+5==15
+Ex3:14 | 20 − 1 = 19 and 20 + 1 = 21. The gap is 2 | 20 mph, nearest 2, bounds 19 and 21 | !20-1==19
+Ex3:15 | 30 − 0.5 = 29.5 and 30 + 0.5 = 30.5. The gap is 1 | 30 kg/m³, nearest 1, bounds 29.5 and 30.5 | !30-.5==29.5
+Ex3*:1 | go 0.5 down and 0.5 up | 5.5 and 6.5 … 16.5 and 17.5 … 122.5 and 123.5 | !near(6-0.5,5.5) and near(6+0.5,6.5) and near(17-0.5,16.5) and near(17+0.5,17.5) and near(123-0.5,122.5) and near(123+0.5,123.5)
+Ex3*:2 | 1 s.f. for 7 is the nearest 1, for 40 the nearest 10, for 700 the nearest 100. Take half of each | 6.5 and 7.5 … 35 and 45 … 650 and 750 | !near(7-0.5,6.5) and near(7+0.5,7.5) and near(40-5,35) and near(40+5,45) and near(700-50,650) and near(700+50,750)
+Ex3*:3 | go 0.25 down and 0.25 up | 2.25 and 2.75 … 14.25 and 14.75 … 145.75 and 146.25 | !near(2.5-0.25,2.25) and near(2.5+0.25,2.75) and near(14.5-0.25,14.25) and near(14.5+0.25,14.75) and near(146-0.25,145.75) and near(146+0.25,146.25)
+Ex3*:4 | go 5 down and 5 up | 45 and 55 … 225 and 235 … 4555 and 4565 | !near(50-5,45) and near(50+5,55) and near(230-5,225) and near(230+5,235) and near(4560-5,4555) and near(4560+5,4565)
+Ex3*:5 | go 0.1 down and 0.1 up | 0.1 and 0.3 … 7.5 and 7.7 … 12.3 and 12.5 | !near(0.2-0.1,0.1) and near(0.2+0.1,0.3) and near(7.6-0.1,7.5) and near(7.6+0.1,7.7) and near(12.4-0.1,12.3) and near(12.4+0.1,12.5)
+Ex3*:6 | 2 d.p. is the nearest 0.01, so go 0.005 down and 0.005 up | 0.335 and 0.345 … 7.225 and 7.235 … 12.885 and 12.895 | !near(0.34-0.005,0.335) and near(0.34+0.005,0.345) and near(7.23-0.005,7.225) and near(7.23+0.005,7.235) and near(12.89-0.005,12.885) and near(12.89+0.005,12.895)
+Ex3*:7 | 43 − 0.5 and 43 + 0.5 | 42.5 kg and 43.5 kg | !43-.5==42.5
+Ex3*:8 | half of 1 million is 500 000. 22 000 000 − 500 000 and 22 000 000 + 500 000 | $2.15 × 10⁷ and $2.25 × 10⁷ | !22e6-5e5==2.15e7 and 22e6+5e5==2.25e7
+Ex3*:9 | sides: 7.5 to 8.5 and 9.5 to 10.5. Perimeter: 2(7.5 + 9.5) = 34 and 2(8.5 + 10.5) = 38. Area: 7.5 × 9.5 = 71.25 and 8.5 × 10.5 = 89.25 | perimeter 34 m to 38 m, area 71.25 m² to 89.25 m² | !2*(7.5+9.5)==34 and 2*(8.5+10.5)==38 and 7.5*9.5==71.25 and 8.5*10.5==89.25
+Ex3*:10 | upper: big top, small bottom: 23.6/(11.8 × 1.1) = 1.818. Lower: 22.6/(12.4 × 1.3) = 1.402 | upper 1.82, lower 1.40 | !near(23.6/(11.8*1.1),1.82,.005) and near(22.6/(12.4*1.3),1.40,.005)
+Ex3*:11 | upper: (1.25 + 3.73)/1.0 = 4.98. Lower: (1.15 + 3.67)/1.2 = 4.017 | upper 4.98, lower 4.02 | !near((1.25+3.73)/1,4.98) and near((1.15+3.67)/1.2,4.02,.005)
+Ex3*:12 | the area is from 7.35 to 7.45. Biggest radius: √(7.45/π) = 1.5399. Smallest radius: √(7.35/π) = 1.5296. Smallest circumference: 2π × 1.5296 = 9.611 | radius 1.54 cm, circumference 9.61 cm | !near(math.sqrt(7.45/math.pi),1.54,.005) and near(2*math.sqrt(math.pi*7.35),9.61,.005)
+Ex3*:13 | the side is from 5.785 to 5.795. Biggest area: 5.795² = 33.582. Smallest diagonal: 5.785 × √2 = 8.1812 | area 33.6 cm², diagonal 8.18 cm | !near(5.795**2,33.6,.05) and near(math.hypot(5.785,5.785),8.18,.005)
+Ex3*:14 | the area is from 95 to 105. Area = (1/2) × s × s × sin 60°, so s² = area ÷ 0.43301. For 95: s = 14.812. For 105: s = 15.572. Multiply by 3 | 44.4 cm and 46.7 cm | !near(3*math.sqrt(95/(.5*math.sin(math.pi/3))),44.4,.05) and near(3*math.sqrt(105/(.5*math.sin(math.pi/3))),46.7,.05)
+
+@m03-Book-SBp308-23
+i: biggest answer: big top and small bottom. Smallest answer: small top and big bottom. Round only at the end.
+Ex4:1a | 7.5 + 56.25 + 421.875 = 485.625 | 486 | !near(7.5+7.5**2+7.5**3,486,.5)
+Ex4:1b | 85 000 ÷ 32 000 000 = 0.0026563 | 0.00266 | !near(8.5e4/3.2e7,.00266,5e-6)
+Ex4:1c | top: √25 000 = 158.114. Bottom: 5200 − 150 = 5050. Then 158.114 ÷ 5050 = 0.03131 | 0.0313 | !near(math.sqrt(2.5e4)/(5.2e3-1.5e2),.0313,5e-5)
+Ex4:1d | √3 500 000 = 1870.829. √0.013 = 0.114018. Divide: 16408 | 16 400 | !near(math.sqrt(3.5e6)/math.sqrt(1.3e-2),16400,50)
+Ex4:2 | round to 1 s.f.: (2 × 6 × 3)/(3 × (10 − 9)) is not a good way, because 11.9 and 8.8 are close. Use 12 and 9: 36/(3 × 3) = 4 | about 4 | !near(2.1*5.8*3.1/(2.9*3.1),4,.3)
+Ex4:3 | a cube has 6 faces. The side is about 10: 6 × 10² = 600 | about 600 cm² | !near(6*9.876**2,600,16)
+Ex4:4 | half of 10 is 5: 80 + 5 = 85 and 80 − 5 = 75 | maximum 85 ml, minimum 75 ml | !80+5==85
+Ex4:5 | the area is from 45 to 46. Biggest radius: √(46/π) = 3.827. Smallest circumference: 2π × √(45/π) = 23.780 | radius 3.8 cm, circumference 24 cm | !near(math.sqrt(46/math.pi),3.8,.05) and near(2*math.sqrt(45*math.pi),24,.5)
+Ex4:6a | height = distance × tan(angle). Biggest: 12.5 × tan 40.5° = 10.676 | 10.7 m (3 s.f.) | !near(12.5*math.tan(math.radians(40.5)),10.7,.05)
+Ex4:6b | smallest: 11.5 × tan 39.5° = 9.480 | 9.48 m (3 s.f.) | !near(11.5*math.tan(math.radians(39.5)),9.48,.005)
+Ex4*:1a | 2.5 + 6.25 + 15.625 + 39.0625 = 63.4375 | 63.4 | !near(sum(2.5**k for k in(1,2,3,4)),63.4,.05)
+Ex4*:1b | 750 000 ÷ 39.0625 = 19 200 | 19 200 | !7.5e5/2.5**4==19200
+Ex4*:1c | top: 50. Bottom: 920 000 − 750 000 = 170 000. Then 50 ÷ 170 000 = 0.00029412 | 0.000294 | !near(50/1.7e5,.000294,5e-7)
+Ex4*:1d | √(750 000 ÷ 0.000028) = 163 663.4 | 164 000 | !near(math.sqrt(7.5e5/2.8e-5),164000,500)
+Ex4*:2 | take half of the unit: 0.5, 5, 2.5 and 50 | a: 63.5 and 64.5 mins … b: 15 and 25 g … c: 27.5 and 32.5 m/s … d: 7450 and 7550 mm | !64-.5==63.5 and 20-5==15 and 30-2.5==27.5 and 7500-50==7450
+Ex4*:3 | lower: small x, big y, big z: (9.4 − 3.7)/2.4 = 2.375. Upper: big x, small y, small z: (9.6 − 3.3)/1.8 = 3.5 | lower 2.375, upper 3.5 | !near((9.4-3.7)/2.4,2.375) and near((9.6-3.3)/1.8,3.5)
+Ex4*:4a | 3 × 10² × 9 × 10⁵ = 27 × 10⁷ = 2.7 × 10⁸ | 3 × 10⁸ | !near(2.9e2*9.1e5/1e8,3,.5)
+Ex4*:4b | (8 × 10⁶)/(4 × 10⁴) = 2 × 10² | 2 × 10² | !near(7.9e6/3.9e4/1e2,2,.5)
+Ex4*:4c | √(4 × 10⁴) = 2 × 10² | 2 × 10² | !near(math.sqrt(4.1e4)/1e2,2,.5)
+Ex4*:4d | 24.9 is about 25, π is about 3 and 4.9² is about 25: (25 × 3 × 10⁷)/25 = 3 × 10⁷ | 3 × 10⁷ | !near(24.9*math.pi*1e7/4.9**2/1e7,3,.5)
+Ex4*:5 | distance: 375 to 425 m. Time: 5.75 to 6.25 minutes, that is 345 to 375 s. Slowest: 375 ÷ 375 = 1. Fastest: 425 ÷ 345 = 1.232 | lower 1 m/s, upper 1.23 m/s (3 s.f.) | !near(375/(6.25*60),1) and near(425/(5.75*60),1.23,.005)
+Ex4*:6 | the quarter circle is from 9.5 to 10.5 cm², so r² = 4 × area ÷ π. Radius: 3.4779 and 3.6564. Perimeter = 2r + (1/2)πr: 12.419 and 13.056 | 12.4 cm and 13.1 cm (3 s.f.) | !near(math.sqrt(38/math.pi)*(2+math.pi/2),12.4,.05) and near(math.sqrt(42/math.pi)*(2+math.pi/2),13.1,.05)
+
+@m03-Book-FR1p27-24
+i: lower bound = number − half the unit. Upper bound = number + half the unit. Then choose the bounds that make the answer as small or as big as possible.
+Q1 | Half of 1 metre is 0.5 ~ (i) 137 − 0.5 = 136.5 ~ (ii) 137 + 0.5 = 137.5 | (i) 136.5 m (ii) 137.5 m | !137-.5==136.5
+Q2 | The unit is 0.1, so half is 0.05. Smallest y: 1.8 − 0.05 = 1.75 ~ 4 × 1.75 + 1 = 8 | 8 | =4 × 1.75 + 1
+Q3a | (i) 57 + 0.5 = 57.5 ~ (ii) 57 − 0.5 = 56.5 | (i) 57.5 kg (ii) 56.5 kg | !57+.5==57.5
+Q3b | Biggest difference: Alice as big as possible, Mia as small as possible. ~ 62.5 − 56.5 = 6 | 6 kg | =62.5 − 56.5
+
+@m03-Book-FR1p28-25
+i: lower bound = number − half the unit. Upper bound = number + half the unit. Then choose the bounds that make the answer as small or as big as possible.
+Q4 | Smallest e − f: small e and big f ~ 8.305 − 0.655 = 7.65 | 7.65 | =8.305 − 0.655
+Q5a | Smallest P: small e and small f ~ 4.75 × 0.255 = 1.21125 | 1.21 (3 s.f.) | !near(4.75*.255,1.21,.005)
+Q5b | Biggest Q: big t and small w ~ t is up to 2.735. For w the unit is 0.01, so the smallest w is 0.035 ~ 2.735 ÷ 0.035 = 78.14 | 78 (2 s.f.) | !near(2.735/.035,78,.5)
+Q6a | Smallest: 6.5 × 8.5 = 55.25 | 55.25 | =6.5 × 8.5
+Q6b | Biggest: big x and small y ~ 7.5 ÷ 8.5 = 0.88235 | 0.882 (3 s.f.) | !near(7.5/8.5,.882,.0005)
+
+@m03-Book-FR1p29-26
+i: lower bound = number − half the unit. Upper bound = number + half the unit. Then choose the bounds that make the answer as small or as big as possible. For b − c on the bottom, think about the whole b − c.
+Q7 | Biggest: big x, big y and small z ~ 3.5 × (8.375 − 5.25) = 3.5 × 3.125 = 10.9375 | 10.9375 | =3.5(8.375 − 5.25)
+Q8 | Biggest: big a and small b − c ~ Small b − c: small b and big c: 27.5 − 18.5 = 9 ~ 58.5 ÷ 9 = 6.5 | 6.5 | =58.5/(27.5 − 18.5)
+Q9 | Smallest: small a and big b − c ~ Big b − c: 24.5 − 13.5 = 11 ~ 2 × 41.5 ÷ 11 = 83 ÷ 11 = 7.545 | 7.5 (2 s.f.) | !near(2*41.5/(24.5-13.5),7.5,.05)
+
+@m03-Book-FR1p30-27
+i: 2 decimal places means the unit is 0.01. Half of it is 0.005. To estimate, round each number to 1 significant figure.
+n: Some digits are covered by the words “First Road”. The question is 81.3 × 59.2 over 1.9².
+Q10a | 2.75 − 0.005 = 2.745 | 2.745 kg | =2.75 − 0.005
+Q10b | 2.75 + 0.005 = 2.755 | 2.755 kg | =2.75 + 0.005
+Q10c | 81.3 is about 80, 59.2 is about 60 and 1.9 is about 2 ~ 80 × 60 ÷ 2² = 4800 ÷ 4 = 1200 ~ Her answer is more than 13 000. This is about 10 times too big. | about 1200, so her answer is not sensible | !near(81.3*59.2/1.9**2*10,13332.29917,.02)
+
+@m03-Book-FR1p31-28
+i: lower bound = number − half the unit. Upper bound = number + half the unit. Then choose the bounds that make the answer as small or as big as possible.
+Q11 | The unit is 10 (2 significant figures), so the smallest area is 230 − 5 = 225 ~ Side: √225 = 15 ~ Perimeter: 4 × 15 = 60 | 60 cm | =4√225
+Q12 | Most tins: big volume of oil and small tins ~ Oil: 1000 + 5 = 1005. Tin: 2.5 − 0.05 = 2.45 ~ 1005 ÷ 2.45 = 410.2 ~ 410 tins are not enough for all the oil, so we need one more. | 411 tins | !math.ceil(1005/2.45)==411
+
+@m03-Book-FR1p32-29
+i: lower bound = number − half the unit. Upper bound = number + half the unit. Then choose the bounds that make the answer as small or as big as possible. For a suitable degree of accuracy, find both bounds and see where they round to the same number.
+Q13 | Biggest a: big v, small u and small t ~ (45.235 − 5.115)/8.45 = 40.12 ÷ 8.45 = 4.748 ~ Smallest a: small v, big u and big t ~ (45.225 − 5.125)/8.55 = 40.1 ÷ 8.55 = 4.690 ~ Both round to 4.7 to 1 decimal place. (To 2 decimal places they are different.) | a = 4.7, because both bounds round to 4.7 | !round((45.235-5.115)/8.45,1)==4.7==round((45.225-5.125)/8.55,1)
+Q14 | Martin as fast as possible: 82.5 km in 2.65 hours ~ 82.5 ÷ 2.65 = 31.13 km/h ~ Lucia as slow as possible: 32.5 km in 1.05 hours ~ 32.5 ÷ 1.05 = 30.95 km/h ~ 31.13 is more than 30.95, so Martin is correct. This is what we had to show. | 31.1 km/h is more than 31.0 km/h, shown | !82.5/2.65>32.5/1.05

@@ -34,8 +34,8 @@ export function Steps({ steps, n }) {
 /** "(a) 3; (b) 4" → one line for each part */
 export function Answer({ text }) {
   if (!text) return null;
-  const L = text.replace(/\.$/, '').split(/;\s+(?=\((?:Q\d+)?[a-z]*\))/);
-  return <div className="ansline">{L.length > 1 ? 'Answers' : 'Answer'}{L.map((x, i) => { const m = /^(\((?:Q\d+)?[a-z]*\)(?:\s?\((?:[ivx]+|[a-h])\))?)\s*(.*)$/.exec(x); return <p key={i} style={{ marginTop: 6 }}>{m && <span>{m[1]}</span>}<T t={toMarkup(m ? m[2] : x)} className="val" /></p>; })}</div>;
+  const L = text.replace(/\.$/, '').split(/;\s+(?=\((?:Q\d+|Ex\d+\*?)?[a-z]*\))/);
+  return <div className="ansline">{L.length > 1 ? 'Answers' : 'Answer'}{L.map((x, i) => { const m = /^(\((?:Q\d+|Ex\d+\*?)?[a-z]*\)(?:\s?\((?:[ivx]+|[a-h])\))?)\s*(.*)$/.exec(x); return <p key={i} style={{ marginTop: 6 }}>{m && <span>{m[1]}</span>}<T t={toMarkup(m ? m[2] : x)} className="val" /></p>; })}</div>;
 }
 export function MarkRow({ max, value, onPick }) {
   return <div className="marks" role="group" aria-label="How many marks did you get?">{Array.from({ length: max + 1 }, (_, i) => <button key={i} aria-pressed={value === i} onClick={() => onPick(i)}>{i}</button>)}</div>;

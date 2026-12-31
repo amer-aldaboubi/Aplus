@@ -1,0 +1,101 @@
+@m01-Book-SBp11-1
+i: change mixed numbers to fractions, or make the bottom numbers the same. Then add or subtract.
+n: This page also has the rules for the order of operations. The solutions here are for questions 13 and 14 at the top.
+Q13 | Tonia: 1 − 1/8 = 7/8 is left ~ Trinny: 1 − 1/6 = 5/6 is left ~ Same bottom: 7/8 = 21/24 and 5/6 = 20/24 ~ Add: 21/24 + 20/24 = 41/24 ~ 41 ÷ 24 is 1 and 17 left. | 1 17/24 cakes (41/24) | !near(V("1 − 1/8 + 1 − 1/6"),41/24)
+Q14 | Length of the part: whole numbers 4 + 2 = 6 ~ Fractions: 7/9 + 1/3 = 7/9 + 3/9 = 10/9, which is 1 and 1/9 ~ So the length is 7 and 1/9 cm. ~ Compare with bottom 18: 1/9 = 2/18 and 1/6 = 3/18 ~ 1/18 is less than 2/18, and 2/18 is less than 3/18. ~ So 7 and 1/9 is between 7 and 1/18 and 7 and 1/6. | yes, it fits: the length is 7 1/9 cm | !7+1/18 < 4+7/9+2+1/3 < 7+1/6
+@m01-Book-SBp12-2
+i: use BIDMAS: brackets, indices (powers), then × and ÷ from left to right, then + and − from left to right.
+n: In Activity 2 the book prints × 22. It must be × 2² (as in Example 13), because then the answer is 8.
+Ex5:1 | 12 + 8 = 20 | 20 | =12 + 4 × 2
+Ex5:2 | 16 × 2 = 32 | 32 | =(12 + 4) × 2
+Ex5:3 | 11 − 9 = 2 | 2 | =11 − 3²
+Ex5:4 | 12 − 4 × 3 = 12 − 12 = 0 | 0 | =12 − 2² × 3
+Ex5:5 | (8 − 6)² = 2² = 4 | 4 | =(8 − 3 × 2)²
+Ex5:6 | 5 + 100 ÷ 5 = 5 + 20 = 25 | 25 | =5 + (5 × 2)² ÷ 5
+Ex5:7 | 3 + 2 ÷ (−2) × 4 = 3 − 1 × 4 = −1 | −1 | =3 + 2 ÷ (7 − 9) × (5 × 2 − 6)
+Ex5:8 | Top: 4 + 16 = 20. Bottom: 2 × 2 = 4. Then 20 ÷ 4 = 5 | 5 | =(4 + 4²)/(6 ÷ 3 × 2)
+Ex5:9 | 4 × (5 − 3) + 2 = 4 × 2 + 2 = 10 | 4 × (5 − 3) + 2 | !V("4 × (5 − 3) + 2")==10
+Ex5:10 | (7 − 5) × 3 = 2 × 3 = 6 | (7 − 5) × 3 | !V("(7 − 5) × 3")==6
+Ex5*:1 | 4 + 6 × 9 ÷ 3 − 10 = 4 + 18 − 10 = 12 | 12 | =4 + 6 × (2² + 5) ÷ 3 − 10
+Ex5*:2 | 2 − 5 ÷ 5 × 2 + 8 = 2 − 2 + 8 = 8 | 8 | =2 − 5 ÷ (8 − 3) × 2 + 8
+Ex5*:3 | 125 ÷ 5² ÷ 5 = 125 ÷ 25 ÷ 5 = 1 | 1 | =125 ÷ (7 × 4 − 23)² ÷ 5
+Ex5*:4 | 3/4 × 10/9 × 4/5 × 3/2 = 360/360 = 1 | 1 | =(3/4) ÷ (9/10) × (4/5) ÷ (2/3)
+Ex5*:5 | 1 + 2 × 11 − 9 ÷ 3 = 1 + 22 − 3 = 20 | 20 | =1 + 10 ÷ 5 × 11 − 3² ÷ 3
+Ex5*:6 | First bracket: 12 ÷ 4 + 3 = 6. Second bracket: 10 − 10 + 1 = 1. Then 6 × 1 − 5 = 1 | 1 | =(3 × 4 ÷ 2² + 3) × (6 ÷ 3 × 5 − 5 × 2 + 1) − 5
+Ex5*:7 | First fraction: 9/4. Second fraction: 3/8. Then 9/4 × 8/3 = 6 | 6 | =((1 + 4 × 2)/(6 − 1 × 2)) ÷ ((12 ÷ 2²)/(8 ÷ 2 × 2))
+Ex5*:8 | Top: 1/6 + 5/6 = 1. Bottom: 1 + 3 − 2 = 2 | 1/2 | =((2/3) × (1/4) + (3/4) ÷ (9/10))/(1 + 5 × (3/5) − (6/7) ÷ (3/7))
+Ex5*:9 | 8 − 3 × 2 = 8 − 6 = 2 | 8 − (2 + 1) × (5 − 3) | !V("8 − (2 + 1) × (5 − 3)")==2
+Ex5*:10 | (8 + 12) ÷ 4 = 20 ÷ 4 = 5 | (8 + 6 × 2) ÷ 4 | !V("(8 + 6 × 2) ÷ 4")==5
+@m01-Book-SBp13-3
+i: the first significant figure is the first digit that is not 0. To round, look at the next digit: 5 or more, round up.
+n: This page has only worked examples from the book, with their answers. There is no exercise on it.
+- | To round to 2 significant figures, look at the third significant figure. ~ Example: 1361. The third figure is 6, so round up: 1400 ~ Example: 0.001349. The third figure is 4, so do not round up: 0.0013 ~ Zeros at the start (0.00…) are not significant figures. | read the examples, then do Exercise 6 on the next page | -
+@m01-Book-SBp14-4
+i: find the last digit you keep. Look at the next digit: 5 or more, round up. 4 or less, do not change.
+Ex6:1 | 1 s.f.: keep 7, the next digit is 8, so round up | 800 | !round(783,-2)==800
+Ex6:2 | 1 s.f.: keep 8, the next digit is 7, so round up | 90 000 | !round(87602,-4)==90000
+Ex6:3 | 3 s.f.: keep 373, the next digit is 8, so round up | 3740 | !round(3738,-1)==3740
+Ex6:4 | 3 s.f.: keep 802, the next digit is 9, so round up | 80 300 | !round(80290,-2)==80300
+Ex6:5 | 2 s.f.: keep 0.43, the next digit is 9, so round up | 0.44 | !near(.439,.44,.005)
+Ex6:6 | 2 s.f.: keep 0.55, the next digit is 5, so round up | 0.56 | !near(.555,.56,.0050001)
+Ex6:7 | 3 s.f.: keep 0.505, the next digit is 7, so round up | 0.506 | !near(.5057,.506,.0005)
+Ex6:8 | 3 s.f.: keep 0.104, the next digit is 5, so round up | 0.105 | !near(.1045,.105,.00050001)
+Ex6:9 | 2 d.p.: keep 34.77, the next digit is 7, so round up | 34.78 | !near(34.777,34.78,.005)
+Ex6:10 | 2 d.p.: keep 0.65, the next digit is 4, so no change | 0.65 | !near(.654,.65,.005)
+Ex6:11 | 1 d.p.: keep 3.0, the next digit is 0, so no change. Write the 0 | 3.0 | !near(3.009,3.0,.05)
+Ex6:12 | 1 d.p.: keep 9.0, the next digit is 9, so round up | 9.1 | !near(9.09,9.1,.05)
+@m01-Book-FR1p12-5
+i: work out the top and the bottom separately, then divide. Write all the digits first. Round only at the end.
+Q1a | Top: 56² + √983 = 3136 + 31.35283 = 3167.35283 ~ Bottom: 42.6 − 28.9 = 13.7 ~ 3167.35283 ÷ 13.7 = 231.1936 | 231.193637… | !near(V("(56² + √983)/(42.6 − 28.9)"),231.193637,1e-6)
+Q1b | 2 significant figures: keep 23, the next digit is 1, so no change. | 230 | !round(V("(56² + √983)/(42.6 − 28.9)"),-1)==230
+Q2a | Bottom: 2.7 + 1.2 = 3.9 ~ 9.8 ÷ 3.9 = 2.51282 ~ 2.6 − 2.51282 = 0.08718 | 0.0871794871… | !near(V("2.6 − 9.8/(2.7 + 1.2)"),.0871794871,1e-9)
+Q2b | The first significant figure is 8. Keep 0.087, the next digit is 1. | 0.087 | !near(V("2.6 − 9.8/(2.7 + 1.2)"),.087,.0005)
+Q3a | Top: √7.4 = 2.720294 ~ Bottom: 9.8 − 2.1 = 7.7 ~ 2.720294 ÷ 7.7 = 0.353285 | 0.3532849482… | !near(V("√7.4/(9.8 − 2.1)"),.3532849482,1e-9)
+Q3b | Keep 0.35, the next digit is 3, so no change. | 0.35 | !near(V("√7.4/(9.8 − 2.1)"),.35,.005)
+Q4a | Top: 8.9 + 2.345 = 11.245 ~ Bottom: 0.76 × 2.9 = 2.204 ~ 11.245 ÷ 2.204 = 5.102087 ~ √5.102087 = 2.258780 | 2.258780005… | !near(V("√((8.9 + 2.345)/(0.76 × 2.9))"),2.258780005,1e-8)
+Q4b | Keep 2.2, the next digit is 5, so round up. | 2.3 | !near(V("√((8.9 + 2.345)/(0.76 × 2.9))"),2.3,.05)
+@m01-Book-FR1p13-6
+i: work inside the brackets first. To estimate, round every number to 1 significant figure.
+n: In question 6 some digits are covered by the words “First Road”. We read (3.7 + 4.6)² over 2.8 + 6.3. Check with your book.
+Q5a | 125.6 ÷ 4.7 = 26.7234 ~ 26.7234² = 714.140 | 714.1403349… | !near(V("(125.6/4.7)²"),714.1403349,1e-6)
+Q5b | Keep 714, the next digit is 1, so no change. | 714 | !round(V("(125.6/4.7)²"))==714
+Q6a | Top: (3.7 + 4.6)² = 8.3² = 68.89 ~ Bottom: 2.8 + 6.3 = 9.1 ~ 68.89 ÷ 9.1 = 7.57033 | 7.57032967… | !near(V("(3.7 + 4.6)²/(2.8 + 6.3)"),7.57032967,1e-8)
+Q6b | 2 decimal places: keep 7.57, the next digit is 0, so no change. | 7.57 | !near(V("(3.7 + 4.6)²/(2.8 + 6.3)"),7.57,.005)
+Q7 | Round to 1 significant figure: 68.3 is about 70, 42.8 is about 40, 0.021 is about 0.02 ~ 70 × 40 ÷ 0.02 = 2800 ÷ 0.02 = 140 000 ~ This is close to 139 201.9048 | about 140 000, so his answer is sensible | !near(68.3*42.8/.021,139201.9048,1e-3) and near(70*40/.02,140000,1e-6)
+@m01-Book-FR1p14-7
+i: round each number to 1 significant figure. Then work it out without a calculator.
+Q8c | 4.766 is about 5. 815 is about 800. 0.399 is about 0.4 ~ 5 × 800 = 4000 ~ 4000 ÷ 0.4 = 40 000 ÷ 4 = 10 000 | 10 000 | =5 × 800 ÷ 0.4
+@m01-Book-FR1p21-8
+i: “of” means multiply. For the smallest number of people, every group must be a whole number, so use the bottom numbers.
+Q1a | Females: 1 − 5/9 = 4/9 ~ Right-handed females: 5/6 of 4/9 = 5/6 × 4/9 = 20/54 ~ Cancel by 2: 20/54 = 10/27 | 10/27 | =(5/6) × (1 − 5/9)
+Q1b | The number of right-handed females is 10/27 of the group. It must be a whole number. ~ So the group must divide by 27. ~ Check 27: male 15, female 12, right-handed females 10. All are whole numbers. | 27 | !min(n for n in range(1,99) if n*5%9==0 and (n*4//9)*5%6==0)==27
+Q2a | 5/6 of 3/10 = 5/6 × 3/10 = 15/60 = 1/4 | 1/4 | =(5/6) × (3/10)
+Q2b | 7/12 of the members must be a whole number, so the number divides by 12. ~ 3/8 of the members must be a whole number, so it divides by 8. ~ The lowest common multiple of 12 and 8 is 24. | 24 | !min(n for n in range(1,99) if n*7%12==0 and n*3%8==0)==24
+@m01-Book-FR1p22-9
+i: do one group at a time. Write the number of people (or the money) after each step.
+Q3 | Girls: 5/8 of 320 = 200. Boys: 320 − 200 = 120 ~ Girls with blue eyes: 3/4 × 200 = 150 ~ Boys with blue eyes: 2/3 × 120 = 80 ~ Total: 150 + 80 = 230 ~ Fraction: 230/320 = 23/32 | 23/32 | =(5/8) × (3/4) + (3/8) × (2/3)
+Q4 | Cost: 100 × 1.80 = 180 dollars ~ Monday: 60 × 4 = 240 dollars ~ Tuesday price: 1/5 of 4.00 is 0.80, so 4.00 − 0.80 = 3.20 ~ Tuesday: 35 × 3.20 = 112 dollars ~ Money in: 240 + 112 = 352 ~ Profit: 352 − 180 = 172 | $172 | !near(60*4+35*4*.8-180,172)
+@m01-Book-FR2p6-10
+i: change to pounds first, then to the other money. From £1 to another money you multiply. Back to £ you divide.
+Q1 | To pounds: 630 ÷ 2.61 = 241.379 ~ To euros: 241.379 × 1.45 = 350 | 350 euros | !near(630/2.61*1.45,350)
+Q2 | To pounds: 50 × 0.72 = 36 ~ To rupees: 36 × 221 = 7956 | 7956 Sri Lankan rupees | !near(50*.72*221,7956)
+Q3 | £1 in euros: 715.5 ÷ 530 = 1.35 ~ Cottage: 750 × 1.35 = 1012.5 | 1012.50 euros | !near(715.5/530*750,1012.5)
+@m01-Book-FR2p7-11
+i: change every price to the same money. Then compare or add.
+Q4 | Egypt price in euros: 210 ÷ 9.72 = 21.6049 ~ In US dollars: 21.6049 × 1.10 = 23.765 ~ Difference: 79 − 23.765 = 55.235 | 55 US dollars | !round(79-210/9.72*1.1)==55
+Q5a | 450 × 1.16 = 522 | 522 euros | !near(450*1.16,522)
+Q5b | The ring in pounds: 850 ÷ 1.16 = 732.759 ~ Add the bank charge: 732.759 + 3.50 = 736.259 | £736.26 | !near(850/1.16+3.5,736.26,.005)
+@m01-Book-FR2p8-12
+i: 1 m = 100 cm, so 1 m² = 100² cm² and 1 m³ = 100³ cm³. For speed, change the distance and the time one by one.
+Q1 | 1 m² = 100 × 100 = 10 000 cm² ~ 12 × 10 000 = 120 000 | 120 000 cm² | !12*100**2==120000
+Q2 | 1 m³ = 100 × 100 × 100 = 1 000 000 cm³ ~ 32.4 × 1 000 000 = 32 400 000 | 32 400 000 cm³ | !near(32.4*100**3,32400000)
+Q3 | In 1 hour (3600 seconds): 22 × 3600 = 79 200 m ~ In km: 79 200 ÷ 1000 = 79.2 | 79.2 km/h | !near(22*3600/1000,79.2)
+Q4 | In metres: 72 × 1000 = 72 000 m in 1 hour ~ In 1 second: 72 000 ÷ 3600 = 20 | 20 m/s | !72*1000/3600==20
+Q5 | In metres: 1000x in 1 hour ~ In 1 second: (1000x)/3600 ~ Cancel by 200: (5x)/18 | (5x)/18 m/s | !same("1000x ÷ 3600","(5x)/18")
+@m01-Book-FR2p9-13
+i: change the seconds to 1 hour, then change metres to kilometres.
+Q6 | In 1 hour (3600 seconds): 3600w metres ~ In km: (3600w)/1000 ~ Cancel by 200: (18w)/5 | (18w)/5 = 3.6w km/h | !same("3600w ÷ 1000","(18w)/5") and near(18/5,3.6)
+@m01-Book-FR2p10-14
+i: pressure = force ÷ area, so force = pressure × area. Find the area first.
+Q1 | Area: 2 × 1.25 = 2.5 m² ~ Force: 42 × 2.5 = 105 | 105 newtons | !42*2*1.25==105
+Q2 | Area: 1.5 × 1.5 = 2.25 m² ~ Force: 34.8 × 2.25 = 78.3 | 78.3 newtons | !near(34.8*1.5**2,78.3)

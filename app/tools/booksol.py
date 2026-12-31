@@ -11,7 +11,8 @@ SUP=dict(zip('⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿˣʸᵃᵇᵏᵐᵖᵗ','01234
 FN={'sin':math.sin,'cos':math.cos,'tan':math.tan,'ln':math.log,'lg':math.log10,'log':math.log10,'sec':lambda x:1/math.cos(x),'cosec':lambda x:1/math.sin(x),'cot':lambda x:1/math.tan(x)}
 INV={'sin':math.asin,'cos':math.acos,'tan':math.atan}
 class Bad(Exception): pass
-def V(s,_deg=False,**v):
+NOE=False      # in Maths A the letter e is an ordinary letter
+def V(s,/,**v):
     s=s.replace('−','-').replace('–','-').replace('\u2009','').replace('×','*').replace('·','*').replace('÷','/').replace('½','(1/2)').replace('¼','(1/4)').strip(); s=re.sub(r'(?<=\d)[ ,](?=\d{3}(?!\d))','',s); i=0; n=len(s)
     def ws():
         nonlocal i
@@ -95,7 +96,7 @@ def V(s,_deg=False,**v):
             i+=1; k=c
             if i<n and s[i] in SUB: k+=s[i]; i+=1
             if k in v: return v[k]
-            if c=='e': return math.e
+            if c=='e' and not NOE: return math.e
             raise KeyError(k)
         raise Bad(f'cannot read "{s}" at {i}')
     a=E(); ws()
@@ -179,7 +180,7 @@ def check(ans,c):
         one=one.strip()
         if one[0]=='=':
             a=re.sub(r'^(?:[A-Za-z]{1,2}(?:\([a-z]\))?|d[a-z]/d[a-z]) = ','',ans); a=re.sub(r'\s*(cm|m|km|s|%|units?)?[²³]?$','',a) if re.search(r'\d (cm|m|km|s|%|units?)[²³]?$',a) or a.endswith('%') else a
-            ok,w=same(a,one[1:])
+            a=re.sub(r'(?<=\d) (kg|km/h²|km/h|m/s²|m/s|hours?|miles|newtons|euros)$','',a); ok,w=same(a,one[1:])
             if not ok: return f'{ans}  is not  {one[1:]}  {w}'
         elif one[:2]=='0:':
             ex,_,rg=one[2:].partition('@'); lo,hi=map(lambda t:V(t),rg.split(',')) if rg else (-60,60); R=roots(ex,lo,hi); A=vals(ans)
@@ -214,7 +215,7 @@ def check(ans,c):
 def lines(st):
     """number lines inside a step: a = b = c"""
     n=0; bad=[]
-    for seg in re.split(r'[:;]\s|,\s(?!\d{3})|\.\s|\b(?:so|then|and|because|gives|is|or|when|at|of|to|that|if|has|the|with|by|for|from|in)\b|→|⇒|✓|\.$|…',st):
+    for seg in re.split(r'[:;]\s|,\s(?!\d{3})|\.\s|\b(?:so|then|and|because|gives|is|or|when|at|to|that|if|has|the|with|by|for|from|in)\b(?! of)|→|⇒|✓|\.$|…',st):
         if not re.search(r'[=≈]',seg) or re.search(r'[<>≤≥≠±]',seg): continue
         if '°' in seg and not re.search('sin|cos|tan|π',seg): seg=seg.replace('°','')
         pr=None
@@ -229,13 +230,13 @@ def lines(st):
     return n,bad
 def main():
     OUT={}; L={x['k'] for x in json.load(open('/tmp/bk/list.json'))} if os.path.exists('/tmp/bk/list.json') else None; tot=ver=none=ln=0; err=[]
-    for f in sorted(glob.glob(ROOT+'/app/content/booksol/*.txt')):
+    for f in sorted(glob.glob(ROOT+'/app/content/booksol/'+next((a for a in sys.argv[1:] if a[0]!='-'),'*')+'.txt')):
         k=None; un=[]
         for raw in open(f,encoding='utf8'):
             r=raw.rstrip('\n')
             if not r.strip() or r[0]=='#': continue
             if r[0]=='@':
-                k=r[1:].strip(); 
+                k=r[1:].strip(); globals()['NOE']=k[0]=='m'; 
                 if k in OUT: err.append('twice '+k)
                 if L is not None and k not in L: err.append('no such question '+k)
                 OUT[k]={'i':'','n':'','p':[]}; continue
@@ -258,6 +259,13 @@ def main():
     for k,x in OUT.items():
         one=len(x['p'])==1 and x['p'][0][0]=='-'; e=['Idea: '+x['i']]
         if x['n']: e.append('NOTE: '+x['n'])
+        G=[]      # Ex5:1, Ex5:2 … are the questions of one exercise: one tab, one step for each question
+        for lab,st,an in x['p']:
+            if ':' not in lab: G.append((lab,st,an)); continue
+            g,q=lab.split(':'); t='Q'+q+': '+'. '.join(u.rstrip('.') for u in st)
+            if G and G[-1][0]==g: G[-1][1].append(t); G[-1]=(g,G[-1][1],G[-1][2]+', Q'+q+': '+an)
+            else: G.append((g,[t],'Q'+q+': '+an))
+        x['p']=G
         for lab,st,an in x['p']: st=[re.sub(r'^\((i+)\) ',r'Part \1: ',s) for s in st]; e+=[s if one else f'({lab}) {s}' for s in st]
         fin=lambda a:a.rstrip('.'); e.append('Answer: '+fin(x['p'][0][2])+'.' if one else 'Answers: '+'; '.join(f'({l}) {fin(a)}' for l,_,a in x['p'])+'.'); R[k]={'e':e}
     json.dump(R,open('/tmp/bk/sol.json','w'),ensure_ascii=False)

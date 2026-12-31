@@ -1,0 +1,40 @@
+@m02-Book-SBp116-15
+i: make the bottom numbers the same. Then add or subtract the tops. A minus in front of a fraction changes every sign of its top.
+Ex3:1 | (4x + 3x)/12 | (7x)/12 | =x/3 + x/4
+Ex3:2 | (4a − 3a)/12 | a/12 | =a/3 − a/4
+Ex3:3 | Bottom 12: (4a)/12 + (3b)/12 | (4a + 3b)/12 | =a/3 + b/4
+Ex3:4 | (8x − 3x)/12 | (5x)/12 | =(2x)/3 − x/4
+Ex3:5 | (4a + 3a)/14 = (7a)/14 | a/2 | =(2a)/7 + (3a)/14
+Ex3:6 | Bottom 12: (3a)/12 + (4b)/12 | (3a + 4b)/12 | =a/4 + b/3
+Ex3:7 | (4a − 3a)/6 | a/6 | =(2a)/3 − a/2
+Ex3:8 | Bottom 12: (3a)/12 + (8b)/12 | (3a + 8b)/12 | =a/4 + (2b)/3
+Ex3*:1 | (3x + 4x)/18 | (7x)/18 | =x/6 + (2x)/9
+Ex3*:2 | (14a − 9a)/21 | (5a)/21 | =(2a)/3 − (3a)/7
+Ex3*:3 | Bottom 35: (14x)/35 + (20y)/35 | (14x + 20y)/35 | =(2x)/5 + (4y)/7
+Ex3*:4 | (9a + 4a − 10a)/12 = (3a)/12 | a/4 | =(3a)/4 + a/3 − (5a)/6
+Ex3*:5 | Bottom 6b: 9/(6b) + 8/(6b) | 17/(6b) | =3/(2b) + 4/(3b)
+Ex3*:6 | Bottom d²: (2d)/d² + 3/d² | (2d + 3)/d² | =2/d + 3/d²
+Ex3*:7 | (2(2 − x) + 3 − x)/10 = (4 − 2x + 3 − x)/10 | (7 − 3x)/10 | =(2 − x)/5 + (3 − x)/10
+Ex3*:8 | (6(y + 3) − 5(y + 4))/30 = (6y + 18 − 5y − 20)/30 | (y − 2)/30 | =(y + 3)/5 − (y + 4)/6
+Ex3*:9 | (4(x − 3) + 3(x + 5) − 2(2x − 1))/12 = (4x − 12 + 3x + 15 − 4x + 2)/12 | (3x + 5)/12 | =(x − 3)/3 + (x + 5)/4 − (2x − 1)/6
+Ex3*:10 | (a² − (a − 1)²)/(a(a − 1)) = (a² − a² + 2a − 1)/(a(a − 1)) | (2a − 1)/(a(a − 1)) | =a/(a − 1) − (a − 1)/a
+@m02-Book-FR2p39-16
+i: √a is a^(1/2). To take a root away from the bottom, multiply the top and the bottom by that root.
+Q1a | Seven √a multiplied: make pairs, because √a × √a = a ~ Seven gives 3 pairs and one √a: a × a × a × √a = a³√a ~ So k = a³ | n = 3 | !same("(√a)⁷","a³√a")
+Q1b | 2 = 2¹ and √2 = 2^(1/2) ~ Bottom: 2^(1 + 1/2) = 2^(3/2) ~ 1 over a power means a negative power. | 2^(−3/2) | =1/(2√2)
+Q2a | Multiply the top and the bottom by √5: 10/√5 = (10√5)/5 = 2√5 | 2√5 | =10/√5
+Q2b | (5 + √3)(5 + √3) = 25 + 5√3 + 5√3 + 3 | 28 + 10√3 | =(5 + √3)²
+@m02-Book-FR2p40-17
+i: use the laws of powers: 1 over 5³ is 5⁻³, 5⁰ = 1, and a square root is the power 1/2.
+Q3a | (i) 1/5³ = 5⁻³ ~ (ii) 5⁰ = 1 ~ (iii) √(5³) = (5³)^(1/2) = 5^(3/2) | (i) p = −3 (ii) q = 0 (iii) r = 3/2 | !near(V("5⁻³"),V("1/5³")) and near(V("√(5³)"),V("5^(3/2)"))
+Q3b | √245 = √49 × √5 = 7√5 ~ 14/(7√5) = 2/√5 ~ Multiply the top and the bottom by √5: (2√5)/5. This is what we had to show. | (2√5)/5, shown | !near(V("14/√245"),V("(2√5)/5"))
+Q3c | Open the bracket: e² − 4e√3 + 12 ~ Compare the √3 parts: 4e = 20, so e = 5 ~ Compare the numbers: f = e² + 12 = 25 + 12 = 37 | e = 5, f = 37 | !near(V("(5 − 2√3)²"),V("37 − 20√3"))
+@m02-Book-FR2p41-18
+i: simplify every root first: find the biggest square number inside it. Then add the same roots.
+Q4b | √125 = 5√5 and √80 = 4√5 ~ Top: 5√5 + 4√5 = 9√5 ~ Put 9 inside the root: 9√5 = √81 × √5 = √405 ~ √405/√3 = √135 | √135 | =(√125 + √80)/√3
+Q5a | √50 = 5√2, √128 = 8√2, √200 = 10√2 ~ 5√2 + 8√2 − 10√2 = 3√2 | n = 3 | !near(V("√50 + √128 − √200"),V("3√2"))
+Q5b | Cut the fraction into two parts: (5√a)/(10√a) + a/(10√a) ~ First part: 5/10 = 1/2 ~ Second part: a = √a × √a, so a/(10√a) = √a/10 | 1/2 + (1/10)√a | =(5√a + a)/(10√a)
+@m02-Book-FR2p42-19
+i: change the sign in the middle of the bottom. Multiply the top and the bottom by that. The roots on the bottom go.
+Q6b | Multiply the top and the bottom by 6 + 3√2 ~ Bottom: 6² − (3√2)² = 36 − 18 = 18 ~ Top: 2(6 + 3√2) = 12 + 6√2 ~ Cancel by 6: (12 + 6√2)/18 = (2 + √2)/3. This is what we had to show. | (2 + √2)/3, so a = 2 and b = 3 | !near(V("2/(6 − 3√2)"),V("(2 + √2)/3"))
+Q7 | Multiply the top and the bottom by √8 + 2 ~ Bottom: 8 − 4 = 4 ~ Top: √8(√8 + 2) = 8 + 2√8 = 8 + 4√2 ~ Divide by 4: 2 + √2. This is what we had to show. | 2 + √2, so n = 2 | !near(V("√8/(√8 − 2)"),V("2 + √2"))

@@ -1,0 +1,90 @@
+@m06-Book-SBp201-30
+i: on a distance–time graph the gradient is the speed.
+n: This page is the start of the unit in the book. There is no exercise on it.
+- | Steep line: fast. ~ Line that is not steep: slow. ~ Flat line: not moving. ~ Line going down: coming back. ~ Curve that gets steeper: the speed goes up. | the key ideas of the graph | -
+
+@m06-Book-SBp202-31
+i: speed = distance ÷ time. A flat line means the car does not move.
+n: This is a worked example in the book.
+a | London to Crawley: 50 km in 2 hours ~ 50 ÷ 2 = 25 | 25 km/h | =50/2
+b | The line is flat from 2 to 3 hours. | 1 hour | =3 − 2
+c | Crawley to Brighton: 90 − 50 = 40 km. From 3 to 5 is 2 hours. ~ 40 ÷ 2 = 20 | 20 km/h | =(90 − 50)/(5 − 3)
+d | Back to London: 90 km from 7 to 9, that is 2 hours ~ 90 ÷ 2 = 45 | 45 km/h | =90/(9 − 7)
+
+@m06-Book-SBp203-32
+i: speed = distance ÷ time. Read the points on the grid carefully. Two people pass each other where the lines cross.
+Q1a | 130 km in 2 hours ~ 130 ÷ 2 = 65 | 65 km/h | =130/2
+Q1b | 100 km in 2 hours ~ 100 ÷ 2 = 50 | 50 km/h | =100/2
+Q1c | Ingar’s line is at distance 0 at 12:00. | 12:00 | -
+Q1d | At 10:30, Ingar: 130 − 65 × 0.5 = 97.5 km ~ Franz: 50 × 0.5 = 25 km ~ 97.5 − 25 = 72.5 | 72.5 km (from the graph, about 72 or 73) | !near(130-65*.5-50*.5,72.5)
+Q1e | They come together at 65 + 50 = 115 km each hour ~ 130 ÷ 115 = 1.13 hours, that is 68 minutes | about 11:08 | !round(130/115*60)==68
+Q2a | The dashed line (the car) is flat from 09:30 to 10:00. | at 09:30, for 30 minutes | -
+Q2b | The lines cross at 09:00 (40 miles). ~ They cross again after 10:30: car 80 − 80t, motorcycle 26.67 + 53.33t (t hours after 10:30) ~ 133.33t = 53.33, so t = 0.4 hours = 24 minutes | at 09:00 and at about 10:54 | !near(80-80*.4,80/1.5*.9)
+Q2c | At 09:30 the car is at 60 miles and the motorcycle is at 40 miles. ~ 60 − 40 = 20 | 20 miles | =60 − 40
+Q2d | From 09:30 to 10:00 it goes 40 miles in 0.5 hours ~ 40 ÷ 0.5 = 80 ~ 80 is more than 70. | yes, the speed was 80 miles/hour | !40/.5==80
+Q2e | Car: 80 miles there and 80 miles back = 160 miles ~ Moving time: 1.5 + 1.5 = 3 hours ~ 160 ÷ 3 = 53.3 | 53.3 miles/hour (3 s.f.) | !near(160/3,53.3,.05)
+Q2f | Motorcycle: 160 miles ~ Moving time: 1 + 0.5 + 1.5 = 3 hours ~ 160 ÷ 3 = 53.3 | 53.3 miles/hour (3 s.f.) | !near(160/3,53.3,.05)
+Q3a | 09:00 to 10:00: 60 km. Draw from (09:00, 0) to (10:00, 60) ~ 10:00 to 10:15: stop, a flat line at 60 ~ 30 minutes at 40 km/h: 20 km. Draw to (10:45, 80) ~ Flat line at 80 until 13:00 ~ Back: 80 km at 80 km/h takes 1 hour. Draw to (14:00, 0) | points (09:00, 0), (10:00, 60), (10:15, 60), (10:45, 80), (13:00, 80), (14:00, 0) | !60*1+40*.5==80
+Q3b | The line comes back to 0 one hour after 13:00. | 14:00 | !80/80==1
+
+@m06-Book-SBp204-33
+i: for the graph, write the time and the distance after each part. On the way back the distance goes down.
+n: Question 4 is from Exercise 1. The graph for question 3 is on the next page of the book.
+Q4a | They swim 1 km and cycle 9 km, so they are 10 km away. Then they run back to 0. ~ Li: (09:00, 0), (09:20, 1), (09:25, 1), (09:35, 10), (09:45, 10), (10:20, 0) ~ Jacki: (09:00, 0), (09:15, 1), (09:20, 1), (09:35, 10), (09:40, 10), (10:30, 0) ~ Join the points of each person with straight lines. | the two graphs with these points | !20+5+10+10+35==80 and 15+5+15+5+50==90
+Q4b | Li: 80 minutes in total. Jacki: 90 minutes in total. | Li at 10:20, Jacki at 10:30 | !20+5+10+10+35==80 and 15+5+15+5+50==90
+Q4c | They both arrive at 10 km at 09:35, and rest there together until 09:40. ~ Running back: Jacki starts at 09:40 (0.2 km a minute). Li starts at 09:45 (0.286 km a minute). ~ Li catches Jacki at about 09:57. | from 09:35 to 09:40, and at about 09:57 | !(lambda t:near(10-.2*(t-40),10-10/35*(t-45),1e-6) and round(t)==57)((45*10/35-8)/(10/35-.2))
+Q4d | Both go 1 + 9 + 10 = 20 km ~ Li moves for 20 + 10 + 35 = 65 minutes: 20 ÷ 65 × 60 = 18.46 ~ Jacki moves for 15 + 15 + 50 = 80 minutes: 20 ÷ 80 × 60 = 15 | Li 18.5 km/h (3 s.f.), Jacki 15 km/h | !near(20/65*60,18.5,.05) and 20/80*60==15
+Ex1*:1 | let the side be s. (a) the rope is tight, so the distance from A is always s. (b) from B it starts at 0 and goes up all the time to BD, which is 1.41s. (c) from C it starts at s, goes down to 0.41s in the middle, and goes up to s again. (d) from D it is graph b backwards: from 1.41s down to 0 | a: flat line … b: curve going up from 0 … c: a U shape … d: curve going down to 0 | !near(math.sqrt(2),1.41,.005) and near(math.sqrt(2)-1,.41,.005)
+Ex1*:2 | let AC be the length and AF the width. Exercise 1: at the start the distance is AC. It goes down to the width AF, then up to AC again. This happens two times in one circuit. Exercise 2: they meet at B, so the distance goes from AC down to 0 and up to AC. It stays AC while they run down the two sides. Then it goes to 0 at E and up again, and stays AC on the last sides. Exercise 3: they meet at the centre, so it goes from AC straight down to 0 and straight up to AC | 1: two smooth U shapes that do not reach 0 … 2: a V, a flat part, a V, a flat part … 3: one V that reaches 0 | -
+Q3a | Look at the graph on the next page. A higher line is further along the road. ~ (i) 0 s: B and C are at 10 m, A is at 0 ~ (ii) 15 s: C is the highest, then B, then A ~ (iii) 30 s: A is the highest, then B, then C | (i) B and C together, then A (ii) C, B, A (iii) A, B, C | -
+Q3b | The three lines cross at one point. | after about 28 seconds | -
+
+@m06-Book-SBp205-34
+i: a straight line means constant speed. A curve that gets steeper means the speed goes up.
+n: These are questions 3 and 4 of Exercise 1*. The start of question 3 is on the page before.
+Q3c | B is the only straight line. | B | -
+Q3d | (i) The curve A gets steeper. ~ (ii) The curve C gets less steep. | (i) A (ii) C | -
+Q4a | From junction 1: junction 2 is 60 km, junction 3 is 100, P is 120, junction 4 is 140 and junction 5 is 200 ~ A: (08:00, 200), (09:00, 120), (09:30, 120), (12:00, 0) ~ B: (08:00, 0), (10:00, 120), (11:00, 120), (12:00, 200) ~ Join the points with straight lines. | the two graphs with these points | !60+40+20==120 and 120+20+60==200
+Q4b | After 09:30, A goes 120 km in 2.5 hours: 48 km/h. B goes 120 km in 2 hours: 60 km/h ~ At 09:30, B is at 60 × 1.5 = 90 km and A is at 120 km. The gap is 30 km ~ They come together at 48 + 60 = 108 km each hour: 30 ÷ 108 = 0.278 hours, that is 17 minutes | about 09:47 | !round(30/108*60)==17
+Q4c | A: 120 ÷ 2.5 = 48 ~ B: 80 ÷ 1 = 80 | A 48 km/h, B 80 km/h | !120/2.5==48 and (200-120)/1==80
+Q4d | A: 200 km, moving for 4 − 0.5 = 3.5 hours: 200 ÷ 3.5 = 57.14 ~ B: 200 km, moving for 4 − 1 = 3 hours: 200 ÷ 3 = 66.67 | A 57.1 km/h, B 66.7 km/h (3 s.f.) | !near(200/3.5,57.1,.05) and near(200/3,66.7,.05)
+
+@m06-Book-SBp206-35
+i: on a speed–time graph the gradient is the acceleration, and the area under the graph is the distance. Average speed = total distance ÷ total time.
+n: The top of the page is a worked example. The solutions here are for Exercise 2.
+Q1a | 20 ÷ 10 = 2 | 2 m/s² | =20/10
+Q1b | The speed goes from 20 to 0 in 5 seconds: 20 ÷ 5 = 4 | 4 m/s² | =20/5
+Q1c | Area of the triangle: (1/2) × 15 × 20 = 150 | 150 m | =(1/2) × 15 × 20
+Q1d | 150 ÷ 15 = 10 | 10 m/s | =150/15
+Q2a | 7 ÷ 2 = 3.5 | 3.5 km/h² | !7/2==3.5
+Q2b | 7 ÷ 1 = 7 | 7 km/h² | !7/1==7
+Q2c | Area of the triangle: (1/2) × 3 × 7 = 10.5 | 10.5 km | =(1/2) × 3 × 7
+Q2d | 10.5 ÷ 3 = 3.5 | 3.5 km/h | !10.5/3==3.5
+
+@m06-Book-SBp207-36
+i: on a speed–time graph the gradient is the acceleration, and the area under the graph is the distance. Average speed = total distance ÷ total time.
+n: Questions 3 and 4 are from Exercise 2. In question 4(c) your answer can be a little different, because you read the speeds from a curve.
+Q3a | 80 ÷ 40 = 2 | 2 m/s² | =80/40
+Q3b | From 80 to 0 in 160 − 80 = 80 seconds: 80 ÷ 80 = 1 | 1 m/s² | =80/80
+Q3c | First triangle: (1/2) × 40 × 80 = 1600 ~ Rectangle: 40 × 80 = 3200 ~ Last triangle: (1/2) × 80 × 80 = 3200 ~ Total: 1600 + 3200 + 3200 = 8000 | 8000 m | !(160+40)*80/2==8000
+Q3d | 8000 ÷ 160 = 50 | 50 m/s | =8000/160
+Q4a | Read the highest point of the curve. | 30 m/s | -
+Q4b | The acceleration is 0 where the curve is flat: at the highest point. | after 10 seconds | -
+Q4c | Cut the area into 5 strips, each 5 seconds wide. Read the speeds: 20, 27.5, 30, 27, 18 and 0 ~ Area: 5 × (20/2 + 27.5 + 30 + 27 + 18 + 0/2) = 5 × 112.5 = 562.5 | about 560 m (540 to 580 is good) | !near(5*(10+27.5+30+27+18),562.5)
+Q4d | 560 ÷ 25 = 22.4 | about 22 m/s | !near(560/25,22,.5)
+Ex2*:1a | join the points (0, 0), (10, 6), (30, 6) and (42, 0) | the graph with these points | !10+20+12==42
+Ex2*:1b | 6 ÷ 10 = 0.6 | 0.6 m/s² | !6/10==.6
+Ex2*:1c | from 6 to 0 in 12 seconds: −6 ÷ 12 = −0.5 | −0.5 m/s² | !-6/12==-.5
+Ex2*:1d | area: (1/2) × 10 × 6 + 20 × 6 + (1/2) × 12 × 6 = 186. Then 186 ÷ 42 = 4.429 | 4.43 m/s (3 s.f.) | !near((.5*(42+20)*6)/42,4.43,.005)
+Ex2*:2a | the speed goes up by 3 every second for 40 seconds: 3 × 40 = 120 | S = 120 m/s | !3*40==120
+Ex2*:2b | trapezium: (1/2) × (120 + 40) × 120 = 9600 | 9600 m | =2 × (1/2) × 40 × 120 + 40 × 120
+Ex2*:2c | 9600 ÷ 120 = 80 | 80 m/s | =9600/120
+
+@m06-Book-FR2p9-37
+i: change the seconds to 1 hour, then change metres to kilometres.
+Q6 | In 1 hour (3600 seconds): 3600w metres ~ In km: (3600w)/1000 ~ Cancel by 200: (18w)/5 | (18w)/5 = 3.6w km/h | !same("3600w ÷ 1000","(18w)/5") and near(18/5,3.6)
+
+@m06-Book-FR2p10-38
+i: pressure = force ÷ area, so force = pressure × area. Find the area first.
+Q1 | Area: 2 × 1.25 = 2.5 m² ~ Force: 42 × 2.5 = 105 | 105 newtons | !42*2*1.25==105
+Q2 | Area: 1.5 × 1.5 = 2.25 m² ~ Force: 34.8 × 2.25 = 78.3 | 78.3 newtons | !near(34.8*1.5**2,78.3)
