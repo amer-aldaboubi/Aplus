@@ -13,14 +13,13 @@ import { questionsFor } from '../../book/data';
 import { ChapterQuestions } from '../practice/Sidebar';
 import { Run, Result } from '../test/TestPage';
 import { DictTap } from '../glossary/DictTap';
-import { ideasOf, WORD, MOVING } from './map';
+import { ideasOf, WORD, MOVING, LAB_OF } from './map';
 import { MindMap } from './MindMap';
 import { ChapterCheck } from './Check';
 import { CHECKS } from '../../data/checks';
 import './chapter.css';
 
-/** Graphs the student can move, by idea. */
-const LABS = { G6: lazy(() => import('./WaveLab')) };
+const Lab = lazy(() => import('./Lab')); // a graph the student can move
 
 const COVER = { m: ['#1D56B0', '#DCE8F8'], f: ['#A3213A', '#F8E3E6'], s: ['#1C6B46', '#DDF0E5'] };
 const TABS = [['learn', 'Learn'], ['practise', 'Practise'], ['test', 'Test'], ['map', 'Map'], ['more', 'More']];
@@ -94,7 +93,6 @@ function Idea({ x, sid, tc, last, after, known, onKnow, onNext, onPick }) {
   const group = gi < 0 ? [] : orderedQuestions([...live.values()].filter((q) => q.tc === tc && window.APQG[q.k] === gi && !isBook(q)), -1).map((q) => q.k);
   const mine = questionsFor(x.id).filter((k) => live.has(k)), here = mine.filter((k) => live.get(k).tc === tc), keys = group.length ? group : here.length ? here : mine;
   const done = doneStore(), next = keys.find((k) => !done[k]) || keys[0];
-  const Lab = LABS[x.id];
   return (
     <article>
       <h2 className="ih"><T t={x.t} /></h2>
@@ -102,7 +100,7 @@ function Idea({ x, sid, tc, last, after, known, onKnow, onNext, onPick }) {
       {x.before && <div className="bef"><b>You need this first</b>{x.before.map(([r], i) => <T key={i} t={r} as="p" />)}</div>}
       <Band k="i" big="I do" small="Watch how it works">{x.easy.map((e, i) => <Worked key={i} e={e} n={i + 1} of={x.easy.length} />)}</Band>
       <div className="rule"><b>The rule</b>{x.rule.map((r, i) => <T key={i} t={r} as="p" />)}{x.tip && <T t={x.tip} as="p" className="tip" />}</div>
-      {Lab && <Suspense fallback={<p className="what">Loading the graph…</p>}><Lab /></Suspense>}
+      {LAB_OF[x.id] && <Suspense fallback={<p className="what">Loading the graph…</p>}><Lab key={x.id} name={LAB_OF[x.id]} /></Suspense>}
       <Band k="we" big="We do" small="Exam example. You write each line"><Together key={x.id} ex={x.ex} /></Band>
       {x.bad && <div className="care"><b>Careful</b><p><T t="✗" /> <T t={x.bad} className="r" /></p><p><T t="✓" /> <T t={x.good} className="g" /></p></div>}
       <Band k="you" big="You do" small="Work on paper first">

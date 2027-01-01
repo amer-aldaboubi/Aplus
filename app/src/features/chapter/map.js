@@ -86,3 +86,10 @@ export const MOVING = {
   f01: [mv('f01', 'Exponentials and logs')], f02: [mv('f02', 'Quadratic graphs')], f07: [mv('f07', 'Vectors')], f08: [mv('f08', 'Straight lines')], f09: [mv('f09', 'Differentiation')], f10: [mv('f10', 'Area under a curve')], f12: [mv('f12', 'The sine graph')],
   s01: [mv('s01', 'Histograms')], s03: [mv('s03', 'Correlation and regression')], s05: [mv('s05', 'The normal distribution')],
 };
+
+/** Idea -> the graph in labs.js that the student can move inside that idea. */
+export const LAB_OF = {
+  G2: 'straight', G3: 'perp', G6: 'sine', J1: 'move', J2: 'solve', J3: 'tangent', J4: 'derive', J5: 'turning', J6: 'fence', A6: 'square', L5: 'cross',
+  fa6: 'expo', fb1: 'square2', fb2: 'disc', fc3: 'cross', fd1: 'asym', fd3: 'solve', fi2: 'straight', fi3: 'perp', fj3: 'normal', fj4: 'turning2', fj5: 'fence', fk2: 'under', fn2: 'cosine',
+  sb3: 'coding', sd4: 'fit', se4: 'expect', sf1: 'under1', sf2: 'under1', sf3: 'spread',
+};
