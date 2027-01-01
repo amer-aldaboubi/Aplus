@@ -1,0 +1,11 @@
+.wlab{border:2px solid #1D56B0;border-radius:14px;margin:0 0 20px;padding:0 16px 16px;overflow:hidden}
+.wlab>header{background:#1D56B0;color:#fff;margin:0 -16px 12px;padding:8px 16px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.wlab>header b{font-size:19px}.wlab>header span{font-size:17px}
+.wlab .wplot{margin:12px 0;border:1px solid var(--edge);border-radius:10px;overflow:hidden;touch-action:pan-y}
+.wlab .MafsView{--mafs-bg:#fff;--mafs-fg:#16235A;--mafs-line-color:#DCE4F2;--mafs-origin-color:#16235A;--mafs-line-stroke-dash-style:7,6;font-family:Lexend,sans-serif}
+.wlab .MafsView text{font-family:Lexend,sans-serif;font-weight:600;pointer-events:none}
+.wsteps{display:flex;gap:12px;flex-wrap:wrap}
+.wstep{flex:1 1 220px;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;background:#F2F5FB;border-radius:10px;padding:8px}
+.wstep button{width:48px;height:48px;border:2px solid currentColor;border-radius:10px;background:#fff;font-size:26px;font-weight:700;line-height:1;color:inherit}.wstep button:disabled{opacity:.35}
+.wstep.a{color:#B3261E}.wstep.b{color:#1C6B46}.wstep output{font-size:22px;font-weight:700}.wstep small{grid-column:1/-1;font-size:15px;color:var(--soft);margin-top:4px}
+.wsay{margin:14px 0;min-height:132px}.wsay .eq,.wsay .good{font-size:20px;font-weight:700}.wsay .good,.wlab .good{color:#1C6B46;font-weight:700}
+.chp .wsay ol{list-style:decimal;padding-left:24px;margin-top:6px;display:grid;gap:4px}

@@ -63,6 +63,8 @@ function serveRepoRoot() {
 
 export default defineConfig({
   base: './',
+  // Only Mafs asks for KaTeX, for a label we do not use. The empty file keeps the lesson small.
+  resolve: { alias: { katex: path.resolve(import.meta.dirname, 'src/features/chapter/nokatex.js') } },
   plugins: [react(), tailwindcss(), serveRepoRoot()],
   build: {
     outDir: 'dist',
