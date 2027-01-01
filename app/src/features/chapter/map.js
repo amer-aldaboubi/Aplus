@@ -92,4 +92,5 @@ export const LAB_OF = {
   G2: 'straight', G3: 'perp', G6: 'sine', J1: 'move', J2: 'solve', J3: 'tangent', J4: 'derive', J5: 'turning', J6: 'fence', A6: 'square', L5: 'cross',
   fa6: 'expo', fb1: 'square2', fb2: 'disc', fc3: 'cross', fd1: 'asym', fd3: 'solve', fi2: 'straight', fi3: 'perp', fj3: 'normal', fj4: 'turning2', fj5: 'fence', fk2: 'under', fn2: 'cosine',
   sb3: 'coding', sd4: 'fit', se4: 'expect', sf1: 'under1', sf2: 'under1', sf3: 'spread',
+  T7: 'diagonal', T8: 'baseangle', M1: 'prism', M2: 'net tin', M3: 'cone', M4: 'frustum', fn4: 'pyramid', fk4: 'aboutx', fk5: 'abouty', W2: 'bisect angbis sides3 loci',
 };

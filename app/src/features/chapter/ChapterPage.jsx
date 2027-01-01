@@ -1,11 +1,12 @@
 /* One chapter on one page: 1 Learn (I do, We do, You do for every idea), 2 Practise, 3 Test, and the extras. */
-import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from '../../app/router';
 import { chapters, chapterName, questionsOf, orderedQuestions, isBook, getYear, SUBJECTS } from '../../data/subjects';
 import { Y11_KEYS } from '../../data/years';
 import { doneStore, lsJson, lsSet } from '../../data/local';
 import { loadOrdering } from '../../data/lazy';
 import { lineHTML } from '../../data/lines';
+import { spec as answerSpec, compare as compareAnswer } from '../../data/same';
 import { useOneLine } from '../../data/oneline';
 import { TEX_CSS } from '../../book/markup';
 import { T } from '../../book/ui';
@@ -61,12 +62,32 @@ function Together({ ex }) {
   );
 }
 
-function Yours({ list }) {
-  const [open, setOpen] = useState({});
-  return <div className="own">{list.map(([q, a], i) => (
-    <div key={i} className="ownq"><b>{i + 1}</b><div><T t={q} as="p" />{open[i] ? <Lines m={a} /> : <button type="button" className="gapb" onClick={() => setOpen((o) => ({ ...o, [i]: 1 }))}>Show the answer</button>}</div></div>
-  ))}</div>;
+const KEYS = [['^2', 'x²'], ['^', 'xⁿ'], ['√', '√'], ['π', 'π'], ['/', '⁄'], ['()', '( )']];
+/** One question: type an answer and check it, or look at the answer. An answer that is equal but looks different is accepted. */
+function Own({ n, q, a }) {
+  const sp = useMemo(() => answerSpec(q, a), [q, a]);
+  const [v, setV] = useState(''), [say, setSay] = useState(''), [open, setOpen] = useState(false), box = useRef(null);
+  const check = (e) => { e.preventDefault(); const r = compareAnswer(sp, v); setSay(r); if (r === 'same') setOpen(true); };
+  const put = (t) => { const el = box.current, i = el.selectionStart == null ? v.length : el.selectionStart, j = el.selectionEnd == null ? i : el.selectionEnd; setV(v.slice(0, i) + t + v.slice(j)); setSay(''); requestAnimationFrame(() => { el.focus(); const at = i + (t === '()' ? 1 : t.length); el.setSelectionRange(at, at); }); };
+  return (
+    <div className="ownq"><b>{n}</b><div><T t={q} as="p" />
+      {sp && say !== 'same' && !open && (
+        <form className="ansf" onSubmit={check}>
+          <div className="ansr"><input ref={box} value={v} onChange={(e) => { setV(e.target.value); setSay(''); }} aria-label={'Your answer to question ' + n} placeholder="Your answer" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck="false" /><button type="submit" disabled={!v.trim()}>Check</button></div>
+          {!sp.number && <div className="ansk">{KEYS.map(([t, l]) => <button key={l} type="button" aria-label={{ '^2': 'squared', '^': 'power', '√': 'square root', 'π': 'pi', '/': 'divided by', '()': 'brackets' }[t] || t} onClick={() => put(t)}>{l}</button>)}</div>}
+        </form>
+      )}
+      <div aria-live="polite">
+        {say === 'same' && <p className="ansm ok">{sp.number ? '✓ Right.' : '✓ Right. Your answer is equal to this one. Now look: is it in the form the question asks for?'}</p>}
+        {say === 'no' && <p className="ansm">Not yet. Look at your working again. Is there a wrong sign, or a step you missed?</p>}
+        {say === 'c' && <p className="ansm">Almost. An integral without limits needs + c.</p>}
+        {say === 'unread' && <p className="ansm">I cannot read this. Write it like this: 3/4, x^2, √5, 2π</p>}
+      </div>
+      {open ? <Lines m={a} /> : <button type="button" className="gapb" onClick={() => setOpen(true)}>Show the answer</button>}
+    </div></div>
+  );
 }
+const Yours = ({ list }) => <div className="own">{list.map(([q, a], i) => <Own key={i} n={i + 1} q={q} a={a} />)}</div>;
 
 const Band = ({ k, big, small, children }) => <section className={'band ' + k}><header><b>{big}</b><span>{small}</span></header><div className="in">{children}</div></section>;
 

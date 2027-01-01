@@ -10,3 +10,12 @@
 .wsay{margin:14px 0;min-height:132px}.wsay .eq,.wsay .good{font-size:20px;font-weight:700}.wsay .good,.wlab .good{color:#1C6B46;font-weight:700}
 .chp .wsay ol{list-style:decimal;padding-left:24px;margin-top:6px;display:grid;gap:4px}
 .wlab .big+.again{margin-left:14px}.wlab .big{margin-top:4px}
+.wlab .sbox{position:relative;height:330px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:#fff}.wlab .sbox:active{cursor:grabbing}.wlab .sbox canvas{display:block;width:100%;height:100%}
+.wlab .sbox:focus-visible{outline:3px solid #1D56B0;outline-offset:-3px}
+.wlab .slab{position:absolute;left:0;top:0;pointer-events:none;font-weight:700;font-size:15.5px;line-height:1.2;white-space:nowrap;background:rgba(255,255,255,.82);border-radius:5px;padding:0 4px}
+.wlab .sviews,.wlab .wtabs{display:flex;gap:8px;flex-wrap:wrap}.wlab .sviews{padding:8px;border-top:1px solid var(--edge)}.wlab .wtabs{margin-bottom:10px}
+.wlab .sviews button,.wlab .wtabs button{flex:1 1 64px;min-height:44px;border:2px solid #1D56B0;border-radius:10px;background:#fff;color:#1D56B0;font-weight:600;font-size:15px;padding:4px 10px}.wlab .wtabs button{flex:1 1 120px}
+.wlab .sviews button[aria-pressed=true],.wlab .wtabs button[aria-pressed=true]{background:#1D56B0;color:#fff}
+.wslide{flex:1 1 100%;display:block;text-align:center;background:#F2F5FB;border-radius:10px;padding:10px 14px}.wslide span{font-size:20px;color:#B3261E}.wslide input{display:block;width:100%;height:36px;accent-color:#B3261E}.wslide small{font-size:15px;color:var(--soft)}
+.wlab .sbad{padding:20px}
+.wstep output{white-space:nowrap}

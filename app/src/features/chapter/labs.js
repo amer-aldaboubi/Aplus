@@ -7,6 +7,7 @@
 export const num = (v) => String(Math.round(v * 100) / 100).replace('-', '−');
 /** A whole number, or halves and thirds as a fraction. */
 export const fr = (v) => {
+  if (typeof v === 'string') return v;
   for (const d of [1, 2, 3]) { const n = v * d; if (Math.abs(n - Math.round(n)) < 1e-9) { const a = Math.abs(Math.round(n)); return (n < -1e-9 ? '−' : '') + (d === 1 ? a : `[${a}//${d}]`); } }
   return num(v);
 };
@@ -300,11 +301,54 @@ const fit = {
   hint: 'The line must go through the red point (mean of x, mean of y). Change b, then use a = mean of y − b × mean of x.',
 };
 
-export const LABS = { sine, cosine, straight, perp, square, square2, move, solve, tangent, derive, normal, turning, turning2, fence, disc, expo, asym, under, cross, coding, expect, under1, spread, fit };
+/* ---------- Constructions and loci ---------- */
+const arc = (c, rad, color) => ({ circ: [c, rad], color });
+const meetY = (d, a, b) => { const x = (d * d + a * a - b * b) / (2 * d), y2 = a * a - x * x; return y2 > 1e-9 ? [x, Math.sqrt(y2)] : null; }; // circles on (0, 0) and (d, 0)
+const bisect = {
+  tab: 'Middle line', head: 'The perpendicular bisector of AB', view: [-7, 7, -5.5, 5.5], square: 1, xt: [], yt: [], noline: 1, grid: 0,
+  v: [['r', rng(2, 5, 0.5), 2, 'how wide the compasses are, in cm']], dots: [],
+  more: (p) => { const m = meetY(6, p.r, p.r); return [arc([-3, 0], p.r, RED), arc([3, 0], p.r, GREEN), seg([-3, 0], [3, 0], INK), pt([-3, 0]), pt([3, 0]), txt([-3.5, -0.6], 'A'), txt([3.5, -0.6], 'B'), ...(m ? [seg([0, -5.5], [0, 5.5], '#1D56B0'), pt([0, m[1]], '#1D56B0'), pt([0, -m[1]], '#1D56B0')] : [])]; },
+  eq: (p) => `AB = 6 cm, compasses ${num(p.r)} cm`,
+  say: (p) => (p.r > 3 ? ['The two curves cross at two points. Join them with a ruler: that is the blue line.', `Each crossing point is ${num(p.r)} cm from A and ${num(p.r)} cm from B. So it is the same distance from both.`, 'The blue line cuts AB in half at 90°.'] : p.r === 3 ? ['The curves only touch, in the middle of AB. Open the compasses more.'] : ['The curves do not meet. Open the compasses more than half of AB.']),
+  goals: [{ q: 'Open the compasses just enough so that the curves cross at two points.', ok: (p) => p.r === 3.5 }, { q: 'Make the crossing points 4 cm from AB.', ok: (p) => p.r === 5, hint: 'Look at the triangle with 3 across and 4 up. How long is the sloping side?' }],
+  hint: 'Half of AB is 3 cm.',
+};
+const ARM = (70 * Math.PI) / 180, armP = (d, t = ARM) => [-4 + d * Math.cos(t), -3.5 + d * Math.sin(t)];
+const angbis = {
+  ...bisect, tab: 'Half an angle', head: 'The angle bisector',
+  v: [['r', rng(1, 5, 0.5), 1, 'compasses for the second pair of curves, in cm']],
+  more: (p) => { const P = armP(3, 0), Q = armP(3), half = 3 * Math.sin(ARM / 2), ok = p.r > half, t = 3 * Math.cos(ARM / 2) + (ok ? Math.sqrt(p.r ** 2 - half ** 2) : 0); return [seg(armP(0), armP(9, 0), INK), seg(armP(0), armP(8.5), INK), { circ: [armP(0), 3], color: GREY, dash: 1 }, arc(P, p.r, RED), arc(Q, p.r, GREEN), pt(P), pt(Q), ...(ok ? [seg(armP(0), armP(10, ARM / 2), '#1D56B0'), pt(armP(t, ARM / 2), '#1D56B0')] : []), txt([-4.5, -4], 'O')]; },
+  eq: (p) => `Second curves: ${num(p.r)} cm`,
+  say: (p) => (p.r > 3 * Math.sin(ARM / 2) ? ['First curve from O (dashed). It cuts both lines, at the two dots.', 'The same curve from each dot. They cross.', 'Join O to the crossing point. The blue line cuts the angle in half.'] : ['First curve from O (dashed). It cuts both lines, at the two dots.', 'The red and the green curves do not cross yet. Open the compasses more.']),
+  goals: [{ q: 'Open the compasses just enough so that the red and green curves cross.', ok: (p) => p.r === 2 }, { q: 'Open them to 4 cm. Does the blue line move?', ok: (p) => p.r === 4, hint: 'Watch the blue line when you change r.' }],
+  hint: 'Keep the same opening for both curves. Make it wider, step by step.',
+};
+const sides3 = {
+  ...bisect, tab: 'Triangle', head: 'A triangle from three sides',
+  v: [['AC', rng(1, 8), 5, 'compasses on A, in cm'], ['BC', rng(1, 8), 2, 'compasses on B, in cm']],
+  more: (p) => { const m = meetY(6, p.AC, p.BC), C = m && [m[0] - 3, m[1] - 3]; return [arc([-3, -3], p.AC, RED), arc([3, -3], p.BC, GREEN), seg([-3, -3], [3, -3], INK), pt([-3, -3]), pt([3, -3]), txt([-3.5, -3.6], 'A'), txt([3.5, -3.6], 'B'), ...(C ? [seg([-3, -3], C, RED), seg([3, -3], C, GREEN), pt(C, '#1D56B0'), txt([C[0], C[1] + 0.8], 'C', '#1D56B0')] : [])]; },
+  eq: (p) => `AB = 6, AC = ${p.AC}, BC = ${p.BC}`,
+  say: (p) => { const m = meetY(6, p.AC, p.BC); return m ? [`Every point on the red circle is ${p.AC} cm from A.`, `Every point on the green circle is ${p.BC} cm from B.`, 'They cross at C. So C is the right distance from both.'] : [p.AC + p.BC <= 6 ? `${p.AC} + ${p.BC} = ${p.AC + p.BC}. This is not more than 6, so the curves cannot make a triangle.` : 'One circle is inside the other. The curves cannot make a triangle.']; },
+  goals: [{ q: 'Draw the triangle with AC = 5 cm and BC = 4 cm.', ok: (p) => p.AC === 5 && p.BC === 4 }, { q: 'Draw an equilateral triangle.', ok: (p) => p.AC === 6 && p.BC === 6, hint: 'All the sides are the same as AB.' }, { q: 'AC = 2 cm. Find a length for BC that makes no triangle.', ok: (p) => p.AC === 2 && !meetY(6, 2, p.BC), hint: 'Two sides together must be longer than the third side.' }],
+  hint: 'Set the compasses for A first, and then for B.',
+};
+const loci = {
+  ...bisect, tab: 'Region', head: 'Near a point, and nearer to A than to B',
+  v: [['r', rng(1, 5), 2, 'the distance from P, in cm'], ['near', ['A', 'B'], 'B', 'nearer to this gate']],
+  more: (p) => { const s = p.near === 'A' ? -1 : 1, n = 60, P = [-1, 0], edge = Array.from({ length: n + 1 }, (_, i) => { const a = (2 * Math.PI * i) / n, x = P[0] + p.r * Math.cos(a), y = p.r * Math.sin(a); return s * x >= 0 ? [x, y] : null; }), inside = edge.filter(Boolean), cut = p.r > 1 ? Math.sqrt(p.r ** 2 - 1) : 0;
+    const poly = s < 0 ? [...(cut ? [[0, cut]] : []), ...inside, ...(cut ? [[0, -cut]] : [])] : cut ? [[0, -cut], ...[...inside].sort((u, v) => u[1] - v[1]), [0, cut]] : [];
+    return [poly.length > 2 && { poly, color: '#1D56B0' }, { circ: [P, p.r], color: RED, dash: 1 }, seg([0, -5.5], [0, 5.5], GREEN, 1), pt(P, RED), txt([-1.4, -0.6], 'P', RED), pt([-5, 0]), pt([5, 0]), txt([-5, -0.7], 'A'), txt([5, -0.7], 'B')]; },
+  eq: (p) => `Less than ${p.r} cm from P, and nearer to ${p.near}`,
+  say: (p) => [`Less than ${p.r} cm from P: inside the red circle.`, `Nearer to ${p.near}: on the side of ${p.near}. The green line is the perpendicular bisector of AB.`, p.near === 'B' && p.r === 1 ? 'No point is in both. There is no region.' : 'The region is where both are true (blue). Use broken lines, because “less than” and “nearer” do not include the edge.'],
+  goals: [{ q: 'The scale is 1 cm to 1 m. A goat is less than 4 m from a post P, and nearer to gate A than to gate B. Show the region.', ok: (p) => p.r === 4 && p.near === 'A' }, { q: 'Make the region empty.', ok: (p) => p.r === 1 && p.near === 'B', hint: 'The circle must not reach the other side of the green line.' }],
+  hint: 'Two rules: first the circle, then the side of the green line.',
+};
+
+export const LABS = { sine, cosine, straight, perp, square, square2, move, solve, tangent, derive, normal, turning, turning2, fence, disc, expo, asym, under, cross, coding, expect, under1, spread, fit, bisect, angbis, sides3, loci };
 /** The nearest allowed value of every letter in the patch, then the lab's own rule. */
 export function settle(lab, p, patch) {
   const n = { ...p }, ks = Object.keys(patch);
-  for (const [k, list] of lab.v) if (k in patch) n[k] = list.reduce((b, x) => (Math.abs(x - patch[k]) < Math.abs(b - patch[k]) - 1e-9 ? x : b), list[0]);
+  for (const [k, list] of lab.v) if (k in patch) n[k] = list.includes(patch[k]) ? patch[k] : list.reduce((b, x) => (Math.abs(x - patch[k]) < Math.abs(b - patch[k]) - 1e-9 ? x : b), list[0]);
   return lab.fix ? lab.fix(n, ks[0]) : n;
 }
 export const first = (lab, g) => ({ ...Object.fromEntries(lab.v.map(([k, , s]) => [k, s])), ...((g && g.from) || {}) });
